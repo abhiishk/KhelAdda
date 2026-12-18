@@ -1,0 +1,2336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Draw Karo, Guess Karo — Desi Draw &amp; Guess Game | KhelAdda</title>
+<meta name="description" content="Doston ke saath khelo Draw Karo, Guess Karo! Room code ya QR scan karke join karo, desi words ki drawing banao aur guess karo. Bollywood, cricket, golgappa, shaadi — bina app, bina login, seedha phone par.">
+<meta name="theme-color" content="#2a1238">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KhelAdda">
+<meta property="og:title" content="Draw Karo, Guess Karo — Desi Draw &amp; Guess">
+<meta property="og:description" content="Ek drawing banayega, baaki guess karenge! Desi words, Hinglish voice, QR join — doston aur couples ke liye, bina app aur bina login ke.">
+<meta property="og:url" content="https://draw-guess-desi.pages.dev/">
+<meta property="og:image" content="https://draw-guess-desi.pages.dev/banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Draw Karo Guess Karo, cute Indian cartoon faces aur drawing ke saath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Draw Karo, Guess Karo — Desi Draw &amp; Guess">
+<meta name="twitter:description" content="Room code se doston ke saath drawing-guessing khelo, apne phone par.">
+<meta name="twitter:image" content="https://draw-guess-desi.pages.dev/banner.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='88' height='88' rx='22' fill='%23ffb52e'/%3E%3Crect x='20' y='18' width='60' height='52' rx='8' fill='%23fff7e6'/%3E%3Cpath d='M28 58 Q40 30 52 48 T74 34' stroke='%23ff5d8f' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M62 78 L84 56 L92 64 L70 86 L58 90 Z' fill='%232dd4bf'/%3E%3C/svg%3E">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{
+  --bg:#160b24; --bg2:#211136; --card:#2a1745; --card2:#341d55; --line:#4a2f73;
+  --ink:#fff7e6; --muted:#cdbfe3; --amber:#ffb52e; --marigold:#ff7a1a; --gulabi:#ff5d8f;
+  --mehndi:#2dd4bf; --green:#4ade80; --coral:#ff5d5d; --radius:20px;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);min-height:100dvh;
+  background:
+    radial-gradient(700px 420px at 85% -5%,rgba(255,181,46,.18),transparent 60%),
+    radial-gradient(700px 500px at -10% 30%,rgba(45,212,191,.13),transparent 60%),
+    radial-gradient(600px 500px at 110% 90%,rgba(255,93,143,.15),transparent 60%),
+    linear-gradient(180deg,#1d0e33,var(--bg));
+  font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+button{font:inherit;cursor:pointer;border:0;min-height:48px;color:inherit;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mehndi);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em}
+p{line-height:1.55}
+[hidden]{display:none!important}
+
+/* toran bunting */
+.toran{display:flex;justify-content:center;gap:2px;padding:0 6px;overflow:hidden;height:34px}
+.toran i{flex:0 0 26px;height:30px;clip-path:polygon(0 0,100% 0,50% 100%);opacity:.95}
+.toran i:nth-child(5n+1){background:var(--amber)} .toran i:nth-child(5n+2){background:var(--gulabi)}
+.toran i:nth-child(5n+3){background:var(--mehndi)} .toran i:nth-child(5n+4){background:var(--marigold)}
+.toran i:nth-child(5n+5){background:#a78bfa}
+.toran i:nth-child(even){height:24px}
+
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,181,46,.14);color:var(--amber);
+  border:1px solid rgba(255,181,46,.45);padding:8px 14px;border-radius:999px;font-weight:800;font-size:.86rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(74,222,128,.18)}
+.hero{text-align:center;padding:14px 4px 4px}
+h1{font-size:clamp(2.5rem,11vw,4.4rem);font-weight:950;margin:12px 0 6px}
+h1 .a{color:var(--amber)} h1 .b{color:var(--gulabi)} h1 .c{color:var(--mehndi)}
+.tagline{color:var(--muted);font-size:1.05rem;margin:0 auto 8px;max-width:34rem}
+.faces{display:flex;justify-content:center;gap:8px;margin:14px 0 4px;font-size:1.7rem}
+.faces span{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;
+  border:2px solid rgba(255,255,255,.25);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.faces span:nth-child(1){background:#ffb52e}.faces span:nth-child(2){background:#ff5d8f}
+.faces span:nth-child(3){background:#2dd4bf}.faces span:nth-child(4){background:#a78bfa}
+.faces span:nth-child(5){background:#ff7a1a}
+
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:26px;padding:20px;box-shadow:var(--shadow);margin:16px 0}
+.panel h2{font-size:1.4rem;margin-bottom:4px}
+.panel .sub{color:var(--muted);margin:0 0 14px;font-size:.94rem}
+.cta{width:100%;background:linear-gradient(180deg,#ffc44d,var(--amber));color:#241a00;font-weight:950;
+  font-size:1.15rem;border-radius:18px;padding:16px;box-shadow:0 12px 28px rgba(255,181,46,.28);margin-top:12px}
+.cta:active{transform:scale(.985)} .cta:disabled{opacity:.45;box-shadow:none}
+.cta.teal{background:linear-gradient(180deg,#5eead4,var(--mehndi));color:#04241f;box-shadow:0 12px 28px rgba(45,212,191,.25)}
+.cta.pink{background:linear-gradient(180deg,#ff8fb3,var(--gulabi));color:#2b0514;box-shadow:0 12px 28px rgba(255,93,143,.25)}
+.ghost{width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:18px;
+  padding:14px;font-weight:850;margin-top:10px}
+.label{font-weight:850;font-size:.92rem;margin:18px 0 10px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+  padding:11px 16px;font-weight:800;min-height:48px}
+.chip[aria-pressed="true"]{background:var(--amber);color:#241a00;border-color:var(--amber)}
+.chip:disabled{opacity:.35}
+.chip.used{opacity:.35;text-decoration:line-through}
+.hint-line{color:var(--muted);font-size:.9rem;font-weight:700;line-height:1.5}
+.error{display:none;background:rgba(255,93,93,.13);border:1px solid rgba(255,93,93,.5);color:#ffb3b3;
+  border-radius:14px;padding:12px 14px;font-weight:750;margin-top:14px}
+.error.show{display:block}
+.resume{display:flex;gap:12px;align-items:center;background:rgba(45,212,191,.12);
+  border:1px solid rgba(45,212,191,.5);border-radius:18px;padding:14px;margin:16px 0}
+.resume b{display:block}.resume small{color:var(--muted);font-weight:700}
+.resume button{margin-left:auto;background:var(--mehndi);color:#04241f;font-weight:950;
+  border-radius:14px;padding:12px 16px;flex:0 0 auto}
+.how{color:var(--muted);margin:8px 0;padding-left:22px}
+.how li{margin:9px 0;line-height:1.55}.how b{color:var(--ink)}
+.footer{text-align:center;color:var(--muted);font-size:.88rem;font-weight:700;margin:26px 0 6px;line-height:1.6}
+.footer a{color:var(--amber)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:54px;height:54px;border-radius:16px;background:var(--bg2);color:var(--ink);
+  font-size:1.6rem;font-weight:900;border:1px solid var(--line)}
+.stepper .num{font-size:2rem;font-weight:950;min-width:52px;text-align:center}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.name-field{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);
+  border-radius:14px;padding:6px 12px 6px 8px}
+.avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;
+  font-weight:950;color:#241a00;font-size:.95rem}
+.name-field input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;font-weight:700;min-height:44px;padding:0}
+.name-field input:focus{outline:none}
+.text-input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:16px;color:var(--ink);
+  font:inherit;font-weight:800;font-size:1.1rem;padding:15px 16px;min-height:56px}
+.text-input::placeholder{color:#8f7fb3;font-weight:700}
+.code-input{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-size:1.5rem}
+
+/* slim top bar */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;
+  padding:8px 2px;background:linear-gradient(180deg,rgba(22,11,36,.97),rgba(22,11,36,.88));
+  backdrop-filter:blur(8px);border-bottom:1px solid rgba(74,47,115,.6)}
+.room-chip{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 13px;
+  font-weight:950;letter-spacing:.08em;font-size:.9rem;white-space:nowrap}
+.round-chip{color:var(--muted);font-weight:850;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-icons{margin-left:auto;display:flex;gap:6px}
+.icon-btn{width:44px;height:44px;min-height:44px;border-radius:14px;background:var(--bg2);
+  border:1px solid var(--line);font-size:1.15rem;display:grid;place-items:center;position:relative}
+.icon-btn.off{opacity:.45}
+.icon-btn.off::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:3px;
+  background:var(--coral);transform:rotate(-24deg);border-radius:2px}
+
+.screen{display:none;animation:rise .3s ease}
+.screen.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.float-emoji{animation:none!important}}
+
+/* lobby */
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.player-card{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);
+  border-radius:16px;padding:10px 12px;font-weight:850;min-width:0}
+.player-card .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-card small{color:var(--muted);font-weight:750;display:block}
+.player-card .pts{margin-left:auto;color:var(--amber);font-weight:950;white-space:nowrap}
+.player-card.offline{opacity:.45}
+.player-card.guessed{border-color:var(--green)}
+.qr-card{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;
+  background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:16px;margin:14px 0}
+.qr-card .qr-svg{width:190px;height:190px;background:#fff;border-radius:16px;padding:6px}
+.qr-card h3{font-size:1.2rem;margin-bottom:6px}
+.qr-card p{color:var(--muted);margin:0 0 10px;font-weight:750;line-height:1.5}
+.qr-code-text{color:var(--ink)!important;font-weight:950;letter-spacing:.14em}
+@media (max-width:520px){.qr-card{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .qr-card .qr-svg{width:min(70vw,225px);height:auto}}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-row .cta,.btn-row .ghost{margin-top:10px}
+
+/* play */
+.banner{text-align:center;font-weight:950;font-size:1.15rem;margin:14px 0 4px;line-height:1.4}
+.banner .who{color:var(--amber)}
+.word-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 10px;flex-wrap:wrap}
+.blanks{font-size:clamp(1.4rem,6.5vw,2rem);font-weight:950;letter-spacing:.18em;text-align:center;word-break:break-word}
+.blanks .cat{display:block;font-size:.85rem;letter-spacing:.04em;color:var(--mehndi);margin-bottom:2px}
+.timer-wrap{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.timer-num{font-weight:950;font-size:1.25rem;min-width:52px;text-align:center;background:var(--bg2);
+  border:1px solid var(--line);border-radius:14px;padding:7px 6px}
+.timer-num.low{color:#fff;background:var(--coral);border-color:var(--coral)}
+.timer-track{flex:1;height:14px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.timer-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--mehndi),var(--amber),var(--marigold));
+  border-radius:999px;transition:width .25s linear}
+.canvas-wrap{position:relative;border-radius:22px;overflow:hidden;border:3px solid var(--line);
+  box-shadow:var(--shadow);background:#fffdf5}
+canvas#board{display:block;width:100%;aspect-ratio:4/3;touch-action:none;cursor:crosshair}
+.canvas-wrap.locked canvas#board{cursor:default}
+.reactions-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.float-emoji{position:absolute;bottom:6px;font-size:2rem;animation:floatUp 2.2s ease-out forwards}
+@keyframes floatUp{0%{transform:translateY(0) scale(.7);opacity:0}
+  15%{opacity:1;transform:translateY(-30px) scale(1.15)}
+  100%{transform:translateY(-260px) scale(1);opacity:0}}
+.pick-panel{text-align:center;padding:8px 0}
+.pick-choices{display:grid;gap:12px;margin:16px 0}
+.pick-choice{background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid var(--line);
+  border-radius:20px;padding:20px 16px;font-weight:950;font-size:1.35rem;color:var(--ink)}
+.pick-choice small{display:block;color:var(--mehndi);font-size:.85rem;margin-top:4px;letter-spacing:.03em}
+.pick-choice:active{border-color:var(--amber);transform:scale(.985)}
+.waiting{text-align:center;padding:34px 16px;color:var(--muted);font-weight:800;font-size:1.05rem;line-height:1.6}
+.waiting .big{font-size:3rem;display:block;margin-bottom:10px}
+
+/* drawing toolbar */
+.toolbar{margin-top:10px;background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:20px;padding:12px}
+.colors{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.swatch{width:44px;height:44px;min-height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.25);padding:0}
+.swatch[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px var(--amber);transform:scale(1.12)}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.tool-btn{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;
+  font-weight:900;min-height:48px;color:var(--ink)}
+.tool-btn[aria-pressed="true"]{background:var(--amber);color:#241a00;border-color:var(--amber)}
+.brush-dot{display:inline-block;border-radius:50%;background:currentColor;vertical-align:middle}
+
+/* feed + guessing */
+.feed{margin:12px 0;display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;padding-right:2px}
+.feed-item{background:rgba(255,255,255,.05);border:1px solid rgba(74,47,115,.55);border-radius:12px;
+  padding:8px 12px;font-weight:750;font-size:.95rem;line-height:1.4;word-break:break-word}
+.feed-item b{color:var(--amber)}
+.feed-item.good{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.55)}
+.feed-item.sys{background:rgba(45,212,191,.1);border-color:rgba(45,212,191,.4)}
+.react-row{display:flex;gap:8px;justify-content:center;margin:10px 0 2px}
+.react-btn{width:54px;height:54px;min-height:54px;font-size:1.6rem;border-radius:16px;
+  background:var(--bg2);border:1px solid var(--line)}
+.react-btn:active{transform:scale(1.18)}
+.guess-zone{position:sticky;bottom:0;z-index:25;margin:12px -14px -8px;padding:10px 14px
+  calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(180deg,rgba(22,11,36,.82),rgba(22,11,36,.98) 30%);backdrop-filter:blur(8px)}
+.guess-zone.static{position:static;margin:14px 0 0;padding:0;background:none;backdrop-filter:none}
+.guess-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.guess-chips .chip{min-height:46px;padding:10px 15px}
+.guess-bar{display:flex;gap:9px}
+.guess-bar input{flex:1;min-width:0;background:var(--bg2);border:2px solid var(--line);border-radius:16px;
+  color:var(--ink);font:inherit;font-weight:800;font-size:1.05rem;padding:13px 15px;min-height:56px}
+.guess-bar input:focus{border-color:var(--mehndi);outline:none}
+.guess-bar button{background:linear-gradient(180deg,#5eead4,var(--mehndi));color:#04241f;font-weight:950;
+  border-radius:16px;padding:0 22px;font-size:1.05rem;flex:0 0 auto}
+.close-hint{display:none;text-align:center;font-weight:950;color:var(--amber);margin:0 0 8px;font-size:1.02rem}
+.close-hint.show{display:block;animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.guesser-pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.guesser-pick .gp-label{font-weight:850;color:var(--muted);font-size:.9rem}
+
+/* reveal / final */
+.reveal-word{text-align:center;font-size:clamp(2rem,9vw,3.2rem);font-weight:950;color:var(--amber);margin:8px 0}
+.funny{text-align:center;color:var(--muted);font-weight:800;font-size:1.05rem;margin:4px 0 14px;line-height:1.55}
+.score-list{display:flex;flex-direction:column;gap:9px;margin:14px 0}
+.score-row{display:flex;align-items:center;gap:11px;background:var(--bg2);border:1px solid var(--line);
+  border-radius:16px;padding:11px 14px;font-weight:850}
+.score-row .rank{font-size:1.25rem;min-width:38px;text-align:center}
+.score-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score-row .gain{color:var(--green);font-weight:950;white-space:nowrap}
+.score-row .pts{margin-left:auto;color:var(--amber);font-weight:950;white-space:nowrap}
+.score-row.winner{border-color:var(--amber);background:rgba(255,181,46,.12)}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.award{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px 12px;text-align:center}
+.award .em{font-size:2.1rem}.award h3{font-size:1rem;margin:7px 0 3px}
+.award p{margin:0;color:var(--amber);font-weight:950}
+.award small{color:var(--muted);font-weight:750}
+
+/* bottom sheets */
+.sheet-overlay{position:fixed;inset:0;z-index:60;background:rgba(8,3,18,.72);display:none;
+  align-items:flex-end;justify-content:center}
+.sheet-overlay.show{display:flex}
+.sheet{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:28px 28px 0 0;width:100%;max-width:640px;max-height:92dvh;overflow-y:auto;
+  padding:22px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:sheetUp .28s ease;box-shadow:var(--shadow)}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h2{font-size:1.55rem;margin-bottom:4px}
+.sheet .sub{color:var(--muted);margin:0 0 6px;font-weight:750;line-height:1.5}
+.sheet .close-x{float:right;width:44px;height:44px;min-height:44px;border-radius:14px;
+  background:var(--bg2);border:1px solid var(--line);font-size:1.1rem}
+video#scan-video{width:100%;border-radius:18px;margin-top:12px;background:#000;aspect-ratio:4/3;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(20px);z-index:80;background:#fff7e6;color:#241a00;font-weight:900;
+  border-radius:999px;padding:13px 22px;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+  transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:420px){.names{grid-template-columns:1fr}.btn-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="toran" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+
+<!-- ================= HOME ================= -->
+<main id="screen-home" class="screen active">
+  <div class="hero">
+    <span class="badge"><span class="dot"></span> KhelAdda ka Game 2 🎨</span>
+    <h1><span class="a">Draw Karo,</span><br><span class="b">Guess</span> <span class="c">Karo!</span></h1>
+    <p class="tagline">Ek drawing banayega, baaki sab guess karenge! Bollywood, cricket, golgappa, shaadi — pure desi words, Hinglish awaaz ke saath.</p>
+    <div class="faces" aria-hidden="true"><span>🦁</span><span>🎨</span><span>😂</span><span>🏏</span><span>🪔</span></div>
+  </div>
+
+  <div class="resume" id="resume-banner" hidden>
+    <div><b>🔄 Purana room yaad hai!</b><small id="resume-text">Wapas wahi room, wahi seat.</small></div>
+    <button type="button" id="resume-btn">Wapas room me jao</button>
+  </div>
+
+  <section class="panel">
+    <h2>Doston ke saath online khelo 🌍</h2>
+    <p class="sub">Room banao, QR scan ya code se dost join karein — kahin se bhi, apne phone se. 2 se 12 players, couple mode bhi chalega 💑</p>
+    <button type="button" class="cta" id="home-create">🎨 Room Banao</button>
+    <button type="button" class="cta teal" id="home-join">🚪 Room Join Karo</button>
+    <button type="button" class="cta pink" id="home-pass">📱 Ek Phone Par Khelo (Pass &amp; Play)</button>
+    <button type="button" class="ghost" id="home-guide">❓ Kaise Khelein</button>
+    <div class="error" id="home-error" role="alert"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Word packs 🎁</h2>
+    <p class="sub">500+ desi words — host lobby me choose karega kaun se packs chalenge.</p>
+    <div class="chips" id="home-cats"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Khel kaise chalta hai?</h2>
+    <ol class="how">
+      <li><b>Room banao</b> aur QR ya code doston ko bhejo.</li>
+      <li>Baari wale ko <b>3 secret words</b> milenge, ek choose karke ungli se <b>drawing</b> banayega.</li>
+      <li>Baaki sab live dekh kar <b>guess</b> karenge — type karo ya neeche wale <b>guess chips</b> tap karo.</li>
+      <li>Jitni jaldi sahi guess, utne <b>zyada points</b>. Drawing wale ko bhi points milte hain!</li>
+      <li>End me scoreboard aur funny awards — <b>Picasso Award</b> kisko milega? 🏆</li>
+    </ol>
+  </section>
+  <p class="footer">🎨 Draw Karo, Guess Karo — KhelAdda<br>
+  Software design and build by Abhishek Sharma (<a href="https://gmtworld.space" target="_blank" rel="noopener">gmtworld.space</a>)</p>
+</main>
+
+<!-- ================= PASS & PLAY SETUP ================= -->
+<main id="screen-pass" class="screen">
+  <div class="hero" style="padding-top:18px">
+    <h1 style="font-size:clamp(2rem,9vw,3.2rem)"><span class="a">Ek Phone,</span> <span class="b">Sab Dost</span> 📱</h1>
+    <p class="tagline">Baari-baari phone pass karo — drawing ek banayega, baaki zor-zor se guess karenge!</p>
+  </div>
+  <section class="panel">
+    <span class="label" style="margin-top:0">Kitne players?</span>
+    <div class="stepper">
+      <button type="button" id="pass-minus" aria-label="Kam players">−</button>
+      <div class="num" id="pass-count">4</div>
+      <button type="button" id="pass-plus" aria-label="Zyada players">+</button>
+      <span class="hint-line">2 se 12 tak</span>
+    </div>
+    <span class="label">Players ke naam</span>
+    <div class="names" id="pass-names"></div>
+    <span class="label">Drawing ka time</span>
+    <div class="chips" id="pass-time"></div>
+    <span class="label">Kitne rounds? (har round me sab ek-ek baar drawing banayenge)</span>
+    <div class="chips" id="pass-cycles"></div>
+    <span class="label">Word packs</span>
+    <div class="chips" id="pass-cats"></div>
+    <button type="button" class="cta" id="pass-start">🎨 Khel Shuru Karo!</button>
+    <button type="button" class="ghost" id="pass-back">← Wapas</button>
+  </section>
+  <p class="footer">Software design and build by Abhishek Sharma (<a href="https://gmtworld.space" target="_blank" rel="noopener">gmtworld.space</a>)</p>
+</main>
+
+<!-- ================= GAME ================= -->
+<main id="screen-game" class="screen">
+  <div class="topbar">
+    <span class="room-chip" id="tb-room">ROOM ----</span>
+    <span class="round-chip" id="tb-round"></span>
+    <div class="top-icons">
+      <button type="button" class="icon-btn" id="tb-voice" aria-label="Voice announcement on/off" title="Voice">📣</button>
+      <button type="button" class="icon-btn" id="tb-sound" aria-label="Sound on/off" title="Sound">🔊</button>
+      <button type="button" class="icon-btn" id="tb-host" aria-label="Host options" title="Host options">⚙️</button>
+      <button type="button" class="icon-btn" id="tb-leave" aria-label="Room chhodo" title="Leave">🚪</button>
+    </div>
+  </div>
+  <div id="game-main"></div>
+  <p class="footer">Software design and build by Abhishek Sharma (<a href="https://gmtworld.space" target="_blank" rel="noopener">gmtworld.space</a>)</p>
+</main>
+</div>
+
+<!-- ================= SHEETS ================= -->
+<div class="sheet-overlay" id="sheet-create" role="dialog" aria-modal="true" aria-label="Room banao">
+  <div class="sheet">
+    <button type="button" class="close-x" data-close-sheet aria-label="Band karo">✕</button>
+    <h2>🎨 Room Banao</h2>
+    <p class="sub">Apna naam likho, room turant ban jayega. Phir QR ya code doston ko bhejo!</p>
+    <span class="label">Apna naam likho</span>
+    <input class="text-input" id="create-name" maxlength="18" placeholder="Example: Abhishek" autocomplete="off">
+    <span class="label">Ya ek funny naam tap karo 😄</span>
+    <div class="chips" id="create-name-chips"></div>
+    <button type="button" class="cta" id="create-go">🚀 Room Banao!</button>
+    <div class="error" id="create-error" role="alert"></div>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheet-join" role="dialog" aria-modal="true" aria-label="Room join karo">
+  <div class="sheet">
+    <button type="button" class="close-x" data-close-sheet aria-label="Band karo">✕</button>
+    <h2>🚪 Room Join Karo</h2>
+    <p class="sub">Apna naam aur dost ka room code dalo — bas, khel me ghus jao!</p>
+    <span class="label">Apna naam likho</span>
+    <input class="text-input" id="join-name" maxlength="18" placeholder="Example: Abhishek" autocomplete="off">
+    <span class="label">Ya ek funny naam tap karo 😄</span>
+    <div class="chips" id="join-name-chips"></div>
+    <span class="label">Room code dalo</span>
+    <input class="text-input code-input" id="join-code" maxlength="6" placeholder="AB12CD" autocomplete="off" autocapitalize="characters">
+    <button type="button" class="cta teal" id="join-go">🎨 Join Karo!</button>
+    <button type="button" class="ghost" id="scan-btn">📷 Host ka QR scan karo</button>
+    <video id="scan-video" hidden playsinline muted></video>
+    <p class="hint-line" id="scan-msg">Host ke phone par lobby me <b>QR code</b> dikh raha hoga — scan karo, code apne aap bhar jayega ⚡</p>
+    <div class="error" id="join-error" role="alert"></div>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheet-host" role="dialog" aria-modal="true" aria-label="Host options">
+  <div class="sheet">
+    <button type="button" class="close-x" data-close-sheet aria-label="Band karo">✕</button>
+    <h2>⚙️ Host Options</h2>
+    <p class="sub" id="host-sub">Settings badlo — agle round se lagu hongi.</p>
+    <span class="label">Drawing ka time</span>
+    <div class="chips" id="host-time"></div>
+    <span class="label">Kitne rounds? (har round me sab ek-ek baar drawing)</span>
+    <div class="chips" id="host-cycles"></div>
+    <span class="label">Word packs</span>
+    <div class="chips" id="host-cats"></div>
+    <div id="host-transfer-zone">
+      <span class="label">Host kisi aur ko banao 👑</span>
+      <div class="chips" id="host-transfer"></div>
+    </div>
+    <button type="button" class="ghost" id="host-lobby-btn">🏠 Sabko lobby me wapas le jao</button>
+    <button type="button" class="cta" data-close-sheet>✅ Done</button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheet-guide" role="dialog" aria-modal="true" aria-label="Kaise khelein">
+  <div class="sheet">
+    <button type="button" class="close-x" data-close-sheet aria-label="Band karo">✕</button>
+    <h2>❓ Kaise Khelein</h2>
+    <p class="sub">30 second me samajh aa jayega, pakka!</p>
+    <ol class="how">
+      <li><b>Room banao ya join karo</b> — QR scan karo ya 6-letter code dalo. Login nahi chahiye!</li>
+      <li>Jiski baari, use <b>3 secret words</b> milenge. Ek choose karke ungli se <b>drawing</b> banao — bolna ya likhna mana hai! 🤫</li>
+      <li>Baaki sab live drawing dekh kar <b>guess</b> karein — type karo ya neeche <b>guess chips</b> tap karo. Close guess par phone bolega <b>"Bahut paas ho! 🔥"</b></li>
+      <li>Jitni <b>jaldi</b> sahi guess, utne <b>zyada points</b>. Drawing wale ko har sahi guesser par points milte hain.</li>
+      <li>Sabki baari ke baad <b>scoreboard + funny awards</b> — Picasso Award, Sabse Tez Guesser, Confusion King/Queen! 🏆 Phir rematch!</li>
+    </ol>
+    <button type="button" class="cta" data-close-sheet>🎨 Samajh Gaya, Khelo!</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* ============================================================
+   Draw Karo, Guess Karo — KhelAdda Game 2
+   Desi Draw & Guess. Online rooms: PeerJS/WebRTC, host-authoritative.
+   Secret word stays on host + drawer only (public state is whitelisted).
+   ============================================================ */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));
+  var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+/* ---------------- word packs (500+ desi words) ----------------
+   Entry format: "Word|variant1,variant2" — variants also accepted. */
+var WORD_PACKS={
+bollywood:{label:"🎬 Bollywood",words:(
+"Sholay;DDLJ|dilwale dulhania le jayenge;3 Idiots|three idiots;Dangal;Bahubali|baahubali;Pushpa;Pathaan|pathan;Jawan;Stree;Munna Bhai|munna bhai mbbs;Hera Pheri;Golmaal;Lagaan;Devdas;Kuch Kuch Hota Hai|kkhh;Kabhi Khushi Kabhie Gham|k3g;Dil Chahta Hai;Zindagi Na Milegi Dobara|znmd;Rockstar;Barfi;Queen;Gully Boy;Andhadhun;Kantara;RRR;Singham;Dabangg;Wanted;Housefull;Welcome;Bhool Bhulaiyaa;Jab We Met;Tamasha;Highway;Badhaai Ho;Chhichhore;Popcorn;Cinema Hall|theatre,movie hall;Interval;Hero Entry;Item Song;Rain Dance;Train Scene;Cliff Scene;Villain;Heroine;Director;Camera;Clapboard|clapper;Movie Ticket;3D Glasses|3d chashma;Red Carpet;Award Trophy|trophy;Dance Step;Slow Motion;Background Music;Dialogue;Script;Poster;Trailer;First Day First Show;Housefull Board;Single Screen;Multiplex;Balcony Seat;Samosa Interval;Whistle|seeti;Fan Club;Autograph;Selfie With Star;Film Shooting;Makeup Room;Stunt Scene;Car Chase;Romantic Song;Sad Song;Comedy Scene;Fight Scene;Dream Sequence"
+).split(";")},
+cricket:{label:"🏏 Cricket",words:(
+"Cricket Bat|bat;Cricket Ball|ball;Wicket|stumps;Helmet;Batting Gloves|gloves;Pads;Sixer|chhakka;Four|chauka;Century|shatak;Duck Out|duck;Hat Trick|hat-trick;Yorker;Bouncer;Googly;Doosra;Spin Bowling;Fast Bowling;Cover Drive;Pull Shot;Sweep Shot;Helicopter Shot;Reverse Sweep;Diving Catch;Run Out;Stumping;LBW|lbw out;No Ball;Wide Ball;Free Hit;Super Over;Powerplay;Death Overs;Captain;Wicket Keeper|keeper;Umpire;Third Umpire;Commentator;Scoreboard;Stadium;Floodlights;Pitch;Boundary Rope;Trophy|world cup trophy;Medal;Jersey;Team India|india team;IPL|ipl trophy;Auction|player auction;Cheerleader;Mexican Wave;Face Paint;Flag Waving|jhanda;Dhol Nagada|dhol;Fireworks|aatishbazi;Rain Delay|baarish;Toss|coin toss;Opening Pair;Middle Order;Tail Ender;All Rounder;Night Watchman;Drinks Break;Strategic Timeout;Review|drs;Snickometer;Hawkeye;Speed Gun;Bails;Crease;Sight Screen;Roller|pitch roller;Grass|ghaas;Dew|os;Match Referee;Ball Boy;Autograph Bat;Broken Bat;Lost Ball"
+).split(";")},
+khana:{label:"🍛 Khana-Peena",words:(
+"Golgappa|pani puri,puchka;Samosa;Jalebi;Biryani|biriyani;Butter Chicken;Paneer Tikka;Masala Dosa|dosa;Idli Sambar|idli;Vada Pav; Pav Bhaji|pav bhaji;Chole Bhature;Rajma Chawal;Dal Makhani;Palak Paneer;Aloo Paratha|paratha;Poha;Upma;Dhokla;Khandvi;Thepla;Litti Chokha;Sarson Saag|makki di roti;Rogan Josh;Kebab|seekh kebab;Tandoori Chicken;Chicken Tikka;Fish Curry;Egg Curry;Maggi|maggi noodles;Chowmein|noodles;Momos|momo;Spring Roll;Fried Rice;Manchurian;Pizza;Burger;Sandwich;French Fries|fries;Chai|masala chai;Filter Coffee|coffee;Cold Coffee;Lassi|meethi lassi;Buttermilk|chhaas;Nimbu Pani|lemonade;Sugarcane Juice|ganne ka ras;Coconut Water|nariyal pani;Mango Shake|aam shake;Falooda;Kulfi;Gulab Jamun;Rasmalai;Rasgulla;Kaju Katli;Ladoo|motichoor ladoo;Barfi;Halwa|gajar halwa;Kheer;Shrikhand;Imarti;Rabri;Chaat|chaat papdi;Bhel Puri;Sev Puri;Dahi Puri;Aloo Tikki;Papdi Chaat;Kachori;Mathri;Namkeen;Biscuit|chai biscuit;Toast|bread toast;Omelette|omelet;Boiled Egg;Banana|kela;Mango|aam;Watermelon|tarbooz;Pineapple|ananas;Grapes|angoor;Pomegranate|anaar;Papaya|papita;Guava|amrood;Orange|santra;Apple|seb;Thali|veg thali;Tiffin Box|tiffin;Pressure Cooker|cooker;Tawa;Kadhai;Belan|rolling pin;Chimta"
+).split(";")},
+daily:{label:"🏠 Daily Life",words:(
+"Auto Rickshaw|auto,rickshaw;Cycle|bicycle;Scooter|activa;Motorcycle|bike;Bus;Metro Train|metro;Local Train|train;Truck;Tractor;Bullock Cart|bailgadi;Rickshaw Puller;Traffic Jam;Traffic Signal|signal;Speed Breaker;Petrol Pump;Chai Tapri|tapri;Pan Shop|paan wala;Kirana Store|kirana dukaan;Sabzi Mandi|mandi;Doodhwala|milkman;Newspaper|akhbaar;Mobile Phone|phone;Charger;Earphones|earphone;Power Bank;WiFi Router|wifi;Television|tv;Remote|tv remote;Fan|pankha;Cooler;Air Conditioner|ac;Fridge|refrigerator;Washing Machine;Geyser;Bucket|balti;Mug;Soap|saabun;Toothbrush;Towel|tauliya;Mirror|sheesha;Comb|kanghi;Umbrella|chhata;Raincoat;Chappal|slipper;Shoes|joote;Socks|moze;Saree;Kurta;Turban|pagdi;Cap|topi;Sunglasses|kala chashma;Wallet|batua;Purse;School Bag|bag;Notebook|copy;Pencil Box|geometry box;Exam|pariksha;Report Card;Tuition;Homework;Alarm Clock|alarm;Wall Clock|ghadi;Calendar;Key|chaabi;Lock|taala;Broom|jhadu;Dustbin|koodadaan;Mop|pocha;Candle|mombatti;Matchbox|maachis;Torch|flashlight;Battery;Bulb;Switch Board|switch;Water Tank|tanki;Hand Pump|nalka;Well|kuan;Charpai|khatiya;Sofa;Dining Table;Study Table;Bookshelf;Almirah;Suitcase;Backpack|pithu bag;Helmet;Horn|pressure horn;Number Plate;Driving Licence|license;ATM|atm machine;Bank Passbook|passbook;Postman|dakiya;Letter|chitthi;Parcel;Courier Boy;Delivery Boy|zomato boy;Security Guard|guard;Lift|elevator;Stairs|seedhi;Balcony;Terrace|chhat;Garden|bagicha;Flower Pot|gamla;Watering Can;Bicycle Pump; puncture|puncture;Tea Stall|chai ki dukaan;Barber Shop|saloon,nai ki dukaan;Tailor|darzi;Iron|istri;Sewing Machine|silai machine;Scissors|kainchi;Needle Thread|sui dhaga;Spectacles|chashma;Walking Stick|chhadi;Wheelchair;Stretcher;Ambulance;Hospital;Doctor;Nurse;Injection;Medicine|dawai;Thermometer;Stethoscope"
+).split(";")},
+shaadi:{label:"💒 Shaadi & Family",words:(
+"Dulha;Dulhan;Baraat;Band Baaja|band baja;Dhol|dhol wala;Ghoda|baraat ghoda;Doli;Mehndi|mehendi;Haldi;Sangeet;DJ Night|dj;Dance Floor;Garland|varmala;Mangalsutra;Sindoor;Bindi;Bangles|choodiyan;Payal;Nath|nathni;Lehenga;Sherwani;Sehra;Pagdi|saafa;Wedding Cake|cake;Invitation Card|shaadi card;Shagun Envelope|shagun;Gift Box|tohfa;Photo Album;Videographer|camera wala;Pandit Ji|pandit;Havan Kund|havan;Agni|aag;Saat Phere|phere;Kanyadaan;Vidaai;Griha Pravesh;Reception;Buffet|khana counter;Chaat Counter;Sweet Counter|mithai counter;Ice Cream Counter;Mocktail Counter;Photo Booth;Selfie Point;Stage Decoration|stage;Flower Decoration|phool sajawat;Fairy Lights|ladhi;Tent|shamiana;Generator;Car Decoration|phoolon wali car;Horse Carriage|baghi;Firecrackers|patakhe;Dancing Uncle;Dancing Aunty;Bua Ji|bua;Mausi;Chacha;Tau Ji|tau;Dada Ji|dada;Dadi Ji|dadi;Nana Ji|nana;Nani Ji|nani;Mummy|maa;Papa;Bhaiya;Didi;Chhota Bhai;Baby|bachcha;Twins|judwa;Family Photo;Joint Family;Neighbour|padosi;Landlord|makaan malik;Tenant|kirayedaar;Maid|bai;Cook|khansama;Driver;Watchman|chowkidar;Milkman|doodhwala;Dhobi|washerman;Plumber;Electrician|bijli wala;Carpenter|badhai;Painter|rang wala;Mason|raj mistri;Bride Entry|dulhan entry;Groom Entry|dulha entry;Ring Ceremony|angoothi;Engagement|sagai;Roka;Tilak;Godh Bharai|baby shower;Naamkaran;Birthday Cake|janamdin cake;Balloons|gubbare;Return Gift"
+).split(";")},
+places:{label:"🗺️ Places in India",words:(
+"Taj Mahal;India Gate;Red Fort|Lal Qila;Qutub Minar;Gateway of India;Marine Drive;Howrah Bridge;Charminar;Mysore Palace;Hawa Mahal;Amber Fort;City Palace;Golden Temple|swarn mandir;Varanasi Ghat|ghat;Ganga Aarti;Kedarnath;Badrinath;Vaishno Devi;Tirupati Temple|tirupati;Meenakshi Temple;Konark Sun Temple|konark;Khajuraho;Ajanta Caves|ajanta;Ellora Caves|ellora;Hampi;Goa Beach|beach;Kerala Backwaters|backwaters;Houseboat;Munnar Tea Garden|tea garden;Coorg Coffee|coffee estate;Ooty Toy Train|toy train;Darjeeling Tea|darjeeling;Shimla Mall Road|mall road;Manali Snow|barf;Rohtang Pass;Ladakh Mountains|ladakh;Pangong Lake;Dal Lake|shikara;Shikara;Rann of Kutch|white desert;Thar Desert|registaan;Camel Safari|oonth safari;Jaipur Pink City|pink city;Jodhpur Blue City|blue city;Udaipur Lake|lake palace;Pushkar Fair|pushkar mela;Kumbh Mela;kumbh;Rath Yatra;Durga Puja Pandal|pandal;Ganpati Visarjan|visarjan;Diwali Diya|diya;Holi Colours|holi;Eid Biryani;Christmas Church|church;Gurudwara Langar|langar;Mumbai Local|local train;Delhi Metro|metro;Bangalore Traffic;Hyderabad Biryani;Chennai Marina Beach|marina beach;Kolkata Tram|tram;Ahmedabad Sabarmati|sabarmati;Pune Fort|fort;Lucknow Imambara|imambara;Patna Ganga|ganga;Bhopal Lake;Indore Sarafa|sarafa bazaar;Surat Diamond|diamond;Agra Petha|petha;Mathura Temple|mathura;Vrindavan Holi;Ayodhya Ram Mandir|ram mandir;Somnath Temple;somnath;Dwarka;Rameswaram Bridge|pamban bridge;Kanyakumari Sunrise|sunrise point;Andaman Beach;Nicobar Island|island;Lakshadweep;Sundarbans Tiger|tiger;Kaziranga Rhino|rhino;Jim Corbett Safari|safari;Ranthambore Tiger;Gir Lion|lion;Valley of Flowers|phoolon ki ghati;Chopta Trek|trekking;Waterfall|jharna;Dam|bandh;Bridge|pul;Lighthouse;Harbour|bandargah;Airport|hawai adda;Railway Station|station;Bus Stand;Highway Dhaba|dhaba;Toll Plaza|toll;Petrol Pump Dhaba;Village Chaupal|chaupal;Banyan Tree|bargad;Pond|talaab;River|nadi;Mountain|pahad;Valley|ghati;Cave|gufa;Fort|qila;Palace|mahal;Temple|mandir;Mosque|masjid;Church;Gurudwara"
+).split(";")},
+animals:{label:"🐘 Animals",words:(
+"Elephant|haathi;Tiger|baagh;Lion|sher;Leopard|tendua;Monkey|bandar;Langur;Deer|hiran;Peacock|mor;Parrot|tota;Myna|maina;Sparrow|chidiya;Crow|kauwa;Pigeon|kabootar;Eagle|baaz;Owl|ullu;Bat|chamgadar;Snake|saanp;Cobra|naag;Python|ajgar;Crocodile|magarmachh;Turtle|kachhua;Frog|mendhak;Fish|machhli;Shark;Whale;Dolphin;Octopus;Crab|kekda;Prawn|jhinga;Butterfly|titli;Bee|madhumakkhi;Ant|cheenti;Spider|makdi;Mosquito|machhar;Housefly|makkhi;Cockroach;Rat|chuha;Cat|billi;Dog|kutta;Puppy|pilla;Kitten|billi ka bachcha;Cow|gaay;Buffalo|bhains;Goat|bakri;Sheep|bhed;Horse|ghoda;Donkey|gadha;Camel|oonth;Bull|bail;Ox|bail;Hen|murgi;Rooster|murga;Duck|batakh;Goose|hans;Swan|hans;Rabbit|khargosh;Squirrel|gilhari;Bear|bhalu;Panda;Koala;Kangaroo;Giraffe;Zebra;Hippopotamus|dariyai ghoda;Rhinoceros|genda;Gorilla;Chimpanzee;Fox|lomdi;Wolf|bhediya;Jackal|siyar;Hyena|lakadbagha;Mongoose|nevla;Porcupine|sehi;Hedgehog;Snail|ghongha;Earthworm|kenchua;Silkworm|resham keeda;Firefly|jugnu;Ladybird|gubrila;Caterpillar|illi;Grasshopper|tiddi;Dragonfly|bhanbhiri;Kingfisher;Woodpecker|kathphodwa;Flamingo;Penguin;Ostrich|shuturmurg;Emu;Kiwi Bird|kiwi;Polar Bear;safed bhalu;Reindeer;Yak;Mule|khachchar;Pig|suar;Boar|jangli suar;Calf|bachhda;Lamb|memna;Kid Goat|bakri ka bachcha;Foal|ghode ka bachcha"
+).split(";")},
+festive:{label:"🎄 Christmas & New Year",words:(
+"Christmas Tree|christmas ped;Santa Claus|santa;Reindeer|santa ki sleigh;Sleigh|Sled;Snowman|barf ka aadmi;Snowfall|barfbaari;Christmas Gift|gift;Gift Box|tohfa;Stocking|moza;Candy Cane;Gingerbread House|gingerbread;Christmas Cake|plum cake;Hot Chocolate;Marshmallow;Fairy Lights|christmas lights;Star|tara;Angel|farishta;Bell|ghanti;Wreath|haar;Mistletoe;Holly;Ornament| sajawat ball;Tinsel;Christmas Carol|carol;Church Bell;Midnight Mass|mass;Santa Cap|topi;Elf|santa ka helper;North Pole;Fireplace|aag wali jagah;Chimney;Snow Globe;snowball;Snowball Fight;Skiing|ski;Ice Skating|skating;Ice Rink;Winter Coat|coat;Muffler;Gloves|dastane;Woollen Cap|ooni topi;Sweater|ooni sweater;Bonfire|alaav;New Year Party|party;Countdown|ulti ginti;Fireworks|aatishbazi;Champagne Pop|bottle pop;Party Hat|party topi;Confetti|rang birangi panni;Balloons|gubbare;Disco Ball|disco;DJ Night|dj;Dance Party;dance;Resolution|naya sankalp;Diary|nayi diary;Calendar|naya calendar;Clock Midnight|barah baje;Clock Tower|ghanta ghar;Photo Booth;Selfie Stick;Party Popper|popper;Streamers;Glitter|chamak;Gold Dress|sunehri dress;Suit Boot|suit;Heels|unchi edi;Makeup|shringaar;Perfume|itra;Chocolate Box|chocolate;Cookies|biscuit;Plum Cake|cake;Wine Glass|glass;Cheers|jaam;Toast Speech|bhashan;Family Dinner|parivar bhoj;Rooftop Party|chhat party;Beach Party;House Party|ghar party;Secret Santa;Gift Exchange|tohfa badli;Wish List|ichha list;New Year Wish|shubhkamna;Greeting Card|badhaai card;Envelope|lifafa;Postcard;Snowflake|barf ka phool;Icicle|barf ki keel;Frozen Lake;jami jheel;Winter Sun|sardi ki dhoop;Fog|kohra;Frost|paala"
+).split(";")}
+};
+var CAT_KEYS=Object.keys(WORD_PACKS);
+/* parse entries once */
+CAT_KEYS.forEach(function(k){
+  WORD_PACKS[k].entries=WORD_PACKS[k].words.map(function(raw){
+    var parts=raw.split("|"), word=parts[0].trim();
+    var vars=parts[1]?parts[1].split(",").map(function(v){return v.trim();}):[];
+    return {word:word,cat:k,variants:vars};
+  }).filter(function(e){return e.word.length>1;});
+});
+function totalWords(){return CAT_KEYS.reduce(function(n,k){return n+WORD_PACKS[k].entries.length;},0);}
+
+/* ---------------- guess matching ---------------- */
+function normalize(s){
+  return String(s||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+}
+function squash(s){return normalize(s).replace(/ /g,"");}
+function entryForms(entry){
+  var forms=[squash(entry.word)];
+  (entry.variants||[]).forEach(function(v){forms.push(squash(v));});
+  /* also accept each long word of a multi-word answer on its own is too easy — no */
+  return forms;
+}
+function matchGuess(entry,guess){
+  if(!entry)return false;
+  var g=squash(guess); if(!g)return false;
+  return entryForms(entry).indexOf(g)>=0;
+}
+function editDistance(a,b){
+  a=squash(a); b=squash(b);
+  var m=a.length,n=b.length; if(!m)return n; if(!n)return m;
+  var prev=[],cur=[],i,j;
+  for(j=0;j<=n;j++)prev[j]=j;
+  for(i=1;i<=m;i++){cur[0]=i;
+    for(j=1;j<=n;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    var t=prev;prev=cur;cur=t;
+  }
+  return prev[n];
+}
+function isClose(entry,guess){
+  if(!entry||matchGuess(entry,guess))return false;
+  var g=squash(guess); if(g.length<3)return false;
+  return entryForms(entry).some(function(f){
+    if(Math.abs(f.length-g.length)>2)return false;
+    var d=editDistance(f,g);
+    return d<=1||(f.length>=7&&d<=2)||(g.length>=4&&f.indexOf(g)===0);
+  });
+}
+function hintPattern(word,revealCount,seed){
+  var letters=[];
+  for(var i=0;i<word.length;i++)if(/[a-z0-9]/i.test(word[i]))letters.push(i);
+  var order=letters.slice();
+  /* deterministic shuffle from seed so all phones show same hints */
+  var s=seed||7;
+  for(var j=order.length-1;j>0;j--){s=(s*1103515245+12345)%2147483648;
+    var k=s%(j+1),t=order[j];order[j]=order[k];order[k]=t;}
+  var shown={};
+  order.slice(0,clamp(revealCount,0,Math.max(0,letters.length-1))).forEach(function(i){shown[i]=1;});
+  return word.split("").map(function(ch,i){
+    if(ch===" ")return "  ";
+    if(!/[a-z0-9]/i.test(ch))return ch;
+    return shown[i]?ch.toUpperCase():"_";
+  }).join(" ");
+}
+var FUNNY_REVEAL=[
+  "Drawing dekh kar Picasso bhi confuse ho gaya! 😂",
+  "Ye drawing toh museum me honi chahiye… ya dustbin me? 🤣",
+  "Artist ne dil se banaya, guessers ne dimaag se guess kiya! 🎨",
+  "Itni mushkil drawing, phir bhi khel jama raha! 🔥",
+  "Mummy ko dikhao ye drawing, fridge par lagegi pakka! 🧲",
+  "Guess karne walon ki aankhein tez, drawer ka haath aur tez! ⚡",
+  "Ye toh woh wala scene hai — samajhne wale samajh gaye! 😎",
+  "Drawing me jaan thi, bas thodi si pehchan kam thi! 😅"
+];
+var NAME_SUGGESTIONS=["Sheru 🦁","Gabbar","Mogambo","Chintu","Guddu","Pinky","Toofan","Laddoo","Dhamaal","Jhakaas","Bindaas","Chulbul","Circuit","Munna","Babli","Raja","Rani","Tiger","Don","Hero"];
+var AVATAR_COLORS=["#ffb52e","#ff5d8f","#2dd4bf","#a78bfa","#ff7a1a","#4ade80","#60a5fa","#facc15","#fb7185","#34d399","#f472b6","#fbbf24"];
+var FACES=["🦁","🎨","😂","🏏","🪔","🌸","🚀","🍛","🎬","💃","🕺","🎄"];
+</script>
+<script>
+/* ---------------- sound + voice ---------------- */
+var soundOn=true, voiceOn=true;
+try{soundOn=localStorage.getItem("dg-sound")!=="0";}catch(e){}
+try{voiceOn=localStorage.getItem("dg-voice")!=="0";}catch(e){}
+var audioCtx=null;
+function ensureAudio(){
+  if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+  if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
+}
+function tone(freq,dur,type,delay,vol){
+  if(!soundOn)return; ensureAudio(); if(!audioCtx)return;
+  var t=audioCtx.currentTime+(delay||0);
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||"sine"; o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||0.18));
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t+(dur||0.18)+0.05);
+}
+function sfx(name){
+  if(!soundOn)return;
+  if(name==="tap")tone(660,0.08,"sine",0,0.06);
+  else if(name==="open"){tone(523,0.12,"sine",0,0.08);tone(784,0.14,"sine",0.07,0.08);}
+  else if(name==="correct"){tone(659,0.14,"triangle",0,0.12);tone(880,0.16,"triangle",0.1,0.12);tone(1318,0.22,"triangle",0.2,0.12);}
+  else if(name==="close"){tone(880,0.12,"sine",0,0.1);tone(1174,0.16,"sine",0.1,0.1);}
+  else if(name==="wrong")tone(220,0.16,"sine",0,0.07);
+  else if(name==="reveal"){tone(523,0.16,"triangle",0,0.11);tone(659,0.16,"triangle",0.12,0.11);tone(784,0.24,"triangle",0.24,0.12);}
+  else if(name==="tick")tone(1046,0.07,"sine",0,0.06);
+  else if(name==="win"){[523,659,784,1046,784,1046].forEach(function(f,i){tone(f,0.22,"triangle",i*0.13,0.12);});}
+  else if(name==="join"){tone(587,0.12,"sine",0,0.09);tone(880,0.15,"sine",0.09,0.09);}
+}
+var chosenVoice=null;
+function pickVoice(){
+  if(!("speechSynthesis" in window))return;
+  var voices=window.speechSynthesis.getVoices()||[];
+  chosenVoice=voices.filter(function(v){return /^hi/i.test(v.lang);})[0]||
+    voices.filter(function(v){return /^en[-_]IN/i.test(v.lang);})[0]||
+    voices.filter(function(v){return /^en/i.test(v.lang);})[0]||voices[0]||null;
+}
+if("speechSynthesis" in window){
+  try{pickVoice();window.speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
+}
+var lastAnnounceId="";
+function speak(text,id){
+  if(id){if(id===lastAnnounceId)return;lastAnnounceId=id;}
+  if(!soundOn||!voiceOn||!text||!("speechSynthesis" in window))return;
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    if(chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang;}
+    else u.lang="hi-IN";
+    u.rate=1.02; u.pitch=1.05;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function toast(msg){
+  var t=$("toast"); if(!t)return;
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600);
+}
+
+/* ---------------- core state ---------------- */
+var SESSION_KEY="draw-guess-desi-session-v1";
+var PEER_PREFIX="draw-guess-desi-room-";
+var JOIN_BASE="https://draw-guess-desi.pages.dev/";
+function genCode(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";
+  for(var i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];
+  return s;
+}
+function peerIdFor(code){return PEER_PREFIX+code.toLowerCase();}
+function peerConfig(){return {config:{iceServers:[
+  {urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]}};}
+
+var mode="home";           /* home | online | pass */
+var room=null;             /* authoritative room (host / pass) OR last public state (guest) */
+var strokes=[];            /* current drawing, all clients */
+var myChoices=null;        /* drawer only: 3 word choices */
+var myWord=null;           /* drawer only: chosen word entry {word,cat} */
+var passGate=false;        /* pass&play: phone-pass gate before pick */
+var passWordPeek=false;    /* pass&play: drawer peeking at hidden word */
+var passGuesserId=null;    /* pass&play: who is guessing right now */
+var usedChips={};          /* chips I already tried this refresh */
+var closeHintUntil=0;
+var clockOffset=0;         /* hostNow - myNow, for guests */
+function hostNow(){return Date.now()+clockOffset;}
+
+var online={peer:null,isHost:false,myId:null,myName:"",code:"",conn:null,conns:{},
+  clientId:"c"+Math.random().toString(36).slice(2,12),
+  lastHostSeen:0,claiming:false,joinGen:0,everWelcomed:false,reconnectTimer:null,
+  transferUntil:0,disconnected:false};
+var savedSession=null;
+try{
+  var rawS=localStorage.getItem(SESSION_KEY);
+  if(rawS){var dS=JSON.parse(rawS);
+    if(dS&&dS.code&&dS.myId&&(Date.now()-(dS.savedAt||0))<6*3600*1000)savedSession=dS;}
+}catch(e){}
+if(savedSession&&savedSession.myId)online.clientId=savedSession.myId;
+
+function saveSession(){
+  if(mode!=="online"||!online.code||!online.myId)return;
+  try{
+    var data={code:online.code,myId:online.myId,name:online.myName,isHost:online.isHost,
+      savedAt:Date.now(),
+      hostSnapshot:(online.isHost&&room)?{room:room,strokes:strokes}:null,
+      publicState:(!online.isHost&&room)?room:null,
+      guestStrokes:(!online.isHost)?strokes:null,
+      myWord:myWord,myChoices:myChoices};
+    var txt=JSON.stringify(data);
+    if(txt.length>900000){data.hostSnapshot=null;data.guestStrokes=null;txt=JSON.stringify(data);}
+    localStorage.setItem(SESSION_KEY,txt);
+    savedSession=data;
+  }catch(e){}
+}
+function clearSession(){
+  savedSession=null;
+  try{localStorage.removeItem(SESSION_KEY);}catch(e){}
+  var b=$("resume-banner"); if(b)b.hidden=true;
+}
+window.addEventListener("beforeunload",saveSession);
+document.addEventListener("visibilitychange",function(){if(document.hidden)saveSession();});
+
+/* ---------------- room engine (host-authoritative) ---------------- */
+function defaultSettings(){return {drawTime:60,cycles:2,cats:["bollywood","cricket","khana","daily","shaadi","places","animals"]};}
+function newPlayer(id,name){
+  return {id:id,name:name,score:0,connected:true,guessed:false,gain:0,
+    stats:{correct:0,wrong:0,fastestMs:0,drawerPoints:0,drawings:0,guessedBy:0}};
+}
+function newRoom(code,hostId){
+  return {code:code,hostId:hostId,phase:"lobby",players:[],settings:defaultSettings(),
+    cycle:0,turnQueue:[],drawerId:null,word:null,choices:null,wordCat:null,
+    pickEndsAt:0,drawEndsAt:0,drawStartedAt:0,revealEndsAt:0,hintLevel:0,hintSeed:7,
+    feed:[],chips:[],chipsAt:0,usedWords:[],revealWord:null,revealLine:"",
+    turnNum:0,totalTurns:0,announced10:false,awards:null,started:false};
+}
+function playerById(r,id){return r?r.players.filter(function(p){return p.id===id;})[0]:null;}
+function connectedPlayers(r){return r.players.filter(function(p){return p.connected;});}
+function drawerOf(r){return r?playerById(r,r.drawerId):null;}
+function amDrawer(){return room&&((mode==="pass")||(online.myId&&room.drawerId===online.myId));}
+function isAuthority(){return mode==="pass"||(mode==="online"&&online.isHost);}
+function myPlayer(){return room&&online.myId?playerById(room,online.myId):null;}
+
+function addFeed(r,kind,text){
+  r.feed.push({kind:kind,text:text,at:Date.now()});
+  if(r.feed.length>40)r.feed=r.feed.slice(-40);
+}
+function wordPool(r){
+  var pool=[];
+  r.settings.cats.forEach(function(k){
+    if(WORD_PACKS[k])WORD_PACKS[k].entries.forEach(function(e){pool.push(e);});
+  });
+  return pool.length?pool:WORD_PACKS.daily.entries;
+}
+function drawChoices(r){
+  var seen={},pool=wordPool(r).filter(function(e){
+    if(r.usedWords.indexOf(e.word)>=0||seen[e.word])return false;
+    seen[e.word]=1;return true;});
+  if(pool.length<10){r.usedWords=[];pool=wordPool(r);}
+  return shuffle(pool).slice(0,3);
+}
+function genChips(r){
+  if(!r.word)return [];
+  var seen={},pool=wordPool(r).filter(function(e){
+    if(e.word===r.word.word||Math.abs(e.word.length-r.word.word.length)>4)return false;
+    if(seen[e.word])return false; seen[e.word]=1; return true;
+  });
+  var decoys=shuffle(pool).slice(0,7).map(function(e){return e.word;});
+  return shuffle([r.word.word].concat(decoys));
+}
+
+/* Public state whitelist — secret word & choices NEVER leave the host
+   (the drawer gets them in a private message). Chips are the one
+   deliberate exception: the answer hides unlabelled among decoys. */
+function publicState(r){
+  return {code:r.code,hostId:r.hostId,phase:r.phase,
+    players:r.players.map(function(p){return {id:p.id,name:p.name,score:p.score,
+      connected:p.connected,guessed:p.guessed,gain:p.gain,stats:p.stats};}),
+    settings:r.settings,cycle:r.cycle,drawerId:r.drawerId,wordCat:r.wordCat,
+    pickEndsAt:r.pickEndsAt,drawEndsAt:r.drawEndsAt,drawStartedAt:r.drawStartedAt,
+    revealEndsAt:r.revealEndsAt,
+    hint:(r.phase==="draw"&&r.word)?hintPattern(r.word.word,r.hintLevel,r.hintSeed):"",
+    hintLetters:(r.phase==="draw"&&r.word)?r.word.word.replace(/[^a-z0-9]/gi,"").length:0,
+    feed:r.feed,chips:(r.phase==="draw")?r.chips:[],chipsAt:r.chipsAt,
+    revealWord:r.phase==="reveal"||r.phase==="final"?r.revealWord:null,
+    revealLine:r.revealLine,turnNum:r.turnNum,totalTurns:r.totalTurns,
+    awards:r.awards,started:r.started,hostNow:Date.now()};
+}
+
+function hostStartGame(r,fresh){
+  var ps=connectedPlayers(r);
+  if(ps.length<2)return false;
+  if(fresh||!r.started){
+    r.players.forEach(function(p){p.score=0;p.gain=0;
+      p.stats={correct:0,wrong:0,fastestMs:0,drawerPoints:0,drawings:0,guessedBy:0};});
+    r.usedWords=[];
+  }
+  r.started=true; r.cycle=1; r.turnNum=0;
+  r.totalTurns=ps.length*r.settings.cycles;
+  r.turnQueue=shuffle(ps.map(function(p){return p.id;}));
+  r.awards=null;
+  nextTurn(r);
+  return true;
+}
+function nextTurn(r){
+  /* skip disconnected drawers */
+  while(r.turnQueue.length&&!playerById(r,r.turnQueue[0])?.connected)r.turnQueue.shift();
+  if(!r.turnQueue.length){
+    if(r.cycle>=r.settings.cycles||connectedPlayers(r).length<2){finishGame(r);return;}
+    r.cycle++;
+    r.turnQueue=shuffle(connectedPlayers(r).map(function(p){return p.id;}));
+    r.totalTurns=r.turnNum+r.turnQueue.length+(r.settings.cycles-r.cycle)*connectedPlayers(r).length;
+  }
+  r.drawerId=r.turnQueue.shift();
+  r.turnNum++;
+  r.phase="pick";
+  r.word=null; r.wordCat=null; r.revealWord=null; r.hintLevel=0;
+  r.choices=drawChoices(r);
+  r.pickEndsAt=Date.now()+15000;
+  r.chips=[]; r.feed=[];
+  r.players.forEach(function(p){p.guessed=false;p.gain=0;});
+  strokes=[];
+  var d=drawerOf(r);
+  addFeed(r,"sys","🎨 Ab "+(d?d.name:"")+" ki baari hai!");
+  announceAll("Ab "+(d?d.name:"")+" ki baari hai, drawing shuru!");
+  afterHostChange(true);
+}
+function hostPick(r,playerId,idx){
+  if(r.phase!=="pick"||r.drawerId!==playerId||!r.choices)return false;
+  var entry=r.choices[clamp(idx,0,r.choices.length-1)];
+  r.word=entry; r.wordCat=entry.cat;
+  r.usedWords.push(entry.word);
+  r.phase="draw";
+  r.drawStartedAt=Date.now();
+  r.drawEndsAt=Date.now()+r.settings.drawTime*1000;
+  r.hintLevel=0; r.hintSeed=Math.floor(Math.random()*100000)+7;
+  r.announced10=false;
+  r.chips=genChips(r); r.chipsAt=Date.now();
+  var d=drawerOf(r); if(d)d.stats.drawings++;
+  addFeed(r,"sys","✏️ "+(d?d.name:"")+" drawing bana raha hai… guess karo!");
+  afterHostChange(true);
+  return true;
+}
+function guessPoints(r){
+  var left=Math.max(0,r.drawEndsAt-Date.now());
+  var total=r.settings.drawTime*1000;
+  return 100+Math.round(200*(left/total));
+}
+function hostGuess(r,playerId,text){
+  /* returns {result:'correct'|'close'|'wrong'|'ignored', points} */
+  if(r.phase!=="draw"||!r.word)return {result:"ignored"};
+  var p=playerById(r,playerId);
+  if(!p||p.id===r.drawerId||p.guessed)return {result:"ignored"};
+  text=String(text||"").trim().slice(0,60);
+  if(!text)return {result:"ignored"};
+  if(matchGuess(r.word,text)){
+    var pts=guessPoints(r);
+    p.guessed=true; p.gain=pts; p.score+=pts;
+    p.stats.correct++;
+    var took=Date.now()-r.drawStartedAt;
+    if(!p.stats.fastestMs||took<p.stats.fastestMs)p.stats.fastestMs=took;
+    var d=drawerOf(r);
+    if(d){d.score+=50;d.gain+=50;d.stats.drawerPoints+=50;d.stats.guessedBy++;}
+    addFeed(r,"good","✅ "+p.name+" ne guess kar liya! +"+pts+" points");
+    announceAll(p.name+" ne guess kar liya!");
+    var left=connectedPlayers(r).filter(function(x){return x.id!==r.drawerId&&!x.guessed;});
+    afterHostChange(false);
+    if(left.length===0)endRound(r,"all");
+    return {result:"correct",points:pts};
+  }
+  p.stats.wrong++;
+  addFeed(r,"guess",p.name+": "+text);
+  afterHostChange(false);
+  if(isClose(r.word,text))return {result:"close"};
+  return {result:"wrong"};
+}
+function endRound(r,why){
+  if(r.phase!=="draw"&&r.phase!=="pick")return;
+  r.phase="reveal";
+  r.revealWord=r.word?r.word.word:"—";
+  r.revealLine=why==="all"?"Sabne guess kar liya, kya baat hai! 🎉":
+    why==="drawer-gone"?"Drawer gayab ho gaya! 😱 Word tha…":
+    pick(FUNNY_REVEAL);
+  r.revealEndsAt=Date.now()+6500;
+  addFeed(r,"sys","🎉 Word tha: "+r.revealWord);
+  announceAll("Word tha "+r.revealWord+"!");
+  afterHostChange(true);
+}
+function computeAwards(r){
+  var ps=r.players.slice();
+  function best(fn,dir){
+    var sorted=ps.slice().sort(function(a,b){return dir*(fn(b)-fn(a));});
+    return sorted[0];
+  }
+  var picasso=best(function(p){return p.stats.drawerPoints;},1);
+  var tez=ps.filter(function(p){return p.stats.fastestMs>0;})
+    .sort(function(a,b){return a.stats.fastestMs-b.stats.fastestMs;})[0]||best(function(p){return p.stats.correct;},1);
+  var confusion=best(function(p){return p.stats.wrong;},1);
+  return [
+    {emoji:"🎨",title:"Picasso Award",name:picasso?picasso.name:"—",
+     detail:picasso?picasso.stats.guessedBy+" logon ne inki drawing guess ki":""},
+    {emoji:"⚡",title:"Sabse Tez Guesser",name:tez?tez.name:"—",
+     detail:tez&&tez.stats.fastestMs?("sabse tez guess "+Math.max(1,Math.round(tez.stats.fastestMs/1000))+" second me"):""},
+    {emoji:"🤯",title:"Confusion King/Queen",name:confusion?confusion.name:"—",
+     detail:confusion?confusion.stats.wrong+" galat guess kiye":""}
+  ];
+}
+function finishGame(r){
+  r.phase="final";
+  r.awards=computeAwards(r);
+  var winner=r.players.slice().sort(function(a,b){return b.score-a.score;})[0];
+  announceAll("Khel khatm! Winner hai "+(winner?winner.name:"")+"! Badhai ho!");
+  afterHostChange(true);
+}
+function hostToLobby(r){
+  r.phase="lobby"; r.drawerId=null; r.word=null; r.choices=null;
+  r.chips=[]; r.feed=[]; strokes=[];
+  r.players.forEach(function(p){p.guessed=false;p.gain=0;});
+  afterHostChange(true);
+}
+/* host clock: pick timeout, hints, chip refresh, 10s warning, round end */
+function hostTick(){
+  if(!isAuthority()||!room)return;
+  var r=room,now=Date.now();
+  if(r.phase==="pick"&&now>=r.pickEndsAt){
+    hostPick(r,r.drawerId,0);
+  }else if(r.phase==="draw"){
+    var total=r.settings.drawTime*1000,elapsed=now-r.drawStartedAt;
+    var want=elapsed>total*0.72?2:(elapsed>total*0.42?1:0);
+    if(want!==r.hintLevel){r.hintLevel=want;afterHostChange(false);}
+    if(now-r.chipsAt>20000){r.chips=genChips(r);r.chipsAt=now;afterHostChange(false);}
+    if(!r.announced10&&r.drawEndsAt-now<=10000&&r.drawEndsAt-now>0){
+      r.announced10=true;announceAll("Sirf 10 second bache!");
+    }
+    if(now>=r.drawEndsAt)endRound(r,"time");
+  }else if(r.phase==="reveal"&&now>=r.revealEndsAt){
+    if(connectedPlayers(r).length<2){hostToLobby(r);}
+    else nextTurn(r);
+  }
+}
+setInterval(hostTick,250);
+</script>
+<script>
+/* ---------------- networking (PeerJS, host-authoritative) ---------------- */
+var announceSeq=0;
+function announceAll(text){
+  var id="a"+(++announceSeq)+"-"+Date.now();
+  speak(text,id);
+  if(mode==="online"&&online.isHost)broadcast({type:"announce",id:id,text:text});
+}
+function broadcast(msg,exceptId){
+  Object.keys(online.conns).forEach(function(id){
+    if(id===exceptId)return;
+    try{online.conns[id].send(msg);}catch(e){}
+  });
+}
+function sendTo(playerId,msg){
+  var c=online.conns[playerId];
+  if(c){try{c.send(msg);}catch(e){}}
+  else if(playerId===online.myId)handlePrivate(msg);
+}
+function sendPrivateToDrawer(){
+  if(!room||!room.drawerId)return;
+  if(room.phase==="pick"&&room.choices){
+    sendTo(room.drawerId,{type:"choices",choices:room.choices.map(function(e){
+      return {word:e.word,cat:e.cat};})});
+  }
+  if(room.phase==="draw"&&room.word){
+    sendTo(room.drawerId,{type:"yourWord",word:room.word.word,cat:room.word.cat});
+  }
+}
+function afterHostChange(structural){
+  if(mode==="online"&&online.isHost&&room){
+    broadcast({type:"state",state:publicState(room)});
+    if(structural)sendPrivateToDrawer();
+    saveSession();
+  }
+  if(mode==="pass"&&room){
+    /* drawer word/choices are read straight from room in pass mode */
+    if(room.phase==="pick"){passGate=true;passWordPeek=false;}
+  }
+  render();
+}
+function handlePrivate(msg){
+  if(msg.type==="choices"){myChoices=msg.choices;myWord=null;}
+  if(msg.type==="yourWord"){myWord={word:msg.word,cat:msg.cat};myChoices=null;}
+  render();
+}
+
+function joinUrl(code){return JOIN_BASE+"?room="+code;}
+function rememberName(name){
+  try{localStorage.setItem("dg-last-name",name);}catch(e){}
+}
+function lastName(){
+  try{return localStorage.getItem("dg-last-name")||"";}catch(e){return "";}
+}
+
+function createRoom(name,codeWanted,restore){
+  if(typeof Peer==="undefined"){showHomeError("Online service load nahi hui — internet check karke refresh karo.");return;}
+  var code=codeWanted||genCode();
+  online.myName=name; online.myId=online.clientId; online.code=code;
+  online.isHost=true; online.everWelcomed=true; online.disconnected=false;
+  var gen=++online.joinGen;
+  var peer=new Peer(peerIdFor(code),peerConfig());
+  online.peer=peer;
+  var opened=false;
+  peer.on("open",function(){
+    if(gen!==online.joinGen)return;
+    opened=true;
+    mode="online";
+    if(restore&&restore.room){
+      room=restore.room; strokes=restore.strokes||[];
+      room.hostId=online.myId;
+      var me=playerById(room,online.myId);
+      if(me){me.connected=true;me.name=name;}
+      if(room.phase==="draw"&&room.drawerId===online.myId&&room.word)
+        myWord={word:room.word.word,cat:room.word.cat};
+      if(room.phase==="pick"&&room.drawerId===online.myId)myChoices=room.choices;
+      /* deadlines may have passed while away — give a little grace */
+      var now=Date.now();
+      if(room.phase==="pick"&&room.pickEndsAt<now)room.pickEndsAt=now+8000;
+      if(room.phase==="draw"&&room.drawEndsAt<now)room.drawEndsAt=now+15000;
+      if(room.phase==="reveal"&&room.revealEndsAt<now)room.revealEndsAt=now+3000;
+    }else{
+      room=newRoom(code,online.myId);
+      room.players.push(newPlayer(online.myId,name));
+      strokes=[];myWord=null;myChoices=null;
+    }
+    rememberName(name);
+    closeSheets(true);
+    showScreen("game");
+    saveSession();
+    render();
+    toast("🎨 Room ban gaya! QR ya code doston ko bhejo");
+  });
+  peer.on("connection",function(conn){hostAccept(conn);});
+  peer.on("error",function(err){
+    if(gen!==online.joinGen)return;
+    if(!opened&&err&&err.type==="unavailable-id"&&!codeWanted){
+      try{peer.destroy();}catch(e){}
+      createRoom(name,null,null); /* code clash — try another */
+      return;
+    }
+    if(!opened)showHomeError("Room nahi ban paya ("+(err&&err.type||"error")+"). Dobara try karo.");
+  });
+  peer.on("disconnected",function(){try{peer.reconnect();}catch(e){}});
+}
+
+function hostAccept(conn){
+  conn.on("open",function(){});
+  conn.on("data",function(msg){hostOnMessage(conn,msg);});
+  conn.on("close",function(){hostOnDisconnect(conn);});
+  conn.on("error",function(){hostOnDisconnect(conn);});
+}
+function hostOnMessage(conn,msg){
+  if(!room||!msg||!msg.type)return;
+  if(msg.type==="join"){
+    var id=String(msg.id||"").slice(0,40),name=String(msg.name||"Player").slice(0,18);
+    if(!id)return;
+    var existing=playerById(room,id);
+    if(!existing&&room.players.filter(function(p){return p.connected;}).length>=12){
+      try{conn.send({type:"reject",reason:"Room full hai! 12 players ho gaye 😅"});}catch(e){}
+      return;
+    }
+    if(!existing){existing=newPlayer(id,name);room.players.push(existing);}
+    existing.name=name; existing.connected=true;
+    online.conns[id]=conn; conn._playerId=id;
+    try{conn.send({type:"welcome",state:publicState(room),strokes:strokes});}catch(e){}
+    if(room.drawerId===id)sendPrivateToDrawer();
+    addFeed(room,"sys","👋 "+name+" room me aa gaya!");
+    broadcast({type:"state",state:publicState(room)},id);
+    sfx("join"); render(); saveSession();
+    return;
+  }
+  var pid=conn._playerId;
+  if(!pid)return;
+  if(msg.type==="pick"){hostPick(room,pid,msg.idx|0);}
+  else if(msg.type==="guess"){
+    var res=hostGuess(room,pid,msg.text);
+    if(res.result==="close")sendTo(pid,{type:"closeHint"});
+    if(res.result==="correct")sendTo(pid,{type:"correctFx"});
+  }
+  else if(msg.type==="stroke"){hostStroke(pid,msg);}
+  else if(msg.type==="strokeSync"){hostStrokeSync(pid,msg);}
+  else if(msg.type==="reaction"){
+    broadcast({type:"reaction",emoji:msg.emoji,from:pid},pid);
+    showReaction(msg.emoji);
+  }
+  else if(msg.type==="wordResync"){
+    /* after host transfer, the drawer tells the new host the word */
+    if(room.drawerId===pid&&msg.word&&!room.word){
+      room.word={word:String(msg.word).slice(0,60),cat:msg.cat||room.wordCat,variants:msg.variants||[]};
+      room.wordCat=room.word.cat;
+      if(!room.chips.length){room.chips=genChips(room);room.chipsAt=Date.now();}
+      afterHostChange(false);
+    }
+  }
+  else if(msg.type==="leave"){hostOnDisconnect(conn);}
+}
+function hostOnDisconnect(conn){
+  var pid=conn&&conn._playerId;
+  if(!pid||!room)return;
+  if(online.conns[pid]===conn)delete online.conns[pid];
+  var p=playerById(room,pid);
+  if(p&&p.connected){
+    p.connected=false;
+    addFeed(room,"sys","🚪 "+p.name+" chala gaya");
+    if(room.phase==="draw"&&room.drawerId===pid)endRound(room,"drawer-gone");
+    else if(room.phase==="pick"&&room.drawerId===pid)nextTurn(room);
+    else afterHostChange(false);
+  }
+}
+function hostStroke(pid,msg){
+  if(!room||room.phase!=="draw"||room.drawerId!==pid)return;
+  applyStrokeMsg(msg);
+  broadcast(msg,pid);
+}
+function hostStrokeSync(pid,msg){
+  if(!room||room.drawerId!==pid)return;
+  if(msg.action==="undo")strokes.pop();
+  else if(msg.action==="clear")strokes=[];
+  broadcast({type:"strokeSync",action:msg.action,strokes:strokes},pid);
+  redrawBoard();
+  saveSession();
+}
+
+function joinRoom(name,code,isResume){
+  if(typeof Peer==="undefined"){showJoinError("Online service load nahi hui — internet check karke refresh karo.");return;}
+  code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(code.length!==6){showJoinError("Room code 6 letter ka hota hai — Example: AB12CD");return;}
+  if(!name){showJoinError("Pehle apna naam likho ya funny naam tap karo 😄");return;}
+  online.myName=name; online.myId=online.clientId; online.code=code;
+  online.isHost=false; online.disconnected=false;
+  var gen=++online.joinGen;
+  var peer=new Peer(undefined,peerConfig());
+  online.peer=peer;
+  var welcomed=false;
+  var timeout=setTimeout(function(){
+    if(gen===online.joinGen&&!welcomed){
+      showJoinError("Room nahi mila 😢 Code check karo — host ka room khula hai na?");
+      cleanupPeer();
+    }
+  },15000);
+  peer.on("open",function(){
+    if(gen!==online.joinGen)return;
+    var conn=peer.connect(peerIdFor(code),{reliable:true});
+    online.conn=conn;
+    conn.on("open",function(){
+      try{conn.send({type:"join",id:online.myId,name:name});}catch(e){}
+    });
+    conn.on("data",function(msg){
+      if(gen!==online.joinGen)return;
+      online.lastHostSeen=Date.now();
+      if(msg.type==="welcome"){
+        welcomed=true; clearTimeout(timeout);
+        online.everWelcomed=true;
+        mode="online";
+        room=msg.state; strokes=msg.strokes||[];
+        clockOffset=(room.hostNow||Date.now())-Date.now();
+        rememberName(name);
+        closeSheets(true);
+        showScreen("game");
+        /* if I am the drawer and know the word, resync a fresh host */
+        if(room.drawerId===online.myId&&myWord)
+          try{conn.send({type:"wordResync",word:myWord.word,cat:myWord.cat});}catch(e){}
+        saveSession(); render(); redrawBoard();
+        toast(isResume?"🔄 Wapas room me aa gaye!":"🎉 Room join ho gaya!");
+      }
+      else if(msg.type==="reject"){clearTimeout(timeout);showJoinError(msg.reason);cleanupPeer();}
+      else guestOnMessage(msg);
+    });
+    conn.on("close",function(){if(gen===online.joinGen)onHostGone();});
+    conn.on("error",function(){if(gen===online.joinGen&&welcomed)onHostGone();});
+  });
+  peer.on("error",function(err){
+    if(gen!==online.joinGen)return;
+    if(!welcomed&&err&&err.type==="peer-unavailable"){
+      clearTimeout(timeout);
+      showJoinError("Room nahi mila 😢 Code check karo — host ka room khula hai na?");
+      cleanupPeer();
+    }
+  });
+  peer.on("disconnected",function(){try{peer.reconnect();}catch(e){}});
+}
+function guestOnMessage(msg){
+  if(!msg||!msg.type)return;
+  online.lastHostSeen=Date.now();
+  if(msg.type==="state"){
+    var prevPhase=room&&room.phase,prevChipsAt=room&&room.chipsAt;
+    room=msg.state;
+    clockOffset=(room.hostNow||Date.now())-Date.now();
+    if(room.chipsAt!==prevChipsAt)usedChips={};
+    if(room.phase!==prevPhase&&(room.phase==="pick"||room.phase==="lobby")){strokes=[];redrawBoard();}
+    if(room.drawerId!==online.myId){myWord=null;myChoices=null;}
+    saveSession(); render();
+  }
+  else if(msg.type==="choices"||msg.type==="yourWord")handlePrivate(msg);
+  else if(msg.type==="stroke"){applyStrokeMsg(msg);}
+  else if(msg.type==="strokeSync"){strokes=msg.strokes||[];redrawBoard();}
+  else if(msg.type==="reaction")showReaction(msg.emoji);
+  else if(msg.type==="announce")speak(msg.text,msg.id);
+  else if(msg.type==="closeHint")showCloseHint();
+  else if(msg.type==="correctFx"){sfx("correct");}
+  else if(msg.type==="becomeHost"){claimHost(true);}
+  else if(msg.type==="hb"){/* host alive */}
+}
+function cleanupPeer(){
+  online.joinGen++;
+  try{if(online.conn)online.conn.close();}catch(e){}
+  try{if(online.peer)online.peer.destroy();}catch(e){}
+  online.conn=null;online.peer=null;online.conns={};
+}
+function leaveRoom(silent){
+  if(mode==="online"){
+    if(online.isHost){
+      broadcast({type:"announce",id:"leave"+Date.now(),text:"Host room chhod raha hai"});
+    }else if(online.conn){
+      try{online.conn.send({type:"leave"});}catch(e){}
+    }
+  }
+  cleanupPeer();
+  mode="home";room=null;strokes=[];myWord=null;myChoices=null;
+  online.isHost=false;online.code="";
+  if(!silent)clearSession();
+  showScreen("home");render();
+}
+
+/* host vanished: guests claim the room id, earliest player first */
+function onHostGone(){
+  if(mode!=="online"||online.isHost||online.claiming||!room)return;
+  if(Date.now()<online.transferUntil)return; /* manual transfer in flight */
+  online.disconnected=true;
+  render();
+  var others=room.players.filter(function(p){return p.id!==room.hostId;});
+  var myRank=others.map(function(p){return p.id;}).indexOf(online.myId);
+  if(myRank<0)myRank=3;
+  setTimeout(function(){
+    if(mode==="online"&&!online.isHost&&online.disconnected)claimHost(false);
+  },1200+myRank*3500);
+}
+function claimHost(manual){
+  if(mode!=="online"||online.isHost||online.claiming||typeof Peer==="undefined")return;
+  online.claiming=true;
+  var snapshot=room,savedStrokes=strokes.slice();
+  var oldPeer=online.peer;
+  var gen=++online.joinGen;
+  var peer=new Peer(peerIdFor(online.code),peerConfig());
+  var opened=false;
+  peer.on("open",function(){
+    if(gen!==online.joinGen)return;
+    opened=true; online.claiming=false;
+    try{if(oldPeer)oldPeer.destroy();}catch(e){}
+    online.peer=peer; online.conn=null; online.conns={};
+    online.isHost=true; online.disconnected=false;
+    /* rebuild authoritative room from last public state */
+    room=rebuildRoom(snapshot,online.myId);
+    strokes=savedStrokes;
+    if(room.drawerId===online.myId&&myWord)
+      room.word={word:myWord.word,cat:myWord.cat,variants:[]};
+    if(room.phase==="pick"&&room.drawerId!==online.myId){
+      /* choices died with old host — fresh choices for the drawer */
+      room.choices=drawChoices(room);
+      room.pickEndsAt=Date.now()+15000;
+    }
+    if(room.phase==="pick"&&room.drawerId===online.myId&&myChoices)
+      room.choices=myChoices.map(function(c){return {word:c.word,cat:c.cat,variants:[]};});
+    if(room.phase==="draw"&&!room.word){
+      /* drawer will resync the word on reconnect; give them time */
+      room.drawEndsAt=Math.max(room.drawEndsAt,Date.now()+20000);
+    }
+    var me=playerById(room,online.myId); if(me)me.connected=true;
+    var old=playerById(room,snapshot.hostId); if(old)old.connected=false;
+    addFeed(room,"sys","👑 "+online.myName+" naya host ban gaya!");
+    announceAll(online.myName+" naya host ban gaya hai!");
+    saveSession(); render();
+    toast("👑 Tum naye host ban gaye!");
+  });
+  peer.on("connection",function(conn){hostAccept(conn);});
+  peer.on("error",function(err){
+    if(gen!==online.joinGen)return;
+    online.claiming=false;
+    if(!opened){
+      /* someone else claimed first — rejoin as guest */
+      try{peer.destroy();}catch(e){}
+      online.disconnected=false;
+      setTimeout(function(){
+        if(mode==="online"&&!online.isHost)joinRoom(online.myName,online.code,true);
+      },900);
+    }
+  });
+}
+function rebuildRoom(pub,newHostId){
+  var r=newRoom(pub.code,newHostId);
+  r.phase=pub.phase; r.settings=pub.settings; r.cycle=pub.cycle;
+  r.drawerId=pub.drawerId; r.wordCat=pub.wordCat;
+  r.pickEndsAt=pub.pickEndsAt; r.drawEndsAt=pub.drawEndsAt;
+  r.drawStartedAt=pub.drawStartedAt; r.revealEndsAt=pub.revealEndsAt;
+  r.feed=pub.feed||[]; r.chips=pub.chips||[]; r.chipsAt=pub.chipsAt||0;
+  r.revealWord=pub.revealWord; r.revealLine=pub.revealLine||"";
+  r.turnNum=pub.turnNum; r.totalTurns=pub.totalTurns;
+  r.awards=pub.awards; r.started=pub.started;
+  r.players=(pub.players||[]).map(function(p){
+    var np=newPlayer(p.id,p.name);
+    np.score=p.score;np.connected=p.connected;np.guessed=p.guessed;np.gain=p.gain;
+    np.stats=p.stats||np.stats;
+    return np;
+  });
+  /* remaining drawers this cycle: connected players who haven't drawn
+     is unknowable exactly — queue everyone except current drawer */
+  r.turnQueue=r.players.filter(function(p){
+    return p.connected&&p.id!==r.drawerId&&p.id!==pub.hostId;
+  }).map(function(p){return p.id;});
+  return r;
+}
+function transferHostTo(targetId){
+  if(!online.isHost||targetId===online.myId)return;
+  sendTo(targetId,{type:"becomeHost"});
+  toast("👑 Host transfer ho raha hai…");
+  var name=online.myName,code=online.code;
+  setTimeout(function(){
+    cleanupPeer();
+    online.isHost=false;
+    setTimeout(function(){joinRoom(name,code,true);},1600);
+  },500);
+}
+/* guest watchdog: host silent for 15s -> claim */
+setInterval(function(){
+  if(mode==="online"&&!online.isHost&&room&&online.everWelcomed&&
+     online.lastHostSeen&&Date.now()-online.lastHostSeen>15000&&!online.disconnected){
+    onHostGone();
+  }
+  /* host heartbeat so guests can tell we are alive */
+  if(mode==="online"&&online.isHost)broadcast({type:"hb",hostNow:Date.now()});
+},4000);
+
+/* ---------------- player actions (all modes) ---------------- */
+function actPick(idx){
+  ensureAudio();
+  if(mode==="pass"){hostPick(room,room.drawerId,idx);return;}
+  if(online.isHost){hostPick(room,online.myId,idx);}
+  else if(online.conn){
+    try{online.conn.send({type:"pick",idx:idx});}catch(e){}
+    /* optimistic: word shows instantly, host confirms */
+    if(myChoices&&myChoices[idx]){myWord=myChoices[idx];myChoices=null;render();}
+  }
+}
+function actGuess(text,guesserId){
+  ensureAudio();
+  text=String(text||"").trim(); if(!text)return;
+  if(mode==="pass"){
+    var res=hostGuess(room,guesserId||passGuesserId,text);
+    if(res.result==="correct")sfx("correct");
+    else if(res.result==="close"){showCloseHint();sfx("close");}
+    else if(res.result==="wrong")sfx("wrong");
+    return res;
+  }
+  if(online.isHost){
+    var r2=hostGuess(room,online.myId,text);
+    if(r2.result==="correct")sfx("correct");
+    else if(r2.result==="close"){showCloseHint();sfx("close");}
+    else if(r2.result==="wrong")sfx("wrong");
+    return r2;
+  }else if(online.conn){
+    try{online.conn.send({type:"guess",text:text});}catch(e){}
+  }
+  return null;
+}
+function actReaction(emoji){
+  ensureAudio(); sfx("tap");
+  showReaction(emoji);
+  if(mode==="online"){
+    if(online.isHost)broadcast({type:"reaction",emoji:emoji,from:online.myId});
+    else if(online.conn)try{online.conn.send({type:"reaction",emoji:emoji});}catch(e){}
+  }
+}
+function showReaction(emoji){
+  var overlay=$("reactions-overlay"); if(!overlay)return;
+  var s=document.createElement("span");
+  s.className="float-emoji"; s.textContent=emoji;
+  s.style.left=(8+Math.random()*80)+"%";
+  overlay.appendChild(s);
+  setTimeout(function(){s.remove();},2300);
+}
+function showCloseHint(){
+  closeHintUntil=Date.now()+3500;
+  var el=$("close-hint");
+  if(el){el.classList.add("show");
+    setTimeout(function(){el.classList.remove("show");},3500);}
+  sfx("close");
+}
+</script>
+<script>
+/* ---------------- canvas drawing ---------------- */
+var BOARD_W=1000,BOARD_H=750,BOARD_BG="#fffdf5";
+var COLORS=["#2a1238","#ff5d5d","#ff7a1a","#ffb52e","#4ade80","#2dd4bf","#3b82f6","#a78bfa","#ff5d8f","#92400e","#ffffff","#94a3b8"];
+var brushColor=COLORS[0],brushSize=12,tool="pen";
+var drawingNow=null,pendingPts=[],lastSendAt=0,remoteStroke=null;
+
+function boardCtx(){
+  var c=$("board"); return c?c.getContext("2d"):null;
+}
+function canDraw(){
+  if(!room||room.phase!=="draw")return false;
+  if(mode==="pass")return true;
+  return room.drawerId===online.myId;
+}
+function drawSeg(ctx,a,b,color,w){
+  ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+}
+function drawDot(ctx,p,color,w){
+  ctx.fillStyle=color;ctx.beginPath();
+  ctx.arc(p[0],p[1],Math.max(2,w/2),0,Math.PI*2);ctx.fill();
+}
+function redrawBoard(){
+  var ctx=boardCtx(); if(!ctx)return;
+  ctx.fillStyle=BOARD_BG;ctx.fillRect(0,0,BOARD_W,BOARD_H);
+  strokes.forEach(function(s){
+    if(s.fill){floodFill(ctx,s.fill[0],s.fill[1],s.c);return;}
+    if(!s.pts||!s.pts.length)return;
+    if(s.pts.length===1){drawDot(ctx,s.pts[0],s.c,s.w);return;}
+    ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.beginPath();ctx.moveTo(s.pts[0][0],s.pts[0][1]);
+    for(var i=1;i<s.pts.length-1;i++){
+      var mx=(s.pts[i][0]+s.pts[i+1][0])/2,my=(s.pts[i][1]+s.pts[i+1][1])/2;
+      ctx.quadraticCurveTo(s.pts[i][0],s.pts[i][1],mx,my);
+    }
+    ctx.lineTo(s.pts[s.pts.length-1][0],s.pts[s.pts.length-1][1]);
+    ctx.stroke();
+  });
+}
+function hexToRgb(hex){
+  var n=parseInt(hex.slice(1),16);
+  return [(n>>16)&255,(n>>8)&255,n&255];
+}
+function floodFill(ctx,sx,sy,color){
+  sx=clamp(Math.round(sx),0,BOARD_W-1);sy=clamp(Math.round(sy),0,BOARD_H-1);
+  var img;
+  try{img=ctx.getImageData(0,0,BOARD_W,BOARD_H);}catch(e){return;}
+  var data=img.data,idx=(sy*BOARD_W+sx)*4;
+  var tr=data[idx],tg=data[idx+1],tb=data[idx+2];
+  var rgb=hexToRgb(color);
+  if(Math.abs(tr-rgb[0])<8&&Math.abs(tg-rgb[1])<8&&Math.abs(tb-rgb[2])<8)return;
+  function matches(x,y){
+    var i=(y*BOARD_W+x)*4;
+    return Math.abs(data[i]-tr)<28&&Math.abs(data[i+1]-tg)<28&&Math.abs(data[i+2]-tb)<28;
+  }
+  var stack=[[sx,sy]],seen=new Uint8Array(BOARD_W*BOARD_H);
+  while(stack.length){
+    var cur=stack.pop(),x=cur[0],y=cur[1];
+    while(x>=0&&matches(x,y))x--;
+    x++;
+    var spanUp=false,spanDown=false;
+    while(x<BOARD_W&&matches(x,y)){
+      var i=(y*BOARD_W+x)*4;
+      data[i]=rgb[0];data[i+1]=rgb[1];data[i+2]=rgb[2];data[i+3]=255;
+      seen[y*BOARD_W+x]=1;
+      if(y>0){var mUp=matches(x,y-1)&&!seen[(y-1)*BOARD_W+x];
+        if(mUp&&!spanUp){stack.push([x,y-1]);spanUp=true;}
+        else if(!mUp)spanUp=false;}
+      if(y<BOARD_H-1){var mDn=matches(x,y+1)&&!seen[(y+1)*BOARD_W+x];
+        if(mDn&&!spanDown){stack.push([x,y+1]);spanDown=true;}
+        else if(!mDn)spanDown=false;}
+      x++;
+    }
+  }
+  ctx.putImageData(img,0,0);
+}
+function sendStrokeMsg(msg){
+  if(mode!=="online")return;
+  if(online.isHost)broadcast(msg);
+  else if(online.conn)try{online.conn.send(msg);}catch(e){}
+}
+function applyStrokeMsg(msg){
+  var ctx=boardCtx();
+  if(msg.fill){
+    strokes.push({fill:msg.fill,c:msg.c});
+    if(ctx)floodFill(ctx,msg.fill[0],msg.fill[1],msg.c);
+    return;
+  }
+  if(msg.phase==="begin"){
+    remoteStroke={c:msg.c,w:msg.w,pts:(msg.pts||[]).slice()};
+    strokes.push(remoteStroke);
+    if(ctx&&remoteStroke.pts.length)drawDot(ctx,remoteStroke.pts[0],msg.c,msg.w);
+  }else if(msg.phase==="pts"&&remoteStroke){
+    var prev=remoteStroke.pts[remoteStroke.pts.length-1];
+    (msg.pts||[]).forEach(function(p){
+      if(ctx&&prev)drawSeg(ctx,prev,p,remoteStroke.c,remoteStroke.w);
+      remoteStroke.pts.push(p);prev=p;
+    });
+  }else if(msg.phase==="end"){remoteStroke=null;}
+}
+function boardPoint(e,canvas){
+  var r=canvas.getBoundingClientRect();
+  return [clamp(Math.round((e.clientX-r.left)/r.width*BOARD_W),0,BOARD_W),
+          clamp(Math.round((e.clientY-r.top)/r.height*BOARD_H),0,BOARD_H)];
+}
+function attachBoard(canvas){
+  if(canvas.dataset.bound)return;
+  canvas.dataset.bound="1";
+  canvas.addEventListener("pointerdown",function(e){
+    if(!canDraw())return;
+    e.preventDefault();ensureAudio();
+    try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+    var p=boardPoint(e,canvas),ctx=boardCtx();
+    if(tool==="fill"){
+      var fillStroke={fill:p,c:brushColor};
+      strokes.push(fillStroke);
+      if(ctx)floodFill(ctx,p[0],p[1],brushColor);
+      sendStrokeMsg({type:"stroke",fill:p,c:brushColor});
+      sfx("tap");
+      return;
+    }
+    var color=tool==="eraser"?BOARD_BG:brushColor;
+    var w=tool==="eraser"?brushSize*2.4:brushSize;
+    drawingNow={c:color,w:w,pts:[p]};
+    strokes.push(drawingNow);
+    if(ctx)drawDot(ctx,p,color,w);
+    pendingPts=[];
+    sendStrokeMsg({type:"stroke",phase:"begin",c:color,w:w,pts:[p]});
+  });
+  canvas.addEventListener("pointermove",function(e){
+    if(!drawingNow||!canDraw())return;
+    e.preventDefault();
+    var p=boardPoint(e,canvas);
+    var last=drawingNow.pts[drawingNow.pts.length-1];
+    var dx=p[0]-last[0],dy=p[1]-last[1];
+    if(dx*dx+dy*dy<9)return;
+    drawingNow.pts.push(p);
+    var ctx=boardCtx();
+    if(ctx)drawSeg(ctx,last,p,drawingNow.c,drawingNow.w);
+    pendingPts.push(p);
+    var now=Date.now();
+    if(now-lastSendAt>45&&pendingPts.length){
+      sendStrokeMsg({type:"stroke",phase:"pts",pts:pendingPts});
+      pendingPts=[];lastSendAt=now;
+    }
+  });
+  function endStroke(){
+    if(!drawingNow)return;
+    if(pendingPts.length)sendStrokeMsg({type:"stroke",phase:"pts",pts:pendingPts});
+    pendingPts=[];
+    sendStrokeMsg({type:"stroke",phase:"end"});
+    drawingNow=null;
+    saveSession();
+  }
+  canvas.addEventListener("pointerup",endStroke);
+  canvas.addEventListener("pointercancel",endStroke);
+  canvas.addEventListener("contextmenu",function(e){e.preventDefault();});
+}
+function actUndo(){
+  if(!canDraw()&&!(room&&room.phase==="draw"))return;
+  strokes.pop();redrawBoard();sfx("tap");
+  if(mode==="online"){
+    if(online.isHost)broadcast({type:"strokeSync",action:"undo",strokes:strokes});
+    else if(online.conn)try{online.conn.send({type:"strokeSync",action:"undo"});}catch(e){}
+  }
+}
+function actClear(){
+  strokes=[];redrawBoard();sfx("tap");
+  if(mode==="online"){
+    if(online.isHost)broadcast({type:"strokeSync",action:"clear",strokes:strokes});
+    else if(online.conn)try{online.conn.send({type:"strokeSync",action:"clear"});}catch(e){}
+  }
+}
+</script>
+<script>
+/* ---------------- rendering ---------------- */
+function showScreen(name){
+  ["home","pass","game"].forEach(function(s){
+    $("screen-"+s).classList.toggle("active",s===name);
+  });
+  window.scrollTo(0,0);
+}
+function avatarHtml(p,i){
+  return '<span class="avatar" style="background:'+AVATAR_COLORS[i%AVATAR_COLORS.length]+'">'+
+    FACES[i%FACES.length]+'</span>';
+}
+function playersHtml(r,showGain){
+  return '<div class="players">'+r.players.map(function(p,i){
+    return '<div class="player-card'+(p.connected?"":" offline")+(p.guessed?" guessed":"")+'">'+
+      avatarHtml(p,i)+'<span class="nm">'+esc(p.name)+
+      (p.id===r.hostId?" 👑":"")+(p.id===r.drawerId?" 🎨":"")+
+      (p.guessed?" ✅":"")+
+      '<small>'+(p.connected?(p.id===r.drawerId?"drawing 🎨":p.guessed?"guess ✅":"ready hai"):"offline")+'</small></span>'+
+      (showGain&&p.gain?'<span class="gain" style="color:var(--green);font-weight:950">+'+p.gain+'</span>':"")+
+      '<span class="pts">'+p.score+'</span></div>';
+  }).join("")+"</div>";
+}
+function scoreListHtml(r){
+  var sorted=r.players.slice().sort(function(a,b){return b.score-a.score;});
+  var medals=["🥇","🥈","🥉"];
+  return '<div class="score-list">'+sorted.map(function(p,i){
+    var idx=r.players.indexOf(p);
+    return '<div class="score-row'+(i===0?" winner":"")+'"><span class="rank">'+
+      (medals[i]||(i+1)+".")+'</span>'+avatarHtml(p,idx)+
+      '<span class="nm">'+esc(p.name)+(p.id===r.hostId?" 👑":"")+'</span>'+
+      (p.gain?'<span class="gain">+'+p.gain+'</span>':"")+
+      '<span class="pts">'+p.score+' pts</span></div>';
+  }).join("")+"</div>";
+}
+function canvasHtml(){
+  return '<div id="canvas-slot"></div>';
+}
+function toolbarHtml(){
+  var sw=COLORS.map(function(c){
+    return '<button type="button" class="swatch" data-color="'+c+'" style="background:'+c+
+      '" aria-pressed="'+(brushColor===c&&tool!=="eraser")+'" aria-label="Rang '+c+'"></button>';
+  }).join("");
+  function sizeBtn(s,label){
+    return '<button type="button" class="tool-btn" data-size="'+s+'" aria-pressed="'+
+      (brushSize===s)+'" aria-label="Brush size '+s+'"><span class="brush-dot" style="width:'+label+'px;height:'+label+'px"></span></button>';
+  }
+  return '<div class="toolbar"><div class="colors">'+sw+'</div><div class="tools">'+
+    sizeBtn(6,7)+sizeBtn(12,13)+sizeBtn(24,20)+
+    '<button type="button" class="tool-btn" data-tool="eraser" aria-pressed="'+(tool==="eraser")+'">🧽 Eraser</button>'+
+    '<button type="button" class="tool-btn" data-tool="fill" aria-pressed="'+(tool==="fill")+'">🪣 Rang Bharo</button>'+
+    '<button type="button" class="tool-btn" id="tool-undo">↩️ Undo</button>'+
+    '<button type="button" class="tool-btn" id="tool-clear">🗑️ Saaf Karo</button>'+
+    '</div></div>';
+}
+function feedHtml(r){
+  if(!r.feed||!r.feed.length)return "";
+  return '<div class="feed" id="feed">'+r.feed.map(function(f){
+    return '<div class="feed-item '+esc(f.kind)+'">'+esc(f.text)+'</div>';
+  }).join("")+"</div>";
+}
+function timerHtml(){
+  return '<div class="timer-wrap"><div class="timer-num" id="timer-num">--</div>'+
+    '<div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div></div>';
+}
+function settingsSummary(r){
+  var cats=r.settings.cats.map(function(k){return WORD_PACKS[k]?WORD_PACKS[k].label:k;}).join(" · ");
+  return '<p class="hint-line">⏱️ Drawing time: <b>'+r.settings.drawTime+' second</b> · 🔁 Rounds: <b>'+
+    r.settings.cycles+'</b><br>'+esc(cats)+'</p>';
+}
+
+function lobbyHtml(r){
+  var host=isAuthority();
+  var n=connectedPlayers(r).length;
+  var html='<section class="panel"><h2>'+(mode==="pass"?"Sab taiyaar? 📱":"Lobby 🎉")+'</h2>'+
+    '<p class="sub">'+n+' player'+(n===1?"":"s")+' room me hain'+
+    (n===2?" — couple mode! 💑 Ek drawing, ek guess, baari-baari.":"")+
+    (n<2?" — kam se kam 2 chahiye. Dost ko bulao!":"")+'</p>'+
+    playersHtml(r,false);
+  if(mode==="online"){
+    var url=joinUrl(r.code);
+    html+='<div class="qr-card">'+(typeof qrSVG==="function"?qrSVG(url):"")+
+      '<div><h3>📷 QR scan karke join karo</h3>'+
+      '<p>Dost camera se scan karein — game khulega, bas naam likho aur Join dabao. Code type karne ki zaroorat nahi! ⚡</p>'+
+      '<p class="qr-code-text">ROOM CODE: '+esc(r.code)+'</p>'+
+      '<div class="btn-row"><button type="button" class="ghost" id="copy-invite">📋 Invite Copy Karo</button>'+
+      '<button type="button" class="ghost" id="wa-invite">💬 WhatsApp Par Bhejo</button></div>'+
+      '</div></div>';
+  }
+  html+=settingsSummary(r);
+  if(host){
+    html+='<button type="button" class="cta" id="start-game" '+(n<2?"disabled":"")+'>🎨 Khel Shuru Karo!</button>'+
+      '<button type="button" class="ghost" id="lobby-host-opts">⚙️ Settings Badlo (time, rounds, word packs)</button>';
+  }else{
+    html+='<div class="waiting"><span class="big">⏳</span>Host ke khel shuru karne ka wait karo…<br>'+
+      'Tab tak drawing ki practice dimaag me kar lo! 😄</div>';
+  }
+  if(online.disconnected)html+='<p class="error show">Host se connection toota — naya host ban raha hai, ruko… 🔄</p>';
+  html+="</section>";
+  return html;
+}
+
+function pickHtml(r){
+  var d=drawerOf(r);
+  var html='<div class="banner">🎨 <span class="who">'+esc(d?d.name:"")+'</span> ki baari!</div>'+timerHtml();
+  if(mode==="pass"&&passGate){
+    html+='<section class="panel pick-panel"><div class="waiting"><span class="big">📱</span>'+
+      'Phone <b>'+esc(d?d.name:"")+'</b> ko do!<br>Baaki sab aankhein band karo 🙈</div>'+
+      '<button type="button" class="cta" id="pass-gate-btn">Main '+esc(d?d.name:"")+' hoon, words dikhao 👀</button></section>';
+    return html;
+  }
+  var choices=mode==="pass"?(r.choices||[]):myChoices;
+  if((mode==="pass"||room.drawerId===online.myId)&&choices){
+    html+='<section class="panel pick-panel"><h2>Ek word choose karo 🤫</h2>'+
+      '<p class="sub">Jo drawing me sabse mazedaar lage, woh chuno. Kisi ko batana mat!</p>'+
+      '<div class="pick-choices">'+choices.map(function(c,i){
+        return '<button type="button" class="pick-choice" data-pick="'+i+'">'+esc(c.word)+
+          '<small>'+esc(WORD_PACKS[c.cat]?WORD_PACKS[c.cat].label:c.cat)+'</small></button>';
+      }).join("")+"</div></section>";
+  }else{
+    html+='<section class="panel"><div class="waiting"><span class="big">🤔</span>'+
+      '<b>'+esc(d?d.name:"")+'</b> word choose kar raha hai…<br>Taiyaar raho, guess karna hai!</div></section>';
+  }
+  html+=playersHtml(r,false);
+  return html;
+}
+
+function drawHtml(r){
+  var d=drawerOf(r);
+  var iDraw=mode==="pass"||r.drawerId===online.myId;
+  var me=myPlayer();
+  var iGuessed=mode!=="pass"&&me&&me.guessed;
+  var catLabel=r.wordCat&&WORD_PACKS[r.wordCat]?WORD_PACKS[r.wordCat].label:"";
+  var word=(mode==="pass"&&r.word)?r.word.word:(myWord?myWord.word:null);
+  var html='<div class="banner">🎨 <span class="who">'+esc(d?d.name:"")+'</span> drawing bana raha hai!</div>';
+  var shownWord;
+  if(mode==="pass"){
+    /* same phone for everyone: word stays hidden, drawer can peek */
+    shownWord=passWordPeek&&word?esc(word):
+      esc(r.word?hintPattern(r.word.word,r.hintLevel,r.hintSeed):"_ _ _");
+  }else shownWord=iDraw&&word?esc(word):esc(r.hint||"_ _ _");
+  html+='<div class="word-row"><div class="blanks"><span class="cat">'+esc(catLabel)+'</span>'+
+    shownWord+'</div>'+
+    (mode==="pass"?'<button type="button" class="chip" id="peek-btn">👁️ Word dekho</button>':"")+'</div>';
+  html+=timerHtml();
+  html+=canvasHtml();
+  if(iDraw)html+=toolbarHtml();
+  html+='<div class="react-row" aria-label="Reactions">'+
+    ["😂","🔥","👏","😱","❤️"].map(function(e){
+      return '<button type="button" class="react-btn" data-react="'+e+'" aria-label="Reaction '+e+'">'+e+'</button>';
+    }).join("")+"</div>";
+  html+=feedHtml(r);
+  html+=playersHtml(r,false);
+  if(mode==="pass"){
+    var guessers=r.players.filter(function(p){return p.id!==r.drawerId&&!p.guessed;});
+    if(!passGuesserId||!guessers.some(function(p){return p.id===passGuesserId;}))
+      passGuesserId=guessers.length?guessers[0].id:null;
+    html+='<div class="guess-zone static"><p class="close-hint" id="close-hint">Bahut paas ho! 🔥</p>'+
+      '<div class="guesser-pick"><span class="gp-label">Guess kaun kar raha hai?</span>'+
+      guessers.map(function(p){
+        return '<button type="button" class="chip" data-guesser="'+p.id+'" aria-pressed="'+
+          (passGuesserId===p.id)+'">'+esc(p.name)+'</button>';
+      }).join("")+"</div>"+chipsHtml(r)+guessBarHtml()+"</div>";
+  }else if(!iDraw&&!iGuessed){
+    html+='<div class="guess-zone"><p class="close-hint" id="close-hint">Bahut paas ho! 🔥</p>'+
+      chipsHtml(r)+guessBarHtml()+"</div>";
+  }else if(iGuessed){
+    html+='<p class="hint-line" style="text-align:center;font-size:1rem">✅ Tumne guess kar liya! Baakiyon ko dekh kar maza lo 🍿</p>';
+  }else{
+    html+='<p class="hint-line" style="text-align:center;font-size:1rem">✏️ Drawing banao — bolna ya word likhna mana hai! 🤫</p>';
+  }
+  return html;
+}
+function chipsHtml(r){
+  if(!r.chips||!r.chips.length)return "";
+  return '<div class="guess-chips">'+r.chips.map(function(c){
+    return '<button type="button" class="chip'+(usedChips[c]?" used":"")+'" data-chip="'+esc(c)+
+      '" '+(usedChips[c]?"disabled":"")+'>'+esc(c)+'</button>';
+  }).join("")+"</div>";
+}
+function guessBarHtml(){
+  return '<form class="guess-bar" id="guess-form">'+
+    '<input id="guess-input" maxlength="60" placeholder="Guess likho… jaise Golgappa" autocomplete="off" enterkeyhint="send">'+
+    '<button type="submit">Guess ➤</button></form>';
+}
+function revealHtml(r){
+  var html='<div class="banner">🎉 Word tha…</div>'+
+    '<div class="reveal-word">'+esc(r.revealWord||"—")+'</div>'+
+    '<p class="funny">'+esc(r.revealLine||"")+'</p>'+timerHtml()+canvasHtml()+
+    feedHtml(r)+scoreListHtml(r);
+  return html;
+}
+function finalHtml(r){
+  var sorted=r.players.slice().sort(function(a,b){return b.score-a.score;});
+  var winner=sorted[0];
+  var html='<section class="panel" style="text-align:center">'+
+    '<div style="font-size:3.4rem">🏆</div>'+
+    '<h2 style="font-size:1.9rem">'+esc(winner?winner.name:"")+' jeet gaya!</h2>'+
+    '<p class="sub">'+(winner?winner.score:0)+' points ke saath KhelAdda ka Drawing Champion! 🎨</p>'+
+    scoreListHtml(r)+
+    '<div class="awards">'+(r.awards||[]).map(function(a){
+      return '<div class="award"><div class="em">'+a.emoji+'</div><h3>'+esc(a.title)+'</h3>'+
+        '<p>'+esc(a.name)+'</p><small>'+esc(a.detail)+'</small></div>';
+    }).join("")+"</div>";
+  if(isAuthority()){
+    html+='<button type="button" class="cta" id="rematch-btn">🔁 Rematch Khelo!</button>'+
+      '<button type="button" class="ghost" id="final-lobby-btn">🏠 Lobby Me Jao</button>';
+  }else{
+    html+='<div class="waiting">Host rematch ya lobby choose karega… ⏳</div>';
+  }
+  html+="</section>";
+  return html;
+}
+
+var lastPhase="";
+function render(){
+  updateTopbar();
+  if(mode==="home"||!room)return;
+  var main=$("game-main"); if(!main)return;
+  /* preserve canvas node + guess draft across re-renders */
+  var savedWrap=$("canvas-wrap");
+  var guessInput=$("guess-input");
+  var draft=guessInput?guessInput.value:"";
+  var hadFocus=guessInput&&document.activeElement===guessInput;
+  var html="";
+  if(room.phase==="lobby")html=lobbyHtml(room);
+  else if(room.phase==="pick")html=pickHtml(room);
+  else if(room.phase==="draw")html=drawHtml(room);
+  else if(room.phase==="reveal")html=revealHtml(room);
+  else if(room.phase==="final")html=finalHtml(room);
+  main.innerHTML=html;
+  var slot=$("canvas-slot");
+  if(slot){
+    if(savedWrap){slot.replaceWith(savedWrap);}
+    else{
+      var wrap=document.createElement("div");
+      wrap.className="canvas-wrap";wrap.id="canvas-wrap";
+      wrap.innerHTML='<canvas id="board" width="'+BOARD_W+'" height="'+BOARD_H+
+        '" aria-label="Drawing board"></canvas><div class="reactions-overlay" id="reactions-overlay"></div>';
+      slot.replaceWith(wrap);
+      attachBoard($("board"));
+      redrawBoard();
+    }
+    var wrapEl=$("canvas-wrap");
+    if(wrapEl)wrapEl.classList.toggle("locked",!canDraw());
+  }
+  if(room.phase!==lastPhase){
+    if(room.phase==="reveal")sfx("reveal");
+    if(room.phase==="final")sfx("win");
+    if(room.phase==="draw")usedChips={};
+    lastPhase=room.phase;
+  }
+  var feed=$("feed"); if(feed)feed.scrollTop=feed.scrollHeight;
+  var gi=$("guess-input");
+  if(gi&&draft){gi.value=draft;if(hadFocus)gi.focus();}
+  bindGameButtons();
+  updateTimer();
+}
+function updateTopbar(){
+  var roomChip=$("tb-room"),roundChip=$("tb-round");
+  if(roomChip){
+    roomChip.textContent=mode==="pass"?"📱 PASS & PLAY":
+      mode==="online"?"ROOM "+online.code:"DRAW KARO";
+  }
+  if(roundChip){
+    roundChip.textContent=room&&room.started&&room.phase!=="lobby"?
+      "Round "+room.cycle+"/"+room.settings.cycles+" · Baari "+room.turnNum+"/"+room.totalTurns:"";
+  }
+  var v=$("tb-voice"),s=$("tb-sound"),h=$("tb-host");
+  if(v)v.classList.toggle("off",!voiceOn);
+  if(s)s.classList.toggle("off",!soundOn);
+  if(h)h.style.display=isAuthority()?"":"none";
+}
+var lastTickSec=-1;
+function updateTimer(){
+  var num=$("timer-num"),fill=$("timer-fill");
+  if(!num||!room)return;
+  var endsAt=0,total=1;
+  var now=mode==="online"&&!online.isHost?hostNow():Date.now();
+  if(room.phase==="pick"){endsAt=room.pickEndsAt;total=15000;}
+  else if(room.phase==="draw"){endsAt=room.drawEndsAt;total=room.settings.drawTime*1000;}
+  else if(room.phase==="reveal"){endsAt=room.revealEndsAt;total=6500;}
+  else{num.textContent="--";return;}
+  var left=Math.max(0,endsAt-now);
+  var sec=Math.ceil(left/1000);
+  num.textContent=sec+"s";
+  num.classList.toggle("low",room.phase==="draw"&&sec<=10);
+  if(fill)fill.style.width=clamp(left/total*100,0,100)+"%";
+  if(room.phase==="draw"&&sec<=5&&sec>0&&sec!==lastTickSec){lastTickSec=sec;sfx("tick");}
+}
+setInterval(updateTimer,200);
+
+function bindGameButtons(){
+  var start=$("start-game");
+  if(start)start.onclick=function(){ensureAudio();sfx("open");
+    if(room&&connectedPlayers(room).length>=2)hostStartGame(room,true);};
+  var opts=$("lobby-host-opts");
+  if(opts)opts.onclick=function(){openHostSheet();};
+  var copy=$("copy-invite");
+  if(copy)copy.onclick=function(){
+    var text="🎨 Draw Karo, Guess Karo khelte hain!\n1. Ye link kholo: "+joinUrl(room.code)+
+      "\n2. Apna naam likho aur Join dabao (code pehle se bhara hoga)\nEk drawing banayega, baaki guess karenge. Jaldi aao!";
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast("📋 Invite copy ho gaya!");},
+        function(){toast("Room code: "+room.code);});
+    }else toast("Room code: "+room.code);
+  };
+  var wa=$("wa-invite");
+  if(wa)wa.onclick=function(){
+    var text="🎨 Draw Karo, Guess Karo khelte hain! Link kholo, naam likho, Join dabao: "+joinUrl(room.code);
+    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+  };
+  document.querySelectorAll("[data-pick]").forEach(function(b){
+    b.onclick=function(){actPick(parseInt(b.dataset.pick,10));};
+  });
+  var gate=$("pass-gate-btn");
+  if(gate)gate.onclick=function(){passGate=false;sfx("open");render();};
+  var peek=$("peek-btn");
+  if(peek)peek.onclick=function(){
+    passWordPeek=true;render();
+    setTimeout(function(){passWordPeek=false;if(mode==="pass")render();},3000);
+  };
+  document.querySelectorAll("[data-react]").forEach(function(b){
+    b.onclick=function(){actReaction(b.dataset.react);};
+  });
+  document.querySelectorAll("[data-chip]").forEach(function(b){
+    b.onclick=function(){
+      var word=b.dataset.chip;
+      usedChips[word]=1;
+      b.classList.add("used");b.disabled=true;
+      var res=actGuess(word);
+      /* pass & play: next guesser may tap the same (correct) chip */
+      if(mode==="pass"&&res&&res.result==="correct"){delete usedChips[word];render();}
+    };
+  });
+  document.querySelectorAll("[data-guesser]").forEach(function(b){
+    b.onclick=function(){passGuesserId=b.dataset.guesser;render();};
+  });
+  var form=$("guess-form");
+  if(form)form.onsubmit=function(e){
+    e.preventDefault();
+    var input=$("guess-input");
+    var text=input.value.trim();
+    if(!text)return;
+    input.value="";
+    actGuess(text);
+  };
+  document.querySelectorAll("[data-color]").forEach(function(b){
+    b.onclick=function(){brushColor=b.dataset.color;if(tool==="eraser")tool="pen";sfx("tap");render();};
+  });
+  document.querySelectorAll("[data-size]").forEach(function(b){
+    b.onclick=function(){brushSize=parseInt(b.dataset.size,10);sfx("tap");render();};
+  });
+  document.querySelectorAll("[data-tool]").forEach(function(b){
+    b.onclick=function(){
+      tool=tool===b.dataset.tool?"pen":b.dataset.tool;sfx("tap");render();
+    };
+  });
+  var undo=$("tool-undo"); if(undo)undo.onclick=actUndo;
+  var clear=$("tool-clear"); if(clear)clear.onclick=actClear;
+  var rematch=$("rematch-btn");
+  if(rematch)rematch.onclick=function(){ensureAudio();hostStartGame(room,true);};
+  var fl=$("final-lobby-btn");
+  if(fl)fl.onclick=function(){hostToLobby(room);};
+}
+</script>
+<script>
+/* ---------------- sheets & settings UI ---------------- */
+function openSheet(id){closeSheets(true);$(id).classList.add("show");sfx("open");}
+function closeSheets(silent){
+  stopScan();
+  var any=false;
+  document.querySelectorAll(".sheet-overlay.show").forEach(function(el){
+    el.classList.remove("show");any=true;
+  });
+  if(any&&!silent)sfx("tap");
+}
+document.querySelectorAll("[data-close-sheet]").forEach(function(b){
+  b.addEventListener("click",function(){closeSheets();});
+});
+document.querySelectorAll(".sheet-overlay").forEach(function(el){
+  el.addEventListener("click",function(e){if(e.target===el)closeSheets();});
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheets();});
+
+function showHomeError(msg){
+  var el=$("home-error");el.textContent=msg;el.classList.add("show");
+  showScreen("home");
+}
+function showJoinError(msg){
+  var el=$("join-error");el.textContent=msg;el.classList.add("show");
+  openSheet("sheet-join");
+}
+function nameChipsHtml(){
+  return shuffle(NAME_SUGGESTIONS).slice(0,8).map(function(n){
+    return '<button type="button" class="chip" data-name-chip="'+esc(n)+'">'+esc(n)+'</button>';
+  }).join("");
+}
+function bindNameChips(containerId,inputId){
+  var box=$(containerId);
+  box.innerHTML=nameChipsHtml();
+  box.querySelectorAll("[data-name-chip]").forEach(function(b){
+    b.onclick=function(){
+      $(inputId).value=b.dataset.nameChip.replace(/\s*[^\w\s].*$/,"").trim()||b.dataset.nameChip;
+      sfx("tap");
+    };
+  });
+}
+function chipGroup(containerId,options,selected,multi,onChange){
+  var box=$(containerId); if(!box)return;
+  box.innerHTML=options.map(function(o){
+    var on=multi?selected.indexOf(o.value)>=0:selected===o.value;
+    return '<button type="button" class="chip" data-val="'+esc(o.value)+'" aria-pressed="'+on+'">'+esc(o.label)+'</button>';
+  }).join("");
+  box.querySelectorAll("[data-val]").forEach(function(b){
+    b.onclick=function(){
+      var v=b.dataset.val;
+      if(!isNaN(Number(v))&&String(Number(v))===v)v=Number(v);
+      onChange(v);
+      sfx("tap");
+    };
+  });
+}
+var TIME_OPTS=[{value:45,label:"45 second ⚡"},{value:60,label:"60 second 👍"},{value:90,label:"90 second 🐢"}];
+var CYCLE_OPTS=[1,2,3,4,5].map(function(n){return {value:n,label:n+(n===1?" round":" rounds")};});
+function catOpts(){return CAT_KEYS.map(function(k){
+  return {value:k,label:WORD_PACKS[k].label+" ("+WORD_PACKS[k].entries.length+")"};});}
+
+function applySettings(mutator){
+  if(!room||!isAuthority())return;
+  mutator(room.settings);
+  if(room.settings.cats.length===0)room.settings.cats=["daily"];
+  afterHostChange(false);
+  refreshHostSheet();
+}
+function refreshHostSheet(){
+  if(!room)return;
+  chipGroup("host-time",TIME_OPTS,room.settings.drawTime,false,function(v){
+    applySettings(function(s){s.drawTime=v;});});
+  chipGroup("host-cycles",CYCLE_OPTS,room.settings.cycles,false,function(v){
+    applySettings(function(s){s.cycles=v;});});
+  chipGroup("host-cats",catOpts(),room.settings.cats,true,function(v){
+    applySettings(function(s){
+      var i=s.cats.indexOf(v);
+      if(i>=0)s.cats.splice(i,1);else s.cats.push(v);
+    });});
+  var tz=$("host-transfer-zone");
+  if(mode==="online"&&online.isHost){
+    tz.style.display="";
+    var others=room.players.filter(function(p){return p.connected&&p.id!==online.myId;});
+    $("host-transfer").innerHTML=others.length?others.map(function(p){
+      return '<button type="button" class="chip" data-transfer="'+p.id+'">👑 '+esc(p.name)+' ko host banao</button>';
+    }).join(""):'<span class="hint-line">Abhi koi aur player nahi hai.</span>';
+    $("host-transfer").querySelectorAll("[data-transfer]").forEach(function(b){
+      b.onclick=function(){closeSheets(true);transferHostTo(b.dataset.transfer);};
+    });
+  }else tz.style.display="none";
+}
+function openHostSheet(){
+  if(!room||!isAuthority())return;
+  refreshHostSheet();
+  openSheet("sheet-host");
+}
+$("host-lobby-btn").addEventListener("click",function(){
+  closeSheets(true);
+  if(room)hostToLobby(room);
+});
+
+/* ---------------- pass & play setup ---------------- */
+var passSetup={count:4,names:["Sheru","Pinky","Chintu","Guddu"],drawTime:60,cycles:2,
+  cats:["bollywood","cricket","khana","daily","shaadi","places","animals"]};
+function renderPassSetup(){
+  $("pass-count").textContent=passSetup.count;
+  var box=$("pass-names");
+  box.innerHTML="";
+  for(var i=0;i<passSetup.count;i++){
+    (function(i){
+      var div=document.createElement("div");
+      div.className="name-field";
+      div.innerHTML=avatarHtml(null,i)+
+        '<input maxlength="18" placeholder="Player '+(i+1)+'" value="'+
+        esc(passSetup.names[i]||"")+'" aria-label="Player '+(i+1)+' ka naam">';
+      div.querySelector("input").addEventListener("input",function(e){
+        passSetup.names[i]=e.target.value;
+      });
+      box.appendChild(div);
+    })(i);
+  }
+  chipGroup("pass-time",TIME_OPTS,passSetup.drawTime,false,function(v){
+    passSetup.drawTime=v;renderPassSetup();});
+  chipGroup("pass-cycles",CYCLE_OPTS,passSetup.cycles,false,function(v){
+    passSetup.cycles=v;renderPassSetup();});
+  chipGroup("pass-cats",catOpts(),passSetup.cats,true,function(v){
+    var i=passSetup.cats.indexOf(v);
+    if(i>=0)passSetup.cats.splice(i,1);else passSetup.cats.push(v);
+    if(!passSetup.cats.length)passSetup.cats=["daily"];
+    renderPassSetup();});
+}
+$("pass-minus").addEventListener("click",function(){
+  passSetup.count=clamp(passSetup.count-1,2,12);sfx("tap");renderPassSetup();});
+$("pass-plus").addEventListener("click",function(){
+  passSetup.count=clamp(passSetup.count+1,2,12);sfx("tap");renderPassSetup();});
+$("pass-back").addEventListener("click",function(){showScreen("home");});
+$("pass-start").addEventListener("click",function(){
+  ensureAudio();
+  mode="pass";
+  room=newRoom("PASS","p1");
+  room.settings={drawTime:passSetup.drawTime,cycles:passSetup.cycles,cats:passSetup.cats.slice()};
+  for(var i=0;i<passSetup.count;i++){
+    room.players.push(newPlayer("p"+(i+1),
+      (passSetup.names[i]||"").trim()||("Player "+(i+1))));
+  }
+  strokes=[];myWord=null;myChoices=null;passGuesserId=null;
+  showScreen("game");
+  hostStartGame(room,true);
+});
+
+/* ---------------- QR scanner (join sheet) ---------------- */
+var scanStream=null,scanTimer=null;
+function stopScan(){
+  if(scanTimer){clearInterval(scanTimer);scanTimer=null;}
+  if(scanStream){scanStream.getTracks().forEach(function(t){t.stop();});scanStream=null;}
+  var v=$("scan-video"); if(v){v.hidden=true;v.srcObject=null;}
+}
+$("scan-btn").addEventListener("click",function(){
+  var msg=$("scan-msg");
+  if(!("BarcodeDetector" in window)||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    msg.innerHTML="Is browser me scanner nahi hai 😅 Phone ke <b>camera app</b> se host ka QR scan karo — link khulte hi code bhar jayega!";
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(stream){
+    scanStream=stream;
+    var v=$("scan-video");v.hidden=false;v.srcObject=stream;v.play();
+    msg.textContent="Camera QR code par rakho… 📷";
+    var detector=new BarcodeDetector({formats:["qr_code"]});
+    scanTimer=setInterval(function(){
+      detector.detect(v).then(function(codes){
+        if(!codes.length)return;
+        var text=codes[0].rawValue||"";
+        var m=text.match(/[?&]room=([A-Za-z0-9]{6})/)||text.match(/^([A-Za-z0-9]{6})$/);
+        if(m){
+          $("join-code").value=m[1].toUpperCase();
+          stopScan();sfx("correct");
+          msg.innerHTML="✅ Code mil gaya: <b>"+esc(m[1].toUpperCase())+"</b> — ab naam likh kar Join dabao!";
+        }
+      }).catch(function(){});
+    },400);
+  }).catch(function(){
+    msg.innerHTML="Camera permission nahi mili 😅 Code haath se dal do, ya camera app se QR scan karo.";
+  });
+});
+
+/* ---------------- home wiring ---------------- */
+function openCreate(){
+  ensureAudio();
+  $("create-name").value=lastName();
+  bindNameChips("create-name-chips","create-name");
+  $("create-error").classList.remove("show");
+  openSheet("sheet-create");
+  setTimeout(function(){$("create-name").focus();},250);
+}
+function openJoin(code){
+  ensureAudio();
+  $("join-name").value=lastName();
+  if(code)$("join-code").value=code;
+  bindNameChips("join-name-chips","join-name");
+  $("join-error").classList.remove("show");
+  openSheet("sheet-join");
+}
+$("home-create").addEventListener("click",openCreate);
+$("home-join").addEventListener("click",function(){openJoin("");});
+$("home-pass").addEventListener("click",function(){
+  ensureAudio();renderPassSetup();showScreen("pass");});
+$("home-guide").addEventListener("click",function(){openSheet("sheet-guide");});
+$("create-go").addEventListener("click",function(){
+  var name=$("create-name").value.trim();
+  if(!name){
+    var e=$("create-error");
+    e.textContent="Pehle apna naam likho ya funny naam tap karo 😄";
+    e.classList.add("show");return;
+  }
+  ensureAudio();sfx("open");
+  createRoom(name,null,null);
+});
+$("join-go").addEventListener("click",function(){
+  ensureAudio();
+  joinRoom($("join-name").value.trim(),$("join-code").value.trim(),false);
+});
+$("create-name").addEventListener("keydown",function(e){
+  if(e.key==="Enter")$("create-go").click();});
+$("join-code").addEventListener("keydown",function(e){
+  if(e.key==="Enter")$("join-go").click();});
+
+/* top bar */
+$("tb-voice").addEventListener("click",function(){
+  voiceOn=!voiceOn;
+  try{localStorage.setItem("dg-voice",voiceOn?"1":"0");}catch(e){}
+  if(!voiceOn&&"speechSynthesis" in window)try{speechSynthesis.cancel();}catch(e){}
+  updateTopbar();toast(voiceOn?"📣 Voice ON":"📣 Voice OFF");
+  if(voiceOn)speak("Voice on ho gayi!");
+});
+$("tb-sound").addEventListener("click",function(){
+  soundOn=!soundOn;
+  try{localStorage.setItem("dg-sound",soundOn?"1":"0");}catch(e){}
+  if(!soundOn&&"speechSynthesis" in window)try{speechSynthesis.cancel();}catch(e){}
+  updateTopbar();toast(soundOn?"🔊 Sound ON":"🔇 Sound OFF");sfx("tap");
+});
+$("tb-host").addEventListener("click",openHostSheet);
+var leaveArmedAt=0;
+$("tb-leave").addEventListener("click",function(){
+  if(Date.now()-leaveArmedAt<3000){leaveRoom(false);toast("🚪 Room chhod diya");}
+  else{leaveArmedAt=Date.now();toast("Pakka chhodna hai? 🚪 phir dabao");}
+});
+
+/* resume */
+function refreshResumeBanner(){
+  var b=$("resume-banner");
+  if(savedSession&&savedSession.code){
+    b.hidden=false;
+    $("resume-text").textContent="Room "+savedSession.code+" · "+(savedSession.name||"")+
+      (savedSession.isHost?" · tum host the 👑":"");
+  }else b.hidden=true;
+}
+$("resume-btn").addEventListener("click",function(){
+  if(!savedSession)return;
+  ensureAudio();
+  myWord=savedSession.myWord||null;
+  myChoices=savedSession.myChoices||null;
+  if(savedSession.isHost){
+    createRoom(savedSession.name||lastName()||"Host",savedSession.code,
+      savedSession.hostSnapshot||null);
+  }else{
+    joinRoom(savedSession.name||lastName()||"Player",savedSession.code,true);
+  }
+});
+
+/* ---------------- init ---------------- */
+(function init(){
+  $("home-cats").innerHTML=CAT_KEYS.map(function(k){
+    return '<span class="chip" style="cursor:default">'+esc(WORD_PACKS[k].label)+
+      " · "+WORD_PACKS[k].entries.length+"</span>";
+  }).join("");
+  refreshResumeBanner();
+  updateTopbar();
+  var params=new URLSearchParams(location.search);
+  var roomParam=(params.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(roomParam.length===6){
+    if(savedSession&&savedSession.code===roomParam){
+      /* returning to own room — resume banner is the fast path */
+      toast("🔄 Tumhara purana room hai — 'Wapas room me jao' dabao");
+    }else{
+      setTimeout(function(){openJoin(roomParam);},350);
+    }
+  }else{
+    var seen=false;
+    try{seen=localStorage.getItem("dg-guide-seen")==="1";}catch(e){}
+    if(!seen){
+      setTimeout(function(){openSheet("sheet-guide");},600);
+      try{localStorage.setItem("dg-guide-seen","1");}catch(e){}
+    }
+  }
+})();
+
+/* test hooks (simulation harness) */
+window.__DG={WORDS:WORD_PACKS,totalWords:totalWords,normalize:normalize,
+  matchGuess:matchGuess,isClose:isClose,editDistance:editDistance,
+  hintPattern:hintPattern,newRoom:newRoom,newPlayer:newPlayer,
+  publicState:publicState,hostStartGame:hostStartGame,hostPick:hostPick,
+  hostGuess:hostGuess,endRound:endRound,nextTurn:nextTurn,
+  computeAwards:computeAwards,genChips:genChips,rebuildRoom:rebuildRoom,
+  getRoom:function(){return room;},getMode:function(){return mode;}};
+</script>
+<script>
+/* Compact QR encoder: byte mode, EC level M, versions 1-6, fixed mask.
+   Enough for join URLs (~52 chars fits version 4-M). No external service. */
+var QR_M_TOTAL=[26,44,70,100,134,172], QR_M_EC=[10,16,26,18,24,16], QR_M_BLOCKS=[1,1,1,2,2,4];
+var QR_ALIGN=[[],[6,18],[6,22],[6,26],[6,30],[6,34]];
+var QR_EXP=[],QR_LOG=[];
+(function(){ var x=1; for(var i=0;i<255;i++){ QR_EXP[i]=x; QR_LOG[x]=i; x<<=1; if(x&0x100) x^=0x11d; } })();
+function qrGfMul(a,b){ return (a&&b)?QR_EXP[(QR_LOG[a]+QR_LOG[b])%255]:0; }
+function qrRsDivisor(deg){
+  var result=[]; for(var i=0;i<deg-1;i++) result.push(0); result.push(1);
+  var root=1;
+  for(var i=0;i<deg;i++){
+    for(var j=0;j<result.length;j++){
+      result[j]=qrGfMul(result[j],root);
+      if(j+1<result.length) result[j]^=result[j+1];
+    }
+    root=qrGfMul(root,2);
+  }
+  return result;
+}
+function qrRsRemainder(data,div){
+  var result=div.map(function(){return 0;});
+  data.forEach(function(b){
+    var factor=b^result.shift(); result.push(0);
+    div.forEach(function(coef,i){ result[i]^=qrGfMul(coef,factor); });
+  });
+  return result;
+}
+function qrDataCodewords(text,version){
+  var bytes=[]; for(var i=0;i<text.length;i++) bytes.push(text.charCodeAt(i)&0xff);
+  var dataCw=QR_M_TOTAL[version-1]-QR_M_EC[version-1]*QR_M_BLOCKS[version-1];
+  var bits=[];
+  function push(val,len){ for(var i=len-1;i>=0;i--) bits.push((val>>>i)&1); }
+  push(4,4); push(bytes.length,8);
+  bytes.forEach(function(b){ push(b,8); });
+  var cap=dataCw*8;
+  push(0,Math.min(4,cap-bits.length));
+  while(bits.length%8) bits.push(0);
+  for(var pad=0xec;bits.length<cap;pad^=0xec^0x11) push(pad,8);
+  var out=[];
+  for(var i=0;i<bits.length;i+=8){
+    var b=0; for(var j=0;j<8;j++) b=(b<<1)|bits[i+j]; out.push(b);
+  }
+  return out;
+}
+function qrMatrix(text){
+  var version=0,data=null;
+  for(var v=1;v<=6;v++){
+    var dataCw=QR_M_TOTAL[v-1]-QR_M_EC[v-1]*QR_M_BLOCKS[v-1];
+    if(4+8+text.length*8<=dataCw*8){ version=v; break; }
+  }
+  if(!version) return null;
+  data=qrDataCodewords(text,version);
+  var blocks=QR_M_BLOCKS[version-1], ecLen=QR_M_EC[version-1];
+  var perBlock=data.length/blocks, div=qrRsDivisor(ecLen);
+  var dataBlocks=[],ecBlocks=[];
+  for(var b=0;b<blocks;b++){
+    var blk=data.slice(b*perBlock,(b+1)*perBlock);
+    dataBlocks.push(blk); ecBlocks.push(qrRsRemainder(blk,div));
+  }
+  var all=[];
+  for(var i=0;i<perBlock;i++) for(var b2=0;b2<blocks;b2++) all.push(dataBlocks[b2][i]);
+  for(var i2=0;i2<ecLen;i2++) for(var b3=0;b3<blocks;b3++) all.push(ecBlocks[b3][i2]);
+  var size=version*4+17, mod=[],fn=[];
+  for(var y=0;y<size;y++){ mod.push(new Array(size).fill(0)); fn.push(new Array(size).fill(false)); }
+  function set(x,y,v){ if(x>=0&&x<size&&y>=0&&y<size){ mod[y][x]=v?1:0; fn[y][x]=true; } }
+  for(var i3=0;i3<size;i3++){ set(6,i3,i3%2===0); set(i3,6,i3%2===0); }
+  function finder(cx,cy){
+    for(var dy=-4;dy<=4;dy++) for(var dx=-4;dx<=4;dx++){
+      var dist=Math.max(Math.abs(dx),Math.abs(dy));
+      set(cx+dx,cy+dy,dist!==2&&dist!==4);
+    }
+  }
+  finder(3,3); finder(size-4,3); finder(3,size-4);
+  var align=QR_ALIGN[version-1];
+  align.forEach(function(cy){ align.forEach(function(cx){
+    if(fn[cy][cx]) return;
+    for(var dy=-2;dy<=2;dy++) for(var dx=-2;dx<=2;dx++)
+      set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+  }); });
+  var MASK=2;
+  function drawFormat(mask){
+    var d=(0<<3)|mask, rem=d;
+    for(var i=0;i<10;i++) rem=(rem<<1)^(((rem>>>9)&1)?0x537:0);
+    var bits=((d<<10)|rem)^0x5412;
+    function bit(i){ return ((bits>>>i)&1)!==0; }
+    for(var i=0;i<=5;i++) set(8,i,bit(i));
+    set(8,7,bit(6)); set(8,8,bit(7)); set(7,8,bit(8));
+    for(var i2=9;i2<15;i2++) set(14-i2,8,bit(i2));
+    for(var i3=0;i3<8;i3++) set(size-1-i3,8,bit(i3));
+    for(var i4=8;i4<15;i4++) set(8,size-15+i4,bit(i4));
+    set(8,size-8,true);
+  }
+  drawFormat(0);
+  var bitIdx=0,totalBits=all.length*8;
+  for(var right=size-1;right>=1;right-=2){
+    if(right===6) right=5;
+    for(var vert=0;vert<size;vert++){
+      for(var j=0;j<2;j++){
+        var x=right-j;
+        var upward=((right+1)&2)===0;
+        var yy=upward?size-1-vert:vert;
+        if(!fn[yy][x]){
+          var bit=0;
+          if(bitIdx<totalBits) bit=(all[bitIdx>>>3]>>>(7-(bitIdx&7)))&1;
+          bitIdx++;
+          if(x%3===0) bit^=1; /* mask 2 */
+          mod[yy][x]=bit;
+        }
+      }
+    }
+  }
+  drawFormat(MASK);
+  return {version:version,size:size,modules:mod};
+}
+
+var qrCache={};
+function qrSVG(text){
+  if(qrCache[text]) return qrCache[text];
+  var qr=qrMatrix(text);
+  if(!qr) return "";
+  var d="";
+  qr.modules.forEach(function(row,y){
+    var x=0;
+    while(x<row.length){
+      if(row[x]){
+        var start=x;
+        while(x<row.length&&row[x]) x++;
+        d+="M"+start+" "+y+"h"+(x-start)+"v1h"+(start-x)+"z";
+      } else x++;
+    }
+  });
+  var svg='<svg class="qr-svg" viewBox="-4 -4 '+(qr.size+8)+" "+(qr.size+8)+
+    '" role="img" aria-label="QR code to join this room"><rect x="-4" y="-4" width="'+
+    (qr.size+8)+'" height="'+(qr.size+8)+'" fill="#ffffff"/><path d="'+d+'" fill="#2a1238"/></svg>';
+  qrCache[text]=svg;
+  return svg;
+}
+
+</script>
+</body>
+</html>
