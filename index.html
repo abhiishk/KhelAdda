@@ -272,15 +272,15 @@ select.field{appearance:none}
 .turn-banner .pick-clock{margin-left:auto;font-size:1.7rem;font-weight:950;font-variant-numeric:tabular-nums;
   background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-width:74px;text-align:center}
 .turn-banner .pick-clock.low{color:var(--coral);border-color:var(--coral)}
-.chit.deal-in{animation:dealIn .55s cubic-bezier(.2,1.4,.4,1) both}
+.chit.deal-in{animation:dealIn .38s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes dealIn{from{opacity:0;transform:translateY(-52px) rotate(-10deg) scale(.65)}to{opacity:1;transform:none}}
-.chit.just-stamped{animation:stampIn .5s cubic-bezier(.2,1.6,.4,1) both}
+.chit.just-stamped{animation:stampIn .35s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes stampIn{0%{transform:scale(1.35) rotate(-5deg)}55%{transform:scale(.92) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
 .chit.taken .who{border:2px solid var(--muted);border-radius:6px;padding:2px 7px;transform:rotate(-4deg);
   font-weight:950;letter-spacing:.04em}
 .chit:disabled:not(.taken){opacity:.92;cursor:default}
 .chit:disabled:not(.taken):hover{transform:none}
-.secret.flip-in{animation:flipIn .65s cubic-bezier(.2,1.3,.4,1) both}
+.secret.flip-in{animation:flipIn .42s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes flipIn{from{opacity:0;transform:rotateY(88deg) scale(.8)}to{opacity:1;transform:none}}
 .ceremony{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;
   gap:8px;padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -491,6 +491,61 @@ body{background:
 .host-opt .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .host-opt .danger{background:rgba(255,107,129,.14);border:1px solid rgba(255,107,129,.55);color:#ffb3c0}
 @media (max-width:420px){.resume-banner .row{grid-template-columns:1fr}.host-opt .row2{grid-template-columns:1fr}}
+
+/* ---------- Final touch: slim top bar, QR join, name chips ---------- */
+.topbar{position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:40;display:flex;
+  align-items:center;justify-content:space-between;gap:8px;min-height:48px;
+  padding:5px 6px 5px 10px;margin-bottom:14px;background:rgba(32,16,44,.92);
+  border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(8px);flex-wrap:nowrap}
+#screen-online .topbar{border-radius:16px;padding:5px 6px 5px 10px;flex-wrap:nowrap;row-gap:0}
+.top-left{display:flex;align-items:center;gap:8px;min-width:0}
+.room-chip{background:rgba(255,181,46,.16);border:1px solid rgba(255,181,46,.55);color:var(--amber);
+  font-weight:950;font-size:.92rem;border-radius:12px;padding:7px 11px;min-height:38px;white-space:nowrap}
+.room-chip:active{transform:scale(.96)}
+.round-text{color:var(--muted);font-weight:850;font-size:.88rem;white-space:nowrap}
+.top-actions{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.icon-btn,.sound-btn,.quit{width:38px;height:38px;min-height:38px;padding:0;display:grid;place-items:center;
+  border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);
+  font-size:1.02rem;flex:0 0 38px}
+.icon-btn[hidden]{display:none}
+.icon-btn.off,.sound-btn.off{opacity:.42;filter:grayscale(1)}
+#online-leave{color:#ffb3c0}
+.round-pill{padding:7px 11px;border-radius:12px;white-space:nowrap}
+@media (max-width:380px){.round-text{font-size:.79rem}.room-chip{font-size:.84rem;padding:7px 8px}
+  .icon-btn,.sound-btn,.quit{width:35px;height:35px;min-height:35px;flex-basis:35px}}
+.qr-card{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;
+  background:linear-gradient(180deg,rgba(255,181,46,.14),rgba(53,217,154,.10));
+  border:2px solid var(--amber);border-radius:24px;padding:16px;margin:14px 0}
+.qr-card .qr-svg{width:196px;height:196px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.qr-card h3{font-size:1.25rem;margin-bottom:6px}
+.qr-card p{color:var(--muted);margin:0 0 10px;font-weight:750;line-height:1.5}
+.qr-card .qr-code-text{color:var(--ink);font-weight:950;letter-spacing:.14em}
+.qr-card .btn-copy{border-radius:14px;padding:13px 16px;font-weight:950;width:100%}
+@media (max-width:520px){.qr-card{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .qr-card .qr-svg{width:min(72vw,230px);height:auto}}
+.name-chips{margin:10px 0 2px}
+.name-chips .nc-label{color:var(--muted);font-weight:850;font-size:.9rem;display:flex;align-items:center;gap:8px}
+.name-chips .nc-shuffle{background:var(--card);color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:6px 12px;font-weight:900;font-size:.84rem;min-height:36px;margin-left:auto;white-space:nowrap;flex:0 0 auto}
+.name-chips .nc-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.name-chip{background:rgba(255,181,46,.13);border:1px solid rgba(255,181,46,.5);color:var(--ink);
+  border-radius:999px;padding:10px 15px;font-weight:900;min-height:44px}
+.name-chip:active{transform:scale(.94);background:var(--amber);color:#241a00}
+#scan-wrap{margin-top:12px;text-align:center}
+#scan-video{width:100%;max-width:340px;aspect-ratio:1;object-fit:cover;border-radius:20px;
+  border:3px solid var(--teal);background:#000}
+.my-points{display:flex;align-items:center;gap:14px;background:linear-gradient(180deg,rgba(255,181,46,.22),rgba(255,111,199,.14));
+  border:2px solid var(--amber);border-radius:22px;padding:16px 18px;margin:16px 0}
+.my-points .star{font-size:2.2rem;line-height:1}
+.my-points b{font-size:1.3rem;display:block}
+.my-points span{color:var(--muted);font-weight:800}
+.my-points .pts-num{margin-left:auto;font-size:2.4rem;font-weight:950;color:var(--amber)}
+.secret-inner{will-change:transform;transition-duration:.38s}
+.chit{will-change:transform}
+.clue-optional{margin-top:16px}
+.clue-optional .label{margin-top:0}
+.topbar{justify-content:flex-start}
+.topbar .round-pill,.topbar .top-left{margin-right:auto}
 </style>
 </head>
 <body>
@@ -534,6 +589,7 @@ body{background:
     <p class="sub">You'll get a 6-letter code. Friends open this same website, tap Join Room and enter the code. Refresh ho jaye toh ghabrana mat — tum <b>wapas isi room me</b> aa jaoge, host bhi tum hi rahoge. 🔄</p>
     <span class="label" style="margin-top:6px">Apna naam likho</span>
     <input class="field" id="host-name" type="text" placeholder="Example: Abhishek" maxlength="18" autocomplete="name">
+    <div class="name-chips" data-name-chips="host-name"></div>
     <div class="two">
       <div><span class="label">Max players</span>
         <select class="field" id="host-max"><option>4</option><option>5</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select></div>
@@ -570,7 +626,12 @@ body{background:
     <p class="sub">Ask the host for the 6-letter code, enter it here, and you're in the lobby. Refresh ho jaye toh bhi tum <b>wahi seat</b> par wapas aa jaoge. 🔄</p>
     <span class="label" style="margin-top:6px">Apna naam likho</span>
     <input class="field" id="guest-name" type="text" placeholder="Example: Abhishek" maxlength="18" autocomplete="name">
-    <span class="label">Room code dalo</span>
+    <div class="name-chips" data-name-chips="guest-name"></div>
+    <button type="button" class="cta" id="scan-qr-btn" style="margin-top:16px">📷 Host ka QR scan karo</button>
+    <div id="scan-wrap" hidden><video id="scan-video" playsinline muted></video>
+    <button type="button" class="ghost" id="scan-stop">Scan band karo ✕</button></div>
+    <p class="hint-line" id="scan-msg" aria-live="polite">Host ke phone par lobby me <b>QR code</b> dikh raha hoga — scan karo, code apne aap bhar jayega ⚡</p>
+    <span class="label">Ya room code type karo</span>
     <input class="field code-input" id="guest-code" type="text" placeholder="Example: AB12CD" maxlength="6" autocomplete="off" autocapitalize="characters">
     <p class="hint-line">👆 Host ne jo <b>6-letter code</b> diya hai, woh <b>yahan dalo</b> — jaise <b>AB12CD</b>. Phir neeche Join dabao.</p>
     <div class="error" id="join-error" role="alert"></div>
@@ -688,7 +749,7 @@ body{background:
 <section id="screen-speak" class="screen">
   <div class="topbar"><span class="round-pill" id="speak-round">Round 1</span><button type="button" class="quit" data-quit>✕ Quit</button></div>
   <h2 class="big-title">Give your clues 🎤</h2>
-  <p class="lede">One clue each, in this order. Describe your word — <b>don't say it!</b> Listen carefully: someone's clue won't fit…</p>
+  <p class="lede">🎤 <b>Bol kar clue do</b> — phone par likhna zaroori nahi! One clue each, in this order. Describe your word — <b>don't say it!</b> Listen carefully: someone's clue won't fit…</p>
   <ol class="order" id="speak-order"></ol>
   <div class="timer">
     <div>
@@ -768,7 +829,7 @@ body{background:
 
 <!-- ================= ONLINE ROOM ================= -->
 <section id="screen-online" class="screen">
-  <div class="topbar"><span class="round-pill" id="online-pill">Room</span><span style="display:flex;gap:8px;align-items:center"><button type="button" class="sound-btn" id="host-options-btn" hidden>⚙️ Host Options</button><button type="button" class="quit" id="online-leave">✕ Leave</button></span></div>
+  <div class="topbar slim-bar"><span class="top-left"><button type="button" class="room-chip" id="online-pill" title="Join link copy karo" aria-label="Room code, tap to copy join link">Room ---- ⧉</button><span class="round-text" id="online-round"></span></span><span class="top-actions"><button type="button" class="icon-btn" id="host-options-btn" hidden title="Host Options" aria-label="Host Options">⚙️</button><button type="button" class="icon-btn" id="online-leave" title="Leave room" aria-label="Leave room">✕</button></span></div>
   <div class="status-strip" id="status-strip" role="status"><span class="spin">📡</span><span id="status-text">Reconnect ho raha hai…</span><button type="button" id="status-leave">Room chhodo</button></div>
   <div id="online-body"></div>
   <div class="action-bar" id="action-bar"></div>
@@ -955,7 +1016,7 @@ function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floo
 function initials(name){ return (name.trim()[0]||"?").toUpperCase(); }
 function show(id){
   document.querySelectorAll(".screen").forEach(function(s){ s.classList.toggle("active", s.id===id); });
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo(0,0);
 }
 function civiliansCount(){ return setup.count - setup.under - (setup.white?1:0); }
 function impostorsCount(){ return setup.under + (setup.white?1:0); }
@@ -1074,7 +1135,7 @@ function startRound(){
   playCeremony({
     count:game.players.length,
     names:game.players.map(function(pl){return {name:pl.name,color:pl.color};}),
-    duration:1900,
+    duration:1350,
     onDone:function(){
       if(!game) return;
       game.ceremonyDone=true; renderChits();
@@ -1098,7 +1159,7 @@ function renderChits(){
     var owner=game.players.filter(function(pl){ return pl.chit===idx; })[0];
     var b=document.createElement("button"); b.type="button";
     b.className="chit"+(owner?" taken":"")+(!game.dealt&&game.ceremonyDone?" deal-in":"")+(idx===game.justTaken?" just-stamped":"");
-    if(!game.dealt&&game.ceremonyDone) b.style.animationDelay=(idx*80)+"ms";
+    if(!game.dealt&&game.ceremonyDone) b.style.animationDelay=(idx*35)+"ms";
     b.disabled=!!owner||!game.ceremonyDone;
     b.setAttribute("aria-label", owner ? "Chit taken by "+owner.name : "Face-down chit "+(idx+1));
     b.innerHTML= owner
@@ -1208,8 +1269,9 @@ function startSpeaking(){
   }
   game.speakOrder=order; game.speakIdx=0;
   renderSpeaking(); show("screen-speak");
-  if(game.clueRound===1) showAnnouncement({id:"pass-bluff-"+roundNo,at:Date.now(),dur:2000,
-    face:"🎭",title:"Chalo, bluffing shuru!",sub:"Jhootha kaun hai? Clue do, chehra seedha rakho! 🤫",sound:"fanfare"});
+  if(game.clueRound===1) showAnnouncement({id:"pass-bluff-"+roundNo,at:Date.now(),dur:2100,
+    face:"🎭",title:"Chalo, bluffing shuru!",sub:"Jhootha kaun hai? Clue do, chehra seedha rakho! 🤫",sound:"fanfare",
+    voice:"Chalo, bluffing shuru! Jhootha kaun hai?"});
   else sfx("clue");
 }
 function renderSpeaking(){
@@ -1229,7 +1291,12 @@ function renderSpeaking(){
 }
 $("next-speaker").addEventListener("click",function(){
   stopTimer();
-  if(game.speakIdx>=game.speakOrder.length-1){ renderVote(); show("screen-vote"); }
+  if(game.speakIdx>=game.speakOrder.length-1){
+    renderVote(); show("screen-vote");
+    showAnnouncement({id:"pass-vote-"+roundNo+"-"+game.clueRound,at:Date.now(),dur:2000,
+      face:"🗳️",title:"It's time to vote!",sub:"Discuss karo aur jhoothe ko bahar karo! 🔒",sound:"fanfare",
+      voice:"It's time to vote! Vote karne ka time aa gaya!"});
+  }
   else { game.speakIdx++; renderSpeaking(); sfx("clue"); }
 });
 
@@ -1280,7 +1347,10 @@ $("confirm-yes").addEventListener("click",function(){
   $("elim-next").textContent = p.role==="white" ? "🤍 Mr. White's final guess →" : "Continue →";
   show("screen-elim");
   sfx("drum");
-  setTimeout(function(){ sfx(p.role==="civilian"?"stingBad":"stingGood"); },700);
+  setTimeout(function(){
+    sfx(p.role==="civilian"?"stingBad":"stingGood");
+    speakLine(p.name+" bahar ho gaya! Woh "+(p.role==="civilian"?"Civilian tha!":p.role==="undercover"?"Undercover tha! Pakda gaya!":"Mr White tha!"));
+  },750);
 });
 $("elim-next").addEventListener("click",function(){
   var p=game.players[game.lastEliminated];
@@ -1362,6 +1432,7 @@ function endGame(winner,note){
   $("final-scores").innerHTML=scoreTableHTML(game.deltas);
   show("screen-over");
   confetti();
+  speakLine("Hooray! "+(winner==="civilian"?"Civilians jeet gaye!":winner==="white"?"Mr White jeet gaya!":"Undercover jeet gaya!"));
   if(navigator.vibrate) navigator.vibrate([80,50,80,50,160]);
 }
 function confetti(){
@@ -1396,6 +1467,49 @@ document.querySelectorAll("[data-quit]").forEach(function(b){
    puts a deadline timestamp in public state so every phone runs the same
    2.5-3s show; tapping skips it locally, reduced-motion skips it entirely. */
 var soundOn=true, audioCtx=null, masterGain=null;
+var voiceOn=true;
+try{ voiceOn=window.localStorage.getItem("uc-voice")!=="0"; }catch(e){}
+function pickVoice(){
+  try{
+    var voices=window.speechSynthesis?window.speechSynthesis.getVoices():[];
+    return voices.filter(function(v){return /^hi/i.test(v.lang);})[0]||
+      voices.filter(function(v){return /^en[-_]IN/i.test(v.lang);})[0]||
+      voices.filter(function(v){return /^en/i.test(v.lang);})[0]||null;
+  }catch(e){ return null; }
+}
+function speakLine(text){
+  if(!soundOn||!voiceOn||!text||!("speechSynthesis" in window)) return;
+  try{
+    var u=new SpeechSynthesisUtterance(text);
+    var v=pickVoice();
+    if(v){ u.voice=v; u.lang=v.lang; } else u.lang="hi-IN";
+    u.rate=1.03; u.pitch=1.05; u.volume=1;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+if("speechSynthesis" in window){
+  try{ window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged=function(){ pickVoice(); }; }catch(e){}
+}
+function syncVoiceButtons(){
+  document.querySelectorAll("[data-voice-toggle]").forEach(function(b){
+    b.textContent="📣";
+    b.classList.toggle("off",!voiceOn);
+    b.setAttribute("aria-pressed",voiceOn?"true":"false");
+    b.title=voiceOn?"Voice announcements ON (tap = off)":"Voice announcements OFF (tap = on)";
+    b.setAttribute("aria-label",b.title);
+  });
+}
+document.addEventListener("click",function(e){
+  var btn=e.target.closest?e.target.closest("[data-voice-toggle]"):null;
+  if(!btn) return;
+  e.stopPropagation();
+  voiceOn=!voiceOn; syncVoiceButtons();
+  try{ window.localStorage.setItem("uc-voice",voiceOn?"1":"0"); }catch(e){}
+  if(voiceOn) speakLine("Voice on hai!");
+  else if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+});
 function ensureAudio(){
   if(!soundOn) return null;
   try{
@@ -1521,15 +1635,20 @@ document.addEventListener("click",function(e){
 });
 function syncSoundButtons(){
   document.querySelectorAll("[data-sound-toggle]").forEach(function(b){
-    b.textContent=soundOn?"🔊 Sound":"🔇 Muted";
+    b.textContent=soundOn?"🔊":"🔇";
+    b.classList.toggle("off",!soundOn);
     b.setAttribute("aria-pressed",soundOn?"true":"false");
+    b.title=soundOn?"Sound ON (tap = mute)":"Sound muted (tap = on)";
+    b.setAttribute("aria-label",b.title);
   });
+  syncVoiceButtons();
 }
 document.addEventListener("click",function(e){
   var btn=e.target.closest?e.target.closest("[data-sound-toggle]"):null;
   if(!btn) return;
   e.stopPropagation();
   soundOn=!soundOn; syncSoundButtons();
+  if(!soundOn&&"speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
   try{
     if(masterGain) masterGain.gain.value=soundOn?0.9:0;
     if(audioCtx&&!soundOn) audioCtx.suspend();
@@ -1632,6 +1751,7 @@ function showAnnouncement(a){
     $("announce-sub").textContent=a.sub||"";
     $("announce").classList.add("show");
     sfx(a.sound||"fanfare");
+    if(a.voice) setTimeout(function(){ speakLine(a.voice); },350);
     if(navigator.vibrate) navigator.vibrate([35,45,35]);
     announceHideTimer=setTimeout(function(){ $("announce").classList.remove("show"); },a.dur||2100);
   },delay);
@@ -1777,7 +1897,8 @@ var online={peer:null,isHost:false,myId:null,myName:"",code:"",conn:null,conns:{
   skipCeremonyKey:"",dealtKey:"",seenTakenKey:"",seenTaken:{},wasPickedKey:"",
   secretRevealed:false,prevTaken:-1,lastHostSeen:0,reconnecting:false,reconnectTimer:null,
   claiming:false,transferUntil:0,myVote:null,everWelcomed:false,joinGen:0,lastSeen:{},
-  prevPlayerIds:null,prevReadyCount:-1,lastNoticeId:"",wasReconnecting:false};
+  prevPlayerIds:null,prevReadyCount:-1,lastNoticeId:"",wasReconnecting:false,
+  optimisticPick:null,pickSentKey:""};
 var PEER_PREFIX="undercover-chit-room-";
 function peerIdFor(code){ return PEER_PREFIX+code.toLowerCase(); }
 function genCode(){
@@ -1820,6 +1941,7 @@ function openSheet(id){
   sfx("open");
 }
 function closeSheets(silent){
+  if(typeof stopScan==="function") stopScan();
   var any=false;
   document.querySelectorAll(".sheet-overlay.show").forEach(function(el){
     el.classList.remove("show"); any=true;
@@ -1905,7 +2027,7 @@ $("create-btn").addEventListener("click",function(){
     onlineError("create-error","Online rooms couldn't load (network may be blocking it). Check your internet and retry — or play Pass & Play on one phone.");
     return;
   }
-  online.myName=name; online.createRetries=0;
+  online.myName=name; rememberName(name); online.createRetries=0;
   createRoomAttempt(null);
 });
 function resetCreateBtn(){
@@ -2000,10 +2122,11 @@ function noticeRoom(text){
   if(!online.room) return;
   online.room.notice={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),text:text,at:Date.now()};
 }
-function announceRoom(title,sub,face,sound,dur){
+function announceRoom(title,sub,face,sound,dur,voice){
   if(!online.room) return;
   online.room.announce={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),
-    title:title,sub:sub,face:face,sound:sound||"fanfare",dur:dur||2100,at:Date.now()+450};
+    title:title,sub:sub,face:face,sound:sound||"fanfare",dur:dur||2100,at:Date.now()+120,
+    voice:voice||null};
 }
 function updateWordsFromSecrets(){
   Object.keys(online.secrets).forEach(function(id){
@@ -2126,7 +2249,7 @@ $("join-btn").addEventListener("click",function(){
     onlineError("join-error","Online rooms couldn't load (network may be blocking it). Check your internet and retry — or play Pass & Play on one phone.");
     return;
   }
-  online.myName=name; online.code=code;
+  online.myName=name; rememberName(name); online.code=code;
   joinRoomAttempt();
 });
 function resetJoinBtn(){
@@ -2278,7 +2401,8 @@ function becomeHost(snapshot){
       });
       extendDeadlines(online.room);
       announceRoom("👑 Naya host: "+online.myName,
-        "Purana host gayab ho gaya, lekin game nahi rukega! Sab wapas jud rahe hain…","👑","fanfare",2400);
+        "Purana host gayab ho gaya, lekin game nahi rukega! Sab wapas jud rahe hain…","👑","fanfare",2400,
+        "Naya host hai "+online.myName+"! Game chalti rahegi!");
       noticeRoom("👑 Naya host: "+online.myName+" — game wahi se chalega!");
       show("screen-online");
       updateStatusStrip();
@@ -2316,6 +2440,7 @@ function leaveOnline(){
   online.mySecret=null; online.myVote=null; online.isHost=false; online.claiming=false;
   online.reconnecting=false; online.everWelcomed=false; online.code=""; online.myId=null;
   online.prevPlayerIds=null; online.prevReadyCount=-1;
+  online.optimisticPick=null; online.pickSentKey="";
   clearSession();
   updateStatusStrip();
   var bar=$("action-bar"); if(bar){ bar.className="action-bar"; bar.innerHTML=""; }
@@ -2412,7 +2537,7 @@ function hostTransferTo(targetId){
   if(!target||targetId===room.hostId||!target.connected) return;
   var conn=online.conns[targetId];
   if(!conn) return;
-  announceRoom("👑 Host badal raha hai…","Naya host hoga: "+target.name+". Room wahi, game wahi!","👑","fanfare",2000);
+  announceRoom("👑 Host badal raha hai…","Naya host hoga: "+target.name+". Room wahi, game wahi!","👑","fanfare",2000,"Naya host hoga "+target.name+"!");
   broadcast();
   Object.keys(online.conns).forEach(function(id){
     try{ online.conns[id].send({type:"hostTransferring",newHost:target.name}); }catch(e){}
@@ -2449,7 +2574,7 @@ function hostStartRound(isRematch){
   room.players.forEach(function(p){p.alive=true;p.picked=false;p.readySpeak=false;p.pickedAt=0;});
   room.pickOrder=shuffle(room.players.map(function(p){return p.id;}));
   room.phase="shuffle";
-  room.shuffleUntil=Date.now()+1900;
+  room.shuffleUntil=Date.now()+1350;
   room.deadline=room.shuffleUntil;
   room.pickDeadline=0;
   broadcast();
@@ -2537,7 +2662,7 @@ function hostStartSpeaking(){
   room.speakOrder=order; room.speakIdx=0; room.clues=[];
   room.phase="speak"; room.deadline=Date.now()+(room.settings.clueSec||45)*1000;
   if(room.clueRound===1){
-    announceRoom("🎭 Chalo, bluffing shuru!","Jhootha kaun hai? Ek-ek clue do, chehra seedha rakho! 🤫","🎭","fanfare",2100);
+    announceRoom("🎭 Chalo, bluffing shuru!","Jhootha kaun hai? Ek-ek clue do, chehra seedha rakho! 🤫","🎭","fanfare",2100,"Chalo, bluffing shuru! Jhootha kaun hai?");
   } else {
     noticeRoom("🎤 Ek aur clue round — is baar aur dhyaan se suno!");
   }
@@ -2559,7 +2684,7 @@ function hostStartVote(){
   var room=online.room;
   room.phase="vote"; room.votes={}; room.votedIds=[]; room.deadline=Date.now()+90000;
   online.myVote=null; online.voteChoice=null;
-  announceRoom("🗳️ Voting shuru!","Phone par chup-chaap vote lock karo. Jhootha kaun hai? 🔒","🗳️","fanfare",1900);
+  announceRoom("🗳️ It's time to vote!","Sab apne phone par chup-chaap vote lock karo. Jhootha kaun hai? 🔒","🗳️","fanfare",2100,"It's time to vote! Vote karne ka time aa gaya!");
   broadcast();
 }
 function hostVote(playerId,targetId){
@@ -2600,7 +2725,7 @@ function hostResolveVote(){
     room.eliminated={id:target.id,name:target.name,role:role,votes:result.count};
     room.phase="elim";
   }
-  announceRoom("😱 Result aa gaya!","Kaun bahar hua… saans roko!","🗳️","drum",1500);
+  announceRoom("😱 Result aa gaya!","Kaun bahar hua… saans roko!","🗳️","drum",1500,"Result aa gaya! Kaun bahar hua?");
   broadcast();
 }
 function hostAfterElim(){
@@ -2659,6 +2784,14 @@ var heartbeatTick=0;
 setInterval(function(){
   heartbeatTick++;
   var now=Date.now();
+  if(online.optimisticPick&&now-online.optimisticPick.at>5000){
+    var meNow=myPlayer();
+    if(!meNow||!meNow.picked){
+      online.optimisticPick=null; online.pickSentKey="";
+      showToast("Network slow hai 📡 Chiti phir se tap karo");
+      if(online.state) renderOnline();
+    } else online.optimisticPick=null;
+  }
   if(online.isHost&&online.room){
     var room=online.room;
     if(heartbeatTick%4===0){
@@ -2727,6 +2860,14 @@ function onlineScoreTable(state){
   });
   return html+"</tbody></table>";
 }
+function myPointsCardHTML(state){
+  var me=myPlayer(); if(!me) return "";
+  var delta=state.deltas&&state.deltas[me.id]?state.deltas[me.id]:0;
+  return '<div class="my-points"><span class="star">⭐</span><div><b>Tumhare points'+
+    (delta?" — Hooray! 🎉":"")+'</b><span>'+esc(me.name)+
+    (delta?" · is round me +"+delta+" points mile":" · har round ke points yahan judte hain")+
+    '</span></div><span class="pts-num">'+me.score+"</span></div>";
+}
 function lobbyListHTML(state,tagFn){
   return '<ul class="lobby-list">'+state.players.map(function(p){
     return '<li><span class="avatar" style="background:'+COLORS[p.colorIdx%COLORS.length]+'">'+esc(initials(p.name))+"</span>"+
@@ -2773,7 +2914,8 @@ function bindSecretCard(){
 }
 function renderOnline(){
   var state=online.state; if(!state) return;
-  $("online-pill").textContent="Room "+state.code+" · Round "+state.round+"/"+state.settings.rounds;
+  $("online-pill").textContent="Room "+state.code+" ⧉";
+  $("online-round").textContent="Round "+state.round+"/"+state.settings.rounds;
   $("host-options-btn").hidden=!online.isHost;
   if(state.phase!=="vote"&&state.phase!=="elim") online.myVote=null;
   if(state.announce) showAnnouncement(state.announce);
@@ -2808,10 +2950,20 @@ function renderOnline(){
       if(state.phase==="elim"){
         setTimeout(function(){
           sfx(state.tie||(state.eliminated&&state.eliminated.role==="civilian")?"stingBad":"stingGood");
-        },1650);
+          if(state.tie) speakLine("Tie ho gaya! Koi bahar nahi hua!");
+          else if(state.eliminated) speakLine(state.eliminated.name+" bahar ho gaya! Woh "+
+            (state.eliminated.role==="civilian"?"Civilian tha!":state.eliminated.role==="undercover"?"Undercover tha! Pakda gaya!":"Mr White tha!"));
+        },1750);
       }
-      else if(state.phase==="guess") sfx("suspense");
-      else if(state.phase==="over"){ sfx("confetti"); if(navigator.vibrate) navigator.vibrate([80,50,80,50,160]); }
+      else if(state.phase==="guess"){ sfx("suspense"); speakLine("Mr White, ek last guess! Word kya tha?"); }
+      else if(state.phase==="discuss") speakLine("Discussion ka time! Jhootha kaun hai, socho!");
+      else if(state.phase==="speak"&&state.clueRound>1) speakLine("Ek aur clue round! Dhyaan se suno!");
+      else if(state.phase==="shuffle") speakLine(state.round>1?"Agla round shuru! Chitiyan shuffle ho rahi hain!":"Chitiyan shuffle ho rahi hain!");
+      else if(state.phase==="over"){
+        confetti();
+        if(navigator.vibrate) navigator.vibrate([80,50,80,50,160]);
+        speakLine("Hooray! "+(state.winner==="civilian"?"Civilians jeet gaye!":state.winner==="white"?"Mr White jeet gaya!":"Undercover jeet gaya!"));
+      }
     }
   }
   if(state.phase==="lobby"){
@@ -2819,9 +2971,14 @@ function renderOnline(){
     html+='<h2 class="big-title">Room lobby 🏠</h2>'+
       '<p class="lede">Friends: open this same website, tap <b>Join Room</b> and enter this code:</p>'+
       '<div class="room-code">'+esc(state.code)+'</div>'+
+      '<div class="qr-card">'+qrSVG(joinUrlFor(state.code))+
+        '<div><h3>📷 Scan karke join karo</h3>'+
+        '<p>Dost apne phone ke <b>camera se ye QR scan</b> karein — game khulega, code apne aap bhara hoga, bas <b>naam likho aur Join</b> dabao. Code type karne ki zaroorat hi nahi! ⚡</p>'+
+        '<p class="qr-code-text">ROOM CODE: '+esc(state.code)+'</p>'+
+        '<button type="button" class="btn-copy" id="copy-link">🔗 Join link copy karo</button></div></div>'+
       '<div class="share-row"><button type="button" class="btn-copy" id="copy-code">📋 Copy code</button>'+
       '<a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+
-        encodeURIComponent("Join my Undercover Chit Game room! Open the game website, tap Join Room and enter code: "+state.code)+
+        encodeURIComponent("🎭 Undercover Chit Game khelte hain! Ye link kholo, naam likho aur Join dabao (code pehle se bhara hoga): "+joinUrlFor(state.code)+" — Room code: "+state.code)+
         '">💬 WhatsApp invite</a></div>'+
       '<p class="status-line"><span class="dot"></span>'+state.players.filter(function(p){return p.connected;}).length+
       " / "+state.settings.maxPlayers+" players · 🎭 "+state.settings.under+" Undercover"+
@@ -2845,6 +3002,7 @@ function renderOnline(){
       html+=(err?"":'<p class="ready-note">Sab aa gaye? Neeche wala bada Start button dabao — ready ka wait karne ki zaroorat nahi 😄</p>');
     } else html+='<div class="waiting"><span class="pulse">☕</span>Host chai pee raha hai kya? Start dabao bhai, hum ready hain! Neeche Ready dabaa do ✋</div>';
     html+='<button type="button" class="ghost" data-guide-open>❓ Kaise khelein? Guide dekho</button>';
+    html+=myPointsCardHTML(state);
     html+='<div class="panel"><h2>🏆 Scores</h2>'+onlineScoreTable(state)+"</div>";
   }
   else if(state.phase==="shuffle"||state.phase==="chits"){
@@ -2863,6 +3021,16 @@ function renderOnline(){
       online.secretRevealed=false; online.lastTurnKey="";
     }
     var pickedIdsNow=state.players.filter(function(pl){return pl.picked;}).map(function(pl){return pl.id;});
+    if(online.optimisticPick&&me&&!me.picked&&state.chits[online.optimisticPick.chit]&&
+       state.chits[online.optimisticPick.chit].takenBy&&
+       state.chits[online.optimisticPick.chit].takenBy!==online.myId){
+      online.optimisticPick=null; online.pickSentKey="";
+      showToast("Arre! Woh chiti kisi aur ne le li 😅 Dusri chuno!");
+    }
+    var optimistic=(online.optimisticPick&&online.optimisticPick.key===ceremonyKey&&me&&!me.picked)
+      ?online.optimisticPick:null;
+    if(online.optimisticPick&&!optimistic) online.optimisticPick=null;
+    if(optimistic&&pickedIdsNow.indexOf(online.myId)<0) pickedIdsNow.push(online.myId);
     var pickedCount=pickedIdsNow.length;
     var currentId=state.phase==="chits"?currentPickerId(state.pickOrder||[],pickedIdsNow):null;
     var current=currentId?playerById(state,currentId):null;
@@ -2913,25 +3081,27 @@ function renderOnline(){
     html+='<p class="lede">'+(state.settings.pickMode==="together"?"Sab ek saath pick karenge ⚡":"Ek-ek karke pick hoga 🎴")+'. <b>'+pickedCount+"/"+state.players.length+" picked</b></p>"+
       '<div class="progress"><i style="width:'+(state.players.length?pickedCount/state.players.length*100:0)+'%"></i></div>'+
       '<div class="chits">'+state.chits.map(function(c,i){
-        var owner=c.takenBy?playerById(state,c.takenBy):null;
-        var canTap=state.phase==="chits"&&!owner&&me&&!me.picked&&
+        var owner=c.takenBy?playerById(state,c.takenBy):(optimistic&&optimistic.chit===i?me:null);
+        var canTap=state.phase==="chits"&&!owner&&me&&!me.picked&&!optimistic&&
           (state.settings.pickMode==="together"||currentId===online.myId);
         var locked=state.phase==="chits"&&!owner&&!canTap;
         return '<button type="button" class="chit'+(owner?" taken":"")+(canTap?" glow":"")+(locked?" locked":"")+
           (dealNow?" deal-in":"")+(justStamped[i]?" just-stamped":"")+
           '" data-chit="'+i+'" data-can-tap="'+(canTap?"1":"0")+'" '+(owner?"disabled":"")+
-          (dealNow?' style="animation-delay:'+(i*80)+'ms"':"")+
+          (dealNow?' style="animation-delay:'+(i*35)+'ms"':"")+
           ' aria-label="'+(owner?"Chit taken by "+esc(owner.name):"Face-down chit "+(i+1))+'">'+
           (owner?'<span class="q">✓</span><small class="who">'+esc(owner.name)+"</small>"
                 :'<span class="q">?</span><small>Chit '+(i+1)+"</small>")+"</button>";
       }).join("")+"</div>";
-    if(me&&me.picked){
+    if(me&&(me.picked||optimistic)){
       html+='<div class="pass-card panel" id="online-secret-head" style="margin:18px 0 14px">'+
         '<div class="big-avatar" style="background:'+COLORS[me.colorIdx%COLORS.length]+'">'+esc(initials(me.name))+'</div>'+
         '<h2 class="big-title" style="margin-bottom:4px">'+esc(me.name)+'</h2>'+
         '<p class="lede" style="margin:0">'+esc(me.name)+', sirf tum dekho 👀</p></div>'+
         secretCardHTML();
-      if(!me.readySpeak){
+      if(optimistic&&!me.picked){
+        html+='<div class="waiting"><span class="pulse">🎴</span>Chiti mil gayi! Secret khul raha hai…</div>';
+      } else if(!me.readySpeak){
         html+='<div class="ready-count"><b>✅ Word yaad ho gaya?</b><br>'+
           '<span id="ready-count-text">8 sec me auto-ready ho jaoge…</span>'+
           '<div class="ready-bar"><i id="ready-bar-fill" style="width:100%"></i></div>'+
@@ -2952,7 +3122,7 @@ function renderOnline(){
     var speakerId=state.speakOrder[state.speakIdx];
     var speaker=playerById(state,speakerId);
     html+='<h2 class="big-title">Give your clues 🎤</h2>'+
-      '<p class="lede">Clue round '+state.clueRound+'. One clue each — describe your word, <b>don\'t say it!</b></p>'+
+      '<p class="lede">Clue round '+state.clueRound+'. 🎤 <b>Bol kar clue do</b> — phone par likhna zaroori nahi! Apna word describe karo, <b>word mat bolo!</b> Baaki sab dhyaan se suno 👂</p>'+
       '<div class="big-clock" id="online-clock">--</div>'+
       '<ol class="order">'+state.speakOrder.map(function(id,pos){
         var p=playerById(state,id); if(!p) return "";
@@ -2962,9 +3132,10 @@ function renderOnline(){
           '<span class="n">'+(pos===state.speakIdx?"🎤 speaking":(p.connected?"":"offline"))+"</span></li>";
       }).join("")+"</ol>"+clueListHTML(state);
     if(speakerId===online.myId){
-      html+='<input class="field" id="clue-input" type="text" maxlength="80" placeholder="Type your one clue…" value="'+esc(online.clueDraft)+'">'+
-        '<button type="button" class="cta" id="clue-send">Send clue 💬</button>'+
-        '<button type="button" class="ghost" id="clue-spoken">🎤 Bol diya! (I said it out loud)</button>';
+      html+='<button type="button" class="cta start-big" id="clue-spoken">🎤 Bol diya! (clue bol diya hai)</button>'+
+        '<div class="clue-optional"><span class="label">Chaaho toh type bhi kar sakte ho (optional)</span>'+
+        '<input class="field" id="clue-input" type="text" maxlength="80" placeholder="Apna ek clue type karo…" value="'+esc(online.clueDraft)+'">'+
+        '<button type="button" class="ghost" id="clue-send">Type kiya clue bhejo 💬</button></div>';
     } else {
       html+='<div class="waiting"><span class="pulse">👂</span>'+esc(speaker?sname(speaker):"Someone")+' is giving a clue… listen carefully!</div>';
     }
@@ -2973,7 +3144,7 @@ function renderOnline(){
   }
   else if(state.phase==="discuss"){
     html+='<h2 class="big-title">Discuss! 🗣️</h2>'+
-      '<p class="lede">Whose clue didn\'t fit? Talk it out — voting starts when the timer ends.</p>'+
+      '<p class="lede">🗣️ <b>Saamne baith kar discuss karo</b> — kiska clue fit nahi hua? Discussion ke baad <b>sab apne phone par secret vote</b> karenge 🗳️</p>'+
       '<div class="big-clock" id="online-clock">--</div>'+clueListHTML(state);
     if(!online.isHost) html+='<div class="waiting"><span class="pulse">🗣️</span>Discuss with your group…</div>';
     else html+='<p class="ready-note">Discussion ho gaya? Neeche se voting shuru karo 🗳️</p>';
@@ -2983,7 +3154,7 @@ function renderOnline(){
     var aliveCount=state.players.filter(function(p){return p.alive;}).length;
     var iVoted=state.votedIds.indexOf(online.myId)>=0;
     html+='<h2 class="big-title">Vote secretly 🗳️</h2>'+
-      '<p class="lede">Jhootha kaun hai? Player tap karo, phir <b>🔒 Vote lock karo</b> — lock ke baad vote badlega nahi. Vote nahi karna toh <b>Skip</b> bhi hai. Kiska vote kisko gaya, ye kisi ko nahi dikhega. <b>'+
+      '<p class="lede">🗳️ Ab <b>sab apne phone par vote karo</b> — jhootha kaun hai? Player tap karo, phir <b>🔒 Vote lock karo</b> — lock ke baad vote badlega nahi. Vote nahi karna toh <b>Skip</b> bhi hai. Kiska vote kisko gaya, ye kisi ko nahi dikhega. <b>'+
       state.voteCount+"/"+aliveCount+" votes in</b></p><div class=\"big-clock\" id=\"online-clock\">--</div>"+
       '<div class="vote-status">'+state.players.filter(function(p){return p.alive;}).map(function(p){
         var done=state.votedIds.indexOf(p.id)>=0;
@@ -3051,6 +3222,7 @@ function renderOnline(){
             (r.alive?"survived":"voted out")+"</td></tr>";
         }).join("")+"</tbody></table></div>";
     }
+    html+=myPointsCardHTML(state);
     html+='<div class="panel"><h2>🏆 Scoreboard'+(matchOver?" — final!":"")+"</h2>"+onlineScoreTable(state)+"</div>";
     if(online.isHost){
       html+='<button type="button" class="cta teal" id="rematch">🏆 Rematch — same room, scores reset</button>'+
@@ -3140,6 +3312,10 @@ function bindOnlineEvents(state){
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(state.code).then(done,done);
     else done();
   });
+  var copyLink=$("copy-link");
+  if(copyLink) copyLink.addEventListener("click",function(){
+    copyText(joinUrlFor(state.code),"🔗 Join link copy ho gaya! Doston ko bhejo");
+  });
   var ready=$("ready-btn");
   if(ready) ready.addEventListener("click",function(){ sendAction({type:"ready",ready:!(myPlayer()&&myPlayer().ready)}); });
   var start=$("start-online");
@@ -3150,7 +3326,14 @@ function bindOnlineEvents(state){
   document.querySelectorAll("[data-chit]").forEach(function(b){
     b.addEventListener("click",function(){
       if(b.getAttribute("data-can-tap")==="1"){
-        sendAction({type:"pick",chit:parseInt(b.getAttribute("data-chit"),10)});
+        var pickKey=state.round+"|"+state.shuffleUntil;
+        if(online.pickSentKey===pickKey) return;
+        online.pickSentKey=pickKey;
+        online.optimisticPick={chit:parseInt(b.getAttribute("data-chit"),10),key:pickKey,at:Date.now()};
+        sfx("pick");
+        if(navigator.vibrate) navigator.vibrate(35);
+        renderOnline();
+        sendAction({type:"pick",chit:online.optimisticPick.chit});
       } else {
         b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
         sfx("shake");
@@ -3277,16 +3460,283 @@ $("opt-end-btn").addEventListener("click",function(){
   sendAction({type:"endGame"});
 });
 
-/* Sound toggle on every in-game topbar (home + ceremony already have one). */
-document.querySelectorAll(".topbar").forEach(function(bar){
-  if(bar.querySelector("[data-sound-toggle]")) return;
+/* Slim icon buttons (voice + sound) in every top bar; quit is icon-only. */
+function makeIconToggle(attr,icon){
   var b=document.createElement("button");
-  b.type="button"; b.className="sound-btn"; b.setAttribute("data-sound-toggle","");
-  b.setAttribute("aria-pressed","true"); b.textContent="🔊 Sound";
-  bar.insertBefore(b,bar.lastElementChild);
+  b.type="button"; b.className="icon-btn"; b.setAttribute(attr,"");
+  b.setAttribute("aria-pressed","true"); b.textContent=icon;
+  return b;
+}
+document.querySelectorAll(".topbar").forEach(function(bar){
+  var actions=bar.querySelector(".top-actions")||bar;
+  var before=actions===bar?bar.lastElementChild:actions.firstElementChild;
+  if(!bar.querySelector("[data-voice-toggle]"))
+    actions.insertBefore(makeIconToggle("data-voice-toggle","📣"),before);
+  if(!bar.querySelector("[data-sound-toggle]"))
+    actions.insertBefore(makeIconToggle("data-sound-toggle","🔊"),
+      actions===bar?bar.lastElementChild:actions.querySelector("#host-options-btn"));
 });
+document.querySelectorAll("[data-quit]").forEach(function(b){
+  b.textContent="✕"; b.classList.add("icon-btn");
+  b.title="Quit game"; b.setAttribute("aria-label","Quit game");
+});
+(function(){
+  var homeSound=document.querySelector("#screen-setup [data-sound-toggle]");
+  if(homeSound&&!document.querySelector("#screen-setup [data-voice-toggle]"))
+    homeSound.parentNode.insertBefore(makeIconToggle("data-voice-toggle","📣"),homeSound);
+})();
 syncSoundButtons();
 
+
+
+/* ================= QR join + name suggestions + QR scanner =================
+   QR is generated in-page (compact encoder below, byte mode, EC level M,
+   verified module-for-module against a reference encoder) — room codes
+   never go to any external QR service. */
+function joinUrlFor(code){
+  return "https://undercover-chit-game.pages.dev/?room="+encodeURIComponent(code);
+}
+/* Compact QR encoder: byte mode, EC level M, versions 1-6, fixed mask.
+   Enough for join URLs (~52 chars fits version 4-M). No external service. */
+var QR_M_TOTAL=[26,44,70,100,134,172], QR_M_EC=[10,16,26,18,24,16], QR_M_BLOCKS=[1,1,1,2,2,4];
+var QR_ALIGN=[[],[6,18],[6,22],[6,26],[6,30],[6,34]];
+var QR_EXP=[],QR_LOG=[];
+(function(){ var x=1; for(var i=0;i<255;i++){ QR_EXP[i]=x; QR_LOG[x]=i; x<<=1; if(x&0x100) x^=0x11d; } })();
+function qrGfMul(a,b){ return (a&&b)?QR_EXP[(QR_LOG[a]+QR_LOG[b])%255]:0; }
+function qrRsDivisor(deg){
+  var result=[]; for(var i=0;i<deg-1;i++) result.push(0); result.push(1);
+  var root=1;
+  for(var i=0;i<deg;i++){
+    for(var j=0;j<result.length;j++){
+      result[j]=qrGfMul(result[j],root);
+      if(j+1<result.length) result[j]^=result[j+1];
+    }
+    root=qrGfMul(root,2);
+  }
+  return result;
+}
+function qrRsRemainder(data,div){
+  var result=div.map(function(){return 0;});
+  data.forEach(function(b){
+    var factor=b^result.shift(); result.push(0);
+    div.forEach(function(coef,i){ result[i]^=qrGfMul(coef,factor); });
+  });
+  return result;
+}
+function qrDataCodewords(text,version){
+  var bytes=[]; for(var i=0;i<text.length;i++) bytes.push(text.charCodeAt(i)&0xff);
+  var dataCw=QR_M_TOTAL[version-1]-QR_M_EC[version-1]*QR_M_BLOCKS[version-1];
+  var bits=[];
+  function push(val,len){ for(var i=len-1;i>=0;i--) bits.push((val>>>i)&1); }
+  push(4,4); push(bytes.length,8);
+  bytes.forEach(function(b){ push(b,8); });
+  var cap=dataCw*8;
+  push(0,Math.min(4,cap-bits.length));
+  while(bits.length%8) bits.push(0);
+  for(var pad=0xec;bits.length<cap;pad^=0xec^0x11) push(pad,8);
+  var out=[];
+  for(var i=0;i<bits.length;i+=8){
+    var b=0; for(var j=0;j<8;j++) b=(b<<1)|bits[i+j]; out.push(b);
+  }
+  return out;
+}
+function qrMatrix(text){
+  var version=0,data=null;
+  for(var v=1;v<=6;v++){
+    var dataCw=QR_M_TOTAL[v-1]-QR_M_EC[v-1]*QR_M_BLOCKS[v-1];
+    if(4+8+text.length*8<=dataCw*8){ version=v; break; }
+  }
+  if(!version) return null;
+  data=qrDataCodewords(text,version);
+  var blocks=QR_M_BLOCKS[version-1], ecLen=QR_M_EC[version-1];
+  var perBlock=data.length/blocks, div=qrRsDivisor(ecLen);
+  var dataBlocks=[],ecBlocks=[];
+  for(var b=0;b<blocks;b++){
+    var blk=data.slice(b*perBlock,(b+1)*perBlock);
+    dataBlocks.push(blk); ecBlocks.push(qrRsRemainder(blk,div));
+  }
+  var all=[];
+  for(var i=0;i<perBlock;i++) for(var b2=0;b2<blocks;b2++) all.push(dataBlocks[b2][i]);
+  for(var i2=0;i2<ecLen;i2++) for(var b3=0;b3<blocks;b3++) all.push(ecBlocks[b3][i2]);
+  var size=version*4+17, mod=[],fn=[];
+  for(var y=0;y<size;y++){ mod.push(new Array(size).fill(0)); fn.push(new Array(size).fill(false)); }
+  function set(x,y,v){ if(x>=0&&x<size&&y>=0&&y<size){ mod[y][x]=v?1:0; fn[y][x]=true; } }
+  for(var i3=0;i3<size;i3++){ set(6,i3,i3%2===0); set(i3,6,i3%2===0); }
+  function finder(cx,cy){
+    for(var dy=-4;dy<=4;dy++) for(var dx=-4;dx<=4;dx++){
+      var dist=Math.max(Math.abs(dx),Math.abs(dy));
+      set(cx+dx,cy+dy,dist!==2&&dist!==4);
+    }
+  }
+  finder(3,3); finder(size-4,3); finder(3,size-4);
+  var align=QR_ALIGN[version-1];
+  align.forEach(function(cy){ align.forEach(function(cx){
+    if(fn[cy][cx]) return;
+    for(var dy=-2;dy<=2;dy++) for(var dx=-2;dx<=2;dx++)
+      set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+  }); });
+  var MASK=2;
+  function drawFormat(mask){
+    var d=(0<<3)|mask, rem=d;
+    for(var i=0;i<10;i++) rem=(rem<<1)^(((rem>>>9)&1)?0x537:0);
+    var bits=((d<<10)|rem)^0x5412;
+    function bit(i){ return ((bits>>>i)&1)!==0; }
+    for(var i=0;i<=5;i++) set(8,i,bit(i));
+    set(8,7,bit(6)); set(8,8,bit(7)); set(7,8,bit(8));
+    for(var i2=9;i2<15;i2++) set(14-i2,8,bit(i2));
+    for(var i3=0;i3<8;i3++) set(size-1-i3,8,bit(i3));
+    for(var i4=8;i4<15;i4++) set(8,size-15+i4,bit(i4));
+    set(8,size-8,true);
+  }
+  drawFormat(0);
+  var bitIdx=0,totalBits=all.length*8;
+  for(var right=size-1;right>=1;right-=2){
+    if(right===6) right=5;
+    for(var vert=0;vert<size;vert++){
+      for(var j=0;j<2;j++){
+        var x=right-j;
+        var upward=((right+1)&2)===0;
+        var yy=upward?size-1-vert:vert;
+        if(!fn[yy][x]){
+          var bit=0;
+          if(bitIdx<totalBits) bit=(all[bitIdx>>>3]>>>(7-(bitIdx&7)))&1;
+          bitIdx++;
+          if(x%3===0) bit^=1; /* mask 2 */
+          mod[yy][x]=bit;
+        }
+      }
+    }
+  }
+  drawFormat(MASK);
+  return {version:version,size:size,modules:mod};
+}
+
+var qrCache={};
+function qrSVG(text){
+  if(qrCache[text]) return qrCache[text];
+  var qr=qrMatrix(text);
+  if(!qr) return "";
+  var d="";
+  qr.modules.forEach(function(row,y){
+    var x=0;
+    while(x<row.length){
+      if(row[x]){
+        var start=x;
+        while(x<row.length&&row[x]) x++;
+        d+="M"+start+" "+y+"h"+(x-start)+"v1h"+(start-x)+"z";
+      } else x++;
+    }
+  });
+  var svg='<svg class="qr-svg" viewBox="-4 -4 '+(qr.size+8)+" "+(qr.size+8)+
+    '" role="img" aria-label="QR code to join this room"><rect x="-4" y="-4" width="'+
+    (qr.size+8)+'" height="'+(qr.size+8)+'" fill="#ffffff"/><path d="'+d+'" fill="#2a1238"/></svg>';
+  qrCache[text]=svg;
+  return svg;
+}
+function copyText(text,doneMsg){
+  function done(){ showToast(doneMsg); }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done,done);
+  else done();
+}
+$("online-pill").addEventListener("click",function(){
+  if(online.code) copyText(joinUrlFor(online.code),"🔗 Join link copy ho gaya! Doston ko bhejo");
+});
+
+/* ---------- fun name suggestions: tap = naam bhar gaya ---------- */
+var NAME_IDEAS=["Sheru 🦁","Chintu","Guddu","Munna","Pinky","Babloo","Sweety","Raja 👑","Rani",
+  "Gabbar","Mogambo","Chulbul","Bunty","Tinku","Sonu","Monu","Chotu","Laddoo","Jalebi","Kulfi",
+  "Bhaijaan","Dabangg","Rocket 🚀","Bijli ⚡","Toofan","Dhamaal","Fighter","Champion 🏆",
+  "Hero","Heroine","Bablu","Pappu","Golu","Molu","Chinki","Bittoo"];
+function renderNameChips(box){
+  var inputId=box.getAttribute("data-name-chips");
+  var ideas=shuffle(NAME_IDEAS).slice(0,6);
+  box.innerHTML='<span class="nc-label">⚡ Ya ek fun naam chuno, tap karo:'+
+    '<button type="button" class="nc-shuffle" aria-label="Aur naam dikhao">🔀 Aur naam</button></span>'+
+    '<span class="nc-row">'+ideas.map(function(n){
+      return '<button type="button" class="name-chip" data-name-idea="'+esc(n)+'">'+esc(n)+"</button>";
+    }).join("")+"</span>";
+  box.querySelector(".nc-shuffle").addEventListener("click",function(){ renderNameChips(box); });
+  box.querySelectorAll("[data-name-idea]").forEach(function(chip){
+    chip.addEventListener("click",function(){
+      var input=$(inputId);
+      input.value=chip.getAttribute("data-name-idea");
+      sfx("pop");
+      if(navigator.vibrate) navigator.vibrate(20);
+      showToast("Naam set: "+input.value+" ✓ Ab neeche wala button dabao");
+    });
+  });
+}
+document.querySelectorAll("[data-name-chips]").forEach(renderNameChips);
+function rememberName(name){
+  try{ window.localStorage.setItem("uc-last-name",name); }catch(e){}
+}
+(function(){
+  var last="";
+  try{ last=window.localStorage.getItem("uc-last-name")||""; }catch(e){}
+  if(last){
+    if(!$("host-name").value) $("host-name").value=last;
+    if(!$("guest-name").value) $("guest-name").value=last;
+  }
+})();
+
+/* ---------- QR scanner (Join popup): camera + BarcodeDetector ---------- */
+var scanStream=null, scanTimer=null;
+function stopScan(){
+  if(scanTimer){ clearInterval(scanTimer); scanTimer=null; }
+  if(scanStream){
+    scanStream.getTracks().forEach(function(t){ t.stop(); });
+    scanStream=null;
+  }
+  var wrap=$("scan-wrap"); if(wrap) wrap.hidden=true;
+}
+function applyScannedText(text){
+  var code="";
+  var m=String(text).match(/[?&]room=([A-Za-z0-9]{6})/);
+  if(m) code=m[1].toUpperCase();
+  else if(/^[A-Za-z0-9]{6}$/.test(String(text).trim())) code=String(text).trim().toUpperCase();
+  if(!code) return false;
+  $("guest-code").value=code;
+  stopScan();
+  sfx("join");
+  if(navigator.vibrate) navigator.vibrate([30,40,30]);
+  $("scan-msg").innerHTML="✅ QR mil gaya! Room code <b>"+esc(code)+"</b> bhar diya hai. Ab bas naam likho aur Join dabao!";
+  showToast("✅ Room code "+code+" mil gaya!");
+  if(!$("guest-name").value.trim()) $("guest-name").focus();
+  else $("join-btn").focus();
+  return true;
+}
+function startScan(){
+  var msg=$("scan-msg");
+  if(!("BarcodeDetector" in window)||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    msg.innerHTML="📷 Is browser me in-page scanner nahi hai. Koi baat nahi — phone ke <b>Camera app</b> se host ka QR scan karo, link khulega aur code apne aap bhar jayega. Ya code type kar do 👆";
+    return;
+  }
+  msg.textContent="Camera khul raha hai… host ke QR par camera rakho 📷";
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false})
+    .then(function(stream){
+      scanStream=stream;
+      var video=$("scan-video");
+      video.srcObject=stream;
+      $("scan-wrap").hidden=false;
+      video.play();
+      var detector;
+      try{ detector=new BarcodeDetector({formats:["qr_code"]}); }
+      catch(e){ stopScan(); msg.innerHTML="📷 Is browser me scanner nahi chala. Phone ke <b>Camera app</b> se host ka QR scan karo, ya code type kar do 👆"; return; }
+      scanTimer=setInterval(function(){
+        detector.detect(video).then(function(codes){
+          if(codes&&codes.length) applyScannedText(codes[0].rawValue);
+        }).catch(function(){});
+      },280);
+    })
+    .catch(function(){
+      msg.innerHTML="📷 Camera permission nahi mili. Phone ke <b>Camera app</b> se host ka QR scan karo, ya code type kar do 👆";
+    });
+}
+$("scan-qr-btn").addEventListener("click",startScan);
+$("scan-stop").addEventListener("click",function(){
+  stopScan(); $("scan-msg").textContent="";
+});
 
 /* ================= First-time guide =================
    Auto-shows once per device (a simple seen-flag), then lives behind the
@@ -3304,14 +3754,14 @@ var GUIDE_STEPS=[
    visual:'<div style="font-weight:900;color:var(--muted)">Tumhara room code kuch aisa dikhega:</div>'+
      '<div class="mock-code">AB12CD</div><br>'+
      '<span class="mock-wa">💬 WhatsApp: “Mere room me aao! Code hai <b>AB12CD</b>”</span>',
-   body:"Ek dost <b>Host</b> banta hai: home screen par <b>“Create Room”</b> dabao — ek <b>popup</b> khulega, <b>apna naam</b> likho (Example: Abhishek), settings choose karo — tumhe ek <b class=\"amber\">6-letter room code</b> milega. <b>Code + is website ka link</b> WhatsApp par doston ko bhejo. <b>Refresh ho jaye toh ghabrana mat</b> — host wapas isi room me aa jayega, aur host gayab ho jaye toh agla player apne aap host ban jayega 👑"},
+   body:"Ek dost <b>Host</b> banta hai: home screen par <b>“Create Room”</b> dabao — ek <b>popup</b> khulega, <b>apna naam</b> likho ya <b>fun naam chip</b> tap karo (Sheru 🦁, Gabbar…), settings choose karo — tumhe ek <b class=\"amber\">6-letter room code + QR code</b> milega. Dost <b>QR scan</b> karke seedha join kar sakte hain, ya <b>join link</b> WhatsApp par bhejo. <b>Refresh ho jaye toh ghabrana mat</b> — host wapas isi room me aa jayega, aur host gayab ho jaye toh agla player apne aap host ban jayega 👑"},
   {title:"🔑 Room join karna (Dost)",
    visual:'<div class="mock-form"><div class="mock-label">Tumhara naam</div>'+
      '<div class="mock-input">Abhishek</div>'+
      '<div class="mock-label">Room code — host wala code yahan dalo 👇</div>'+
      '<div class="mock-code-boxes"><span>A</span><span>B</span><span>1</span><span>2</span><span>C</span><span>D</span></div>'+
      '<div class="mock-arrow">Phir “Join room” dabao → lobby me tumhara naam dikhega ✓</div></div>',
-   body:"Baaki dost <b>wahi website link</b> apne phone par kholein, <b>“Join Room”</b> dabayein — popup me <b>apna naam</b> likhein (Example: Abhishek), aur host wala <b class=\"amber\">6-letter code</b> (Example: AB12CD) wahan dalein. Join dabate hi tum <b>lobby</b> me aa jaoge. <b>Phone refresh ho jaye</b> toh bhi tum wahi seat, wahi secret ke saath wapas aa jaoge 🔄"},
+   body:"Baaki dost host ke phone ka <b>QR code camera se scan</b> karein — game khulega, code apne aap bhara hoga, bas <b>naam likho ya fun naam chip tap karo</b> aur Join dabao ⚡ Ya <b>“Join Room”</b> popup me host wala <b class=\"amber\">6-letter code</b> (Example: AB12CD) type karo, ya <b>📷 QR scan karo</b> button use karo. Join dabate hi tum <b>lobby</b> me aa jaoge. <b>Phone refresh ho jaye</b> toh bhi tum wahi seat, wahi secret ke saath wapas aa jaoge 🔄"},
   {title:"🎤 Ab khelo!",
    visual:'<div class="guide-flow">'+
      '<span class="gf"><span class="gi">🔀</span>Shuffle</span><span class="ga">→</span>'+
@@ -3319,7 +3769,7 @@ var GUIDE_STEPS=[
      '<span class="gf"><span class="gi">👀</span>Word dekho</span><span class="ga">→</span>'+
      '<span class="gf"><span class="gi">🎤</span>Ek clue</span><span class="ga">→</span>'+
      '<span class="gf"><span class="gi">🗳️</span>Secret vote</span></div>',
-   body:"Chitiyan <b>shuffle</b> hongi, phir <b>baari-baari</b> har player apni chamakti chiti pick karega — dusre ki baari par chiti <b>locked</b> dikhegi. Chiti <b>dabaa kar</b> apna word dekho, <b>8 sec me auto-ready</b> ho jaoge. Phir sabke phone par ek saath <b>“Bluffing shuru!”</b> aayega 🎭 Apni baari par <b>ek clue</b> bolo, word mat bolo. Phir <b>secret vote lock</b> karo — ya skip bhi kar sakte ho!"},
+   body:"Chitiyan <b>shuffle</b> hongi, phir <b>baari-baari</b> har player apni chamakti chiti pick karega — dusre ki baari par chiti <b>locked</b> dikhegi. Chiti <b>dabaa kar</b> apna word dekho, <b>8 sec me auto-ready</b> ho jaoge. Phir sabke phone par ek saath <b>voice announcement</b> aayegi — <b>“Chalo, bluffing shuru!”</b> 📣 Apni baari par <b>bol kar ek clue</b> do (phone par likhna zaroori nahi), word mat bolo. Discussion ke baad <b>“It's time to vote!”</b> sunega — sab <b>apne phone par secret vote lock</b> karo, ya skip bhi kar sakte ho! Points tumhare apne dashboard par judenge ⭐"},
   {title:"🏆 Jeet kaise hogi?",
    visual:'<div style="font-size:3.2rem;line-height:1.1">🏆</div>'+
      '<div class="guide-points">'+
