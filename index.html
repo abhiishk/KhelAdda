@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2a0a2e">
-<meta name="description" content="Play 22 free online games with friends and family. Ludo, Tambola, Undercover, Quiz, Antakshari, couple games and more. Room code join, no download, no login. Made in India, play with the world.">
+<meta name="description" content="Play 24 free online games with friends and family. Ludo, Tambola, Undercover, Quiz, Antakshari, couple games and more. Room code join, no download, no login. Made in India, play with the world.">
 <meta property="og:title" content="KhelAdda, KhelAdda, Dost Wala Gaming Adda | Room Banao, Dost Bulao, Khelo">
 <meta property="og:description" content="24 free games. No download. No login. Room code bhejo, doston ke saath abhi khelo, kahin se bhi, duniya bhar se!">
 <meta property="og:type" content="website">
@@ -205,8 +205,8 @@ footer p,footer a{color:var(--muted);font-weight:700;font-size:14.5px;line-heigh
 <meta name="keywords" content="free online games, play games with friends, ludo online, tambola online, party games india, browser games, kheladda">
 <meta name="author" content="Abhishek Sharma, GMT World">
 <meta name="twitter:title" content="KhelAdda | Play Free Online Games with Friends, India&#x27;s Best Gaming Platform">
-<meta name="twitter:description" content="Play 22 free online games with friends and family. Ludo, Tambola, Undercover, Quiz, Antakshari, couple games and more. Room code join, no download, no login. Made in India, play with the world.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "KhelAdda", "url": "https://kheladda.pages.dev/", "description": "Play 22 free online games with friends and family. Ludo, Tambola, Undercover, Quiz, Antakshari, couple games and more. Room code join, no download, no login. Made in India, play with the world.", "inLanguage": ["en-IN", "hi-IN"], "publisher": {"@type": "Organization", "name": "GMT World", "url": "https://gmtworld.space"}, "author": {"@type": "Person", "name": "Abhishek Sharma"}}</script>
+<meta name="twitter:description" content="Play 24 free online games with friends and family. Ludo, Tambola, Undercover, Quiz, Antakshari, couple games and more. Room code join, no download, no login. Made in India, play with the world.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "KhelAdda", "url": "https://kheladda.pages.dev/", "description": "Play 24 free online games with friends and family. Ludo, Tambola, Undercover, Quiz, Antakshari, couple games and more. Room code join, no download, no login. Made in India, play with the world.", "inLanguage": ["en-IN", "hi-IN"], "publisher": {"@type": "Organization", "name": "GMT World", "url": "https://gmtworld.space"}, "author": {"@type": "Person", "name": "Abhishek Sharma"}}</script>
 <!-- /KhelAdda SEO -->
 <style id="xmasTheme">
 .xmas-banner{background:linear-gradient(135deg,#7f1d1d,#b91c1c 35%,#166534 70%,#14532d);color:#fff;text-align:center;padding:18px 16px 16px;font-weight:900;font-size:22px;border-bottom:5px solid #fbbf24;position:relative;overflow:hidden}
@@ -217,7 +217,7 @@ footer p,footer a{color:var(--muted);font-weight:700;font-size:14.5px;line-heigh
 .xmas-lights{position:fixed;top:0;left:0;right:0;height:18px;z-index:9995;pointer-events:none;display:flex;justify-content:space-around}
 .xmas-lights i{width:12px;height:12px;border-radius:50%;display:block;animation:twinkle .8s infinite alternate;box-shadow:0 0 14px currentColor}
 @keyframes twinkle{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
-#santaSleigh{position:fixed;left:-10px;top:70px;font-size:54px;z-index:9996;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .25s ease-out;will-change:transform}
+#santaSleigh{position:fixed;left:2px;top:120px;font-size:34px;opacity:.92;z-index:9996;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .25s ease-out;will-change:transform}
 #santaSleigh span{display:inline-block;animation:bob 1.2s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(-5px) rotate(-3deg)}to{transform:translateY(7px) rotate(3deg)}}
 .cursor-snow{position:fixed;pointer-events:none;z-index:9999;color:#fff;text-shadow:0 0 8px #7dd3fc;animation:cursorFall .9s ease-out forwards}
@@ -243,7 +243,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
   document.body.insertBefore(banner,document.body.firstChild);
   for(var i=0;i<28;i++){var s=document.createElement('div');s.className='snowflake';s.textContent=['❄','✦','•'][i%3];s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*10)+'px';s.style.animationDuration=(6+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.opacity=.35+Math.random()*.35;document.body.appendChild(s);}
   var santa=document.createElement('div'); santa.id='santaSleigh'; santa.innerHTML='<span>🦌🛷🎅</span>'; document.body.appendChild(santa);
-  function moveSanta(){var max=document.documentElement.scrollHeight-innerHeight;var p=max>0?scrollY/max:0;var x=p*(innerWidth-190);var y=70+p*(innerHeight-220);santa.style.transform='translate('+x+'px,'+y+'px)';}
+  function moveSanta(){var max=document.documentElement.scrollHeight-innerHeight;var p=max>0?scrollY/max:0;var x=Math.sin(p*Math.PI)*36;var y=p*(innerHeight-260);santa.style.transform='translate('+x+'px,'+y+'px)';}
   addEventListener('scroll',moveSanta,{passive:true}); addEventListener('resize',moveSanta); moveSanta();
   var treeL=document.createElement('div');treeL.className='xmas-tree';treeL.style.left='4px';treeL.textContent='🎄';document.body.appendChild(treeL);
   var treeR=document.createElement('div');treeR.className='xmas-tree';treeR.style.right='4px';treeR.textContent='🎄';document.body.appendChild(treeR);
@@ -334,7 +334,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 
     <div class="searchrow">
       <label class="searchbox">🔍 <input id="search" type="search" placeholder="Game dhundho… Ludo, Tambola, Quiz" aria-label="Game dhundho"></label>
-      <a class="wabtn" target="_blank" rel="noopener" href="https://wa.me/?text=🎲%20KhelAdda%20par%2015%20free%20games%20hain%20, %20no%20download%2C%20no%20login!%20Aao%20saath%20khelte%20hain%3A%20https%3A%2F%2Fkheladda.pages.dev%2F">💬 WhatsApp par doston ko bulao</a>
+      <a class="wabtn" target="_blank" rel="noopener" href="https://wa.me/?text=🎲%20KhelAdda%20par%2024%20free%20games%20hain%20, %20no%20download%2C%20no%20login!%20Aao%20saath%20khelte%20hain%3A%20https%3A%2F%2Fkheladda.pages.dev%2F">💬 WhatsApp par doston ko bulao</a>
     </div>
 
     <div class="chips" id="chips" role="group" aria-label="Category filter">
@@ -344,7 +344,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
       <button class="chip" data-cat="kids">🎅 Bachche</button>
       <button class="chip" data-cat="quiz">🧠 Quiz</button>
       <button class="chip" data-cat="party">🎭 Party</button>
-      <button class="chip" data-cat="daily">📝 Roz Ka</button>
+      <button class="chip" data-cat="daily">📝 Roz Ka</button><button class="chip" data-cat="office">💼 Office</button><button class="chip" data-cat="friends">👥 Friends</button><button class="chip" data-cat="solo">🧍 Solo</button>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -441,7 +441,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 <div id="confetti" aria-hidden="true"></div>
 
 <script>
-var GAMES=[{slug:'snowball-fight',emo:'⛄',name:'Snowball Fight',hook:'Barf ke gole, doston par! Christmas special',players:'👥 1-10 khiladi',time:'⏱️ 3 min',modes:'Solo • Room Fight • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#0284c7,#166534)'},{slug:'santa-sleigh-race',emo:'🎅',name:'Santa Sleigh Race',hook:'Gift girao, race jeeto! Christmas special',players:'👥 1-8 khiladi',time:'⏱️ 2 min',modes:'Solo • Room Race • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#b91c1c,#166534)'},
+var OFFICE_GAMES=["undercover-chit-game","quiz-buzzer","draw-guess-desi","5-second-rule","bollywood-emoji-quiz","dumb-charades","chor-police"];var SOLO_GAMES=["block-blast-desi","teer-puzzle","mithaas-match","traffic-jam-india","gaon-bhaag","bhaag-sheru-bhaag","roz-ka-shabd","santa-gift-pakdo","santa-sleigh-race","snowball-fight"];var GAMES=[{slug:'snowball-fight',emo:'⛄',name:'Snowball Fight',hook:'Barf ke gole, doston par! Christmas special',players:'👥 1-10 khiladi',time:'⏱️ 3 min',modes:'Solo • Room Fight • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#0284c7,#166534)'},{slug:'santa-sleigh-race',emo:'🎅',name:'Santa Sleigh Race',hook:'Gift girao, race jeeto! Christmas special',players:'👥 1-8 khiladi',time:'⏱️ 2 min',modes:'Solo • Room Race • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#b91c1c,#166534)'},
  {slug:'block-blast-desi',emo:'🧱',name:'Block Blast Desi',hook:'Block lagao, line blast karo!',players:'👥 Solo + Room',time:'⏱️ 5 min',modes:'Solo • Room Challenge',cats:['family','bachche'],grad:'linear-gradient(135deg,#ff8a00,#ff2e88)'},
 {slug:'gaon-bhaag',emo:'🐒',name:'Gaon Bhaag',hook:'Lambu ke peeche bandar pade hain!',players:'👥 Solo + Room',time:'⏱️ 5 min',modes:'3D Runner • Room Race',cats:['bachche','party'],grad:'linear-gradient(135deg,#16a34a,#f59e0b)'},
 {slug:'bhaag-sheru-bhaag',emo:'🏃',name:'Bhaag Sheru Bhaag',hook:'Galli me bhaago, sikke looto!',players:'👥 Solo + Room',time:'⏱️ 5 min',modes:'3D Runner • Room Race',cats:['bachche','party'],grad:'linear-gradient(135deg,#dc2626,#f97316)'},
@@ -465,9 +465,9 @@ var GAMES=[{slug:'snowball-fight',emo:'⛄',name:'Snowball Fight',hook:'Barf ke 
 {slug:'5-second-rule',emo:'💣',name:'5 Second Rule',hook:'Paanch second, teen naam, jaldi!',players:'👥 2–12 players',time:'⏱️ 10 min',modes:'Online Room • Pass & Play',cats:['party','quiz'],grad:'linear-gradient(135deg,#e74c3c,#8e44ad)'},
 {slug:'chor-police',emo:'👮',name:'Chor Police, Raja Rani',hook:'Raja ka darbar, chor pakdo!',players:'👥 4–8 players',time:'⏱️ 10 min',modes:'Online Room • Pass & Play',cats:['party','family','kids'],grad:'linear-gradient(135deg,#8e44ad,#e67e22)'}
 ];
-var grid=document.getElementById('grid');
+var grid=GAMES.forEach(function(g){if(OFFICE_GAMES.indexOf(g.slug)>-1)g.cats.push('office');if(SOLO_GAMES.indexOf(g.slug)>-1)g.cats.push('solo');g.cats.push('friends');if(g.cats.indexOf('bachche')>-1)g.cats.push('kids');});document.getElementById('grid');
 grid.innerHTML=GAMES.map(function(g){
- return '<article class="game" data-cats="'+g.cats.join(' ')+'" data-search="'+(g.name+' '+g.hook).toLowerCase()+'">'
+ return '<article class="game" data-cats="'+g.cats.join(' ')+'" data-search="'+(g.name+' '+g.hook+' '+g.players+' '+g.modes+' '+g.cats.join(' ')+' '+(g.slug==='duniya-yatra'||g.slug==='dil-se-dil-tak'?'2 player do log couple date raat':'')+' '+(OFFICE_GAMES.indexOf(g.slug)>-1?'office work colleagues':'')+' '+(g.slug==='antakshari'?'gaana song music antakshri':'')+' '+(g.slug==='draw-guess-desi'?'drawing draw':'')).toLowerCase()+'">'
  +'<div class="art"><img loading="lazy" src="games/'+g.slug+'/banner.svg" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="emo">'+g.emo+'</span>'
  +(g.live?'<span class="live">● LIVE</span>':'')
  +(g.daily?'<span class="daily">🔥 ROZ KA</span>':'')
