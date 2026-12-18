@@ -844,6 +844,7 @@ var coinMat=new THREE.MeshStandardMaterial({color:0xffd23f,roughness:0.25,metaln
 var coinInnerGeo=new THREE.CylinderGeometry(0.22,0.22,0.11,20);
 var coinInnerMat=new THREE.MeshStandardMaterial({color:0xffe98a,roughness:0.2,metalness:0.9,emissive:0xa87600,emissiveIntensity:0.4});
 
+function spawnCoins(lane,z,count,arc){for(var i=0;i<count;i++){var g=makeCoin();var x=lane*2.2;var zz=z-i*2.2;var y=arc?1+Math.sin(i/Math.max(1,count-1)*Math.PI)*0.9:1;g.position.set(x,y,zz);scene.add(g);entities.push({group:g,type:'coin',kind:'coin',lane:lane,z:zz,hit:false,done:false,spin:true});}}
 function makeCoin(){
   var g=new THREE.Group();
   var c=new THREE.Mesh(coinGeo,coinMat);c.rotation.x=Math.PI/2;g.add(c);
@@ -2272,5 +2273,5 @@ document.getElementById('kaShare').addEventListener('click',function(){
  else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
 });
 </script>
-<a href="../../" id="kheladdaHome" style="position:fixed;top:10px;left:10px;z-index:99999;background:linear-gradient(135deg,#b91c1c,#166534);color:#fff;text-decoration:none;font-weight:900;font-family:system-ui,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);border:2px solid #fbbf24;font-size:15px">🏠 KhelAdda</a></body>
+<a href="../../" id="kheladdaHome" style="position:fixed;top:10px;left:10px;z-index:99999;background:linear-gradient(135deg,#b91c1c,#166534);color:#fff;text-decoration:none;font-weight:900;font-family:system-ui,sans-serif;padding:6px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.3);border:1.5px solid #fbbf24;font-size:13px;opacity:.94">🏠 KhelAdda</a></body>
 </html>
