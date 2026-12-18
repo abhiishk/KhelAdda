@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Chor Police, Raja Rani | KhelAdda</title>
+<meta name="description" content="Chit uthao, Raja bano, Sipahi Chor ko pakdega ya Chor sabko bewakoof banayega? 4-8 doston ke saath online room ya ek phone par khelo.">
+<meta property="og:title" content="👮 Chor Police, Raja Rani | KhelAdda">
+<meta property="og:description" content="Darbar shuru ho! Chiti uthao, apna role chhupao, Sipahi Chor ko pakad payega? QR scan karke doston ke saath khelo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kheladda.pages.dev/games/chor-police/">
+<meta property="og:image" content="https://kheladda.pages.dev/games/chor-police/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --ivory:#fff7e8; --paper:#fffdf6; --ink:#33204d; --muted:#7a6a8f;
+  --royal:#5b2a86; --royal2:#7b3fb3; --marigold:#f59e0b; --gulabi:#ec4899;
+  --rani:#db2777; --green:#16a34a; --red:#dc2626; --gold:#d97706;
+  --line:#f0dfC2; --shadow:0 10px 28px rgba(91,42,134,.16);
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(700px 380px at 110% -60px, #ffe3f1 0, transparent 60%),
+    radial-gradient(700px 420px at -120px 8%, #ffe9c4 0, transparent 60%),
+    var(--ivory);
+  min-height:100dvh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3,.display{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.12;margin:0}
+button{font-family:inherit;cursor:pointer;border:none}
+input{font-family:inherit}
+.toran{height:26px;background:
+  radial-gradient(circle at 13px 2px,#f59e0b 8px,transparent 9px),
+  radial-gradient(circle at 39px 8px,#ec4899 8px,transparent 9px),
+  radial-gradient(circle at 65px 2px,#16a34a 8px,transparent 9px);
+  background-size:78px 26px;background-repeat:repeat-x;opacity:.95}
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;
+  padding:8px 12px;background:rgba(255,247,232,.92);backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--line);
+}
+.topbar .brand{font-family:'Baloo 2';font-weight:800;font-size:1.02rem;white-space:nowrap}
+.topbar .meta{flex:1;min-width:0;font-size:.8rem;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:1.05rem;display:grid;place-items:center}
+.iconbtn.off{opacity:.45;filter:grayscale(1)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 30px}
+.hero{text-align:center;padding:10px 4px 4px}
+.hero .faces{font-size:2.6rem;letter-spacing:.12em}
+.hero h1{font-size:clamp(2rem,8vw,2.9rem);color:var(--royal)}
+.hero h1 .pink{color:var(--rani)}
+.hero p{font-weight:800;color:var(--muted);margin:8px auto 0;max-width:460px;line-height:1.5}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:16px;
+  font-family:'Baloo 2';font-weight:800;font-size:1.12rem;color:#fff;background:linear-gradient(135deg,var(--royal2),var(--royal));
+  box-shadow:0 6px 0 #3d1c5c;padding:12px 16px;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #3d1c5c}
+.btn.pink{background:linear-gradient(135deg,#f472b6,var(--rani));box-shadow:0 6px 0 #9d174d}
+.btn.orange{background:linear-gradient(135deg,#fbbf24,var(--marigold));box-shadow:0 6px 0 #b45309;color:#4a2c00}
+.btn.green{background:linear-gradient(135deg,#22c55e,var(--green));box-shadow:0 6px 0 #14532d}
+.btn.ghost{background:#fff;color:var(--royal);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btnrow{display:grid;gap:12px;margin-top:16px}
+.btnrow.two{grid-template-columns:1fr 1fr}
+@media(max-width:420px){.btnrow.two{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:40px;padding:8px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:900;font-size:.95rem}
+.chip:active{background:#ffe9c4}
+label.f{display:block;font-weight:900;margin:14px 0 6px}
+input[type=text]{width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:1.1rem;font-weight:800;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:3px solid #f5c2dd;border-color:var(--gulabi)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:50px;border-radius:14px;background:#fff;border:2px solid var(--line);font-family:'Baloo 2';font-weight:800;font-size:1.05rem;color:var(--muted)}
+.seg button.on{background:var(--royal);color:#fff;border-color:var(--royal)}
+.players{display:grid;gap:10px;margin-top:12px}
+.prow{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:900}
+.prow .face{font-size:1.7rem}
+.prow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .tag{font-size:.72rem;background:#ffe9c4;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:900}
+.prow .pts{font-family:'Baloo 2';color:var(--royal)}
+.prow.dim{opacity:.45}
+.qrbox{display:grid;justify-items:center;gap:10px;text-align:center}
+.qrbox .qr{background:#fff;padding:12px;border-radius:18px;border:2px solid var(--line);min-height:204px;min-width:204px;display:grid;place-items:center}
+.roomcode{font-family:'Baloo 2';font-size:2rem;letter-spacing:.28em;color:var(--royal);text-indent:.28em}
+.banner{border-radius:var(--radius);padding:16px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--royal2),var(--royal));box-shadow:var(--shadow);margin-top:16px}
+.banner h2{font-size:1.5rem}
+.banner p{margin:6px 0 0;font-weight:800;opacity:.92;line-height:1.45}
+.banner.pink{background:linear-gradient(135deg,#f472b6,var(--rani))}
+.banner.orange{background:linear-gradient(135deg,#fbbf24,var(--marigold));color:#4a2c00}
+.chits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+@media(max-width:420px){.chits{grid-template-columns:repeat(3,1fr)}}
+.chit{position:relative;aspect-ratio:.82;border-radius:14px;background:linear-gradient(160deg,#fff,#ffefd2);
+  border:2px solid #ecd9ae;box-shadow:0 6px 14px rgba(146,64,14,.18);font-size:2rem;display:grid;place-items:center;
+  transition:transform .15s}
+.chit::before{content:"";position:absolute;inset:8px;border:2px dashed #e8cf9a;border-radius:10px;pointer-events:none}
+.chit.pickable{animation:bob 1.1s ease-in-out infinite}
+.chit.pickable:active{transform:scale(.94)}
+.chit.taken{opacity:.55;filter:grayscale(.4)}
+.chit .stamp{position:absolute;bottom:8px;left:4px;right:4px;font-size:.72rem;font-weight:900;color:var(--rani);
+  border:2px solid var(--rani);border-radius:8px;padding:1px 2px;transform:rotate(-6deg);background:rgba(255,255,255,.85);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+.shuffle-stage{position:relative;height:230px;margin-top:10px}
+.shuffle-stage .chit{position:absolute;width:74px;aspect-ratio:.82;animation:fly 1.5s ease-in-out infinite}
+@keyframes fly{
+ 0%{transform:translate(0,0) rotate(-8deg)}25%{transform:translate(38px,-46px) rotate(14deg)}
+ 50%{transform:translate(-30px,-14px) rotate(-16deg)}75%{transform:translate(22px,26px) rotate(8deg)}
+ 100%{transform:translate(0,0) rotate(-8deg)}}
+.rolecard{text-align:center;padding:26px 16px;border-radius:24px;color:#fff;box-shadow:var(--shadow);margin-top:16px;
+  background:linear-gradient(150deg,var(--royal2),var(--royal));animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.rolecard .big{font-size:4.4rem;line-height:1}
+.rolecard h2{font-size:2.1rem;margin-top:6px}
+.rolecard p{font-weight:800;opacity:.94;line-height:1.5;margin:8px 0 0}
+.rolecard .pts{display:inline-block;margin-top:12px;background:rgba(255,255,255,.22);border-radius:999px;padding:5px 16px;font-family:'Baloo 2';font-weight:800}
+@keyframes pop{from{transform:scale(.7) rotate(-4deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.holdbtn{position:relative;overflow:hidden}
+.holdbtn .fill{position:absolute;inset:0;background:rgba(255,255,255,.35);width:0%}
+.holdbtn span{position:relative}
+.timerbar{height:12px;border-radius:999px;background:#f3e3c3;overflow:hidden;margin-top:14px}
+.timerbar i{display:block;height:100%;background:linear-gradient(90deg,var(--marigold),var(--gulabi));border-radius:999px;transition:width 1s linear}
+.timerbar.danger i{background:linear-gradient(90deg,#ef4444,#991b1b)}
+.defline{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.defline b{color:var(--royal)}
+.defline p{margin:4px 0 0;font-weight:700;line-height:1.45}
+.suspect{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:3px solid var(--line);
+  border-radius:16px;padding:12px 14px;margin-top:10px;font-weight:900;font-size:1rem;color:var(--ink)}
+.suspect .face{font-size:1.8rem}
+.suspect .nm{flex:1;min-width:0}
+.suspect .nm small{display:block;color:var(--muted);font-weight:700;white-space:normal}
+.suspect.sel{border-color:var(--red);background:#fef2f2}
+.shaq{font-size:1.05rem;letter-spacing:2px;white-space:nowrap}
+.score-table{width:100%;border-collapse:collapse;margin-top:10px;font-weight:800}
+.score-table td,.score-table th{padding:9px 8px;border-bottom:2px solid var(--line);text-align:left}
+.score-table th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.score-table .num{text-align:right;font-family:'Baloo 2'}
+.plus{color:var(--green)} .zero{color:var(--red)}
+.modal-back{position:fixed;inset:0;background:rgba(51,32,77,.55);z-index:80;display:grid;place-items:end center;padding:0}
+@media(min-width:560px){.modal-back{place-items:center;padding:20px}}
+.modal{background:var(--paper);width:100%;max-width:520px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:560px){.modal{border-radius:24px}}
+.modal h2{font-size:1.6rem;color:var(--royal)}
+.modal .x{float:right;width:40px;height:40px;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:1.1rem}
+.guide li{margin:10px 0;font-weight:700;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;font-weight:900;padding:13px 20px;border-radius:999px;z-index:120;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.reactbar{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.reactbar button{width:52px;height:52px;border-radius:16px;background:#fff;border:2px solid var(--line);font-size:1.5rem}
+.reactbar button:active{transform:scale(1.18)}
+.float-emoji{position:fixed;bottom:90px;font-size:2.2rem;z-index:90;pointer-events:none;animation:floatUp 2.2s ease-out forwards}
+@keyframes floatUp{to{transform:translateY(-46vh) rotate(18deg);opacity:0}}
+.podium{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;gap:10px;margin-top:20px;text-align:center}
+.podium .step{background:#fff;border:2px solid var(--line);border-radius:18px 18px 0 0;padding:14px 6px;font-weight:900}
+.podium .step .face{font-size:2.4rem}
+.podium .first{background:linear-gradient(180deg,#fef3c7,#fff);border-color:#f5c451;padding-top:26px}
+.titles{display:grid;gap:10px;margin-top:14px}
+.title-row{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:900}
+.title-row .t{font-size:1.7rem}
+.title-row small{display:block;color:var(--muted);font-weight:700}
+.footer{text-align:center;color:var(--muted);font-weight:800;font-size:.85rem;padding:26px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));line-height:1.6}
+.footer a{color:var(--royal);padding:6px 2px}
+.muted{color:var(--muted);font-weight:800;line-height:1.5}
+.center{text-align:center}
+.mt{margin-top:16px}
+.role-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.role-legend div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:9px 12px;font-weight:900;font-size:.92rem}
+.role-legend span{float:right;color:var(--gold);font-family:'Baloo 2'}
+@media(max-width:520px){
+  .topbar{gap:6px;padding:8px 10px}
+  .topbar .brand{font-size:.92rem}
+  .topbar .meta{font-size:.74rem}
+  .iconbtn{width:38px;height:38px;flex-basis:38px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="toran" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand">👮 Chor Police</div>
+  <div class="meta" id="topMeta">Raja Rani Darbar</div>
+  <button class="iconbtn" id="voiceBtn" aria-label="Voice on off">📣</button>
+  <button class="iconbtn" id="soundBtn" aria-label="Sound on off">🔊</button>
+  <button class="iconbtn" id="guideBtn" aria-label="Kaise khelein">❓</button>
+  <button class="iconbtn" id="leaveBtn" aria-label="Leave" style="display:none">🚪</button>
+</header>
+<main class="wrap" id="app"></main>
+<footer class="footer">
+  👑 KhelAdda, doston ke saath, kahin se bhi<br>
+  Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma
+</footer>
+<div id="modalRoot"></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ================= Chor Police, Raja Rani (KhelAdda) ================= */
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const FACES=["🦁","🐯","🐼","🦊","🐸","🐵","🦄","🐰"];
+const NAME_CHIPS=["Sheru 🦁","Gabbar","Mogambo","Chintu","Guddu","Pinky","Toofan","Laddoo","Bijli ⚡","Dhamaal"];
+const ROLES={
+  Raja:{emoji:"👑",pts:1000,color:"linear-gradient(150deg,#f59e0b,#b45309)",line:"Darbar ke malik! Hukum do, “Sipahi, Chor ko pakdo!”"},
+  Rani:{emoji:"👸",pts:800,color:"linear-gradient(150deg,#f472b6,#be185d)",line:"Rani sahiba! Shaan se baitho, Chor ki pol khulne do."},
+  Mantri:{emoji:"🧠",pts:700,color:"linear-gradient(150deg,#38bdf8,#0369a1)",line:"Mantri ji, dimag tez rakho, Sipahi ko ishara bhi de sakte ho!"},
+  Senapati:{emoji:"⚔️",pts:600,color:"linear-gradient(150deg,#a78bfa,#6d28d9)",line:"Senapati! Darbar ki shaan, Chor se bilkul mat daro."},
+  Sipahi:{emoji:"👮",pts:500,color:"linear-gradient(150deg,#34d399,#047857)",line:"Sipahi! Chor ko pakdo, sahi pakda toh 500, galat toh Chor le jayega!"},
+  Jasoos:{emoji:"🕵️",pts:400,color:"linear-gradient(150deg,#94a3b8,#475569)",line:"Jasoos! Chup-chaap sab dekho, kisi ko pata na chale."},
+  Praja:{emoji:"🧑‍🌾",pts:300,color:"linear-gradient(150deg,#fbbf24,#d97706)",line:"Praja! Seedhe-saade, par Chor ka shaq tum par bhi jayega!"},
+  Chor:{emoji:"🦹",pts:0,color:"linear-gradient(150deg,#475569,#0f172a)",line:"Chor! Sipahi ko bewakoof banao, uske 500 points tumhare! 🤫"}
+};
+function rolesFor(n){
+  const base=["Raja","Rani","Sipahi","Chor"];
+  if(n>=5)base.splice(2,0,"Mantri");
+  if(n>=6)base.splice(3,0,"Senapati");
+  if(n>=7)base.splice(5,0,"Jasoos");
+  if(n>=8)base.splice(6,0,"Praja");
+  return base.slice(0,n);
+}
+function scoreRound(roles,pickId,chorStreakBefore){
+  /* roles: {playerId:roleName}; returns {points:{id:pts},correct,chorId,sipahiId,bluffBonus} */
+  let chorId=null,sipahiId=null;
+  for(const id in roles){if(roles[id]==="Chor")chorId=id;if(roles[id]==="Sipahi")sipahiId=id;}
+  const correct=pickId===chorId;
+  const points={};
+  for(const id in roles)points[id]=ROLES[roles[id]].pts;
+  let bluffBonus=0;
+  if(correct){points[chorId]=0;points[sipahiId]=ROLES.Sipahi.pts;}
+  else{
+    points[sipahiId]=0;points[chorId]=ROLES.Sipahi.pts;
+    if((chorStreakBefore||0)>=1){bluffBonus=250;points[chorId]+=bluffBonus;}
+  }
+  return{points,correct,chorId,sipahiId,bluffBonus};
+}
+const DEFENCE_CHIPS=[
+  "Main toh so raha tha! 😴","Maine kuch nahi kiya, kasam se! 🙏",
+  "Chor woh hai, uski aankhen dekho! 👀","Main toh chai pee raha tha ☕",
+  "Meri shakal chor jaisi hai kya? 😇","Us din main gaon gaya tha! 🚜"
+];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function uid(){return "p"+Math.random().toString(36).slice(2,10);}
+function roomCode(){const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s;}
+let toastT=null;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600);}
+
+/* ---------- sound + voice ---------- */
+let soundOn=true,voiceOn=true,audioCtx=null;
+function beep(freq,dur,type,vol,when){
+  if(!soundOn)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    const t=audioCtx.currentTime+(when||0);
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+(dur||.18));
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+(dur||.18)+.02);
+  }catch(e){}
+}
+const SFX={
+  tap:()=>beep(620,.08,"triangle",.08),
+  pick:()=>{beep(523,.12,"triangle",.1);beep(784,.16,"triangle",.1,.09);},
+  shuffle:()=>{[392,494,587,784].forEach((f,i)=>beep(f,.1,"triangle",.07,i*.09));},
+  drum:()=>{[98,98,147,98,196].forEach((f,i)=>beep(f,.22,"sine",.2,i*.16));},
+  caught:()=>{[523,659,784,1046].forEach((f,i)=>beep(f,.2,"triangle",.12,i*.12));},
+  escaped:()=>{[784,659,523,392].forEach((f,i)=>beep(f,.22,"sawtooth",.05,i*.14));},
+  tick:()=>beep(880,.05,"square",.04)
+};
+function speak(text){
+  if(!voiceOn||!("speechSynthesis" in window))return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="hi-IN";u.rate=.98;u.pitch=1.05;
+    const vs=speechSynthesis.getVoices();
+    const v=vs.find(v=>/hi/i.test(v.lang))||vs.find(v=>/en[-_]IN/i.test(v.lang));
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+$("#voiceBtn").onclick=()=>{voiceOn=!voiceOn;$("#voiceBtn").classList.toggle("off",!voiceOn);if(!voiceOn&&"speechSynthesis" in window)speechSynthesis.cancel();toast(voiceOn?"📣 Voice on":"📣 Voice off");};
+$("#soundBtn").onclick=()=>{soundOn=!soundOn;$("#soundBtn").classList.toggle("off",!soundOn);toast(soundOn?"🔊 Sound on":"🔊 Sound off");if(soundOn)SFX.tap();};
+/* ---------- game state ---------- */
+let G=null; /* game state (host/pass hold full; guest holds public mirror) */
+let peer=null,conns={},hostConn=null,myId=uid(),isHost=false,mode=null; /* mode: online|pass */
+let timerInt=null,deadline=0,timerTotal=0,lastTickSec=-1;
+let passSetup={names:[""," "," "," "],rounds:5};
+let selSuspect=null,holdDone=false;
+
+function newPlayer(id,name,i){return{id,name,face:FACES[i%FACES.length],score:0,connected:true,
+  stats:{caught:0,fooled:0,chorTimes:0,sipahiTimes:0,rajaTimes:0},chorStreak:0};}
+function freshGame(players,rounds){return{
+  phase:"lobby",players,round:0,totalRounds:rounds||5,
+  chits:[],chitRoles:[],pickOrder:[],pickIdx:0,pickStage:"choose",
+  roles:{},rajaId:null,sipahiId:null,defence:{},defenceTurns:[],defenceIdx:0,
+  shaq:{},result:null,phaseEndsAt:0,hostId:players[0]?players[0].id:null
+};}
+function playerById(id){return G?G.players.find(p=>p.id===id):null;}
+function nameOf(id){const p=playerById(id);return p?p.name:"?";}
+function faceOf(id){const p=playerById(id);return p?p.face:"🙂";}
+function amHost(){return mode==="pass"||isHost;}
+function setHash(obj){
+  try{const h=new URLSearchParams(obj).toString();history.replaceState(null,"","#"+h);}catch(e){}
+}
+function getHash(){try{return new URLSearchParams(location.hash.slice(1));}catch(e){return new URLSearchParams();}}
+
+/* Public state whitelist, secret roles NEVER broadcast before result */
+function publicState(){
+  const pub={
+    phase:G.phase,round:G.round,totalRounds:G.totalRounds,hostId:G.hostId,
+    players:G.players.map(p=>({id:p.id,name:p.name,face:p.face,score:p.score,connected:p.connected,stats:p.stats})),
+    chits:G.chits,pickOrder:G.pickOrder,pickIdx:G.pickIdx,pickStage:G.pickStage,
+    rajaId:G.rajaId,sipahiId:G.sipahiId,defence:G.defence,shaq:G.shaq,
+    phaseEndsAt:G.phaseEndsAt,
+    result:G.phase==="result"||G.phase==="final"?G.result:null,
+    revealedRoles:(G.phase==="result"||G.phase==="final")?G.roles:null
+  };
+  return pub;
+}
+function broadcast(){
+  if(mode!=="online"||!isHost)return;
+  const msg={type:"state",state:publicState()};
+  for(const id in conns){try{conns[id].send(msg);}catch(e){}}
+  sendBackup();
+}
+function sendTo(id,msg){if(conns[id]){try{conns[id].send(msg);}catch(e){}}}
+function successorId(){
+  const alive=G.players.filter(p=>p.id!==myId&&p.connected);
+  return alive.length?alive[0].id:null;
+}
+function sendBackup(){
+  const sid=successorId();if(!sid)return;
+  sendTo(sid,{type:"backup",game:JSON.parse(JSON.stringify(G)),code:G.code});
+}
+function sync(){ /* host/pass: re-render + broadcast */
+  render();broadcast();
+}
+
+/* ---------- engine (host / pass-and-play authority) ---------- */
+function startRound(){
+  G.round++;
+  const n=G.players.length;
+  G.chitRoles=shuffle(rolesFor(n));
+  G.chits=G.chitRoles.map(()=>({takenBy:null}));
+  G.roles={};G.rajaId=null;G.sipahiId=null;G.defence={};G.shaq={};G.result=null;
+  G.pickOrder=shuffle(G.players.map(p=>p.id));
+  G.pickIdx=0;G.pickStage="choose";
+  G.phase="shuffle";G.phaseEndsAt=Date.now()+3400;
+  SFX.shuffle();speak("Darbar shuru ho! Chitiyan milayi ja rahi hain!");
+  sync();
+  setTimeout(()=>{if(G&&G.phase==="shuffle"){G.phase="pick";armPickTimer();sync();announcePickTurn();}},3400);
+}
+function announcePickTurn(){
+  const pid=G.pickOrder[G.pickIdx];
+  if(pid)speak(nameOf(pid)+", apni chiti uthao!");
+}
+function armPickTimer(){
+  if(mode==="pass"){G.phaseEndsAt=0;return;}
+  G.phaseEndsAt=Date.now()+20000;
+  clearTimeout(G._pickTO);
+  G._pickTO=setTimeout(()=>{
+    if(!G||G.phase!=="pick"||G.pickStage!=="choose")return;
+    const free=G.chits.map((c,i)=>c.takenBy?null:i).filter(i=>i!==null);
+    if(free.length)doPickChit(G.pickOrder[G.pickIdx],free[Math.floor(Math.random()*free.length)],true);
+  },20000);
+}
+function doPickChit(pid,idx,auto){
+  if(G.phase!=="pick"||G.pickStage!=="choose")return;
+  if(G.pickOrder[G.pickIdx]!==pid)return;
+  if(!G.chits[idx]||G.chits[idx].takenBy)return;
+  clearTimeout(G._pickTO);
+  G.chits[idx].takenBy=pid;
+  const role=G.chitRoles[idx];
+  G.roles[pid]=role;
+  if(role==="Raja")G.rajaId=pid;
+  if(role==="Sipahi")G.sipahiId=pid;
+  G.pickStage="reveal";
+  G.phaseEndsAt=mode==="pass"?0:Date.now()+45000;
+  if(mode==="online"&&pid!==myId)sendTo(pid,{type:"role",role,round:G.round});
+  if(pid===myId)G.myRole=role;
+  SFX.pick();
+  sync();
+  clearTimeout(G._revealTO);
+  if(mode!=="pass")G._revealTO=setTimeout(()=>{if(G&&G.phase==="pick"&&G.pickStage==="reveal")doRevealDone(pid);},45000);
+}
+function doRevealDone(pid){
+  if(G.phase!=="pick"||G.pickStage!=="reveal")return;
+  if(G.pickOrder[G.pickIdx]!==pid)return;
+  clearTimeout(G._revealTO);
+  G.pickIdx++;G.pickStage="choose";
+  if(G.pickIdx>=G.pickOrder.length){
+    G.phase="darbar";G.phaseEndsAt=0;
+    SFX.drum();
+    speak("Raja saheb aa gaye! Sipahi, Chor ko pakdo!");
+    sync();
+  }else{
+    armPickTimer();sync();announcePickTurn();
+  }
+}
+function startDefence(){
+  G.phase="defence";G.defence={};
+  G.defenceTurns=G.players.map(p=>p.id).filter(id=>id!==G.rajaId&&id!==G.sipahiId);
+  G.defenceIdx=0;
+  G.phaseEndsAt=Date.now()+(mode==="pass"?0:75000);
+  SFX.drum();speak("Pooch taach shuru! Sab apni safai do!");
+  sync();
+  clearTimeout(G._defTO);
+  if(mode!=="pass")G._defTO=setTimeout(()=>{
+    if(!G||G.phase!=="defence")return;
+    G.defenceTurns.forEach(id=>{if(!G.defence[id])G.defence[id]="🤐 Chup raha... shaq badh gaya!";});
+    startShaqPick();
+  },75000);
+}
+function doDefence(pid,line){
+  if(G.phase!=="defence")return;
+  if(pid===G.rajaId||pid===G.sipahiId)return;
+  G.defence[pid]=String(line||"Bol diya! 🗣️").slice(0,140);
+  SFX.tap();
+  if(mode==="pass"){
+    G.defenceIdx++;
+    if(G.defenceIdx>=G.defenceTurns.length){startShaqPick();return;}
+    sync();return;
+  }
+  if(G.defenceTurns.every(id=>G.defence[id])){clearTimeout(G._defTO);startShaqPick();return;}
+  sync();
+}
+function startShaqPick(){
+  G.phase="shaqpick";G.shaq={};selSuspect=null;
+  G.phaseEndsAt=Date.now()+(mode==="pass"?0:60000);
+  SFX.drum();speak("Sipahi, shaq kisi par hai? Chor ko pakdo!");
+  sync();
+  clearTimeout(G._shaqTO);
+  if(mode!=="pass")G._shaqTO=setTimeout(()=>{
+    if(!G||G.phase!=="shaqpick")return;
+    let best=null,bv=-1;
+    G.defenceTurns.forEach(id=>{const v=G.shaq[id]||0;if(v>bv){bv=v;best=id;}});
+    doPickChor(G.sipahiId,best||G.defenceTurns[0]);
+  },60000);
+}
+function doShaq(pid,target){
+  if(G.phase!=="shaqpick"||pid!==G.sipahiId)return;
+  G.shaq[target]=((G.shaq[target]||0)+1)%4;
+  SFX.tick();sync();
+}
+function doPickChor(pid,target){
+  if(G.phase!=="shaqpick"||pid!==G.sipahiId)return;
+  clearTimeout(G._shaqTO);
+  const chorP=G.players.find(p=>G.roles[p.id]==="Chor");
+  const sipP=playerById(G.sipahiId),rajaP=playerById(G.rajaId);
+  const res=scoreRound(G.roles,target,chorP?chorP.chorStreak:0);
+  G.players.forEach(p=>{
+    p.score+=res.points[p.id]||0;
+    if(G.roles[p.id]==="Chor")p.stats.chorTimes++;
+    if(G.roles[p.id]==="Sipahi")p.stats.sipahiTimes++;
+    if(G.roles[p.id]==="Raja")p.stats.rajaTimes++;
+  });
+  if(res.correct){
+    if(sipP)sipP.stats.caught++;
+    if(chorP)chorP.chorStreak=0;
+    SFX.caught();speak("Pakda gaya Chor! Sipahi ne kamaal kar diya!");
+  }else{
+    if(chorP){chorP.stats.fooled++;chorP.chorStreak++;}
+    SFX.escaped();speak("Arre! Chor bhaag gaya! Sipahi bewakoof ban gaya!");
+  }
+  G.result={correct:res.correct,chorId:res.chorId,sipahiId:res.sipahiId,pickedId:target,
+    points:res.points,bluffBonus:res.bluffBonus,roles:Object.assign({},G.roles)};
+  G.phase="result";G.phaseEndsAt=0;
+  sync();
+}
+function nextRoundOrFinal(){
+  if(G.round>=G.totalRounds){
+    G.phase="final";SFX.caught();
+    const sorted=G.players.slice().sort((a,b)=>b.score-a.score);
+    speak("Darbar khatam! Jeet gaya "+sorted[0].name+"!");
+    sync();
+  }else startRound();
+}
+function resetGame(){
+  G.players.forEach(p=>{p.score=0;p.chorStreak=0;p.stats={caught:0,fooled:0,chorTimes:0,sipahiTimes:0,rajaTimes:0};});
+  G.round=0;G.phase="lobby";G.result=null;G.roles={};
+  sync();
+}
+function titles(){
+  const ps=G.players;
+  const by=(fn)=>ps.slice().sort((a,b)=>fn(b)-fn(a))[0];
+  const out=[];
+  const champ=by(p=>p.score);out.push({t:"👑",title:"Raja Saheb",who:champ,why:champ.score+" points, darbar ke asli malik!"});
+  const chor=by(p=>p.stats.fooled);if(chor.stats.fooled>0)out.push({t:"🦹",title:"Chor No. 1",who:chor,why:chor.stats.fooled+" baar Sipahi ko bewakoof banaya!"});
+  const sip=by(p=>p.stats.caught);if(sip.stats.caught>0)out.push({t:"👮",title:"Pakka Sipahi",who:sip,why:sip.stats.caught+" Chor pakde, medal pakka!"});
+  const raja=by(p=>p.stats.rajaTimes);if(raja.stats.rajaTimes>0&&raja.id!==champ.id)out.push({t:"🏰",title:"Takht Wala",who:raja,why:raja.stats.rajaTimes+" baar Raja bane!"});
+  const last=ps.slice().sort((a,b)=>a.score-b.score)[0];
+  if(last.id!==champ.id)out.push({t:"🥹",title:"Bechara Praja",who:last,why:"Agli baar pakka jeetega, dil chhota mat karo!"});
+  return out;
+}
+
+
+/* ---------- online (PeerJS, host-authoritative) ---------- */
+const PEER_PREFIX="kheladda-chorpolice-";
+let myName="",backupGame=null,reconnectTries=0;
+function joinUrl(code){return "https://kheladda.pages.dev/games/chor-police/?room="+code;}
+function createRoom(name,rounds){
+  mode="online";isHost=true;myName=name;
+  const code=roomCode();
+  G=freshGame([newPlayer(myId,name,0)],rounds);G.code=code;G.myRole=null;
+  setHash({host:code,pid:myId,name});
+  openHostPeer(code,0);
+  render();toast("🏰 Darbar ban gaya! Code: "+code);
+}
+function openHostPeer(code,attempt){
+  if(typeof Peer==="undefined"){toast("Network library load nahi hui, internet check karo");return;}
+  peer=new Peer(PEER_PREFIX+code);
+  peer.on("open",()=>{render();});
+  peer.on("connection",conn=>setupGuestConn(conn));
+  peer.on("error",err=>{
+    if(err&&err.type==="unavailable-id"&&attempt<6){
+      setTimeout(()=>openHostPeer(code,attempt+1),1800);
+    }else if(err&&err.type!=="peer-unavailable"){
+      toast("Connection me dikkat: "+(err.type||"error"));
+    }
+  });
+}
+function setupGuestConn(conn){
+  conn.on("open",()=>{});
+  conn.on("data",msg=>{
+    if(!msg||!msg.type)return;
+    if(msg.type==="join"){
+      let p=playerById(msg.pid);
+      if(!p){
+        if(G.phase!=="lobby"){conn.send({type:"error",message:"Game shuru ho chuka hai! Agle game ka wait karo 🙏"});return;}
+        if(G.players.length>=8){conn.send({type:"error",message:"Darbar full hai! 8 khiladi ho gaye 🏰"});return;}
+        p=newPlayer(msg.pid,String(msg.name||"Khiladi").slice(0,20),G.players.length);
+        G.players.push(p);
+        toast("🎉 "+p.name+" darbar me aa gaya!");
+        SFX.pick();
+      }else{p.connected=true;p.name=String(msg.name||p.name).slice(0,20);}
+      conns[msg.pid]=conn;conn._pid=msg.pid;
+      conn.send({type:"welcome",pid:msg.pid,code:G.code});
+      if(G.roles[msg.pid]&&(G.phase==="pick"||G.phase==="darbar"||G.phase==="defence"||G.phase==="shaqpick"))
+        conn.send({type:"role",role:G.roles[msg.pid],round:G.round});
+      sync();
+    }
+    else if(msg.type==="pickChit")doPickChit(conn._pid,msg.idx);
+    else if(msg.type==="revealDone")doRevealDone(conn._pid);
+    else if(msg.type==="defence")doDefence(conn._pid,msg.line);
+    else if(msg.type==="shaq")doShaq(conn._pid,msg.target);
+    else if(msg.type==="pickChor")doPickChor(conn._pid,msg.target);
+    else if(msg.type==="reaction"){floatEmoji(msg.emoji);relayReaction(msg.emoji,conn._pid);}
+  });
+  conn.on("close",()=>{
+    const p=conn._pid?playerById(conn._pid):null;
+    if(p){p.connected=false;delete conns[conn._pid];toast("👋 "+p.name+" chala gaya");sync();}
+  });
+}
+function relayReaction(emoji,exceptId){
+  for(const id in conns){if(id!==exceptId)sendTo(id,{type:"reaction",emoji});}
+}
+function joinRoom(name,code){
+  mode="online";isHost=false;myName=name;
+  code=String(code||"").toUpperCase().trim();
+  G=freshGame([],5);G.code=code;G.phase="connecting";G.myRole=null;
+  setHash({room:code,pid:myId,name});
+  connectToHost(code);
+  render();
+}
+function connectToHost(code){
+  if(typeof Peer==="undefined"){toast("Network library load nahi hui, internet check karo");return;}
+  if(peer){try{peer.destroy();}catch(e){}}
+  peer=new Peer();
+  peer.on("open",()=>{
+    hostConn=peer.connect(PEER_PREFIX+code,{reliable:true});
+    hostConn.on("open",()=>{
+      reconnectTries=0;
+      hostConn.send({type:"join",pid:myId,name:myName});
+    });
+    hostConn.on("data",msg=>{
+      if(!msg||!msg.type)return;
+      if(msg.type==="state"){
+        const keepRole=G.myRole,keepCode=G.code;
+        G=msg.state;G.code=keepCode;G.myRole=keepRole;
+        if(G.phase==="result"||G.phase==="final")G.roles=G.revealedRoles||{};
+        render();
+      }
+      else if(msg.type==="role"){G.myRole=msg.role;render();}
+      else if(msg.type==="backup"){backupGame=msg.game;backupGame.code=msg.code;}
+      else if(msg.type==="reaction")floatEmoji(msg.emoji);
+      else if(msg.type==="error"){toast(msg.message);leaveToHome();}
+    });
+    hostConn.on("close",onHostLost);
+    hostConn.on("error",onHostLost);
+  });
+  peer.on("error",err=>{
+    if(err&&err.type==="peer-unavailable"){
+      if(reconnectTries<8){reconnectTries++;setTimeout(()=>connectToHost(code),2200);}
+      else{toast("Room nahi mila 😢 Code check karo");leaveToHome();}
+    }
+  });
+}
+let hostLostHandled=false;
+function onHostLost(){
+  if(hostLostHandled||mode!=="online"||isHost)return;
+  hostLostHandled=true;
+  const code=G.code;
+  if(backupGame&&backupGame.players&&backupGame.players.length){
+    /* I am the designated successor, take over as host */
+    toast("👑 Host chala gaya, tum naye host ban gaye!");
+    G=backupGame;G.code=code;isHost=true;hostLostHandled=false;
+    const me=playerById(myId);if(me)me.connected=true;
+    G.hostId=myId;conns={};
+    if(peer){try{peer.destroy();}catch(e){}}
+    setTimeout(()=>{openHostPeer(code,0);render();},900);
+    render();
+  }else{
+    toast("Host se connection toota, dobara judne ki koshish...");
+    setTimeout(()=>{hostLostHandled=false;connectToHost(code);},2600);
+  }
+}
+function sendIntent(msg){
+  if(mode==="online"&&!isHost&&hostConn){try{hostConn.send(msg);}catch(e){}}
+}
+function leaveToHome(){
+  clearInterval(timerInt);
+  if(peer){try{peer.destroy();}catch(e){}}
+  peer=null;conns={};hostConn=null;G=null;mode=null;isHost=false;backupGame=null;
+  setHash({});
+  render();
+}
+$("#leaveBtn").onclick=()=>{
+  if(!G){leaveToHome();return;}
+  showModal(`<button class="x" onclick="closeModal()">✕</button>
+    <h2>Darbar chhod dein? 🚪</h2>
+    <p class="muted mt">Game beech me chhod kar home par jaoge.</p>
+    <div class="btnrow"><button class="btn pink" id="leaveYes">Haan, chhodo</button>
+    <button class="btn ghost" onclick="closeModal()">Nahi, khelte raho</button></div>`);
+  $("#leaveYes").onclick=()=>{closeModal();leaveToHome();};
+};
+
+/* ---------- reactions ---------- */
+function floatEmoji(e){
+  const el=document.createElement("div");el.className="float-emoji";el.textContent=e;
+  el.style.left=(8+Math.random()*80)+"vw";document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2300);
+}
+function react(e){
+  floatEmoji(e);SFX.tap();
+  if(mode==="online"){
+    if(isHost)relayReaction(e,null);
+    else sendIntent({type:"reaction",emoji:e});
+  }
+}
+function reactBar(){
+  return `<div class="reactbar">${["😂","👏","🔥","😱","👑","🦹"].map(e=>`<button aria-label="reaction ${e}" onclick="react('${e}')">${e}</button>`).join("")}</div>`;
+}
+
+/* ---------- modal / guide ---------- */
+function showModal(html){$("#modalRoot").innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`;}
+function closeModal(){$("#modalRoot").innerHTML="";}
+function guideHTML(){
+  return `<button class="x" onclick="closeModal()">✕</button>
+  <h2>Kaise Khelein? 👮</h2>
+  <ol class="guide">
+    <li><b>4–8 dost</b> room code ya QR scan karke join karein, ya ek phone pass karke khelo.</li>
+    <li>Chitiyan milengi, <b>ek-ek karke apni chiti uthao</b> aur dabaa kar (press-hold) apna role dekho. Kisi ko mat dikhana! 🤫</li>
+    <li><b>👑 Raja (1000)</b> hukum dega: “Sipahi, Chor ko pakdo!” <b>👸 Rani 800, 🧠 Mantri 700, ⚔️ Senapati 600, 🕵️ Jasoos 400, 🧑‍🌾 Praja 300.</b></li>
+    <li>Sab apni <b>funny safai</b> denge. <b>👮 Sipahi (500)</b> Shaq Meter par nishan lagakar Chor ko pakdega.</li>
+    <li>Sahi pakda toh <b>🦹 Chor ko 0</b>. Galat pakda toh <b>Chor Sipahi ke 500 points chura lega!</b> Do baar lagataar bewakoof banaya toh <b>+250 bluff bonus</b> 🎁</li>
+    <li>Host 3 / 5 / 10 rounds chunta hai. End me <b>Raja Saheb, Chor No. 1, Pakka Sipahi</b> ke title milenge!</li>
+  </ol>
+  <div class="btnrow"><button class="btn" onclick="closeModal()">Samajh gaya, darbar shuru karo! 👑</button></div>`;
+}
+$("#guideBtn").onclick=()=>{SFX.tap();showModal(guideHTML());};
+
+/* ---------- rendering ---------- */
+function topMeta(){
+  const el=$("#topMeta");
+  $("#leaveBtn").style.display=G?"grid":"none";
+  if(!G){el.textContent="Raja Rani Darbar";return;}
+  let s="";
+  if(mode==="online"&&G.code)s+=G.code+" · ";
+  if(G.round>0)s+="Round "+G.round+"/"+G.totalRounds;
+  else s+=G.players.length+" khiladi";
+  el.textContent=s;
+}
+function render(){
+  topMeta();
+  clearInterval(timerInt);
+  if(!G){renderHome();return;}
+  const ph=G.phase;
+  if(ph==="connecting")app.innerHTML=`<div class="banner"><h2>🏰 Darbar me ghus rahe hain...</h2><p>Room ${esc(G.code)} se jud rahe hain, ek second!</p></div>`;
+  else if(ph==="lobby")renderLobby();
+  else if(ph==="shuffle")renderShuffle();
+  else if(ph==="pick")renderPick();
+  else if(ph==="darbar")renderDarbar();
+  else if(ph==="defence")renderDefence();
+  else if(ph==="shaqpick")renderShaqPick();
+  else if(ph==="result")renderResult();
+  else if(ph==="final")renderFinal();
+  window.scrollTo(0,0);
+  startTimerUI();
+}
+function timerHTML(){
+  if(!G.phaseEndsAt||mode==="pass")return "";
+  return `<div class="timerbar" id="timerBar"><i style="width:100%"></i></div>`;
+}
+function startTimerUI(){
+  if(!G||!G.phaseEndsAt||mode==="pass")return;
+  const bar=$("#timerBar");if(!bar)return;
+  const total=Math.max(1,G.phaseEndsAt-Date.now());
+  lastTickSec=-1;
+  timerInt=setInterval(()=>{
+    const left=G.phaseEndsAt-Date.now();
+    const fill=bar.querySelector("i");
+    if(fill)fill.style.width=Math.max(0,Math.min(100,left/total*100))+"%";
+    bar.classList.toggle("danger",left<6000);
+    const sec=Math.ceil(left/1000);
+    if(sec<=5&&sec>0&&sec!==lastTickSec){lastTickSec=sec;SFX.tick();}
+    if(left<=0)clearInterval(timerInt);
+  },200);
+}
+function renderHome(){
+  const q=new URLSearchParams(location.search);
+  const roomParam=(q.get("room")||"").toUpperCase();
+  app.innerHTML=`
+  <section class="hero">
+    <div class="faces">👑👸👮🦹</div>
+    <h1>Chor Police<br><span class="pink">Raja Rani</span></h1>
+    <p>Chiti uthao, role chhupao! Raja hukum dega, Sipahi Chor ko pakdega , 
+    ya Chor sabko bewakoof bana kar 500 points le udd jayega? 😂</p>
+  </section>
+  <div class="card">
+    <div class="btnrow" style="margin-top:0">
+      <button class="btn" id="createBtn">🏰 Room Banao, Dost Bulao</button>
+      <button class="btn pink" id="joinBtn">🎟️ Code se Join Karo</button>
+      <button class="btn orange" id="passBtn">📱 Ek Phone, Pass &amp; Play</button>
+    </div>
+    <div class="role-legend">
+      <div>👑 Raja <span>1000</span></div><div>👸 Rani <span>800</span></div>
+      <div>🧠 Mantri <span>700</span></div><div>⚔️ Senapati <span>600</span></div>
+      <div>👮 Sipahi <span>500</span></div><div>🕵️ Jasoos <span>400</span></div>
+      <div>🧑‍🌾 Praja <span>300</span></div><div>🦹 Chor <span>0 / chori!</span></div>
+    </div>
+    <p class="muted center mt">4–8 khiladi · bina login · QR scan karke turant join</p>
+  </div>`;
+  $("#createBtn").onclick=()=>namePopup("create");
+  $("#joinBtn").onclick=()=>namePopup("join",roomParam);
+  $("#passBtn").onclick=renderPassSetup;
+  if(roomParam)setTimeout(()=>namePopup("join",roomParam),350);
+}
+function namePopup(kind,prefillCode){
+  const isCreate=kind==="create";
+  showModal(`<button class="x" onclick="closeModal()">✕</button>
+    <h2>${isCreate?"🏰 Darbar banao":"🎟️ Darbar me aao"}</h2>
+    <label class="f" for="nameIn">Apna naam likho, ya ek tap me chun lo 😄</label>
+    <input type="text" id="nameIn" maxlength="20" placeholder="Example: Abhishek" value="${esc(myName)}" autocomplete="off">
+    <div class="chips">${NAME_CHIPS.map(n=>`<button class="chip" data-name="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+    ${isCreate?`<label class="f">Kitne rounds kheloge?</label>
+    <div class="seg" id="roundSeg">${[3,5,10].map(r=>`<button data-r="${r}" class="${r===5?"on":""}">${r} rounds</button>`).join("")}</div>`
+    :`<label class="f" for="codeIn">Room code (6 akshar)</label>
+    <input type="text" id="codeIn" maxlength="6" placeholder="ABC123" value="${esc(prefillCode||"")}" style="text-transform:uppercase;letter-spacing:.3em" autocomplete="off">`}
+    <div class="btnrow"><button class="btn ${isCreate?"":"pink"}" id="goBtn">${isCreate?"Darbar Shuru Karo 👑":"Join Karo 🎉"}</button></div>`);
+  let rounds=5;
+  document.querySelectorAll("[data-name]").forEach(b=>b.onclick=()=>{$("#nameIn").value=b.dataset.name;SFX.tap();});
+  document.querySelectorAll("#roundSeg button").forEach(b=>b.onclick=()=>{
+    rounds=+b.dataset.r;
+    document.querySelectorAll("#roundSeg button").forEach(x=>x.classList.toggle("on",x===b));SFX.tap();
+  });
+  $("#goBtn").onclick=()=>{
+    const name=$("#nameIn").value.trim();
+    if(!name){toast("Pehle naam likho ya chip tap karo 😄");return;}
+    SFX.pick();closeModal();
+    if(isCreate)createRoom(name,rounds);
+    else{
+      const code=$("#codeIn").value.trim().toUpperCase();
+      if(code.length<4){toast("Room code sahi likho 🎟️");namePopup("join",code);return;}
+      joinRoom(name,code);
+    }
+  };
+  setTimeout(()=>{const i=$("#nameIn");if(i&&!myName)i.focus();},80);
+}
+function renderPassSetup(){
+  mode=null;G=null;topMeta();
+  const names=passSetup.names;
+  app.innerHTML=`
+  <div class="banner orange"><h2>📱 Ek Phone, Poora Darbar!</h2>
+  <p>4–8 khiladiyon ke naam likho. Phone ek-ek karke sabke paas jayega, chiti uthao, role dekho, chhupao!</p></div>
+  <div class="card">
+    <div id="passNames">
+    ${names.map((n,i)=>`<label class="f">${FACES[i%8]} Khiladi ${i+1}</label>
+      <input type="text" class="passName" maxlength="20" placeholder="Naam likho" value="${esc(n.trim())}">`).join("")}
+    </div>
+    <div class="btnrow two">
+      <button class="btn ghost" id="addP" ${names.length>=8?"disabled":""}>➕ Khiladi badhao</button>
+      <button class="btn ghost" id="delP" ${names.length<=4?"disabled":""}>➖ Khiladi ghatao</button>
+    </div>
+    <label class="f">Kitne rounds?</label>
+    <div class="seg" id="passRounds">${[3,5,10].map(r=>`<button data-r="${r}" class="${passSetup.rounds===r?"on":""}">${r} rounds</button>`).join("")}</div>
+    <div class="btnrow"><button class="btn" id="passStart">Darbar Shuru Karo 👑</button>
+    <button class="btn ghost" id="passBack">⬅️ Wapas</button></div>
+  </div>`;
+  const collect=()=>{passSetup.names=[...document.querySelectorAll(".passName")].map(i=>i.value);};
+  $("#addP").onclick=()=>{collect();if(passSetup.names.length<8)passSetup.names.push("");renderPassSetup();};
+  $("#delP").onclick=()=>{collect();if(passSetup.names.length>4)passSetup.names.pop();renderPassSetup();};
+  document.querySelectorAll("#passRounds button").forEach(b=>b.onclick=()=>{collect();passSetup.rounds=+b.dataset.r;renderPassSetup();});
+  $("#passBack").onclick=()=>render();
+  $("#passStart").onclick=()=>{
+    collect();
+    const clean=passSetup.names.map((n,i)=>n.trim()||("Khiladi "+(i+1)));
+    mode="pass";isHost=true;myId="pass-host";
+    G=freshGame(clean.map((n,i)=>newPlayer("pp"+i,n,i)),passSetup.rounds);
+    G.code=null;
+    SFX.drum();startRound();
+  };
+}
+function playersHTML(showScores){
+  return `<div class="players">${G.players.map(p=>`
+    <div class="prow ${p.connected?"":"dim"}">
+      <span class="face">${p.face}</span><span class="nm">${esc(p.name)}${p.id===myId&&mode==="online"?" (tum)":""}</span>
+      ${p.id===G.hostId?'<span class="tag">👑 HOST</span>':""}
+      ${!p.connected?'<span class="tag">gayab</span>':""}
+      ${showScores?`<span class="pts">${p.score}</span>`:""}
+    </div>`).join("")}</div>`;
+}
+function renderLobby(){
+  const n=G.players.length;
+  const canStart=amHost()&&n>=4;
+  app.innerHTML=`
+  <div class="banner"><h2>🏰 Darbar saj gaya!</h2>
+  <p>${n<4?`Aur ${4-n} dost chahiye, kam se kam 4 khiladi!`:"Sab aa gaye? Toh chitiyan milao!"} (${n}/8 khiladi · ${G.totalRounds} rounds)</p></div>
+  ${mode==="online"?`<div class="card qrbox">
+    <div class="muted">Dost camera se QR scan karein, naam likhein, bas join!</div>
+    <div class="qr" id="qrBox"></div>
+    <div class="roomcode">${esc(G.code)}</div>
+    <div class="btnrow two" style="width:100%">
+      <button class="btn green" id="waBtn">💬 WhatsApp par bulao</button>
+      <button class="btn ghost" id="copyBtn">🔗 Link copy karo</button>
+    </div>
+  </div>`:""}
+  <div class="card"><h3>Darbar ke khiladi</h3>${playersHTML(false)}
+    ${amHost()?`<div class="btnrow"><button class="btn" id="startBtn" ${canStart?"":"disabled"}>
+      ${canStart?"🎴 Chitiyan Milao, Game Shuru!":"⏳ 4 khiladi hote hi shuru hoga"}</button></div>`
+    :`<p class="muted center mt">👑 Host ke shuru karne ka wait karo...</p>`}
+  </div>
+  ${reactBar()}`;
+  if(mode==="online"){
+    const box=$("#qrBox");
+    try{
+      if(typeof QRCode!=="undefined"){box.innerHTML="";new QRCode(box,{text:joinUrl(G.code),width:180,height:180,correctLevel:QRCode.CorrectLevel.M});}
+      else box.innerHTML=`<div class="muted" style="padding:20px">QR load nahi hua , <br>code bata do: <b>${esc(G.code)}</b></div>`;
+    }catch(e){box.innerHTML=`<div class="muted" style="padding:20px">Code bata do: <b>${esc(G.code)}</b></div>`;}
+    $("#waBtn").onclick=()=>{
+      const text="👮 Chor Police, Raja Rani khelte hain!\n1. Ye link kholo: "+joinUrl(G.code)+"\n2. Apna naam likho aur Join dabao (code "+G.code+" pehle se bhara hoga)\nSab join ho jao, phir darbar shuru! Apni chiti kisi ko mat dikhana 🤫";
+      window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+    };
+    $("#copyBtn").onclick=()=>{
+      const link=joinUrl(G.code);
+      if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>toast("🔗 Link copy ho gaya!"));
+      else toast(link);
+    };
+  }
+  const sb=$("#startBtn");
+  if(sb)sb.onclick=()=>{SFX.drum();startRound();};
+}
+function renderShuffle(){
+  const n=G.players.length;
+  const pos=[[6,10],[34,0],[62,14],[82,4],[14,52],[44,44],[70,56],[88,46]];
+  app.innerHTML=`
+  <div class="banner pink"><h2>🎴 Chitiyan mil rahi hain!</h2>
+  <p>Round ${G.round}/${G.totalRounds} · Raja, Rani, Sipahi... aur ek Chor chhupa hai inme! 🦹</p></div>
+  <div class="shuffle-stage">${Array.from({length:n},(_,i)=>
+    `<div class="chit" style="left:${pos[i%8][0]}%;top:${pos[i%8][1]}%;animation-delay:${i*.13}s">🎴</div>`).join("")}
+  </div>
+  <p class="muted center">Dhol bajao... kiski kismat me kya hai? 🥁</p>`;
+}
+
+function currentPickerId(){return G.pickOrder[G.pickIdx];}
+function renderPick(){
+  const pid=currentPickerId();
+  const myTurn=mode==="pass"||pid===myId;
+  if(G.pickStage==="reveal"&&myTurn){renderRoleReveal(pid);return;}
+  app.innerHTML=`
+  <div class="banner ${myTurn&&G.pickStage==="choose"?"pink":""}">
+    <h2>${G.pickStage==="reveal"
+      ?`🤫 ${esc(nameOf(pid))} apni chiti dekh raha hai...`
+      :myTurn?"🎴 Tumhari baari! Ek chiti uthao":`🎴 ${esc(nameOf(pid))} ki baari hai`}</h2>
+    <p>${G.pickStage==="reveal"?"Chehra dekh kar guess karo, Chor hai ya Raja? 😏"
+      :myTurn?"Jo chiti dil bole, wahi uthao. Kismat ka khel hai!":"Dekho kaunsi chiti uthata hai..."}</p>
+  </div>
+  ${timerHTML()}
+  <div class="chits">${G.chits.map((c,i)=>`
+    <button class="chit ${c.takenBy?"taken":(myTurn&&G.pickStage==="choose"?"pickable":"")}"
+      data-chit="${i}" ${c.takenBy||!myTurn||G.pickStage!=="choose"?"disabled":""} aria-label="chiti ${i+1}">
+      ${c.takenBy?"📜":"🎴"}
+      ${c.takenBy?`<span class="stamp">${esc(nameOf(c.takenBy))}</span>`:""}
+    </button>`).join("")}
+  </div>
+  <div class="card"><h3>Chiti uthane ki line</h3>
+    <div class="players">${G.pickOrder.map((id,i)=>`
+      <div class="prow ${i<G.pickIdx?"dim":""}"><span class="face">${faceOf(id)}</span>
+      <span class="nm">${esc(nameOf(id))}</span>
+      <span class="tag">${i<G.pickIdx?"✅ utha li":i===G.pickIdx?"🎴 baari hai":"⏳ wait"}</span></div>`).join("")}
+    </div></div>
+  ${reactBar()}`;
+  document.querySelectorAll("[data-chit]").forEach(b=>b.onclick=()=>{
+    const idx=+b.dataset.chit;SFX.tap();
+    if(mode==="pass"||isHost)doPickChit(pid,idx);
+    else sendIntent({type:"pickChit",idx});
+  });
+}
+function renderRoleReveal(pid){
+  const role=mode==="pass"?G.roles[pid]:G.myRole;
+  holdDone=false;
+  app.innerHTML=`
+  <div class="banner orange"><h2>${mode==="pass"?`📱 Phone ${esc(nameOf(pid))} ko do!`:"🤫 Tumhari chiti!"}</h2>
+  <p>Button dabaa kar rakho (press-hold), role dikhega. Kisi ko mat dikhana!</p></div>
+  <div id="revealZone">
+    <div class="rolecard" style="background:linear-gradient(150deg,#94a3b8,#475569)">
+      <div class="big">🎴</div><h2>Band Chiti</h2>
+      <p>Andar Raja bhi ho sakta hai... Chor bhi! 🦹</p>
+    </div>
+  </div>
+  <div class="btnrow">
+    <button class="btn holdbtn" id="holdBtn"><span class="fill" id="holdFill"></span><span>👆 Dabaa kar rakho, Role Dekho</span></button>
+    <button class="btn green" id="revealDoneBtn" disabled>Samajh gaya, chhupao! 🙈</button>
+  </div>`;
+  const btn=$("#holdBtn"),fill=$("#holdFill");
+  let start=0,raf=null,heldMs=0;
+  const showRole=()=>{
+    if(!role){$("#revealZone").innerHTML=`<div class="rolecard"><div class="big">⏳</div><h2>Ek second...</h2><p>Chiti aa rahi hai</p></div>`;return;}
+    const r=ROLES[role];
+    $("#revealZone").innerHTML=`<div class="rolecard" style="background:${r.color}">
+      <div class="big">${r.emoji}</div><h2>Tum ${role} ho!</h2><p>${r.line}</p>
+      <span class="pts">${role==="Chor"?"Sipahi ke 500 churao! 🦹":r.pts+" points"}</span></div>`;
+    holdDone=true;$("#revealDoneBtn").disabled=false;SFX.pick();
+    if(role==="Raja")speak("Tum Raja ho!");
+  };
+  const begin=e=>{e.preventDefault();start=Date.now();
+    const step=()=>{const p=Math.min(100,(heldMs+Date.now()-start)/6);fill.style.width=p+"%";
+      if(p>=100){showRole();return;}raf=requestAnimationFrame(step);};
+    step();};
+  const end=()=>{cancelAnimationFrame(raf);heldMs+=Date.now()-start;
+    if(!holdDone&&heldMs<600)fill.style.width=(heldMs/6)+"%";};
+  btn.addEventListener("pointerdown",begin);
+  btn.addEventListener("pointerup",end);
+  btn.addEventListener("pointerleave",end);
+  btn.addEventListener("pointercancel",end);
+  $("#revealDoneBtn").onclick=()=>{
+    SFX.tap();
+    if(mode==="pass"||isHost)doRevealDone(pid);
+    else sendIntent({type:"revealDone"});
+  };
+}
+function renderDarbar(){
+  const iAmRaja=mode!=="pass"&&myId===G.rajaId;
+  app.innerHTML=`
+  <div class="banner"><h2>👑 Raja Saheb aa gaye!</h2>
+  <p>Darbar me khamoshi... Chor kahin chhupa baitha hai 🦹</p></div>
+  <div class="rolecard" style="background:${ROLES.Raja.color}">
+    <div class="big">👑</div><h2>Raja: ${esc(nameOf(G.rajaId))}</h2>
+    <p>“Sipahi, Chor ko pakdo!”</p><span class="pts">1000 points</span></div>
+  <div class="rolecard" style="background:${ROLES.Sipahi.color}">
+    <div class="big">👮</div><h2>Sipahi: ${esc(nameOf(G.sipahiId))}</h2>
+    <p>Sahi Chor pakda toh 500, galat pakda toh Chor le jayega!</p><span class="pts">500 points daav par</span></div>
+  ${mode!=="pass"&&G.myRole?`<p class="muted center mt">Tumhara role: <b>${ROLES[G.myRole].emoji} ${G.myRole}</b>, chhupaye rakho 🤫</p>`:""}
+  ${amHost()?`<div class="btnrow"><button class="btn pink" id="defBtn">🗣️ Pooch-Taach Shuru Karo!</button></div>`
+    :`<p class="muted center mt">Host pooch-taach shuru karega...</p>`}
+  ${reactBar()}`;
+  const b=$("#defBtn");if(b)b.onclick=()=>startDefence();
+}
+function hiddenIds(){return G.players.map(p=>p.id).filter(id=>id!==G.rajaId&&id!==G.sipahiId);}
+function defenceListHTML(){
+  return hiddenIds().map(id=>`<div class="defline"><b>${faceOf(id)} ${esc(nameOf(id))}</b>
+    <p>${G.defence[id]?esc(G.defence[id]):"⏳ safai de raha hai..."}</p></div>`).join("");
+}
+function renderDefence(){
+  const passTurnId=mode==="pass"?G.defenceTurns[G.defenceIdx]:null;
+  const iMustDefend=mode==="pass"?true:(myId!==G.rajaId&&myId!==G.sipahiId&&!G.defence[myId]);
+  const iAmSipahi=mode!=="pass"&&myId===G.sipahiId;
+  app.innerHTML=`
+  <div class="banner pink"><h2>🗣️ Pooch-Taach!</h2>
+  <p>👮 Sipahi ${esc(nameOf(G.sipahiId))} sabse puchega: “Batao, Chor kaun hai?”<br>
+  ${mode==="pass"?`📱 Phone <b>${esc(nameOf(passTurnId))}</b> ko do, apni safai likho ya bol kar “Bol Diya” dabao!`
+    :iAmSipahi?"Sabki safai suno, chehre padho... Chor inhi me hai! 👀"
+    :iMustDefend?"Apni funny safai likho, ya bol kar “Bol Diya” dabao!":"Safaiyan aa rahi hain, suno!"}</p></div>
+  ${timerHTML()}
+  ${iMustDefend?`<div class="card">
+    <label class="f" for="defIn">${mode==="pass"?esc(nameOf(passTurnId))+" ki":"Tumhari"} safai ✍️</label>
+    <input type="text" id="defIn" maxlength="140" placeholder="Main toh so raha tha... 😴">
+    <div class="chips">${DEFENCE_CHIPS.map(c=>`<button class="chip" data-def="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+    <div class="btnrow two">
+      <button class="btn" id="defSend">Safai Bhejo 📨</button>
+      <button class="btn orange" id="defSpoke">🗣️ Bol Diya!</button>
+    </div></div>`:""}
+  <div class="card"><h3>Safaiyan</h3><div id="defList">${defenceListHTML()}</div></div>
+  ${reactBar()}`;
+  if(iMustDefend){
+    document.querySelectorAll("[data-def]").forEach(b=>b.onclick=()=>{$("#defIn").value=b.dataset.def;SFX.tap();});
+    const submit=line=>{
+      const pid=mode==="pass"?passTurnId:myId;
+      if(mode==="pass"||isHost)doDefence(pid,line);
+      else{sendIntent({type:"defence",line});G.defence[myId]=line;render();}
+    };
+    $("#defSend").onclick=()=>{
+      const v=$("#defIn").value.trim();
+      if(!v){toast("Kuch toh bolo! Safai likho ya chip tap karo 😄");return;}
+      submit(v);
+    };
+    $("#defSpoke").onclick=()=>submit("🗣️ Bol diya! (awaaz me safai di)");
+  }
+}
+
+function renderShaqPick(){
+  const iAmSipahi=mode==="pass"||myId===G.sipahiId;
+  app.innerHTML=`
+  <div class="banner"><h2>👮 Sipahi ka Faisla!</h2>
+  <p>${mode==="pass"?`📱 Phone Sipahi <b>${esc(nameOf(G.sipahiId))}</b> ko do! Shaq Meter par nishan lagao, phir Chor pakdo!`
+    :iAmSipahi?"Naam tap karo = chuno · dabaa kar rakho = Shaq Meter 🔥 badhao. Phir Chor pakdo!"
+    :`Sipahi ${esc(nameOf(G.sipahiId))} shaq kar raha hai... dil thaam ke baitho! 😱`}</p></div>
+  ${timerHTML()}
+  <div class="card"><h3>Kaun hai Chor? 🦹</h3>
+  ${hiddenIds().map(id=>{
+    const sh=G.shaq[id]||0;
+    return `<button class="suspect ${selSuspect===id?"sel":""}" data-sus="${id}" ${iAmSipahi?"":"disabled"}>
+      <span class="face">${faceOf(id)}</span>
+      <span class="nm">${esc(nameOf(id))}<small>${esc(G.defence[id]||"🤐 kuch nahi bola")}</small></span>
+      <span class="shaq" title="Shaq meter">${"🔥".repeat(sh)}${"▫️".repeat(3-sh)}</span>
+    </button>`;}).join("")}
+  ${iAmSipahi?`<p class="muted mt">👆 Tap = chuno · Dabaa kar rakho = Shaq Meter 🔥 · Phir neeche se pakdo!</p>
+  <div class="btnrow"><button class="btn pink" id="catchBtn" ${selSuspect?"":"disabled"}>
+    ${selSuspect?`👮 ${esc(nameOf(selSuspect))} ko Pakdo!`:"Pehle kisi ko chuno 👆"}</button></div>`
+  :`<p class="muted center mt">Shaq Meter live dikh raha hai, kisi par 🔥🔥🔥 aaya toh samjho gaya!</p>`}
+  </div>
+  ${reactBar()}`;
+  if(iAmSipahi){
+    let pressT=null,longPressed=false;
+    document.querySelectorAll("[data-sus]").forEach(b=>{
+      b.onclick=()=>{
+        const id=b.dataset.sus;
+        if(longPressed){longPressed=false;return;}
+        selSuspect=id;SFX.tap();render();
+      };
+      b.addEventListener("pointerdown",()=>{
+        longPressed=false;
+        pressT=setTimeout(()=>{
+          longPressed=true;
+          const id=b.dataset.sus;
+          if(mode==="pass"||isHost)doShaq(G.sipahiId,id);
+          else{G.shaq[id]=((G.shaq[id]||0)+1)%4;sendIntent({type:"shaq",target:id});render();}
+          toast("🔥 Shaq Meter: "+nameOf(id));
+        },420);
+      });
+      ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(pressT)));
+    });
+    const cb=$("#catchBtn");
+    if(cb)cb.onclick=()=>{
+      if(!selSuspect)return;
+      showModal(`<button class="x" onclick="closeModal()">✕</button>
+        <h2>👮 Pakka?</h2>
+        <p class="muted mt"><b>${esc(nameOf(selSuspect))}</b> hi Chor hai? Galat hua toh Chor tumhare 500 points le jayega! 🦹</p>
+        <div class="btnrow"><button class="btn pink" id="catchYes">Haan, Pakdo! 🚨</button>
+        <button class="btn ghost" onclick="closeModal()">Ruko, phir sochta hoon</button></div>`);
+      $("#catchYes").onclick=()=>{
+        closeModal();SFX.drum();
+        if(mode==="pass"||isHost)doPickChor(G.sipahiId,selSuspect);
+        else sendIntent({type:"pickChor",target:selSuspect});
+        selSuspect=null;
+      };
+    };
+  }
+}
+function scoreTableHTML(roundPoints){
+  const sorted=G.players.slice().sort((a,b)=>b.score-a.score);
+  return `<table class="score-table"><tr><th>Khiladi</th><th>Role</th>${roundPoints?"<th class='num'>Is round</th>":""}<th class="num">Total</th></tr>
+  ${sorted.map(p=>{
+    const role=G.result&&G.result.roles?G.result.roles[p.id]:null;
+    const rp=roundPoints?roundPoints[p.id]:null;
+    return `<tr><td>${p.face} ${esc(p.name)}</td>
+      <td>${role?ROLES[role].emoji+" "+role:", "}</td>
+      ${roundPoints?`<td class="num ${rp>0?"plus":"zero"}">${rp>0?"+"+rp:"0"}</td>`:""}
+      <td class="num">${p.score}</td></tr>`;}).join("")}</table>`;
+}
+function renderResult(){
+  const r=G.result;if(!r){app.innerHTML="";return;}
+  const myPts=mode!=="pass"?r.points[myId]:null;
+  app.innerHTML=`
+  <div class="banner ${r.correct?"":"pink"}"><h2>${r.correct?"🎉 Chor Pakda Gaya!":"🦹 Chor Bhaag Gaya!"}</h2>
+  <p>${r.correct
+    ?`Sipahi ${esc(nameOf(r.sipahiId))} ne sahi pakda, Chor tha <b>${esc(nameOf(r.chorId))}</b>!`
+    :`Sipahi ne ${esc(nameOf(r.pickedId))} ko pakda, par asli Chor <b>${esc(nameOf(r.chorId))}</b> tha, 500 points chura le gaya! 😂`}
+  ${r.bluffBonus?`<br>🎁 Lagataar dusri baar bewakoof banaya, <b>+250 Bluff Bonus!</b>`:""}</p></div>
+  ${mode!=="pass"?`<div class="card center"><div class="muted">Tumhare points is round me</div>
+    <div class="display" style="font-size:2.4rem;color:var(--royal)">${myPts>0?"+"+myPts:"0"} 🎯</div>
+    <div class="muted">Total: ${playerById(myId)?playerById(myId).score:0} points</div></div>`:""}
+  <div class="card"><h3>Round ${G.round}/${G.totalRounds} ka hisaab</h3>${scoreTableHTML(r.points)}</div>
+  ${amHost()?`<div class="btnrow"><button class="btn" id="nextBtn">
+      ${G.round>=G.totalRounds?"🏆 Final Result Dekho":"🎴 Agla Round, Chitiyan Milao"}</button></div>`
+    :`<p class="muted center mt">Host agla round shuru karega...</p>`}
+  ${reactBar()}`;
+  const b=$("#nextBtn");if(b)b.onclick=()=>{SFX.drum();nextRoundOrFinal();};
+}
+function renderFinal(){
+  const sorted=G.players.slice().sort((a,b)=>b.score-a.score);
+  const top=sorted.slice(0,3);
+  const order=top.length===3?[top[1],top[0],top[2]]:top;
+  const medals=top.length===3?["🥈","🥇","🥉"]:["🥇","🥈","🥉"];
+  app.innerHTML=`
+  <div class="banner"><h2>🏆 Darbar Khatam!</h2>
+  <p>Jeet gaya <b>${esc(sorted[0].name)}</b>, ${sorted[0].score} points ke saath Raja Saheb! 👑</p></div>
+  <div class="podium">${order.map((p,i)=>`
+    <div class="step ${p.id===sorted[0].id?"first":""}">
+      <div class="face">${p.face}</div><div>${medals[i]}</div>
+      <div>${esc(p.name)}</div><div class="muted">${p.score} pts</div>
+    </div>`).join("")}</div>
+  <div class="card"><h3>Final Scoreboard</h3>${scoreTableHTML(null)}</div>
+  <div class="card"><h3>Darbar ke Title 🎖️</h3>
+    <div class="titles">${titles().map(t=>`
+      <div class="title-row"><span class="t">${t.t}</span>
+      <span>${t.title}, ${esc(t.who.name)}<small>${esc(t.why)}</small></span></div>`).join("")}
+    </div></div>
+  <div class="btnrow">
+    <button class="btn green" id="shareBtn">💬 WhatsApp par Result Bhejo</button>
+    ${amHost()?`<button class="btn" id="againBtn">🎴 Phir Se Khelo</button>`:`<p class="muted center">Host phir se shuru kar sakta hai...</p>`}
+    <button class="btn ghost" id="homeBtn">🏠 Home</button>
+  </div>
+  ${reactBar()}`;
+  $("#shareBtn").onclick=()=>{
+    const lines=sorted.map((p,i)=>`${i+1}. ${p.face} ${p.name}, ${p.score} points`).join("\n");
+    const text="👮 Chor Police, Raja Rani ka result!\n"+lines+"\n👑 Raja Saheb: "+sorted[0].name+"\nTum bhi khelo: https://kheladda.pages.dev/games/chor-police/";
+    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+  };
+  const ab=$("#againBtn");if(ab)ab.onclick=()=>{resetGame();if(mode==="pass")startRound();};
+  $("#homeBtn").onclick=()=>leaveToHome();
+}
+
+/* ---------- init: resume from hash / room link ---------- */
+window.KhelTest={rolesFor,scoreRound,ROLES};
+(function init(){
+  const h=getHash();
+  const pid=h.get("pid"),name=h.get("name");
+  if(pid)myId=pid;
+  if(name)myName=name;
+  if(h.get("room")&&name){joinRoom(name,h.get("room"));return;}
+  if(h.get("host")&&name){joinRoom(name,h.get("host"));return;}
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Dil Se Dil Tak, Couple Game | KhelAdda</title>
+<meta name="description" content="Do dil, ek game! Partner ko kitna jaante ho? Ye Ya Woh, Sach Ya Dare, room code ya QR se kahin se bhi khelo. KhelAdda ka couple game.">
+<meta property="og:title" content="Dil Se Dil Tak, Couple Game 💞">
+<meta property="og:description" content="Do dil, ek game! Room code bhejo, partner kahin se bhi join kare. Kitna Jaante Ho, Ye Ya Woh, Sach Ya Dare.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kheladda.pages.dev/games/dil-se-dil-tak/">
+<meta property="og:image" content="https://kheladda.pages.dev/games/dil-se-dil-tak/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kheladda.pages.dev/games/dil-se-dil-tak/banner.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --plum:#2a0e2e; --plum2:#43123d; --maroon:#5c1530; --gulabi:#ff5d8f; --gulabi2:#ff8fab;
+  --gold:#f5b942; --marigold:#ff9f1c; --mehndi:#2ec4a6; --ivory:#fff6ea; --ink:#3a1030;
+  --muted:#e8c9d8; --card:#fff8ef; --shadow:0 14px 34px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--ivory);min-height:100dvh;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff9 50%,transparent 51%),
+    radial-gradient(1px 1px at 82% 12%,#fff8 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 66% 30%,#ffd9a0aa 50%,transparent 51%),
+    radial-gradient(1px 1px at 28% 42%,#fff7 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 92% 48%,#fff8 50%,transparent 51%),
+    radial-gradient(1px 1px at 6% 62%,#ffc2d4aa 50%,transparent 51%),
+    radial-gradient(1px 1px at 45% 8%,#fff8 50%,transparent 51%),
+    radial-gradient(900px 520px at 50% -8%,#7a1e4d 0%,transparent 62%),
+    linear-gradient(180deg,var(--plum2) 0%,var(--plum) 46%,#1d0822 100%);
+  background-attachment:fixed;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.toran{height:26px;background:
+  radial-gradient(circle at 10px -4px,transparent 13px,var(--marigold) 14px,var(--marigold) 17px,transparent 18px),
+  radial-gradient(circle at 30px -4px,transparent 13px,var(--gulabi) 14px,var(--gulabi) 17px,transparent 18px),
+  radial-gradient(circle at 50px -4px,transparent 13px,var(--mehndi) 14px,var(--mehndi) 17px,transparent 18px);
+  background-size:60px 26px;background-repeat:repeat-x;opacity:.95}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 28px}
+@media(min-width:900px){.wrap{max-width:640px}}
+/* slim top bar */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;
+  padding:8px 14px;background:rgba(35,8,38,.86);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(245,185,66,.28)}
+.topbar .brand{font-family:'Baloo 2',cursive;font-weight:800;font-size:17px;color:var(--gold);white-space:nowrap}
+.topbar .meta{font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .sp{flex:1}
+.iconbtn{flex:0 0 40px;width:40px;height:40px;min-height:40px;border-radius:12px;border:1px solid rgba(255,246,234,.22);
+  background:rgba(255,246,234,.08);color:var(--ivory);font-size:17px;cursor:pointer;display:grid;place-items:center;padding:0}
+.iconbtn.off{opacity:.38;filter:grayscale(1)}
+.iconbtn:active{transform:scale(.94)}
+/* hero */
+.hero{text-align:center;padding:26px 6px 6px}
+.hero .faces{font-size:52px;line-height:1;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.hero h1{font-family:'Baloo 2',cursive;font-size:clamp(38px,10vw,54px);margin:8px 0 2px;line-height:1.02;
+  background:linear-gradient(92deg,#ffd166,#ff8fab 55%,#ff5d8f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tag{font-weight:800;color:var(--muted);font-size:16px;margin:4px 0 0}
+.hero .tag b{color:var(--gold)}
+.moon{font-size:15px;color:#ffe3a3;font-weight:800;letter-spacing:.4px}
+/* cards & buttons */
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin:16px 0}
+.card h2{font-family:'Baloo 2',cursive;margin:0 0 6px;font-size:24px;line-height:1.15}
+.card p{margin:6px 0;line-height:1.5;font-weight:600}
+.muted{color:#8a5a74}.small{font-size:13.5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;border:0;cursor:pointer;
+  border-radius:18px;font-family:'Baloo 2',cursive;font-size:19px;font-weight:800;color:#fff;padding:13px 18px;
+  box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s;text-decoration:none;text-align:center}
+.btn:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.28)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn-pink{background:linear-gradient(135deg,#ff5d8f,#d6336c)}
+.btn-gold{background:linear-gradient(135deg,#ffb703,#f4840c);color:#4a2400}
+.btn-green{background:linear-gradient(135deg,#25d366,#128c4a)}
+.btn-plum{background:linear-gradient(135deg,#7b2d8b,#4a145a)}
+.btn-ghost{background:rgba(255,246,234,.1);color:var(--ivory);border:1.5px solid rgba(255,246,234,.3);box-shadow:none}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stack{display:grid;gap:12px}
+.modes{display:grid;gap:12px;margin:16px 0}
+.modecard{display:flex;gap:14px;align-items:center;text-align:left;width:100%;cursor:pointer;border:2px solid transparent;
+  background:rgba(255,248,239,.97);color:var(--ink);border-radius:22px;padding:16px;box-shadow:var(--shadow);font-family:inherit}
+.modecard .emo{font-size:36px;line-height:1}
+.modecard h3{font-family:'Baloo 2',cursive;margin:0;font-size:20px}
+.modecard p{margin:2px 0 0;font-weight:700;color:#8a5a74;font-size:14px;line-height:1.4}
+.modecard.sel{border-color:var(--gold);outline:3px solid rgba(245,185,66,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.chip{min-height:44px;padding:9px 16px;border-radius:999px;border:2px solid #f0c9d8;background:#fff;color:var(--ink);
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:16px;cursor:pointer}
+.chip.sel{background:var(--gulabi);border-color:var(--gulabi);color:#fff}
+.chip.gold.sel{background:var(--marigold);border-color:var(--marigold);color:#4a2400}
+label.flabel{display:block;font-family:'Baloo 2',cursive;font-weight:800;margin:14px 0 6px;font-size:16px}
+input[type=text]{width:100%;min-height:54px;border-radius:16px;border:2px solid #f0c9d8;padding:12px 16px;
+  font-family:'Nunito',sans-serif;font-size:18px;font-weight:800;color:var(--ink);background:#fff;outline:none}
+input[type=text]:focus{border-color:var(--gulabi)}
+input.code{text-transform:uppercase;letter-spacing:6px;text-align:center;font-size:24px}
+/* modal */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(20,4,24,.72);backdrop-filter:blur(4px);
+  display:flex;align-items:flex-end;justify-content:center;padding:0}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92dvh;overflow:auto;
+  border-radius:28px 28px 0 0;padding:22px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:up .28s cubic-bezier(.2,.9,.3,1.2)}
+@media(min-width:700px){.overlay{align-items:center;padding:20px}.sheet{border-radius:28px}}
+@keyframes up{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+.sheet h2{font-family:'Baloo 2',cursive;margin:0 0 4px;font-size:26px}
+.xrow{display:flex;align-items:flex-start;gap:10px}.xrow .sp{flex:1}
+.xbtn{width:40px;height:40px;min-height:40px;border-radius:12px;border:0;background:#f6e3ec;font-size:17px;cursor:pointer}
+/* lobby / game */
+.codebig{font-family:'Baloo 2',cursive;font-size:46px;letter-spacing:8px;text-align:center;color:var(--maroon);
+  background:#ffeef5;border:2.5px dashed var(--gulabi2);border-radius:20px;padding:10px 4px 6px;margin:12px 0}
+#qrbox{display:flex;justify-content:center;margin:14px 0}
+#qrbox img,#qrbox canvas{background:#fff;padding:10px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.players{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0}
+.pcard{background:#fff;border:2px solid #f6dbe6;border-radius:18px;padding:12px 8px;text-align:center}
+.pcard .face{font-size:34px;line-height:1.1}
+.pcard .nm{font-family:'Baloo 2',cursive;font-weight:800;font-size:17px;word-break:break-word}
+.pcard .st{font-size:12.5px;font-weight:900;color:#b07a94}
+.pcard.ready{border-color:var(--mehndi)}
+.vsheart{font-size:26px;animation:beat 1.1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.28)}}
+.progress{display:flex;gap:5px;margin:14px 2px 4px}
+.progress i{flex:1;height:8px;border-radius:99px;background:rgba(255,246,234,.18)}
+.progress i.done{background:linear-gradient(90deg,var(--gold),var(--gulabi))}
+.scorebar{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:15px;color:var(--muted);margin-top:8px}
+.scorebar b{color:var(--gold)}
+.qcat{display:inline-block;background:#ffe3ee;color:#b02a57;font-weight:900;font-size:13px;border-radius:999px;padding:5px 13px}
+.qtext{font-family:'Baloo 2',cursive;font-size:clamp(23px,6vw,30px);line-height:1.25;margin:12px 0 4px}
+.qsub{font-weight:800;color:#8a5a74;margin:0 0 8px}
+.opts{display:grid;gap:11px;margin-top:16px}
+.opt{min-height:60px;border-radius:18px;border:2.5px solid #f0c9d8;background:#fff;color:var(--ink);cursor:pointer;
+  font-family:'Baloo 2',cursive;font-size:18px;font-weight:800;padding:13px 16px;text-align:left;display:flex;gap:11px;align-items:center}
+.opt:active{transform:scale(.985)}
+.opt.sel{border-color:var(--gulabi);background:#fff0f5}
+.opt.match{border-color:var(--mehndi);background:#e6fbf4}
+.opt .tick{margin-left:auto;font-size:20px}
+.bigchoice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.bigchoice .opt{flex-direction:column;text-align:center;justify-content:center;min-height:118px;font-size:19px}
+.bigchoice .opt .emo{font-size:36px}
+.waiting{text-align:center;padding:22px 6px}
+.waiting .emo{font-size:54px;animation:beat 1.2s infinite;display:inline-block}
+.revealgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.ansbox{background:#fff;border:2.5px solid #f0c9d8;border-radius:18px;padding:14px 10px;text-align:center;animation:pop .4s cubic-bezier(.2,.9,.3,1.4)}
+.ansbox .who{font-weight:900;color:#b07a94;font-size:13px}
+.ansbox .what{font-family:'Baloo 2',cursive;font-size:19px;font-weight:800;margin-top:4px;line-height:1.25}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.verdict{text-align:center;font-family:'Baloo 2',cursive;font-size:27px;margin:8px 0 2px}
+.commentary{text-align:center;font-weight:800;color:#8a5a74;line-height:1.5;margin:4px 8px 14px}
+.reactrow{display:flex;justify-content:center;gap:10px;margin:16px 0 4px}
+.react{width:52px;height:52px;min-height:52px;border-radius:50%;border:1.5px solid rgba(255,246,234,.3);
+  background:rgba(255,246,234,.1);font-size:24px;cursor:pointer}
+.react:active{transform:scale(1.18)}
+.floatheart{position:fixed;z-index:90;font-size:34px;pointer-events:none;animation:floatUp 2.4s ease-out forwards}
+@keyframes floatUp{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}100%{transform:translateY(-46vh) translateX(var(--dx,0)) scale(1.25) rotate(14deg);opacity:0}}
+.tokens{font-size:18px;letter-spacing:2px}
+.cardface{text-align:center;padding:8px 2px}
+.cardface .emo{font-size:58px}
+.resultpct{font-family:'Baloo 2',cursive;font-size:76px;line-height:1;text-align:center;
+  background:linear-gradient(92deg,#ffb703,#ff5d8f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.resulttitle{text-align:center;font-family:'Baloo 2',cursive;font-size:30px;margin:6px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:120;background:#fff6ea;color:var(--ink);font-weight:900;border-radius:16px;padding:13px 20px;
+  box-shadow:var(--shadow);max-width:92vw;text-align:center;animation:up .25s}
+.banner{background:linear-gradient(135deg,#7a1e4d,#4a145a);border:1.5px solid rgba(245,185,66,.45);
+  border-radius:20px;padding:16px;margin:16px 0;text-align:center}
+.banner p{margin:0 0 12px;font-weight:800;line-height:1.5}
+.guide-step{display:flex;gap:13px;margin:14px 0}
+.guide-step .n{flex:0 0 38px;height:38px;border-radius:50%;background:var(--gulabi);color:#fff;display:grid;place-items:center;
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:18px}
+.guide-step p{margin:2px 0;font-weight:700;line-height:1.5}
+footer{text-align:center;padding:22px 10px 6px;color:var(--muted);font-weight:700;font-size:14px;line-height:1.7}
+footer a{color:var(--gold);font-weight:900;text-decoration:none;padding:6px 2px}
+.hidden{display:none!important}
+@media(max-width:520px){.topbar .meta{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="toran" aria-hidden="true"></div>
+<header class="topbar">
+  <span class="brand">💞 Dil Se Dil Tak</span>
+  <span class="meta" id="topMeta"></span>
+  <span class="sp"></span>
+  <button class="iconbtn" id="voiceBtn" aria-label="Voice announcement on/off" title="Voice">📣</button>
+  <button class="iconbtn" id="soundBtn" aria-label="Sound on/off" title="Sound">🔊</button>
+  <button class="iconbtn" id="guideBtn" aria-label="Kaise khelein" title="Kaise khelein">?</button>
+  <button class="iconbtn hidden" id="leaveBtn" aria-label="Game chhodo" title="Leave">✕</button>
+</header>
+<main class="wrap" id="app"></main>
+<footer>
+  🎮 <b>KhelAdda</b>, India ka apna gaming adda<br>
+  Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma
+</footer>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<script>
+'use strict';
+/* ============ CONTENT (320+ sawal / cards) ============ */
+var KNOW=[
+'Pasand-Napasand~Subah uthte hi sabse pehle kya chahiye?~Chai ☕~Phone 📱~Aur neend 😴~Partner ki smile 💞',
+'Pasand-Napasand~Perfect date matlab?~Chai + lambi walk~Movie + popcorn 🍿~Ghar par khana + gaane~Long drive 🚗',
+'Pasand-Napasand~Barish me sabse best kya lagta hai?~Pakode + chai~Balcony me baithna~Sona 😴~Bike ride bheegte hue',
+'Pasand-Napasand~Favourite mithaas?~Gulab jamun~Rasmalai~Chocolate 🍫~Jalebi',
+'Pasand-Napasand~Gussa aaye toh kya karte hain?~Chup ho jate hain 🤐~Bol dete hain turant~Khaana kha lete hain~Walk par nikal jate hain',
+'Pasand-Napasand~Weekend ka best plan?~Sona, bas sona~Doston ke saath party~Partner ke saath ghumna~Ghar saaf karna (jhooth!)',
+'Pasand-Napasand~Chai kaisi pasand hai?~Adrak wali kadak~Meethi doodh wali~Green tea (health!)~Chai nahi, coffee',
+'Pasand-Napasand~Bollywood me sabse pasandeeda type?~Romantic 💞~Comedy 😂~Action 💥~Purani classic',
+'Pasand-Napasand~Phone me sabse zyada time kahan jata hai?~Reels scroll~WhatsApp chat~Games 🎮~News / kaam',
+'Pasand-Napasand~Khana khane me sabse kamzor point?~Biryani~Momos~Pizza 🍕~Ghar ka khana',
+'Yaadein~Pehli mulakat me sabse zyada kya yaad hai?~Partner ki smile~Apni ghabrahat 😅~Khana / chai~Baat-cheet',
+'Yaadein~Sabse achhi trip kaunsi thi?~Pahad wali 🏔️~Samundar wali 🌊~Ghar / gaon wali~Abhi tak hui hi nahi!',
+'Yaadein~Bachpan ka favourite khel?~Cricket 🏏~Chhupan-chhupai~Ludo / carrom~Video game',
+'Yaadein~School me sabse pasandeeda subject?~Maths~Hindi / English~Science~PT period (khel!)',
+'Yaadein~Pehla phone kab mila tha?~School me~College me~Job ke baad~Yaad hi nahi 😅',
+'Yaadein~Sabse zyada hasi kab aayi thi saath me?~Koi gir gaya tha~Galat message bhej diya~Mummy-papa ki daant~Roz hi aati hai',
+'Yaadein~Partner ki kaunsi aadat pehle din se notice ki?~Hasna~Bolna zyada / kam~Khana khane ka style~Late aana ⏰',
+'Yaadein~Sabse embarrassing moment?~Naam bhool gaye~Kapde ulta pehen liye~Sabke saamne gir gaye~Bolna kuch, bola kuch aur',
+'Sapne~Sapno ka ghar kahan hoga?~Pahadon me 🏔️~Samundar kinare~Apne sheher me bada sa~Jahan partner, wahi ghar 💞',
+'Sapne~Ek din ke liye superpower mile toh?~Udna 🕊️~Time rokna~Mann padhna~Paise banana (seedha!)',
+'Sapne~Lottery lag jaye toh pehla kaam?~Ghar kharidna~World tour ✈️~Family ko khush karna~Business shuru',
+'Sapne~Sapno ki naukri / kaam?~Apna business~Famous hona ⭐~Shanti wala kaam~Jo hai wahi best',
+'Sapne~Budhape me kahan rehna hai?~Gaon me shanti se~Sheher me bachcho ke paas~Pahad wale ghar me~Ghumte rehna hai',
+'Sapne~Partner ke saath sabse bada sapna?~World tour~Apna ghar~Bachche aur family~Budhape tak saath 💞',
+'Sapne~Kaunsi jagah ek baar zaroor jana hai?~Kashmir~Goa 🏖️~Videsh (koi bhi!)~Char Dham / tirth',
+'Roz ki Zindagi~Subah uthne ka time?~5-6 baje (savera!)~7-8 baje~9 ke baad~Jab partner uthaye 😴',
+'Roz ki Zindagi~Ghar ka kaunsa kaam sabse bura lagta hai?~Bartan dhona~Jhadu-pochha~Kapde teh karna~Sab kaam partner kare!',
+'Roz ki Zindagi~Shopping me style kya hai?~List bana kar, seedha kaam~Ghum-ghum ke, time lagakar~Online order, bas~Partner pasand kare wahi',
+'Roz ki Zindagi~Neend me kharrate?~Bilkul nahi (jhooth?)~Thode se~Poora orchestra 🎺~Partner bataye!',
+'Roz ki Zindagi~Paise kharch karne me kaise hain?~Bachat wale 🐷~Dil khol ke~Partner par kharch, khud par nahi~Mahina end me haal tight',
+'Roz ki Zindagi~Bimari me sabse pehle kya chahiye?~Dawai~Partner ka haath 💞~Khichdi~Sona bas',
+'Roz ki Zindagi~Traffic me phas jayein toh?~Gaane sunte hain 🎵~Gussa aata hai~Partner se baat~Phone scroll',
+'Roz ki Zindagi~Raat ko sone se pehle?~Phone scroll 📱~Baat-cheet partner se~TV / series~Seedha neend',
+'Christmas-New Year~Christmas par sabse best kya lagta hai?~Cake 🎂~Santa wala gift 🎁~Lights aur sajawat~Chhutti!',
+'Christmas-New Year~New Year ki raat ka plan?~Party-party 🎉~Ghar par partner ke saath~Sona (subah jaldi uthna hai)~Family ke saath khana',
+'Christmas-New Year~New Year resolution har saal wala?~Gym / weight kam~Paise bachana~Phone kam chalana~Resolution bhool jana 😅',
+'Christmas-New Year~Thand me sabse pasandeeda?~Razai me chai~Gajar ka halwa~Partner ke saath walk~Heater ke saamne baithna',
+'Christmas-New Year~Santa se ek gift mangein toh?~Paise 💸~Lambi chhutti~Partner ke liye kuch khaas~Health aur shanti',
+'Christmas-New Year~31 December ko 12 baje kya karenge?~Partner ko hug 💞~Aatishbaazi dekhna~Phone par sabko wish~So rahe honge 😴',
+'Pasand-Napasand~Gaane sunne ka mood kab banta hai?~Subah taiyaar hote hue~Raat ko akele~Safar me 🚗~Har time!',
+'Pasand-Napasand~Sabse pasandeeda mausam?~Sardi ❄️~Barish 🌧️~Garmi (aam!) 🥭~Basant',
+'Pasand-Napasand~Photo khichwana kaisa lagta hai?~Bahut pasand 📸~Partner ke saath hi~Bilkul nahi~Sirf achhe kapdo me',
+'Pasand-Napasand~Dost kitne hain asal me?~2-3 pakke wale~Poori toli~Partner hi best dost 💞~Sabse banti hai',
+'Yaadein~Pehli baar partner ko dekh kar kya socha tha?~Yehi hai woh 💞~Achha/achhi hai~Kuch khaas nahi (jhooth!)~Dost ban sakte hain',
+'Yaadein~Sabse lambi baat-cheet kab hui thi?~Pehle dinon me raat bhar~Safar me~Ladai ke baad manane me~Roz hoti hai',
+'Sapne~Famous hone ka sapna hai?~Haan, bada wala ⭐~Thoda sa~Bilkul nahi, shanti chahiye~Partner famous ho, main peeche',
+'Sapne~Apna business ho toh kya hoga?~Cafe / khana~Online kaam~Dukaan~Partner ke saath kuch bhi',
+'Roz ki Zindagi~Chai banane ki baari kiski hoti hai asal me?~Meri~Partner ki~Jo pehle uthe~Bahar se aati hai',
+'Roz ki Zindagi~Ladai ke baad manata kaun hai?~Main pehle~Partner pehle~Khana mana deta hai 🍲~Neend sab theek kar deti hai',
+'Roz ki Zindagi~Phone ka password partner ko pata hai?~Haan, sab khula hai~Pata hai par dekhta/dekhti nahi~Nahi, privacy!~Face lock hai 😎',
+'Pasand-Napasand~Shaadi / party me sabse best hissa?~Khana 🍽️~Dance 💃🕺~Sajna-sawarna~Photo session',
+'Pasand-Napasand~Cricket match me kaunsi team dil me hai?~India, bas India 🇮🇳~Apni IPL team~Jo jeet rahi ho~Cricket samajh nahi aata',
+'Yaadein~Bachpan ki sabse pyari yaad?~Mummy ke haath ka khana~Doston ke saath khel~Nani/dadi ka ghar~Tyohar wali mithaas',
+'Sapne~Ek saal ki chhutti mil jaye toh?~Ghumna poori duniya~Sona aur aaram~Naya kaam seekhna~Partner ke saath time',
+'Roz ki Zindagi~Subah ka nashta kaisa hota hai?~Paratha type bhari~Halka phulka~Chai hi nashta hai~Partner banaye wahi best',
+'Christmas-New Year~Christmas cake kaun katega ghar me?~Main~Partner~Dono saath me 💞~Bachche / family',
+'Pasand-Napasand~Raat ko jagna ya subah jaldi uthna?~Raat ka ullu 🦉~Subah ka panchhi~Dono partner ke hisaab se~Neend hi pyari hai',
+'Yaadein~Partner ko pehli baar hasaya kab tha?~Pehli mulakat me~Message par joke bhej kar~Gir kar (galti se)~Yaad nahi, roz hasata/hasati hoon',
+'Sapne~Budhape me partner ke saath kya karna hai?~Chai aur baatein ☕~Ghumna~Baghbaani 🌿~Wahi jo ab karte hain',
+'Roz ki Zindagi~Ghar me remote kis ke haas me rehta hai?~Mere~Partner ke~Jo pehle pakde~TV hi nahi dekhte'
+];
+var WOULD=[
+'Pahad ki thandi hawa 🏔️~Samundar kinare sunset 🌊','Chai adrak wali ☕~Coffee kadak wali',
+'Movie ghar par blanket me 🍿~Cinema hall badi screen','Long drive raat ko 🚗~Ghar par gaane aur baatein',
+'Biryani Sunday wali~Pizza cheese wala 🍕','Subah jaldi uth kar walk~Raat bhar jaag kar baatein',
+'Goa ki party 🏖️~Kashmir ki shanti','Mummy ke haath ka khana~Restaurant ka khana',
+'Reels dekhna saath me 📱~Board game khelna','Barish me bheegna 🌧️~Razai me pakode',
+'Dance party me 💃🕺~Karaoke gaana 🎤','Photo session partner ke saath 📸~Video banana funny wala',
+'Paise bachana 🐷~Yaadein banana ghum kar','Ghar bada sheher me~Chhota ghar pahadon me',
+'Bollywood romantic film 💞~Comedy film hasi wali 😂','Cricket stadium me dekhna 🏏~Ghar par chai ke saath',
+'Shaadi me dance karna~Shaadi me khana khana 🍽️','Subah ka nashta bistar me~Raat ka khana chhat par',
+'Partner ke kapde pasand karna~Apni pasand khud pehenna','Lambi chat message par 💬~Call par awaaz sunna',
+'Christmas cake 🎂~New Year party 🎉','Santa se gift mangna 🎁~Partner ko surprise dena',
+'Thand me razai 🛌~Garmi me aam 🥭','Train ka safar 🚂~Hawai jahaz ki udaan ✈️',
+'Gaon ki shanti~Sheher ki raunaq','Purane gaane 🎶~Naye gaane trending',
+'Khana banana saath me 👩‍🍳~Khana order karke aaram','Subah ki chai partner banaye~Shaam ki chai main banau',
+'Ladai ke baad turant manana~Thoda time lekar manana','Sabke saamne pyaar jatana 💞~Akele me khaas pal',
+'Doston ke saath party~Sirf hum do','Bachpan wapas jeena ek din~Budhapa pehle dekh lena',
+'Famous hona ⭐~Shanti se ameer hona','Ek saal videsh rehna~Apne sheher me raja banna',
+'Phone bina ek din 📵~TV bina ek hafta','Meetha khana har roz~Namkeen har roz',
+'Subah 5 baje uthna roz~Raat 2 baje sona roz','Gym jaana partner ke saath 💪~Walk karna partner ke saath',
+'Apna cafe kholna ☕~Apni online dukaan','Kutta palna 🐶~Billi palna 🐱',
+'Barf me khelna ❄️~Ret par khelna','Jhooth bol kar surprise dena~Sach bol kar plan batana',
+'Partner ki pasand ki film~Apni pasand ki film','Pehle sorry bolna~Pehle hug karna 🤗',
+'Haath pakad kar chalna~Kandhe par haath rakh kar','Chitthi likhna pyaar wali 💌~Voice note bhejna',
+'Ek bada gift saal me 🎁~Chhote surprise har hafte','Shaadi badi dhoom-dhaam se~Chhoti si pyari shaadi',
+'Honeymoon pahadon me~Honeymoon samundar par','Bachche pehle ladka~Bachche pehle ladki (jo ho, pyara ho!)',
+'Ghar me kaam baantna barabar~Jo free ho woh kare','Paise ka hisaab main rakhu~Partner rakhe',
+'Raat ko taare dekhna ✨~Subah suraj dekhna 🌅','Purani yaadein dohrana~Nayi yaadein banana',
+'Partner ko khana khilana~Partner ke haath se khana','Ek din raja/rani banna 👑~Ek din gayab hokar sab dekhna',
+'Sach sunna kadwa wala~Jhooth sunna meetha wala','Time peeche jaana~Time aage dekh lena',
+'Har roz ek ghanta baat~Har hafte poora din saath','Chhota ghar dil bada~Bada ghar dil chhota (nahi!)',
+'Gaana ga kar manana 🎤~Khana khila kar manana','Dance karke hasana~Joke suna kar hasana 😂',
+'Partner ki diary padhna (mana hai!)~Apni diary sunana','Sapne me udna~Sapne me partner se milna 💞',
+'Christmas par ghar sajana 🎄~New Year par ghumna','Thandi me ice cream 🍦~Garmi me garam chai',
+'Ulta seedha dance video~Perfect photo pose','Bina plan ghumne nikalna~Poora plan bana kar jana',
+'Sabse pehle uth kar chai banana~Sabse der tak sona','Partner ka phone check karna~Poora bharosa rakhna 💞',
+'Ek din partner ki zindagi jeena~Ek din apni zindagi dohrana','Barish me bike ride~Barish me khidki ke paas chai',
+'Mela ghumna 🎡~Park me baithna','Achaar ke saath paratha~Jam ke saath bread',
+'Raat bhar film marathon~Raat bhar baatein','Surprise party partner ke liye~Surprise trip partner ke saath'
+];
+var TD={
+sweet:{truth:[
+'Partner ki kaunsi aadat sabse pyari lagti hai?','Pehli mulakat me dil me kya chal raha tha, sach batao!',
+'Partner ko pehli baar dekh kar sabse pehle kya notice kiya tha?','Apni sabse badi kamzori kya hai, partner ke saamne kabool karo',
+'Bachpan ki sabse shararat wali baat batao','Partner ke bina ek din kaisa lagta hai, sach me?',
+'Kaunsi baat partner ko kabhi batayi nahi, aaj batao (chhoti si hi sahi)','Sabse zyada darr kis baat ka lagta hai?',
+'Partner ki kaunsi baat par sabse zyada garv hota hai?','Apne phone me sabse zyada photo kiski hain?',
+'School me crush tha kya? Naam nahi, bas haan ya na aur kahani!','Partner se pehli baar baat karte hue kitni ghabrahat hui thi?',
+'Kaunsa khana partner ke haath ka sabse best lagta hai?','Zindagi ki sabse khushi wali yaad kaunsi hai?',
+'Partner gussa ho toh mann me kya chalta hai?','Apni kaunsi aadat badalna chahte ho partner ke liye?',
+'Sabse pyara sapna jo partner ke saath dekha hai?','Kabhi partner se chhupa kar kuch khaya hai? Kya tha?',
+'Partner ki awaaz sun kar din kaisa ho jata hai?','Apne aap ko ek shabd me batao, sach wala',
+'Kaunsi film dekh kar roye the, kabool karo','Partner ke saath sabse hasi wala pal kaunsa tha?',
+'Ghar me sabse zyada kiski sunte ho, sach?','Apni sabse badi galti jo ab hasi lagti hai',
+'Partner ko ek baat ke liye dil se thank you bolo, woh baat kya hai?','Thand me razai chheen-ne wale ho ya dene wale?',
+'Kaunsa gaana partner ki yaad dilata hai?','Subah uth kar sabse pehle kiska chehra yaad aata hai?',
+'Partner ke saath budhape ki ek tasveer shabdon me banao','Aaj ke din partner ki sabse achhi baat kya lagi?'],
+dare:[
+'Partner ke liye ek chhota sa gaana gao, sur jaisa bhi ho! 🎤','Partner ki nakal karo 30 second, pyaar se!',
+'Partner ko 10 second tak bina hase dekho, has diye toh haar!','Apne phone ki sabse funny photo partner ko dikhao',
+'Partner ke liye chai ya paani lekar aao, raja/rani style me 👑','Ek joke sunao, partner ko hasana hi hai!',
+'Partner ka haath pakad kar ek pyari si baat bolo','Dance karo 30 second apne favourite gaane par 💃🕺',
+'Partner ke liye kagaz par dil banao aur naam likho 💞','Apni sabse achhi acting me film ka dialogue bolo',
+'Partner ko godi... nahi, kandhe ki massage do 1 minute!','Aankhein band karke partner ki awaaz pehchano, partner kuch bole',
+'Partner ke liye ek chhoti si kavita banao, 4 line ki','Mirror ke saamne khade hokar partner ki tareef karo zor se',
+'Partner ke pair chhu kar aashirwad lo, drama ke saath 🙏','Apne bachpan ki photo dikhao aur kahani sunao',
+'Partner ke saath ek selfie lo sabse funny pose me 📸','30 second me partner ki 10 achhaiyaan ginnao',
+'Partner ko khana khilao apne haath se, ek niwala hi sahi','Apna sabse bura dance step dikhao, sharmana mana hai',
+'Partner ke naam ka gaana banao, dhun koi bhi ho','Ek minute tak bina ruke partner ki tareef karo',
+'Partner ke liye bistar / baithne ki jagah sajao phool... kagaz ke hi sahi','Apni awaaz me news reader bankar partner ki khabar sunao',
+'Partner ko hug karo 20 second, bina bole 🤗','Apne haath se partner ke baal sanwaro pyaar se',
+'Partner ke saath purani ek photo dobara banao waisi hi pose me','Kaan pakad kar sorry bolo kisi chhoti baat ke liye, drama ke saath',
+'Partner ke liye ek surprise note likho aur chhupa do, hint do','Santa bankar partner ko ek chhota gift do, ghar ki hi cheez 🎅']},
+flirty:{truth:[
+'Partner ki kaunsi baat dil ki dhadkan tez kar deti hai?','Pehli baar haath pakadne par kaisa laga tha, sach?',
+'Partner ko sabse zyada kab miss karte ho?','Partner ki smile dekh kar mann me kya aata hai?',
+'Sapne me partner aaye toh subah kaisa lagta hai?','Partner ke saath sabse romantic pal kaunsa tha?',
+'Partner ki kaunsi dress / look sabse zyada pasand hai?','Kabhi partner ko chhup kar dekhte hue pakde gaye ho?',
+'Partner ki awaaz me sabse pyara shabd kaunsa lagta hai?','Barish me partner ke saath kya karna sabse romantic lagega?',
+'Partner gussa ho toh manane ka sabse pyara tareeka kya hai?','Pehla message partner ko bhejne me kitna socha tha?',
+'Partner ke saath raat bhar jaag kar kya baatein karna chahoge?','Kaunsa gaana partner ke saath dance ke liye perfect hai?',
+'Partner ki khushboo / perfume kab sabse zyada yaad aati hai?','Akele me partner ko kya kehna chahte ho jo sabke saamne nahi keh pate?',
+'Partner ke saath chhat par taare dekhna ya long drive, kyun?','Sabse zyada sharm kab aayi thi partner ke saamne?',
+'Partner ko dekh kar aaj bhi pet me titliyaan udti hain kya?','Ek perfect romantic shaam kaisi hogi, batao detail me',
+'Partner ki kaunsi chhoti si harkat dil chhu jati hai?','Kabhi partner ke liye chhup kar kuch plan kiya hai?',
+'Partner ke kandhe par sar rakhna kaisa lagta hai?','Pehli date par dil me sabse bada darr kya tha?',
+'Partner ko ek naye pyar bhare naam se bulao, woh naam kya hoga?','Kaunsi jagah partner ke saath akele jana sabse khaas lagega?',
+'Partner ki aankhon me dekh kar kya kehna chahoge abhi?','Ladai ke baad pehla hug kaisa lagta hai?',
+'Partner ke saath budhape me bhi haath pakad kar chalna hai, sach?','Aaj raat partner ke liye ek khaas baat kya karna chahoge?'],
+dare:[
+'Partner ke kaan me ek pyari si baat phusphusao 💞','Partner ke saath slow dance karo 1 minute, gaana phone par lagao',
+'Partner ki aankhon me 30 second dekho bina bole','Partner ke haath par dil banao pen se aur naam likho',
+'Partner ko apni godi me sar rakhne do aur baal sehlao','Ek romantic gaana partner ke liye gao, aankhon me dekh kar 🎤',
+'Partner ke liye candle... nahi toh phone ki torch se romantic mahaul banao','Partner ko khana khilao aur beech me ek pyari baat bolo',
+'Partner ke saath ek romantic selfie lo, gaal se gaal mila kar 📸','Partner ka haath thaam kar ek vaada karo aaj ka',
+'Partner ke liye ek chhoti si chitthi likho aur abhi padh kar sunao 💌','Partner ke kandhe par sar rakho 1 minute, phone door rakho',
+'Partner ko dekh kar ek film wala romantic dialogue bolo','Partner ke baalon me phool... kagaz ka phool hi laga do 🌸',
+'Partner ke saath barish... nahi hai toh shower ki awaaz me chai piyo saath','Partner ko 3 pyare naam do aur wajah batao',
+'Partner ke pairon ke paas baith kar ek baat kabool karo','Partner ke saath purana romantic gaana suno aur saath gungunao',
+'Partner ko surprise hug do peeche se 🤗','Partner ke liye uski pasand ki cheez banao ya order karo abhi',
+'Partner ki tareef me 5 line ki shayari banao','Partner ke saath haath pakad kar ghar ka ek chakkar lagao',
+'Partner ko apni sabse pyari yaad sunao, haath thaam kar','Partner ke maathe par pyaar se haath rakho aur ek dua do',
+'Partner ke saath ek dusre ko khana khilao, bina phone dekhe','Partner ke liye ek playlist banao 3 gaano ki, abhi sunao ek',
+'Partner ko dekh kar smile karo jab tak woh has na de','Partner ke saath kal ki ek chhoti si date plan karo abhi',
+'Partner ko ek lambi si jhappi do aur kaan me thank you bolo','Partner ke saath taare... nahi dikhe toh chhat / khidki se aasmaan dekho saath']},
+bold:{truth:[
+'Partner ki kaunsi baat sabse zyada attract karti hai, sach batao?','Pehli baar partner ke kareeb aane par dil kitna tez dhadka tha?',
+'Partner ke saath sabse khaas raat wali yaad kaunsi hai? (isharon me hi sahi)','Partner ko dekh kar kab sabse zyada mann kiya tha bas dekhte raho?',
+'Partner ki kaunsi aadat akele me sabse pyari lagti hai?','Kabhi partner ke sapne dekh kar subah sharma gaye ho?',
+'Partner ke saath ek perfect raat kaisi hogi, mahaul batao','Partner ki awaaz raat ko sunna kaisa lagta hai?',
+'Kaunsi baat partner se akele me kehne me ab bhi sharm aati hai?','Partner ke kareeb baithne par sabse pehle kya mehsoos hota hai?',
+'Pehla hug / pehla kareebi pal kitna yaad hai, detail me batao','Partner ko surprise karne ka sabse bold idea kya hai mann me?',
+'Partner ki kaunsi look dekh kar dil bekaabu ho jata hai?','Raat ko partner se baat karte hue neend kab udd jati hai?',
+'Partner ke saath akele safar ka sapna kahan ka hai?','Kaunsa romantic gaana partner ke saath sunna sabse khaas lagta hai?',
+'Partner ko chhup kar dekhna kab sabse zyada hua hai?','Apni sabse badi romantic kamzori partner ke saamne kabool karo',
+'Partner ke haath ki garmi kab sabse zyada yaad aati hai?','Ek baat jo partner se kabhi nahi kahi, aaj keh do',
+'Partner ke saath dance karte hue kaisa lagta hai sach me?','Sabse zyada jealous kab hue the partner ko lekar?',
+'Partner ko ek shabd me describe karo, sabse bold wala','Raat bhar jaagne wali sabse pyari yaad kaunsi hai?',
+'Partner ke saath kaunsi nayi cheez try karna chahte ho, romantic wali?','Partner ki smile par kitni baar dil haara hai, andaza batao',
+'Apne dil ki sabse gehri baat partner ko batao abhi','Partner ke bina raat kaisi kat-ti hai sach me?',
+'Kaunsi khushboo partner ki yaad dilakar bechain kar deti hai?','Aaj raat partner ke liye sabse khaas kya karna chahoge?'],
+dare:[
+'Partner ke kaan me apni sabse pyari baat phusphusao, dheere se 💞','Partner ke saath slow dance karo, kareeb se, 1 minute',
+'Partner ki aankhon me dekh kar ek romantic vaada karo','Partner ko lambi si jhappi do, 30 second, bina bole',
+'Partner ke haath ko thaam kar apne dil par rakho aur dhadkan sunao','Partner ke liye ek romantic mahaul banao, roshni kam, gaana halka',
+'Partner ko khana khilao, har niwale ke saath ek tareef','Partner ke kandhe par sar rakho aur ek gehri baat bolo',
+'Partner ke baal sehlao aur kaan me thank you bolo','Partner ke saath ek dusre ko dekh kar smile karo jab tak sharma na jao',
+'Partner ke liye ek chhoti si romantic chitthi likho aur takiye ke neeche rakho','Partner ko surprise me uski pasand ki mithaas khilao',
+'Partner ke saath haath me haath daal kar ek gaana suno poora','Partner ki tareef me shayari sunao, aankhon me dekh kar',
+'Partner ko godi me sar rakhne do aur maathe par haath phero','Partner ke saath kal ki ek khaas date ka plan banao, sirf hum do',
+'Partner ko dekh kar woh baat bolo jo dil me kab se thi','Partner ke saath ek romantic selfie lo, sirf dono ke liye 📸',
+'Partner ke pairon ke paas baith kar uski ek khwahish pucho aur poori karo','Partner ko peeche se hug karke kaan me gaana gungunao',
+'Partner ke liye chai banao aur bistar / sofa par saath piyo','Partner ka haath pakad kar apni sabse pyari yaad sunao',
+'Partner ko ek naya pyar bhara naam do aur aaj raat wahi bulao','Partner ke saath bina phone ke 10 minute sirf baatein karo',
+'Partner ki pasand ka gaana lagao aur saath me jhoomo','Partner ko maathe par pyaar bhara sparsh do aur ek dua bolo',
+'Partner ke saath ek dusre ki aankhon me dekh kar 3 sach bolo','Partner ke liye ek chhota sa surprise taiyaar karo agle 5 minute me',
+'Partner ko khana khilate hue ek romantic film ka dialogue bolo','Partner ke saath aaj raat ki ek khaas yaad banao, photo, gaana ya baat, tum chuno']}
+};
+var MATCH_LINES=['Dil mil gaya! 💞 Lagta hai ek hi dil do shareer me dhadak raha hai!','Wah wah! Ye toh Rab ne bana di jodi wala jawab hai!','Match! Partner ko itna jaante ho, mummy ko batao toh khush ho jayengi!','Ek dum sahi! Tum dono ka connection Wi-Fi se tez hai!','Dil se dil tak seedha signal gaya! 📶💞'];
+var MISS_LINES=['Arre arre! Jawab alag nikle, ab debate shuru karo, pyaar se! 😄','Mismatch! Koi baat nahi, Tom & Jerry bhi toh jodi hai!','Oho! Partner ko aur jaanna padega, chai par baith kar baat karo ☕','Alag jawab, par dil ek hai, yahi toh asli jodi hai!','Ye wala galat hua, par hasi toh aayi na? Wahi jeet hai! 😂'];
+var NAME_CHIPS=['Sheru 🦁','Pinky 🌸','Guddu','Chintu','Rani 👑','Raja','Laddoo','Toofan','Chameli','Gabbar'];
+var LEVELS={sweet:{n:'Sweet 🍬',d:'Family-safe, mithaas bhara'},flirty:{n:'Flirty 💞',d:'Halka romantic, dil wali baatein'},bold:{n:'Bold 🔥',d:'Sirf bado ke liye (18+), tasteful par tez'}};
+var MODES={know:{n:'Kitna Jaante Ho? 🧠',d:'Partner ke baare me sawal, jawab chhupa kar do, ek saath khulega!'},would:{n:'Ye Ya Woh ⚖️',d:'Do options, dono chuno chhup kar, dil mila toh points!'},sach:{n:'Sach Ya Dare 🎲',d:'Baari-baari Sach ya Dare, partner judge karega, skip par dil token katega!'}};
+</script>
+<script>
+'use strict';
+/* ============ STATE ============ */
+var app=document.getElementById('app'), modalRoot=document.getElementById('modalRoot');
+var S=null; /* game state (host authoritative) */
+var myIndex=0, isHost=false, online=false, roomCode='', myName='';
+var peer=null, conn=null, voiceOn=true, soundOn=true, lastAnnounce='';
+var selMode='know', selLevel='sweet';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;$('toastRoot').innerHTML='';$('toastRoot').appendChild(t);setTimeout(function(){t.remove()},3400)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function seq(n,total){var idx=[];for(var i=0;i<total;i++)idx.push(i);return shuffle(idx).slice(0,n)}
+/* sound + voice */
+var AC=null;
+function tone(f,d,type,g){if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var o=AC.createOscillator(),v=AC.createGain();o.type=type||'sine';o.frequency.value=f;v.gain.setValueAtTime(g||.12,AC.currentTime);v.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.25));o.connect(v);v.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.25))}catch(e){}}
+function pop(){tone(660,.12,'sine',.08)}
+function chime(){tone(784,.3,'sine',.12);setTimeout(function(){tone(988,.35,'sine',.12)},140);setTimeout(function(){tone(1319,.5,'sine',.1)},300)}
+function sad(){tone(392,.3,'sine',.09);setTimeout(function(){tone(330,.45,'sine',.09)},180)}
+function speak(text){if(!voiceOn||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';u.rate=.98;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+function announce(key,text,fn){if(lastAnnounce===key)return;lastAnnounce=key;if(text)speak(text);if(fn)fn()}
+function floatHearts(emo,n){for(var i=0;i<(n||6);i++){(function(i){setTimeout(function(){var h=document.createElement('div');h.className='floatheart';h.textContent=emo;h.style.left=(8+Math.random()*84)+'vw';h.style.bottom='12vh';h.style.setProperty('--dx',(Math.random()*90-45)+'px');document.body.appendChild(h);setTimeout(function(){h.remove()},2500)},i*130)})(i)}}
+/* ============ MODALS ============ */
+function openModal(html){modalRoot.innerHTML='<div class="overlay" id="ov"><div class="sheet" role="dialog" aria-modal="true">'+html+'</div></div>';
+  $('ov').addEventListener('click',function(e){if(e.target.id==='ov')closeModal()})}
+function closeModal(){modalRoot.innerHTML=''}
+function nameChipsHTML(target){return '<div class="chips">'+NAME_CHIPS.slice(0,6).map(function(n){return '<button type="button" class="chip" data-chip="'+esc(n)+'" data-target="'+target+'">'+esc(n)+'</button>'}).join('')+'</div>'}
+function bindChips(){modalRoot.querySelectorAll('[data-chip]').forEach(function(b){b.onclick=function(){var t=$(b.dataset.target);if(t){t.value=b.dataset.chip.replace(/[^A-Za-z ]/g,'').trim();pop()}}})}
+function modeLevelHTML(){return '<label class="flabel">🎮 Kaunsa game kheloge?</label><div class="chips" id="modeChips">'+
+  Object.keys(MODES).map(function(k){return '<button type="button" class="chip'+(selMode===k?' sel':'')+'" data-mode="'+k+'">'+MODES[k].n+'</button>'}).join('')+'</div>'+
+  '<label class="flabel">🌙 Level chuno (partner ko bhi confirm karna hoga)</label><div class="chips" id="levelChips">'+
+  Object.keys(LEVELS).map(function(k){return '<button type="button" class="chip gold'+(selLevel===k?' sel':'')+'" data-level="'+k+'">'+LEVELS[k].n+'</button>'}).join('')+'</div>'+
+  '<p class="small muted" id="modeDesc">'+esc(MODES[selMode].d)+' '+esc(LEVELS[selLevel].d)+'.</p>'}
+function bindModeLevel(){modalRoot.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){selMode=b.dataset.mode;pop();refreshModeLevel()}});
+  modalRoot.querySelectorAll('[data-level]').forEach(function(b){b.onclick=function(){selLevel=b.dataset.level;pop();refreshModeLevel()}})}
+function refreshModeLevel(){modalRoot.querySelectorAll('[data-mode]').forEach(function(b){b.classList.toggle('sel',b.dataset.mode===selMode)});
+  modalRoot.querySelectorAll('[data-level]').forEach(function(b){b.classList.toggle('sel',b.dataset.level===selLevel)});
+  var d=$('modeDesc');if(d)d.textContent=MODES[selMode].d+' '+LEVELS[selLevel].d+'.'}
+function guideHTML(){return '<div class="xrow"><h2>💞 Kaise Khelein?</h2><span class="sp"></span><button class="xbtn" onclick="closeGuide()">✕</button></div>'+
+ '<p class="muted" style="font-weight:700">30 second me samajh aa jayega, pakka!</p>'+
+ [['1','<b>Room banao ya join karo</b>, ek partner room banaye, dusra QR scan kare ya 6-letter code daale. Duniya me kahin se bhi! 🌍'],
+  ['2','<b>Level dono confirm karo</b>, Sweet 🍬, Flirty 💞 ya Bold 🔥 (18+). Dono ki haan zaroori hai.'],
+  ['3','<b>Jawab chhupa kar do</b>, tumhara jawab partner ko reveal se pehle bilkul nahi dikhega. 🤫'],
+  ['4','<b>Ek saath reveal!</b>, dil mila toh points aur dilon ki baarish, alag hua toh hasi aur debate. 😂'],
+  ['5','<b>End me Compatibility Score</b>, kitne percent ki jodi ho, title ke saath WhatsApp par share karo! 🏆'],
+  ['📱','<b>Ek hi phone hai?</b> Pass &amp; Play me baari-baari phone pass karke khelo.']]
+ .map(function(s){return '<div class="guide-step"><div class="n">'+s[0]+'</div><p>'+s[1]+'</p></div>'}).join('')+
+ '<button class="btn btn-pink" onclick="closeGuide()">Samajh gaya, chalo khelein! 💞</button>'}
+function closeGuide(){closeModal();try{sessionStorage.setItem('dsdt_guide','1')}catch(e){}}
+/* ============ HOME ============ */
+function savedSession(){try{var s=sessionStorage.getItem('dsdt_session');return s?JSON.parse(s):null}catch(e){return null}}
+function saveSession(){if(!online||!S)return;try{sessionStorage.setItem('dsdt_session',JSON.stringify({code:roomCode,name:myName,isHost:isHost,myIndex:myIndex,state:S}))}catch(e){}}
+function clearSession(){try{sessionStorage.removeItem('dsdt_session')}catch(e){}}
+function renderHome(){
+  S=null;online=false;$('topMeta').textContent='KhelAdda';$('leaveBtn').classList.add('hidden');
+  var sv=savedSession(), urlRoom=(new URLSearchParams(location.search).get('room')||'').toUpperCase();
+  app.innerHTML=
+  '<section class="hero"><div class="moon">🌙✨ raat wali date-night feeling ✨🌙</div>'+
+  '<div class="faces">👩‍❤️‍👨</div><h1>Dil Se Dil Tak</h1>'+
+  '<p class="tag">Do dil, ek game! Partner ko <b>kitna jaante ho</b>,<br> aaj pata chal hi jayega 😄💞</p></section>'+
+  (sv&&sv.code?'<div class="banner"><p>👋 Arre, tumhara room <b>'+esc(sv.code)+'</b> abhi bhi khula hai, '+esc(sv.name)+'!</p><button class="btn btn-gold" id="resumeBtn">🔄 Wapas room me jao</button></div>':'')+
+  '<div class="modes">'+Object.keys(MODES).map(function(k){return '<button class="modecard'+(selMode===k?' sel':'')+'" data-homemode="'+k+'"><span class="emo">'+MODES[k].n.split(' ').pop()+'</span><span><h3>'+esc(MODES[k].n)+'</h3><p>'+esc(MODES[k].d)+'</p></span></button>'}).join('')+'</div>'+
+  '<div class="stack">'+
+  '<button class="btn btn-pink" id="createBtn">💞 Room Banao, Partner ko Bulao</button>'+
+  '<button class="btn btn-plum" id="joinBtn">🔑 Code se Join Karo</button>'+
+  '<button class="btn btn-gold" id="passBtn">📱 Pass &amp; Play, Ek Hi Phone</button>'+
+  '<button class="btn btn-ghost" id="howBtn">❓ Kaise Khelein? (30 second)</button></div>'+
+  '<div class="card"><h2>🌍 Kahin se bhi, kabhi bhi</h2><p>Partner dusre sheher me ho ya dusre desh me, room code ya QR bhejo, dono apne-apne phone se khelo. Login nahi, download nahi, bas pyaar aur hasi! 💞</p>'+
+  '<p class="small muted">300+ sawal aur cards • Sweet, Flirty, Bold levels • Voice announcement • Compatibility Score</p></div>';
+  app.querySelectorAll('[data-homemode]').forEach(function(b){b.onclick=function(){selMode=b.dataset.homemode;pop();renderHome()}});
+  $('createBtn').onclick=function(){pop();createPopup()};
+  $('joinBtn').onclick=function(){pop();joinPopup(urlRoom)};
+  $('passBtn').onclick=function(){pop();passPopup()};
+  $('howBtn').onclick=function(){openModal(guideHTML())};
+  var rb=$('resumeBtn');if(rb)rb.onclick=function(){resumeSession(sv)};
+  if(urlRoom&&!sv){joinPopup(urlRoom)}
+}
+function createPopup(){
+  openModal('<div class="xrow"><h2>💞 Room Banao</h2><span class="sp"></span><button class="xbtn" onclick="closeModal()">✕</button></div>'+
+  '<p class="muted" style="font-weight:700">Naam likho ya neeche se ek funny naam tap karo, room turant banega!</p>'+
+  '<label class="flabel" for="cname">Apna naam likho</label><input type="text" id="cname" maxlength="16" placeholder="Example: Abhishek" autocomplete="off">'+
+  nameChipsHTML('cname')+modeLevelHTML()+
+  '<div style="height:14px"></div><button class="btn btn-pink" id="doCreate">🚀 Room Banao</button>');
+  bindChips();bindModeLevel();
+  var saved='';try{saved=sessionStorage.getItem('dsdt_name')||''}catch(e){}
+  if(saved)$('cname').value=saved;
+  $('doCreate').onclick=function(){var n=$('cname').value.trim();if(!n){toast('Pehle apna naam likho ya chip tap karo 😄');$('cname').focus();return}
+    myName=n;rememberName(n);closeModal();startOnlineHost()};
+}
+function joinPopup(prefill){
+  openModal('<div class="xrow"><h2>🔑 Room Join Karo</h2><span class="sp"></span><button class="xbtn" onclick="closeModal()">✕</button></div>'+
+  '<p class="muted" style="font-weight:700">Partner ne jo 6-letter code bheja hai woh daalo, ya QR scan karke aaye ho toh code bhara milega!</p>'+
+  '<label class="flabel" for="jname">Apna naam likho</label><input type="text" id="jname" maxlength="16" placeholder="Example: Pinky" autocomplete="off">'+
+  nameChipsHTML('jname')+
+  '<label class="flabel" for="jcode">Room code</label><input type="text" id="jcode" class="code" maxlength="6" placeholder="ABC123" autocomplete="off" value="'+esc(prefill||'')+'">'+
+  '<div style="height:16px"></div><button class="btn btn-plum" id="doJoin">💞 Join Karo</button>');
+  bindChips();
+  var saved='';try{saved=sessionStorage.getItem('dsdt_name')||''}catch(e){}
+  if(saved)$('jname').value=saved;
+  $('doJoin').onclick=function(){var n=$('jname').value.trim(),c=$('jcode').value.trim().toUpperCase();
+    if(!n){toast('Apna naam likho pehle 😄');return} if(c.length!==6){toast('Room code 6 letter ka hota hai 🔑');return}
+    myName=n;rememberName(n);closeModal();startOnlineGuest(c)};
+}
+function passPopup(){
+  openModal('<div class="xrow"><h2>📱 Pass &amp; Play</h2><span class="sp"></span><button class="xbtn" onclick="closeModal()">✕</button></div>'+
+  '<p class="muted" style="font-weight:700">Ek hi phone, dono baari-baari. Jawab dete time partner dusri taraf dekhega, pakka wala vaada! 🤫</p>'+
+  '<label class="flabel" for="p1">Pehle partner ka naam</label><input type="text" id="p1" maxlength="16" placeholder="Example: Abhishek" autocomplete="off">'+nameChipsHTML('p1')+
+  '<label class="flabel" for="p2">Dusre partner ka naam</label><input type="text" id="p2" maxlength="16" placeholder="Example: Pinky" autocomplete="off">'+nameChipsHTML('p2')+
+  modeLevelHTML()+'<div style="height:14px"></div><button class="btn btn-gold" id="doPass">💞 Shuru Karo</button>');
+  bindChips();bindModeLevel();
+  $('doPass').onclick=function(){var a=$('p1').value.trim(),b=$('p2').value.trim();
+    if(!a||!b){toast('Dono ke naam likho 😄');return}
+    closeModal();online=false;isHost=true;myIndex=0;roomCode='';
+    S=newState(selMode,selLevel,[a,b]);S.phase='confirm';S.players[0].confirmed=true;render()};
+}
+function rememberName(n){try{sessionStorage.setItem('dsdt_name',n)}catch(e){}}
+/* ============ GAME STATE ============ */
+function newState(mode,level,names){
+  return {phase:'lobby',mode:mode,level:level,round:0,total:10,order:[],answers:[null,null],
+    score:0,matches:0,tokens:[3,3],turn:0,cardType:null,cardText:'',judgeResult:null,
+    doneCount:0,skipCount:0,passStep:0,commentary:'',
+    players:names.map(function(n,i){return{name:n||'',host:i===0,connected:!!n,confirmed:i===0}})};
+}
+function startGame(){
+  S.round=1;S.score=0;S.matches=0;S.tokens=[3,3];S.doneCount=0;S.skipCount=0;S.turn=0;
+  var total=S.mode==='know'?KNOW.length:S.mode==='would'?WOULD.length:20;
+  S.order=seq(S.total,total);
+  S.truthOrder=seq(10,TD[S.level].truth.length);S.dareOrder=seq(10,TD[S.level].dare.length);
+  S.truthIdx=0;S.dareIdx=0;
+  nextRoundSetup();
+  announce('start'+Date.now(),'Dil se dil tak shuru! All the best, jodi!',chime);
+}
+function nextRoundSetup(){
+  S.answers=[null,null];S.cardType=null;S.cardText='';S.judgeResult=null;S.passStep=0;S.commentary='';
+  S.phase=S.mode==='sach'?'sachChoose':'question';
+}
+function subjectIndex(){return (S.round-1)%2}
+function currentKnow(){var p=KNOW[S.order[S.round-1]].split('~');return{cat:p[0],q:p[1],opts:p.slice(2)}}
+function currentWould(){var p=WOULD[S.order[S.round-1]].split('~');return{a:p[0],b:p[1]}}
+function applyAnswer(idx,val){
+  if(S.phase!=='question'||S.answers[idx]!==null)return;
+  S.answers[idx]=val;
+  if(!online){ /* pass & play */
+    if(S.passStep===0){S.passStep=1;S.phase='passPhone';render();return}
+  }
+  if(S.answers[0]!==null&&S.answers[1]!==null){
+    S.phase='reveal';
+    var match=S.answers[0]===S.answers[1];
+    if(match){S.matches++;S.score+=20;S.commentary=MATCH_LINES[Math.floor(Math.random()*MATCH_LINES.length)]}
+    else{S.score+=5;S.commentary=MISS_LINES[Math.floor(Math.random()*MISS_LINES.length)]}
+  }
+  sync();
+}
+function applyNext(){
+  if(S.phase!=='reveal'&&S.phase!=='sachReveal')return;
+  if(S.round>=S.total){S.phase='end';sync();return}
+  S.round++;if(S.mode==='sach')S.turn=(S.round-1)%2;
+  nextRoundSetup();sync();
+}
+function applyChooseCard(idx,type){
+  if(S.phase!=='sachChoose'||idx!==S.turn)return;
+  S.cardType=type;
+  if(type==='truth'){S.cardText=TD[S.level].truth[S.truthOrder[S.truthIdx++%10]]}
+  else{S.cardText=TD[S.level].dare[S.dareOrder[S.dareIdx++%10]]}
+  S.phase=online?'sachCard':'passPhone';S.passStep=2;
+  sync();
+}
+function applyJudge(idx,verdict){
+  if(S.phase!=='sachCard'||idx===S.turn)return;
+  if(verdict==='skip'){
+    if(S.tokens[S.turn]<=0)return;
+    S.tokens[S.turn]--;S.skipCount++;S.judgeResult='skip';
+    S.commentary='Skip kar diya! Ek dil token gaya 💔 Koi baat nahi, agli baari pakka!';
+  }else{
+    S.doneCount++;S.score+=20;S.judgeResult='done';
+    S.commentary='Kar dikhaya! 💪 Partner impress ho gaya, 20 points mile!';
+  }
+  S.phase='sachReveal';sync();
+}
+function compatibility(){
+  if(S.mode==='sach'){var t=S.doneCount+S.skipCount;return t?Math.round(S.doneCount/t*100):100}
+  return Math.round(S.matches/S.total*100);
+}
+function resultTitle(p){
+  if(p>=90)return'Rab Ne Bana Di Jodi 💞';
+  if(p>=70)return'Dil Mil Gaye Jodi 🥰';
+  if(p>=50)return'Tom & Jerry Jodi 😂💞';
+  return'Mirchi-Mithaas Jodi 🌶️🍬';
+}
+/* ============ ONLINE (PeerJS, host authoritative) ============ */
+function peerId(code){return 'kheladda-dil-'+code.toLowerCase()}
+function genCode(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function sanitized(forIdx){
+  var copy=JSON.parse(JSON.stringify(S));
+  if(copy.phase==='question'){ /* secret answers never leave host before reveal */
+    copy.answered=[S.answers[0]!==null,S.answers[1]!==null];
+    copy.answers=[null,null];copy.answers[forIdx]=S.answers[forIdx];
+  }
+  return copy;
+}
+function sync(){
+  if(online&&isHost){saveSession();if(conn&&conn.open)conn.send({t:'state',state:sanitized(1-myIndex===1?1:0),you:1-myIndex});render()}
+  else if(online&&!isHost){render()}
+  else render();
+}
+function sendIntent(msg){
+  if(online&&!isHost){if(conn&&conn.open)conn.send(msg);else toast('Connection gaya, dobara judne ki koshish ho rahi hai…')}
+  else handleIntent(myIndex,msg);
+}
+function handleIntent(idx,msg){
+  if(!isHost&&online)return;
+  switch(msg.t){
+    case 'confirm':S.players[idx].confirmed=true;if(S.phase==='confirm')S.phase='lobby';sync();break;
+    case 'decline':toast(S.players[idx].name+' ne level confirm nahi kiya 😅');S.players[idx].connected=false;S.phase='lobby';sync();break;
+    case 'answer':applyAnswer(idx,msg.v);break;
+    case 'next':applyNext();break;
+    case 'chooseCard':applyChooseCard(idx,msg.v);break;
+    case 'judge':applyJudge(idx,msg.v);break;
+    case 'start':if(idx===myIndex&&S.players[0].connected&&S.players[1].connected&&S.players[1].confirmed)startGame();sync();break;
+    case 'again':S.phase='lobby';S.round=0;sync();break;
+    case 'reaction':floatHearts(msg.v,5);if(online&&idx===myIndex&&conn&&conn.open)conn.send({t:'reaction',v:msg.v});break;
+  }
+}
+function setupConn(c,guestIdx){
+  conn=c;
+  c.on('data',function(msg){
+    if(isHost){
+      if(msg.t==='join'){
+        var slot=S.players[1].connected&&S.players[0].connected?-1:(S.players[1].connected?0:1);
+        if(slot===-1){c.send({t:'full'});return}
+        S.players[slot]={name:msg.name,host:slot===0,connected:true,confirmed:S.phase!=='lobby'&&S.phase!=='confirm'?true:false};
+        if(S.phase==='lobby'&&slot===1&&!S.players[1].confirmed)S.phase='confirm';
+        toast(msg.name+' jud gaya/gayi! 💞');chime();sync();
+      }else handleIntent(guestIdx!=null?guestIdx:1-myIndex,msg);
+    }else{
+      if(msg.t==='state'){S=msg.state;myIndex=msg.you;saveSession();render()}
+      else if(msg.t==='reaction'){floatHearts(msg.v,5)}
+      else if(msg.t==='full'){toast('Room full hai! Sirf 2 dil allowed hain 💞');leaveGame()}
+    }
+  });
+  c.on('close',function(){
+    if(!S||S.phase==='home')return;
+    if(isHost){var other=1-myIndex;if(S.players[other])S.players[other].connected=false;toast('Partner ka connection gaya, woh wapas aa sakta/sakti hai 🔄');sync()}
+    else hostTransfer();
+  });
+  c.on('error',function(){});
+}
+function startOnlineHost(resumeState,code){
+  online=true;isHost=true;myIndex=0;roomCode=code||genCode();
+  S=resumeState||newState(selMode,selLevel,[myName,'']);
+  render();
+  if(!window.Peer){toast('Online engine load nahi hua, internet check karo 📶');return}
+  peer=new Peer(peerId(roomCode));
+  peer.on('open',function(){saveSession();render()});
+  peer.on('connection',function(c){setupConn(c,1)});
+  peer.on('error',function(e){
+    if(e.type==='unavailable-id'){ /* code taken / old host still there */
+      if(resumeState){setTimeout(function(){startOnlineHost(resumeState,roomCode)},2500);toast('Purana room band ho raha hai, 2 second ruko…')}
+      else{roomCode=genCode();startOnlineHost(null,roomCode)}
+    }else toast('Connection me dikkat: '+e.type+' 📶');
+  });
+}
+function startOnlineGuest(code,resumeState){
+  online=true;isHost=false;myIndex=1;roomCode=code;
+  S=resumeState||newState(selMode,selLevel,['',myName]);
+  if(!resumeState)S.phase='joining';
+  render();
+  if(!window.Peer){toast('Online engine load nahi hua, internet check karo 📶');return}
+  peer=new Peer();
+  peer.on('open',function(){
+    var c=peer.connect(peerId(code),{reliable:true});
+    setupConn(c);
+    c.on('open',function(){c.send({t:'join',name:myName});saveSession()});
+  });
+  peer.on('error',function(e){
+    if(e.type==='peer-unavailable'&&resumeState&&S&&S.phase!=='joining'){hostTransfer();return}
+    if(e.type==='peer-unavailable')toast('Room nahi mila, code check karo ya partner ko room banane bolo 🔑');
+    else toast('Connection me dikkat: '+e.type+' 📶');
+  });
+}
+function hostTransfer(){
+  /* Host gayab, guest ab host banega, wahi code, wahi game */
+  if(!S)return;
+  toast('Host ka connection gaya, tum ab host ho! Partner wapas join kar sakta hai 👑');
+  isHost=true;var keepState=S,keepIndex=myIndex;
+  try{if(peer)peer.destroy()}catch(e){}
+  conn=null;
+  setTimeout(function(){
+    peer=new Peer(peerId(roomCode));
+    peer.on('open',function(){S.players[1-keepIndex].connected=false;saveSession();render()});
+    peer.on('connection',function(c){setupConn(c,1-keepIndex)});
+    peer.on('error',function(e){if(e.type==='unavailable-id')setTimeout(hostTransfer,2500)});
+    render();
+  },1200);
+  render();
+}
+function resumeSession(sv){
+  myName=sv.name;
+  if(sv.isHost)startOnlineHost(sv.state,sv.code);
+  else startOnlineGuest(sv.code,sv.state);
+}
+function leaveGame(){
+  clearSession();
+  try{if(conn)conn.close()}catch(e){}
+  try{if(peer)peer.destroy()}catch(e){}
+  peer=null;conn=null;lastAnnounce='';renderHome();
+}
+/* ============ RENDER ============ */
+function playersHTML(){
+  var faces=['🦁','🌸'];
+  function pc(i){var p=S.players[i];return '<div class="pcard'+(p.connected?' ready':'')+'"><div class="face">'+faces[i]+'</div><div class="nm">'+esc(p.name||'Partner ka intezaar…')+'</div><div class="st">'+(p.connected?(i===myIndex&&online?'Tum 💞':(p.confirmed?'Taiyaar ✅':'Confirm kar raha/rahi hai…')):'Offline 🔄')+'</div>'+(S.mode==='sach'?'<div class="tokens" title="Dil tokens">'+'❤️'.repeat(S.tokens[i])+'🖤'.repeat(3-S.tokens[i])+'</div>':'')+'</div>'}
+  return '<div class="players">'+pc(0)+'<div class="vsheart">💞</div>'+pc(1)+'</div>';
+}
+function progressHTML(){
+  if(!S.round)return'';
+  var h='<div class="progress">';for(var i=1;i<=S.total;i++)h+='<i class="'+(i<S.round||S.phase==='end'?'done':'')+'"></i>';h+='</div>';
+  h+='<div class="scorebar"><span>Round <b>'+Math.min(S.round,S.total)+' / '+S.total+'</b></span><span>💞 Dil Score <b>'+S.score+'</b></span><span>Match <b>'+S.matches+'</b></span></div>';
+  return h;
+}
+function reactHTML(){
+  return '<div class="reactrow">'+['❤️','😂','🔥','🥰','👏'].map(function(e){return '<button class="react" data-react="'+e+'" aria-label="Reaction '+e+'">'+e+'</button>'}).join('')+'</div>';
+}
+function bindReact(){app.querySelectorAll('[data-react]').forEach(function(b){b.onclick=function(){pop();floatHearts(b.dataset.react,5);if(online)sendIntent({t:'reaction',v:b.dataset.react})}})}
+function inviteLink(){return 'https://kheladda.pages.dev/games/dil-se-dil-tak/?room='+roomCode}
+function render(){
+  if(!S){renderHome();return}
+  $('leaveBtn').classList.remove('hidden');
+  $('topMeta').textContent=online?('Room '+roomCode):(S.round?('Round '+Math.min(S.round,S.total)+'/'+S.total):'Pass & Play');
+  var h='';
+  if(S.phase==='joining'){
+    h='<div class="card waiting"><span class="emo">💞</span><h2>Partner ke room me ja rahe hain…</h2><p class="muted">Code: <b>'+esc(roomCode)+'</b>, ek pal ruko, dil jud raha hai!</p></div>';
+  }
+  else if(S.phase==='confirm'){
+    var needMe=online?(myIndex===1&&!S.players[1].confirmed):true;
+    h='<div class="card"><div class="cardface"><div class="emo">'+(S.level==='bold'?'🔥':S.level==='flirty'?'💞':'🍬')+'</div>'+
+    '<h2 style="text-align:center">Level confirm karo</h2>'+
+    '<p style="text-align:center">Game: <b>'+esc(MODES[S.mode].n)+'</b><br>Level: <b>'+esc(LEVELS[S.level].n)+'</b>, '+esc(LEVELS[S.level].d)+'</p>'+
+    (S.level==='bold'?'<p style="text-align:center"><b>⚠️ Ye level sirf 18+ bado ke liye hai.</b> Dono ki marzi zaroori hai.</p>':'')+
+    playersHTML()+
+    (needMe?'<div class="stack"><button class="btn btn-pink" id="confirmBtn">✅ Haan, dono agree hain, chalo!</button><button class="btn btn-ghost" style="color:#8a5a74;border-color:#f0c9d8" id="declineBtn">Nahi, level badlo</button></div>'
+           :'<p class="commentary">Partner ke confirm ka intezaar hai… ☕</p>')+
+    '</div></div>';
+    announce('confirm'+S.level,'Level confirm karo. '+LEVELS[S.level].n);
+  }
+  else if(S.phase==='lobby'){
+    h='<div class="card"><h2 style="text-align:center">💞 Lobby, Jodi taiyaar ho rahi hai</h2>'+playersHTML();
+    if(online){
+      h+='<p style="text-align:center" class="muted">Partner ko ye code bhejo ya QR scan karwao:</p><div class="codebig">'+esc(roomCode)+'</div><div id="qrbox"></div>'+
+      '<div class="stack"><a class="btn btn-green" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('💞 Dil Se Dil Tak couple game khelte hain!\n1. Ye link kholo: '+inviteLink()+'\n2. Apna naam likho aur Join dabao (code pehle se bhara hoga)\nDekhte hain hum kitne percent ki jodi hain! 🥰')+'">💬 WhatsApp par Partner ko Bulao</a>'+
+      '<button class="btn btn-ghost" style="color:#8a5a74;border-color:#f0c9d8" id="copyBtn">📋 Invite Link Copy Karo</button></div>';
+    }
+    var both=S.players[0].connected&&S.players[1].connected&&S.players[1].confirmed;
+    if(isHost)h+='<div style="height:14px"></div><button class="btn btn-pink" id="startBtn" '+(both?'':'disabled')+'>'+(both?'🚀 Game Shuru Karo!':'⏳ Partner ka intezaar hai…')+'</button>';
+    else h+='<p class="commentary">Host game shuru karega, tum bas taiyaar raho 💞</p>';
+    h+='<p class="small muted" style="text-align:center">'+esc(MODES[S.mode].n)+' • '+esc(LEVELS[S.level].n)+' • '+S.total+' rounds</p></div>'+reactHTML();
+  }
+  else if(S.phase==='passPhone'){
+    var nextName=S.passStep===2?S.players[1-S.turn].name:S.players[1].name;
+    var msg=S.passStep===2?'Card taiyaar hai! Phone <b>'+esc(nextName)+'</b> ko do, woh padhega/padhegi aur judge karega/karegi.':(S.mode==='sach'?'':'Jawab lock ho gaya! 🤫 Ab phone <b>'+esc(nextName)+'</b> ko do, pehla jawab mat dekhna!');
+    h='<div class="card waiting"><span class="emo">📱💞</span><h2>Phone pass karo!</h2><p>'+msg+'</p>'+
+    '<button class="btn btn-pink" id="passReady">Main '+esc(nextName)+' hoon, taiyaar! 👆</button></div>';
+  }
+  else if(S.phase==='question'){
+    h=progressHTML();
+    var actor=online?myIndex:S.passStep;
+    var answeredMine=S.answers[actor]!==null;
+    var partnerAnswered=online?(S.answered?S.answered[1-myIndex]:false):false;
+    if(S.mode==='know'){
+      var k=currentKnow(),subj=subjectIndex();
+      var iAmSubject=actor===subj;
+      h+='<div class="card"><span class="qcat">'+esc(k.cat)+'</span>'+
+      '<div class="qtext">'+esc(S.players[subj].name)+' ke baare me: '+esc(k.q)+'</div>'+
+      '<p class="qsub">'+(answeredMine?'Jawab lock! 🤫 Partner ka intezaar…':(iAmSubject?'Apne baare me sach wala jawab do 🤫':'Guess karo, partner kya jawab dega/degi? 🤔'))+'</p>'+
+      '<div class="opts">'+k.opts.map(function(o,i){return '<button class="opt'+(S.answers[actor]===i?' sel':'')+'" data-ans="'+i+'" '+(answeredMine?'disabled':'')+'>'+esc(o)+(S.answers[actor]===i?'<span class="tick">🔒</span>':'')+'</button>'}).join('')+'</div>'+
+      (partnerAnswered&&!answeredMine?'<p class="commentary">Partner ne jawab de diya hai, ab tumhari baari! 👀</p>':'')+'</div>'+reactHTML();
+    }else{
+      var w=currentWould();
+      h+='<div class="card"><span class="qcat">Ye Ya Woh ⚖️</span><div class="qtext">Kya chunoge?</div>'+
+      '<p class="qsub">'+(answeredMine?'Chun liya! 🤫 Partner ka intezaar…':'Dono chhup kar chunenge, dil mila toh points! 💞')+'</p>'+
+      '<div class="bigchoice">'+[w.a,w.b].map(function(o,i){var parts=o.split(' ');var emo=parts[parts.length-1];return '<button class="opt'+(S.answers[actor]===i?' sel':'')+'" data-ans="'+i+'" '+(answeredMine?'disabled':'')+'><span class="emo">'+esc(emo)+'</span>'+esc(o)+(S.answers[actor]===i?'<span class="tick">🔒</span>':'')+'</button>'}).join('')+'</div>'+
+      (partnerAnswered&&!answeredMine?'<p class="commentary">Partner ne chun liya hai, ab tum! 👀</p>':'')+'</div>'+reactHTML();
+    }
+    announce('q'+S.round+'-'+S.mode,'Round '+S.round+'. Jawab chhupa kar do!');
+  }
+  else if(S.phase==='reveal'){
+    h=progressHTML();
+    var match=S.answers[0]===S.answers[1];
+    var labels;
+    if(S.mode==='know'){var k2=currentKnow();labels=S.answers.map(function(a){return k2.opts[a]})}
+    else{var w2=currentWould();labels=S.answers.map(function(a){return a===0?w2.a:w2.b})}
+    h+='<div class="card"><div class="verdict">'+(match?'💞 Dil Mil Gaya! +20':'😄 Alag-Alag Jawab! +5')+'</div>'+
+    '<div class="revealgrid">'+[0,1].map(function(i){return '<div class="ansbox"><div class="who">'+esc(S.players[i].name)+'</div><div class="what">'+esc(labels[i])+'</div></div>'}).join('')+'</div>'+
+    '<p class="commentary">'+esc(S.commentary)+'</p>'+
+    '<button class="btn btn-pink" id="nextBtn">'+(S.round>=S.total?'🏆 Result Dekho':'➡️ Agla Round')+'</button></div>'+reactHTML();
+    announce('reveal'+S.round,match?'Dil mil gaya! Wah wah!':'Alag jawab! Koi baat nahi, debate karo pyaar se!',function(){if(match){chime();floatHearts('💞',10)}else sad()});
+  }
+  else if(S.phase==='sachChoose'){
+    h=progressHTML()+playersHTML();
+    var myTurn=online?myIndex===S.turn:true;
+    h+='<div class="card"><div class="cardface"><div class="emo">🎲</div><h2>'+esc(S.players[S.turn].name)+' ki baari!</h2>'+
+    '<p class="muted">'+(myTurn?('Sach chunoge ya Dare? Dil token: '+'❤️'.repeat(S.tokens[S.turn])):esc(S.players[S.turn].name)+' chun raha/rahi hai…')+'</p></div>'+
+    (myTurn?'<div class="btn-row"><button class="btn btn-plum" id="truthBtn">🤫 Sach</button><button class="btn btn-pink" id="dareBtn">🔥 Dare</button></div>':'<p class="commentary">Intezaar karo, maza aane wala hai 🍿</p>')+'</div>'+reactHTML();
+    announce('sach'+S.round,S.players[S.turn].name+' ki baari. Sach ya Dare?');
+  }
+  else if(S.phase==='sachCard'){
+    h=progressHTML()+playersHTML();
+    var judge=1-S.turn, iJudge=online?myIndex===judge:true;
+    h+='<div class="card"><div class="cardface"><div class="emo">'+(S.cardType==='truth'?'🤫':'🔥')+'</div>'+
+    '<span class="qcat">'+(S.cardType==='truth'?'SACH':'DARE')+' • '+esc(LEVELS[S.level].n)+'</span>'+
+    '<div class="qtext">'+esc(S.cardText)+'</div>'+
+    '<p class="muted">'+esc(S.players[S.turn].name)+' ko ye karna/batana hai. '+esc(S.players[judge].name)+' judge karega/karegi!</p></div>'+
+    (iJudge?'<div class="btn-row"><button class="btn btn-green" id="doneBtn">✅ Kar Diya! +20</button><button class="btn btn-gold" id="skipBtn" '+(S.tokens[S.turn]<=0?'disabled':'')+'>⏭️ Skip ('+S.tokens[S.turn]+' ❤️)</button></div>'+(S.tokens[S.turn]<=0?'<p class="commentary">Dil token khatm! Ab toh karna hi padega 😄</p>':'')
+           :'<p class="commentary">Kar ke dikhao, partner judge kar raha/rahi hai 👀</p>')+'</div>'+reactHTML();
+    announce('card'+S.round,(S.cardType==='truth'?'Sach! ':'Dare! ')+S.cardText);
+  }
+  else if(S.phase==='sachReveal'){
+    h=progressHTML()+playersHTML();
+    h+='<div class="card"><div class="verdict">'+(S.judgeResult==='done'?'💪 Kar Dikhaya! +20':'⏭️ Skip Ho Gaya')+'</div>'+
+    '<p class="commentary">'+esc(S.commentary)+'</p>'+
+    '<button class="btn btn-pink" id="nextBtn">'+(S.round>=S.total?'🏆 Result Dekho':'➡️ Agli Baari')+'</button></div>'+reactHTML();
+    announce('sachreveal'+S.round,S.judgeResult==='done'?'Kar dikhaya! Shabash!':'Skip ho gaya!',function(){if(S.judgeResult==='done'){chime();floatHearts('❤️',8)}else sad()});
+  }
+  else if(S.phase==='end'){
+    var pct=compatibility(),title=resultTitle(pct);
+    var shareText='💞 Dil Se Dil Tak me humari jodi ka score: '+pct+'%, "'+title+'"!\n'+S.players[0].name+' ❤️ '+S.players[1].name+'\nTum bhi apne partner ke saath khelo: https://kheladda.pages.dev/games/dil-se-dil-tak/';
+    h='<div class="card"><div class="cardface"><div class="emo">🏆💞</div><h2>Compatibility Score</h2></div>'+
+    '<div class="resultpct">'+pct+'%</div><div class="resulttitle">'+esc(title)+'</div>'+
+    '<p class="commentary">'+esc(S.players[0].name)+' ❤️ '+esc(S.players[1].name)+'<br>Dil Score: <b>'+S.score+'</b>'+(S.mode==='sach'?' • Done: '+S.doneCount+' • Skip: '+S.skipCount:' • Match: '+S.matches+'/'+S.total)+'<br>'+
+    (pct>=70?'Aisi jodi kismat walon ko milti hai! Nazar na lage 🧿':'Har badi jodi aise hi shuru hoti hai, ek aur game khelo, score badhega! 😄')+'</p>'+
+    '<div class="stack"><a class="btn btn-green" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(shareText)+'">💬 WhatsApp par Result Share Karo</a>'+
+    '<button class="btn btn-pink" id="againBtn">🔄 Ek Aur Game Khelo</button>'+
+    '<button class="btn btn-ghost" style="color:#8a5a74;border-color:#f0c9d8" id="homeBtn">🏠 Home</button></div></div>'+reactHTML();
+    announce('end'+pct+S.score,'Result aa gaya! '+pct+' percent. '+title,function(){chime();floatHearts('💞',14)});
+  }
+  app.innerHTML=h;
+  bindReact();
+  /* bind phase buttons */
+  var el;
+  if(el=$('confirmBtn'))el.onclick=function(){pop();if(online)sendIntent({t:'confirm'});else{S.players[1].confirmed=true;startGame();render()}};
+  if(el=$('declineBtn'))el.onclick=function(){if(online){sendIntent({t:'decline'});toast('Level confirm nahi hua, partner se baat karke naya room banao 💞');leaveGame()}else renderHome()};
+  if(el=$('startBtn'))el.onclick=function(){pop();handleIntent(myIndex,{t:'start'})};
+  if(el=$('copyBtn'))el.onclick=function(){var link=inviteLink();if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){toast('Invite link copy ho gaya! 📋')});else toast(link)};
+  if(el=$('passReady'))el.onclick=function(){pop();if(S.passStep===2){S.phase='sachCard'}else{S.phase='question'}render()};
+  app.querySelectorAll('[data-ans]').forEach(function(b){b.onclick=function(){pop();var v=parseInt(b.dataset.ans,10);
+    if(online&&!isHost){S.answers[myIndex]=v;render();sendIntent({t:'answer',v:v})}
+    else applyAnswer(online?myIndex:S.passStep,v)}});
+  if(el=$('nextBtn'))el.onclick=function(){pop();sendIntent({t:'next'})};
+  if(el=$('truthBtn'))el.onclick=function(){pop();sendIntent({t:'chooseCard',v:'truth'})};
+  if(el=$('dareBtn'))el.onclick=function(){pop();sendIntent({t:'chooseCard',v:'dare'})};
+  if(el=$('doneBtn'))el.onclick=function(){pop();sendIntent({t:'judge',v:'done'})};
+  if(el=$('skipBtn'))el.onclick=function(){pop();sendIntent({t:'judge',v:'skip'})};
+  if(el=$('againBtn'))el.onclick=function(){pop();lastAnnounce='';sendIntent({t:'again'})};
+  if(el=$('homeBtn'))el.onclick=function(){leaveGame()};
+  if(S.phase==='lobby'&&online&&window.QRCode&&$('qrbox')){
+    try{new QRCode($('qrbox'),{text:inviteLink(),width:176,height:176,colorDark:'#3a1030',colorLight:'#ffffff'})}catch(e){}
+  }
+  if(online)saveSession();
+}
+/* pass & play sach judge/choose actor fix: sendIntent routes to handleIntent(myIndex=0), patch below */
+var _sendIntent=sendIntent;
+sendIntent=function(msg){
+  if(!online&&S){
+    if(msg.t==='chooseCard'){applyChooseCard(S.turn,msg.v);return}
+    if(msg.t==='judge'){applyJudge(1-S.turn,msg.v);return}
+    if(msg.t==='next'){applyNext();return}
+    if(msg.t==='again'){S.phase='confirm';S.players[1].confirmed=false;S.round=0;render();return}
+  }
+  _sendIntent(msg);
+};
+/* ============ TOP BAR + INIT ============ */
+$('voiceBtn').onclick=function(){voiceOn=!voiceOn;this.classList.toggle('off',!voiceOn);if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();toast(voiceOn?'📣 Voice announcement ON':'📣 Voice announcement OFF')};
+$('soundBtn').onclick=function(){soundOn=!soundOn;this.classList.toggle('off',!soundOn);if(soundOn)pop();toast(soundOn?'🔊 Sound ON':'🔊 Sound OFF')};
+$('guideBtn').onclick=function(){openModal(guideHTML())};
+$('leaveBtn').onclick=function(){leaveGame()};
+renderHome();
+try{if(!sessionStorage.getItem('dsdt_guide')&&!new URLSearchParams(location.search).get('room'))openModal(guideHTML())}catch(e){}
+</script>
+</body>
+</html>

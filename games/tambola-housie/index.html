@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Tambola Housie, KhelAdda | Family Party Game</title>
+<meta name="description" content="Tambola Housie online khelo doston aur family ke saath, room code ya QR se join karo, voice caller numbers bolega, Early Five, Line aur Full House claim karo!">
+<meta property="og:title" content="🎟️ Tambola Housie, KhelAdda">
+<meta property="og:description" content="Room banao, QR scan karwao, voice caller ke saath Full House ki race lagao. Bina login, seedha phone se!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kheladda.pages.dev/games/tambola-housie/">
+<meta property="og:image" content="https://kheladda.pages.dev/games/tambola-housie/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kheladda.pages.dev/games/tambola-housie/banner.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --marigold:#ff9f1c; --marigold-d:#e07b00; --gulabi:#e93a7a; --gulabi-d:#c2185b;
+  --mehndi:#1b7a4d; --mehndi-d:#125c39; --ink:#3a2410; --muted:#8a6a4a;
+  --paper:#fffaf0; --card:#ffffff; --line:#f3ddba; --cream:#fff3dd;
+  --shadow:0 6px 24px rgba(160,90,0,.14); --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(600px 300px at 110% -60px, rgba(233,58,122,.14), transparent 60%),
+    radial-gradient(600px 320px at -10% 240px, rgba(255,159,28,.18), transparent 60%),
+    linear-gradient(180deg,#fff8ea,#fff1d8 55%,#ffe9c9);
+  min-height:100dvh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+body.festive{
+  background:
+    radial-gradient(600px 300px at 110% -60px, rgba(255,215,0,.20), transparent 60%),
+    radial-gradient(700px 380px at -10% 200px, rgba(200,30,45,.28), transparent 60%),
+    linear-gradient(180deg,#0d3b2a,#0a2e20 55%,#07231a);
+  color:#fff7e6; --ink:#fff7e6; --muted:#cfe3d2; --card:#11402e; --paper:#0f3a29;
+  --line:#1f5c40; --cream:#164a36; --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+.toran{height:26px;background:
+  radial-gradient(circle at 13px 4px,#ff9f1c 8px,transparent 9px),
+  radial-gradient(circle at 39px 10px,#e93a7a 8px,transparent 9px),
+  radial-gradient(circle at 65px 4px,#ffd23f 8px,transparent 9px),
+  radial-gradient(circle at 91px 10px,#2ea36b 8px,transparent 9px);
+  background-size:104px 26px;background-repeat:repeat-x;opacity:.95}
+.wrap{max-width:600px;margin:0 auto;padding:0 14px 28px}
+h1,h2,h3,.disp{font-family:'Baloo 2','Nunito',sans-serif}
+button{font-family:inherit;cursor:pointer;border:none;min-height:44px}
+button:active{transform:scale(.97)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  padding:15px 18px;border-radius:18px;font-size:18px;font-weight:900;color:#fff;
+  box-shadow:0 5px 0 rgba(0,0,0,.18),var(--shadow);transition:transform .08s;text-align:center}
+.btn small{display:block;font-size:13px;font-weight:700;opacity:.92}
+.btn-gulabi{background:linear-gradient(135deg,#f4528f,var(--gulabi-d))}
+.btn-mehndi{background:linear-gradient(135deg,#25a065,var(--mehndi-d))}
+.btn-marigold{background:linear-gradient(135deg,#ffb340,var(--marigold-d));color:#4a2a00}
+.btn-ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:var(--shadow)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hero{text-align:center;padding:14px 4px 4px}
+.hero .balls{font-size:30px;letter-spacing:6px}
+.hero h1{font-size:clamp(38px,10vw,56px);line-height:1.02;margin:6px 0 2px;font-weight:800;
+  background:linear-gradient(92deg,var(--marigold-d),var(--gulabi) 55%,var(--mehndi));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+body.festive .hero h1{background:linear-gradient(92deg,#ffd23f,#ff8fab 55%,#7be3a8);-webkit-background-clip:text;background-clip:text}
+.hero .tag{font-size:17px;font-weight:800;margin:4px 0 2px}
+.hero .sub{color:var(--muted);font-weight:700;font-size:14.5px;margin:0 8px}
+.menu{display:grid;gap:12px;margin:18px 0 6px}
+.menu .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu .row2 .btn{font-size:16px;padding:13px 10px}
+.prize-strip{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:16px 0 4px}
+.prize-strip span{background:var(--card);border:2px solid var(--line);border-radius:999px;
+  padding:6px 12px;font-weight:900;font-size:13px;box-shadow:var(--shadow)}
+.how{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;margin:14px 0;box-shadow:var(--shadow)}
+.how h3{margin:0 0 8px;font-size:19px}
+.how ol{margin:0;padding-left:22px;font-weight:700;font-size:15px;line-height:1.55}
+.credit{text-align:center;margin:22px 0 4px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.credit a{color:var(--gulabi);text-decoration:none;font-weight:900}
+body.festive .credit a{color:#ffd23f}
+/* slim top bar */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;
+  padding:8px 0;gap:6px;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.topbar .room{font-family:'Baloo 2';font-weight:800;font-size:14.5px;white-space:nowrap;
+  background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px 9px;
+  min-width:0;overflow:hidden;text-overflow:ellipsis}
+.topbar .sp{flex:1;min-width:2px}
+.iconbtn{width:38px;height:38px;min-height:38px;flex:none;border-radius:50%;background:var(--card);
+  border:2px solid var(--line);font-size:18px;display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);padding:0}
+.iconbtn.off{opacity:.4;filter:grayscale(1)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.card h2,.card h3{margin:0 0 8px}
+.lobby-code{font-family:'Baloo 2';font-size:44px;font-weight:800;letter-spacing:8px;text-align:center;
+  color:var(--gulabi);margin:2px 0}
+body.festive .lobby-code{color:#ffd23f}
+#qrBox{display:flex;justify-content:center;margin:10px auto;background:#fff;padding:12px;
+  border-radius:16px;width:fit-content;border:3px dashed var(--marigold)}
+#qrBox img,#qrBox canvas{display:block}
+.invite-link{text-align:center;font-weight:800;font-size:13.5px;color:var(--muted);word-break:break-all;margin:6px 0}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.btnrow .btn{font-size:15.5px;padding:12px 8px}
+.players{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pchip{background:var(--cream);border:2px solid var(--line);border-radius:999px;padding:7px 13px;
+  font-weight:900;font-size:14.5px;display:flex;gap:6px;align-items:center}
+.pchip .dot{width:9px;height:9px;border-radius:50%;background:#2ea36b}
+.pchip.away{opacity:.45}.pchip.away .dot{background:#c9a86a}
+.pchip .pts{background:var(--marigold);color:#4a2a00;border-radius:999px;padding:1px 8px;font-size:12.5px}
+.hint{text-align:center;color:var(--muted);font-weight:700;font-size:14px;margin:8px 4px}
+/* caller stage */
+.stage{text-align:center;padding:18px 14px 14px;position:relative;overflow:hidden}
+.festive-line{font-weight:900;color:var(--gulabi);font-size:15px;margin-bottom:6px}
+body.festive .festive-line{color:#ffd23f}
+.ball{width:128px;height:128px;margin:4px auto 6px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 32% 28%,#fff 0 18%,#ffd9a8 30%,var(--marigold) 62%,var(--marigold-d));
+  box-shadow:0 10px 26px rgba(224,123,0,.4),inset 0 -8px 16px rgba(0,0,0,.15);
+  display:flex;align-items:center;justify-content:center}
+.ball .num{font-family:'Baloo 2';font-size:58px;font-weight:800;color:#5b3200;line-height:1}
+.ball.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.4) rotate(-14deg)}100%{transform:scale(1) rotate(0)}}
+.ball.idle .num{font-size:44px}
+.phrase{font-family:'Baloo 2';font-size:20px;font-weight:700;min-height:52px;margin:4px 6px;
+  display:flex;align-items:center;justify-content:center;line-height:1.25}
+.callmeta{font-weight:900;color:var(--muted);font-size:14px}
+.autobar{height:8px;background:var(--cream);border-radius:99px;overflow:hidden;margin:10px 4px 2px;display:none}
+.autobar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--marigold),var(--gulabi));border-radius:99px}
+.callbtns{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:12px}
+.callbtns .btn{font-size:19px}
+.pausebtn{width:58px;border-radius:18px;background:var(--card);border:2px solid var(--line);font-size:20px;box-shadow:var(--shadow)}
+.recent{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px;min-height:30px}
+.recent span{width:30px;height:30px;border-radius:50%;background:var(--cream);border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.recent span:first-child{background:var(--gulabi);color:#fff;border-color:var(--gulabi)}
+/* prizes */
+.prize-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:6px 0}
+.prize{border:2.5px solid var(--line);background:var(--paper);border-radius:16px;padding:10px 6px 8px;
+  text-align:center;font-weight:900;color:var(--ink);min-height:76px}
+.prize .ic{font-size:22px;display:block}
+.prize .nm{font-size:13.5px;line-height:1.15;display:block;margin:2px 0}
+.prize .pt{font-size:11.5px;color:var(--muted);display:block}
+.prize.ready{border-color:var(--mehndi);background:#e7f7ee;animation:glow 1s infinite alternate}
+body.festive .prize.ready{background:#17573a}
+@keyframes glow{from{box-shadow:0 0 0 rgba(27,122,77,0)}to{box-shadow:0 0 14px rgba(27,122,77,.55)}}
+.prize.won{opacity:.85;border-color:var(--marigold);background:#fff3d6}
+body.festive .prize.won{background:#4a3a10}
+.prize.locked{opacity:.5}
+.prize .winner{font-size:12px;color:var(--gulabi-d);display:block;margin-top:2px;word-break:break-word}
+body.festive .prize .winner{color:#ffd23f}
+/* ticket */
+.ticket-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+.ticket-head h3{margin:0;font-size:19px}
+.switch{display:flex;align-items:center;gap:8px;font-weight:900;font-size:13.5px;cursor:pointer;min-height:40px}
+.switch input{display:none}
+.switch .tr{width:48px;height:27px;border-radius:99px;background:#e5d3b3;position:relative;transition:.2s;flex:none}
+.switch .tr::after{content:'';position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked+.tr{background:var(--mehndi)}
+.switch input:checked+.tr::after{left:24px}
+.ticket{border:3px solid var(--marigold);border-radius:16px;overflow:hidden;margin:0 0 14px;
+  background:linear-gradient(180deg,#fffdf6,#fff6e3);box-shadow:var(--shadow)}
+body.festive .ticket{background:linear-gradient(180deg,#14503a,#0f3f2d)}
+.ticket .tlabel{background:linear-gradient(90deg,var(--marigold),var(--gulabi));color:#fff;
+  font-family:'Baloo 2';font-weight:800;padding:5px 12px;font-size:15px;display:flex;justify-content:space-between}
+.tgrid{display:grid;grid-template-columns:repeat(9,1fr)}
+.cell{aspect-ratio:1/1.08;display:flex;align-items:center;justify-content:center;
+  font-family:'Baloo 2';font-weight:800;font-size:clamp(16px,5.2vw,23px);
+  border-right:1.5px solid #f0dcb8;border-bottom:1.5px solid #f0dcb8;position:relative;color:#5b3a12;background:transparent;padding:0;min-height:0}
+body.festive .cell{color:#fff3d6;border-color:#1f5c40}
+.cell:nth-child(9n){border-right:none}
+.cell.blank{background:repeating-linear-gradient(45deg,rgba(255,159,28,.10) 0 6px,transparent 6px 12px)}
+.cell.called-hint{color:var(--gulabi-d)}
+.cell.marked{color:#fff}
+.cell.marked::before{content:'';position:absolute;inset:12% 8%;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff8fab,var(--gulabi) 65%,var(--gulabi-d));
+  box-shadow:0 3px 8px rgba(194,24,91,.45)}
+.cell.marked span{position:relative;z-index:1}
+.cell.current{animation:cellpulse .8s infinite alternate}
+@keyframes cellpulse{from{box-shadow:inset 0 0 0 3px rgba(255,159,28,.2)}to{box-shadow:inset 0 0 0 4px var(--marigold)}}
+.cell.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+/* called board */
+.board{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:10px}
+.board span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:9px;
+  background:var(--cream);font-weight:900;font-size:13.5px;color:var(--muted);border:1.5px solid var(--line)}
+.board span.hit{background:linear-gradient(135deg,#25a065,var(--mehndi-d));color:#fff;border-color:var(--mehndi)}
+.board span.now{background:linear-gradient(135deg,#f4528f,var(--gulabi-d));color:#fff;transform:scale(1.14)}
+.board-toggle{width:100%;background:none;font-family:'Baloo 2';font-size:18px;font-weight:800;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;padding:4px 2px;min-height:44px}
+.reactions{display:flex;gap:8px;justify-content:center;margin:12px 0 2px}
+.reactions button{width:50px;height:50px;border-radius:50%;background:var(--card);border:2px solid var(--line);
+  font-size:23px;box-shadow:var(--shadow);padding:0}
+.finish{text-align:center}
+.finish .trophy{font-size:56px}
+.winrow{display:flex;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1.5px dashed var(--line);font-weight:800;text-align:left}
+.winrow:last-child{border-bottom:none}
+/* modals */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(58,30,0,.55);backdrop-filter:blur(3px)}
+.modal.open{display:flex}
+.sheet{background:var(--paper);color:var(--ink);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;
+  border-radius:26px 26px 0 0;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:up .28s cubic-bezier(.2,1.2,.4,1)}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:26px}}
+@keyframes up{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
+.sheet h2{margin:0 0 4px;font-size:27px}
+.sheet .sub{color:var(--muted);font-weight:700;margin:0 0 14px;font-size:15px}
+.field{margin:14px 0}
+.field label{display:block;font-weight:900;margin-bottom:7px;font-size:15px}
+.field input[type=text]{width:100%;padding:14px 16px;border-radius:15px;border:2.5px solid var(--line);
+  font-family:inherit;font-size:18px;font-weight:800;background:var(--card);color:var(--ink);outline:none}
+.field input[type=text]:focus{border-color:var(--marigold)}
+#joinCode{text-transform:uppercase;letter-spacing:6px;text-align:center;font-family:'Baloo 2';font-size:26px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chips button{background:var(--cream);border:2px solid var(--line);border-radius:999px;padding:8px 14px;
+  font-weight:900;font-size:14.5px;color:var(--ink);min-height:40px}
+.seg{display:flex;background:var(--cream);border:2px solid var(--line);border-radius:15px;padding:4px;gap:4px}
+.seg button{flex:1;border-radius:11px;background:transparent;font-weight:900;font-size:15px;color:var(--muted);padding:10px 4px;min-height:44px}
+.seg button.on{background:var(--card);color:var(--gulabi-d);box-shadow:0 3px 10px rgba(160,90,0,.2)}
+body.festive .seg button.on{color:#ffd23f}
+.checkrow{display:flex;flex-wrap:wrap;gap:8px}
+.checkrow label{display:flex;align-items:center;gap:7px;background:var(--cream);border:2px solid var(--line);
+  border-radius:999px;padding:9px 14px;font-weight:900;font-size:14px;cursor:pointer;min-height:42px}
+.checkrow input{width:19px;height:19px;accent-color:var(--mehndi)}
+.err{color:#c62828;font-weight:900;min-height:22px;margin:8px 2px;font-size:14.5px}
+body.festive .err{color:#ff9e9e}
+.close-x{float:right;width:40px;height:40px;border-radius:50%;background:var(--cream);font-size:17px;color:var(--ink)}
+#scanVideo{width:100%;border-radius:16px;display:none;margin-top:10px;background:#000}
+.guide-steps{font-weight:700;line-height:1.6;font-size:15.5px;padding-left:22px;margin:8px 0}
+.resume{background:linear-gradient(135deg,#25a065,var(--mehndi-d));color:#fff;border-radius:var(--radius);
+  padding:14px 16px;margin:14px 0;box-shadow:var(--shadow);display:none}
+.resume b{font-family:'Baloo 2';font-size:18px}
+.resume .btnrow{margin:10px 0 0}
+.resume .btn{background:#fff;color:var(--mehndi-d);box-shadow:none}
+.resume .btn.ghost2{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+#toastWrap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,480px);pointer-events:none}
+.toast{background:#3a2410;color:#fff7e6;font-weight:900;font-size:15px;padding:12px 18px;border-radius:999px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;animation:up .25s}
+.toast.win{background:linear-gradient(135deg,var(--gulabi),var(--gulabi-d))}
+.toast.bad{background:#8e2323}
+#floatWrap{position:fixed;inset:0;pointer-events:none;z-index:110;overflow:hidden}
+.floaty{position:absolute;bottom:12%;font-size:34px;animation:floatUp 2.4s ease-out forwards}
+@keyframes floatUp{to{transform:translateY(-62vh) rotate(18deg) scale(1.25);opacity:0}}
+.confetti{position:absolute;top:-14px;width:10px;height:15px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.85}}
+.hidden{display:none!important}
+@media(max-width:380px){.prize-grid{grid-template-columns:repeat(2,1fr)}.ball{width:112px;height:112px}.ball .num{font-size:50px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="toran" aria-hidden="true"></div>
+<div class="wrap">
+
+  <!-- HOME -->
+  <section id="homeScreen">
+    <div class="hero">
+      <div class="balls" aria-hidden="true">🎟️ 🔢 🎉</div>
+      <h1>Tambola Housie</h1>
+      <p class="tag">Number bolega, dil dhakdega! 😄</p>
+      <p class="sub">Family aur doston ke saath kahin se bhi khelo, room banao, QR scan karwao, voice caller numbers bolega aur Full House ki race lagegi.</p>
+    </div>
+
+    <div class="resume" id="resumeBanner">
+      <b>🔄 Arre, tum toh beech game me the!</b>
+      <div id="resumeText" style="font-weight:700;margin-top:2px"></div>
+      <div class="btnrow">
+        <button class="btn" id="btnResume">Wapas room me jao</button>
+        <button class="btn ghost2" id="btnResumeDismiss">Naya game</button>
+      </div>
+    </div>
+
+    <div class="menu">
+      <button class="btn btn-gulabi" id="btnCreateHome"><span>🏠 Room Banao<small>Dost QR scan karke jud jayenge, 100 log tak!</small></span></button>
+      <button class="btn btn-mehndi" id="btnJoinHome"><span>🎟️ Room Join Karo<small>Code daalo ya QR scan karo, ticket taiyaar milegi</small></span></button>
+      <div class="row2">
+        <button class="btn btn-marigold" id="btnCallerHome"><span>📣 Caller Mode<small>Ek phone se number bolo, family paper ticket khelegi</small></span></button>
+        <button class="btn btn-ghost" id="btnSoloHome"><span>🤖 Solo Practice<small>Computer doston ke saath akele practice</small></span></button>
+      </div>
+      <button class="btn btn-ghost" id="btnGuideHome">❓ Kaise Khelein?</button>
+    </div>
+
+    <div class="prize-strip" aria-label="Prizes">
+      <span>⚡ Early Five</span><span>⬆️ Top Line</span><span>➡️ Middle Line</span>
+      <span>⬇️ Bottom Line</span><span>🔲 Four Corners</span><span>🏆 Full House</span>
+    </div>
+
+    <div class="how">
+      <h3>30 second me samajh lo 👇</h3>
+      <ol>
+        <li>Har khiladi ko ticket milegi, 3 line, 15 number.</li>
+        <li>Caller ek-ek number bolega, apni ticket par tap karke mark karo.</li>
+        <li>Line ya Full House pura ho toh turant <b>Claim</b> dabao!</li>
+        <li>Galat claim kiya toh woh prize lock, dhyaan se, ustaad! 😜</li>
+      </ol>
+    </div>
+    <p class="credit">Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma</p>
+  </section>
+
+  <!-- GAME -->
+  <section id="gameScreen" class="hidden">
+    <div class="topbar">
+      <span class="room" id="topRoom">🎟️ Tambola</span>
+      <span class="sp"></span>
+      <button class="iconbtn" id="btnVoice" title="Voice on/off" aria-label="Voice on/off">📣</button>
+      <button class="iconbtn" id="btnSound" title="Sound on/off" aria-label="Sound on/off">🔊</button>
+      <button class="iconbtn" id="btnGear" title="Host options" aria-label="Host options">⚙️</button>
+      <button class="iconbtn" id="btnGuide2" title="Kaise khelein" aria-label="Kaise khelein">❓</button>
+      <button class="iconbtn" id="btnLeave" title="Leave" aria-label="Leave">🚪</button>
+    </div>
+
+    <!-- LOBBY -->
+    <div id="lobbyPanel" class="hidden">
+      <div class="card" style="text-align:center">
+        <h2>🎉 Room taiyaar hai!</h2>
+        <p class="hint" style="margin:0">Doston ko QR scan karwao ya ye code batao</p>
+        <div class="lobby-code" id="lobbyCode">------</div>
+        <div id="qrBox" aria-label="Join QR code"></div>
+        <div class="invite-link" id="inviteLinkText"></div>
+        <div class="btnrow">
+          <button class="btn btn-marigold" id="btnCopyInvite">📋 Link Copy</button>
+          <a class="btn btn-mehndi" id="btnWhatsApp" href="#" target="_blank" rel="noopener" style="text-decoration:none">💬 WhatsApp Bhejo</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>👥 Khiladi <span id="lobbyCount"></span></h3>
+        <div class="players" id="lobbyPlayers"></div>
+        <p class="hint" id="lobbyHint"></p>
+        <button class="btn btn-gulabi" id="btnStart">▶️ Game Shuru Karo</button>
+      </div>
+    </div>
+
+    <!-- PLAY -->
+    <div id="playPanel" class="hidden">
+      <div class="card stage">
+        <div class="festive-line hidden" id="festiveLine">🎄 Christmas–New Year Special, 🌙 Midnight Full House ka jashn!</div>
+        <div class="ball idle" id="ball"><span class="num" id="ballNum">🎟️</span></div>
+        <div class="phrase" id="ballPhrase">Taiyaar ho? Pehla number aane wala hai…</div>
+        <div class="callmeta" id="callMeta"></div>
+        <div class="autobar" id="autoBarWrap"><i id="autoBar"></i></div>
+        <div class="recent" id="recentRow" aria-label="Recent numbers"></div>
+        <div class="callbtns" id="callBtns">
+          <button class="btn btn-gulabi" id="btnCall">🎲 Agla Number Nikalo</button>
+          <button class="pausebtn hidden" id="btnPause" aria-label="Pause auto call">⏸️</button>
+        </div>
+        <p class="hint hidden" id="waitingLine"></p>
+      </div>
+
+      <div class="card" id="prizeCard">
+        <h3>🏆 Prize Claim Karo <span style="color:var(--muted);font-size:13px">(pura ho tabhi dabana!)</span></h3>
+        <div class="prize-grid" id="prizeGrid"></div>
+      </div>
+
+      <div class="card" id="ticketCard">
+        <div class="ticket-head">
+          <h3>🎟️ Meri Ticket</h3>
+          <label class="switch">Auto-mark
+            <input type="checkbox" id="autoMarkToggle" checked><span class="tr"></span>
+          </label>
+        </div>
+        <div id="ticketsWrap"></div>
+        <p class="hint" id="ticketHint"></p>
+      </div>
+
+      <div class="card">
+        <button class="board-toggle" id="boardToggle"><span>🔢 Called Numbers Board</span><span id="boardArrow">▾</span></button>
+        <div class="board hidden" id="calledBoard"></div>
+        <h3 style="margin-top:14px">👥 Score Board</h3>
+        <div class="players" id="playersStrip"></div>
+        <div class="reactions" id="reactionBar">
+          <button data-r="😂" aria-label="React hasi">😂</button>
+          <button data-r="🔥" aria-label="React fire">🔥</button>
+          <button data-r="👏" aria-label="React taali">👏</button>
+          <button data-r="😱" aria-label="React hairani">😱</button>
+          <button data-r="🎉" aria-label="React jashn">🎉</button>
+        </div>
+      </div>
+
+      <div class="card finish hidden" id="finishPanel">
+        <div class="trophy">🏆</div>
+        <h2 id="finishTitle">Full House! Khel khatm!</h2>
+        <p class="hint" id="finishSub"></p>
+        <div id="winnersList"></div>
+        <div style="display:grid;gap:10px;margin-top:14px">
+          <button class="btn btn-gulabi" id="btnRematch">🔁 Ek Aur Game (nayi tickets)</button>
+          <button class="btn btn-ghost" id="btnHome2">🏠 Home Par Jao</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="credit">Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma</p>
+  </section>
+</div>
+
+<!-- CREATE MODAL -->
+<div class="modal" id="createModal" role="dialog" aria-label="Room banao">
+  <div class="sheet">
+    <button class="close-x" data-close aria-label="Band karo">✕</button>
+    <h2>🏠 Room Banao</h2>
+    <p class="sub">Naam chuno, room banao, QR dikhao, bas, party shuru!</p>
+    <div class="field">
+      <label for="createName">Tumhara naam</label>
+      <input type="text" id="createName" maxlength="18" placeholder="Apna naam likho, Example: Abhishek" autocomplete="off">
+      <div class="chips" id="createChips"></div>
+    </div>
+    <div class="field"><label>Har khiladi ko kitni tickets?</label>
+      <div class="seg" id="createTickets"><button data-v="1" class="on">1 ticket</button><button data-v="2">2 tickets</button><button data-v="3">3 tickets</button></div>
+    </div>
+    <div class="field"><label>Number kaise aayein?</label>
+      <div class="seg" id="createSpeed"><button data-v="0" class="on">👆 Main dabaaunga</button><button data-v="8">🐢 8s</button><button data-v="5">🚶 5s</button><button data-v="3">🚀 3s</button></div>
+    </div>
+    <div class="field">
+      <label class="switch" style="font-size:15px">🎄 Christmas / New Year theme
+        <input type="checkbox" id="createFestive"><span class="tr"></span></label>
+    </div>
+    <div class="err" id="createError"></div>
+    <button class="btn btn-gulabi" id="btnDoCreate">🎉 Room Banao</button>
+  </div>
+</div>
+
+<!-- JOIN MODAL -->
+<div class="modal" id="joinModal" role="dialog" aria-label="Room join karo">
+  <div class="sheet">
+    <button class="close-x" data-close aria-label="Band karo">✕</button>
+    <h2>🎟️ Room Join Karo</h2>
+    <p class="sub">Naam likho, dost ka 6-letter code daalo, ticket mil jayegi!</p>
+    <div class="field">
+      <label for="joinName">Tumhara naam</label>
+      <input type="text" id="joinName" maxlength="18" placeholder="Apna naam likho, Example: Priya" autocomplete="off">
+      <div class="chips" id="joinChips"></div>
+    </div>
+    <div class="field">
+      <label for="joinCode">Room code</label>
+      <input type="text" id="joinCode" maxlength="6" placeholder="ABCDEF" autocomplete="off" autocapitalize="characters">
+    </div>
+    <button class="btn btn-ghost" id="btnScan" style="margin-bottom:6px">📷 QR Scan Karo</button>
+    <video id="scanVideo" playsinline muted></video>
+    <div class="err" id="joinError"></div>
+    <button class="btn btn-mehndi" id="btnDoJoin">🚀 Join Karo</button>
+  </div>
+</div>
+
+<!-- SETUP MODAL (caller / solo) -->
+<div class="modal" id="setupModal" role="dialog" aria-label="Game setup">
+  <div class="sheet">
+    <button class="close-x" data-close aria-label="Band karo">✕</button>
+    <h2 id="setupTitle">📣 Caller Mode</h2>
+    <p class="sub" id="setupDesc"></p>
+    <div class="field"><label id="setupTicketsLabel">Meri tickets</label>
+      <div class="seg" id="setupTickets"></div>
+    </div>
+    <div class="field"><label>Number kaise aayein?</label>
+      <div class="seg" id="setupSpeed"><button data-v="0" class="on">👆 Main dabaaunga</button><button data-v="8">🐢 8s</button><button data-v="5">🚶 5s</button><button data-v="3">🚀 3s</button></div>
+    </div>
+    <div class="field">
+      <label class="switch" style="font-size:15px">🎄 Christmas / New Year theme
+        <input type="checkbox" id="setupFestive"><span class="tr"></span></label>
+    </div>
+    <button class="btn btn-gulabi" id="btnDoSetup">▶️ Shuru Karo</button>
+  </div>
+</div>
+
+<!-- GEAR MODAL -->
+<div class="modal" id="gearModal" role="dialog" aria-label="Host options">
+  <div class="sheet">
+    <button class="close-x" data-close aria-label="Band karo">✕</button>
+    <h2>⚙️ Host Options</h2>
+    <p class="sub" id="gearNote">Host yahan se game ki setting badal sakta hai.</p>
+    <div class="field"><label>Tickets per khiladi (agle game se)</label>
+      <div class="seg" id="gearTickets"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div>
+    </div>
+    <div class="field"><label>Auto-call speed</label>
+      <div class="seg" id="gearSpeed"><button data-v="0">👆 Manual</button><button data-v="8">🐢 8s</button><button data-v="5">🚶 5s</button><button data-v="3">🚀 3s</button></div>
+    </div>
+    <div class="field"><label>Prizes on/off</label>
+      <div class="checkrow" id="gearPrizes"></div>
+    </div>
+    <div class="field">
+      <label class="switch" style="font-size:15px">🎄 Christmas / New Year theme
+        <input type="checkbox" id="gearFestive"><span class="tr"></span></label>
+    </div>
+    <div style="display:grid;gap:10px;margin-top:8px">
+      <button class="btn btn-marigold" id="btnGearRestart">🔁 Naya Game (fresh tickets)</button>
+      <button class="btn btn-ghost" id="btnGearEnd">🏁 Game Khatm Karo</button>
+    </div>
+  </div>
+</div>
+
+<!-- GUIDE MODAL -->
+<div class="modal" id="guideModal" role="dialog" aria-label="Kaise khelein">
+  <div class="sheet">
+    <button class="close-x" data-close aria-label="Band karo">✕</button>
+    <h2>❓ Kaise Khelein?</h2>
+    <p class="sub">Tambola matlab number, ticket aur dil ki dhadkan!</p>
+    <ol class="guide-steps">
+      <li><b>Room banao ya join karo</b>, QR scan sabse tez hai. 100 log tak jud sakte hain!</li>
+      <li>Har khiladi ko <b>ticket</b> milti hai: 3 line, har line me 5 number, kul 15.</li>
+      <li>Caller ek-ek karke <b>1–90</b> me se number bolega. Number tumhari ticket me ho toh tap karke mark karo (ya Auto-mark on rakho).</li>
+      <li>Prize pura hote hi <b>Claim button</b> dabao, pehle dabane wala jeetega!</li>
+      <li><b>Galat claim</b> = woh prize tumhare liye lock. Soch ke dabana, ustaad 😜</li>
+      <li><b>Full House</b> (saare 15 number) claim hote hi game khatm, phir nayi tickets ke saath rematch!</li>
+    </ol>
+    <h3 style="margin:14px 0 6px">🏆 Prizes</h3>
+    <ol class="guide-steps">
+      <li>⚡ <b>Early Five</b>, ticket ke koi bhi 5 number aa jayein (10 pts)</li>
+      <li>⬆️➡️⬇️ <b>Top / Middle / Bottom Line</b>, poori line ke 5 number (20 pts)</li>
+      <li>🔲 <b>Four Corners</b>, ticket ke chaaro kone wale number (15 pts)</li>
+      <li>🏆 <b>Full House</b>, saare 15 number! (50 pts)</li>
+    </ol>
+    <p class="sub" style="margin-top:12px">📣 Caller Mode me ek phone number bolega, baaki family paper ticket par khelegi, board se claim check kar lena. Christmas theme me Full House ban jata hai 🌙 Midnight Full House!</p>
+    <button class="btn btn-gulabi" data-close>Samajh Gaya, Khelo! 🎉</button>
+  </div>
+</div>
+
+<div id="toastWrap" aria-live="polite"></div>
+<div id="floatWrap" aria-hidden="true"></div>
+<script>
+'use strict';
+/*PURE-START*/
+var PRIZES=[
+ {key:'early5',icon:'⚡',name:'Early Five',pts:10},
+ {key:'top',icon:'⬆️',name:'Top Line',pts:20},
+ {key:'middle',icon:'➡️',name:'Middle Line',pts:20},
+ {key:'bottom',icon:'⬇️',name:'Bottom Line',pts:20},
+ {key:'corners',icon:'🔲',name:'Four Corners',pts:15},
+ {key:'full',icon:'🏆',name:'Full House',pts:50}
+];
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffledDeck(seed){
+  var rng=mulberry32(seed),d=[],i,j,t;
+  for(i=1;i<=90;i++)d.push(i);
+  for(i=89;i>0;i--){j=Math.floor(rng()*(i+1));t=d[i];d[i]=d[j];d[j]=t}
+  return d;
+}
+function shuffleArr(a,rng){rng=rng||Math.random;for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function genTicket(rng){
+  rng=rng||Math.random;
+  // column counts: 1 each + 6 extra, max 3 per column
+  var counts=[1,1,1,1,1,1,1,1,1],extra=6,guard=0;
+  while(extra>0&&guard++<500){var c=Math.floor(rng()*9);if(counts[c]<3){counts[c]++;extra--}}
+  // assign rows: each row exactly 5, column rows distinct (backtracking)
+  var order=[0,1,2,3,4,5,6,7,8].sort(function(a,b){return counts[b]-counts[a]});
+  var rowLeft=[5,5,5],colRows={};
+  function combos(k){
+    if(k===1)return[[0],[1],[2]];
+    if(k===2)return[[0,1],[0,2],[1,2]];
+    return[[0,1,2]];
+  }
+  function bt(idx){
+    if(idx===9)return rowLeft[0]===0&&rowLeft[1]===0&&rowLeft[2]===0;
+    var col=order[idx],opts=shuffleArr(combos(counts[col]).slice(),rng);
+    for(var o=0;o<opts.length;o++){
+      var rows=opts[o],ok=true,i;
+      for(i=0;i<rows.length;i++)if(rowLeft[rows[i]]<=0)ok=false;
+      if(!ok)continue;
+      for(i=0;i<rows.length;i++)rowLeft[rows[i]]--;
+      colRows[col]=rows;
+      if(bt(idx+1))return true;
+      for(i=0;i<rows.length;i++)rowLeft[rows[i]]++;
+      delete colRows[col];
+    }
+    return false;
+  }
+  if(!bt(0))return genTicket(rng);
+  var ticket=[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]];
+  for(var col=0;col<9;col++){
+    var lo=col===0?1:col*10,hi=col===8?90:col*10+9,pool=[],n;
+    for(n=lo;n<=hi;n++)pool.push(n);
+    shuffleArr(pool,rng);
+    var picked=pool.slice(0,counts[col]).sort(function(a,b){return a-b});
+    var rows=colRows[col].slice().sort(function(a,b){return a-b});
+    for(var i=0;i<rows.length;i++)ticket[rows[i]][col]=picked[i];
+  }
+  return ticket;
+}
+function validateTicket(t){
+  if(!t||t.length!==3)return 'rows';
+  var seen={},total=0,r,c;
+  for(r=0;r<3;r++){
+    if(t[r].length!==9)return 'cols';
+    var rowCount=0;
+    for(c=0;c<9;c++){
+      var v=t[r][c];
+      if(v===0)continue;
+      rowCount++;total++;
+      var lo=c===0?1:c*10,hi=c===8?90:c*10+9;
+      if(v<lo||v>hi)return 'decade '+v+' col '+c;
+      if(seen[v])return 'dup '+v;
+      seen[v]=1;
+    }
+    if(rowCount!==5)return 'rowcount '+r+'='+rowCount;
+  }
+  if(total!==15)return 'total '+total;
+  for(c=0;c<9;c++){
+    var colVals=[];
+    for(r=0;r<3;r++)if(t[r][c])colVals.push(t[r][c]);
+    if(colVals.length<1||colVals.length>3)return 'colcount '+c;
+    for(var i=1;i<colVals.length;i++)if(colVals[i]<=colVals[i-1])return 'colorder '+c;
+  }
+  return null;
+}
+function ticketNumbers(t){var out=[];for(var r=0;r<3;r++)for(var c=0;c<9;c++)if(t[r][c])out.push(t[r][c]);return out}
+function rowNumbers(t,r){return t[r].filter(function(v){return v>0})}
+function cornerNumbers(t){
+  var top=rowNumbers(t,0),bot=rowNumbers(t,2);
+  return [top[0],top[top.length-1],bot[0],bot[bot.length-1]];
+}
+function claimEligible(ticket,prize,calledSet){
+  var nums=ticketNumbers(ticket),i;
+  if(prize==='early5'){
+    var n=0;for(i=0;i<nums.length;i++)if(calledSet[nums[i]])n++;
+    return n>=5;
+  }
+  if(prize==='top'||prize==='middle'||prize==='bottom'){
+    var r=prize==='top'?0:prize==='middle'?1:2,rn=rowNumbers(ticket,r);
+    return rn.every(function(v){return calledSet[v]});
+  }
+  if(prize==='corners')return cornerNumbers(ticket).every(function(v){return calledSet[v]});
+  if(prize==='full')return nums.every(function(v){return calledSet[v]});
+  return false;
+}
+function anyTicketEligible(tickets,prize,calledSet){
+  for(var i=0;i<tickets.length;i++)if(claimEligible(tickets[i],prize,calledSet))return i;
+  return -1;
+}
+var PHRASES={
+ 1:'Ek number, ekdum first class, shuruaat ho gayi!',
+ 2:'Do number, do dost, chai aur biscuit!',
+ 3:'Teen number, teen tigada, kaam bigada? Nahi, kaam banega!',
+ 5:'Paanch number, paanch ungliyaan, poora haath!',
+ 7:'Saat number, saat, lucky saat! Taaliyan!',
+ 9:'Nau number, nau do gyarah hone ki taiyaari!',
+ 10:'Das number, das ka dum!',
+ 11:'Gyarah, dono pair khade, ek aur ek!',
+ 13:'Terah, unlucky kehte hain, Tambola me lucky hai bhai!',
+ 15:'Pandrah, pandrah August wali feeling!',
+ 18:'Atharah, atharah saal ke ho gaye, vote pakka!',
+ 21:'Ikkees, ikkees topon ki salaami!',
+ 22:'Baees, do hanso ka joda!',
+ 25:'Pachchees, pachchees me khareeda, pachaas me becha!',
+ 27:'Sattaees, sattaees, kuch toh gadbad hai Daya!',
+ 30:'Tees number, tees maar khan aa gaya!',
+ 33:'Tentees, tentees crore devtaon ki jai!',
+ 36:'Chhattees, chhattees ka aankda, dushmani pakki!',
+ 40:'Chalees, chalees chor aur Ali Baba!',
+ 42:'Bayaalees, bayaalees, jawab mil gaya!',
+ 44:'Chavaalees, chavaalees, dono chauke!',
+ 45:'Paintaalees, paintaalees, aadha safar tay!',
+ 50:'Pachaas, pachaas-pachaas, aadha-aadha!',
+ 51:'Ikyaavan, ikyaavan, shagun wala number!',
+ 55:'Pachpan, pachpan, dono paanch saath-saath!',
+ 60:'Saath number, saath saal ke buddhe ya saath number ke jawan?',
+ 66:'Chhiyaasath, chhiyaasath, ulta-seedha ek jaisa!',
+ 69:'Unhattar, unhattar, upar-neeche ek jaisa!',
+ 72:'Bahattar, bahattar, hoor wali baat!',
+ 75:'Pachhattar, pachhattar, teen-chauthai khatm!',
+ 77:'Sathattar, sathattar, lucky-lucky jodi!',
+ 80:'Assi number, assi, dada-dadi ki umar, izzat karo!',
+ 88:'Athhaasi, athhaasi, dono mote-mote!',
+ 90:'Nabbe number, nabbe, sabse bada, aakhri number!'
+};
+var GENERIC_PHRASES=[
+ 'Number {n}, kisi ki ticket chamki hogi!',
+ 'Number {n} aaya, mark karo, der mat karo!',
+ 'Number {n}, dil ki dhadkan tez hui?',
+ 'Number {n}, jisko mila, woh muskura raha hoga!',
+ 'Number {n}, agla number isse bhi mazedaar hoga!',
+ 'Number {n}, ticket dekho, number pakdo!',
+ 'Number {n}, koi Full House ke paas toh nahi?',
+ 'Number {n}, chup-chaap mark karo, padosi ko mat batao!'
+];
+function phraseFor(n){
+  if(PHRASES[n])return PHRASES[n];
+  return GENERIC_PHRASES[n%GENERIC_PHRASES.length].replace('{n}',n);
+}
+var WRONG_LINES=[
+ 'Arre ustaad! Galat claim, ye prize tumhare liye lock! 😜',
+ 'Oho! Number ginne me galti ho gayi, prize lock!',
+ 'Bogus claim! Caller ki aankh se kuch nahi chhupta, lock!',
+ 'Jaldi ke chakkar me galat dabaa diya, ye prize gaya!'
+];
+var WIN_LINES=[
+ 'Badhai ho {name}! {prize} tumhara hua! 🎉',
+ 'Kya baat hai {name}! {prize} jeet liya! 🏆',
+ '{name} ne maari baazi, {prize} pakka! 🔥'
+];
+/*PURE-END*/
+
+var $=function(id){return document.getElementById(id)};
+var NAME_CHIPS=['Sheru 🦁','Chintu 😄','Guddu 🍬','Pinky 🌸','Gabbar 😎','Mogambo 👑','Dhamaal 🎉','Toofan 🌪️','Laddoo 🍮','Bunty 🐵','Chulbul ⭐','Munni 💃'];
+var INVITE_BASE='https://kheladda.pages.dev/games/tambola-housie/';
+var MODE='home';           // home | online | caller | solo
+var CUR=null;              // current game state
+var MY_ID='me', MY_NAME='';
+var marks={}, autoMark=true, voiceOn=true, soundOn=true;
+var lastEventId=0, autoTimer=null, computerTimers=[];
+var setupKind='caller';
+
+/* ---------- tiny storage (session only, refresh-safe) ---------- */
+function sGet(k){try{var v=sessionStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+function sSet(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function sDel(k){try{sessionStorage.removeItem(k)}catch(e){}}
+function uid(){return 'p'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* ---------- sound + voice ---------- */
+var AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,dur,type,vol){
+  if(!soundOn)return;var ctx=ac();if(!ctx)return;
+  var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+t0;
+  o.type=type||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||0.12,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur+0.05);
+}
+function sfx(kind){
+  if(kind==='call'){tone(880,0,.18,'sine',.10);tone(1318,.09,.22,'sine',.08)}
+  else if(kind==='win'){[523,659,784,1046].forEach(function(f,i){tone(f,i*.11,.3,'triangle',.13)})}
+  else if(kind==='wrong'){tone(220,0,.25,'sawtooth',.05);tone(185,.16,.3,'sawtooth',.05)}
+  else if(kind==='tap'){tone(660,0,.08,'sine',.06)}
+  else if(kind==='join'){tone(784,0,.15,'triangle',.09);tone(1046,.1,.2,'triangle',.09)}
+  else if(kind==='finish'){[523,659,784,1046,784,1046,1318].forEach(function(f,i){tone(f,i*.14,.35,'triangle',.13)})}
+}
+function speak(text){
+  if(!voiceOn||!window.speechSynthesis)return;
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='hi-IN';u.rate=1.02;u.pitch=1.08;
+    var vs=speechSynthesis.getVoices(),hi=null,i;
+    for(i=0;i<vs.length;i++)if(vs[i].lang&&vs[i].lang.toLowerCase().indexOf('hi')===0){hi=vs[i];break}
+    if(hi)u.voice=hi;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- toast / confetti / reactions ---------- */
+function toast(msg,kind){
+  var d=document.createElement('div');d.className='toast'+(kind?' '+kind:'');d.textContent=msg;
+  $('toastWrap').appendChild(d);
+  setTimeout(function(){d.style.opacity='0';d.style.transition='opacity .3s';setTimeout(function(){d.remove()},320)},3400);
+}
+function confetti(){
+  var colors=['#ff9f1c','#e93a7a','#1b7a4d','#ffd23f','#4dabf7','#b197fc'],wrap=$('floatWrap');
+  for(var i=0;i<70;i++){
+    var p=document.createElement('div');p.className='confetti';
+    p.style.left=(Math.random()*100)+'vw';
+    p.style.background=colors[i%colors.length];
+    p.style.animationDuration=(2.2+Math.random()*1.8)+'s';
+    p.style.animationDelay=(Math.random()*0.5)+'s';
+    p.style.transform='rotate('+(Math.random()*360)+'deg)';
+    wrap.appendChild(p);
+    (function(el){setTimeout(function(){el.remove()},4600)})(p);
+  }
+}
+function floatEmoji(e){
+  var d=document.createElement('div');d.className='floaty';d.textContent=e;
+  d.style.left=(8+Math.random()*82)+'vw';
+  $('floatWrap').appendChild(d);setTimeout(function(){d.remove()},2500);
+}
+
+/* ---------- modals / segmented ---------- */
+function openModal(id){$(id).classList.add('open')}
+function closeModal(el){var m=el.closest('.modal');if(m)m.classList.remove('open')}
+document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closeModal(b);stopScan()})});
+document.querySelectorAll('.modal').forEach(function(m){
+  m.addEventListener('click',function(e){if(e.target===m){m.classList.remove('open');stopScan()}});
+});
+function segInit(id){
+  var seg=$(id);if(!seg)return;
+  seg.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    seg.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');sfx('tap');
+  });
+}
+function segVal(id){var b=$(id).querySelector('button.on');return b?b.dataset.v:null}
+function segSet(id,v){
+  $(id).querySelectorAll('button').forEach(function(b){b.classList.toggle('on',String(b.dataset.v)===String(v))});
+}
+['createTickets','createSpeed','setupTickets','setupSpeed','gearTickets','gearSpeed'].forEach(segInit);
+function fillChips(id,inputId){
+  var wrap=$(id);
+  NAME_CHIPS.forEach(function(n){
+    var b=document.createElement('button');b.type='button';b.textContent=n;
+    b.addEventListener('click',function(){$(inputId).value=n;sfx('tap')});
+    wrap.appendChild(b);
+  });
+}
+fillChips('createChips','createName');
+fillChips('joinChips','joinName');
+
+/* ---------- state factory ---------- */
+function defaultSettings(){return{tickets:1,speed:0,festive:false,prizes:{early5:true,top:true,middle:true,bottom:true,corners:true,full:true}}}
+function newState(settings){
+  return{phase:'lobby',players:[],called:[],seed:Math.floor(Math.random()*1e9),
+    settings:settings||defaultSettings(),winners:{},locks:{},current:null,phrase:'',
+    paused:false,event:null,finishedBy:null};
+}
+function me(){if(!CUR)return null;for(var i=0;i<CUR.players.length;i++)if(CUR.players[i].id===MY_ID)return CUR.players[i];return null}
+function playerById(id){if(!CUR)return null;for(var i=0;i<CUR.players.length;i++)if(CUR.players[i].id===id)return CUR.players[i];return null}
+function calledSet(){var s={};CUR.called.forEach(function(n){s[n]=1});return s}
+function isController(){return MODE==='caller'||MODE==='solo'||(MODE==='online'&&NET.isHost)}
+function prizeLabel(key){
+  for(var i=0;i<PRIZES.length;i++)if(PRIZES[i].key===key){
+    if(key==='full'&&CUR&&CUR.settings.festive)return'🌙 Midnight Full House';
+    return PRIZES[i].icon+' '+PRIZES[i].name;
+  }
+  return key;
+}
+function makeEvent(kind,text,extra){
+  var ev={id:Date.now()*1000+Math.floor(Math.random()*1000),kind:kind,text:text};
+  if(extra)for(var k in extra)ev[k]=extra[k];
+  CUR.event=ev;lastEventId=ev.id;
+  handleEvent(ev,true);
+}
+function handleEvent(ev,mine){
+  if(!ev)return;
+  if(ev.kind==='call'){
+    sfx('call');speak('Number '+ev.number+'! '+ev.phrase);
+    var ball=$('ball');ball.classList.remove('pop');void ball.offsetWidth;ball.classList.add('pop');
+  }else if(ev.kind==='win'){
+    sfx('win');confetti();toast(ev.text,'win');speak(ev.text);
+  }else if(ev.kind==='wrong'){
+    sfx('wrong');toast(ev.text,'bad');if(ev.playerId===MY_ID)speak('Arre ustaad, galat claim! Ye prize lock ho gaya.');
+  }else if(ev.kind==='finish'){
+    sfx('finish');confetti();setTimeout(confetti,700);toast(ev.text,'win');speak(ev.text);
+  }else if(ev.kind==='start'){
+    sfx('join');toast(ev.text);speak(ev.text);
+  }else if(ev.kind==='info'){
+    toast(ev.text);if(ev.speak)speak(ev.text);
+  }
+}
+</script>
+<script>
+'use strict';
+/* ---------- rendering ---------- */
+function showScreen(){
+  $('homeScreen').classList.toggle('hidden',MODE!=='home');
+  $('gameScreen').classList.toggle('hidden',MODE==='home');
+}
+function render(){
+  showScreen();
+  if(MODE==='home'||!CUR)return;
+  document.body.classList.toggle('festive',!!CUR.settings.festive);
+  var inLobby=MODE==='online'&&CUR.phase==='lobby';
+  $('lobbyPanel').classList.toggle('hidden',!inLobby);
+  $('playPanel').classList.toggle('hidden',inLobby);
+  // top bar
+  if(MODE==='online')$('topRoom').textContent='🎟️ '+NET.room+' · 👥 '+CUR.players.length;
+  else if(MODE==='caller')$('topRoom').textContent='📣 Caller Mode';
+  else $('topRoom').textContent='🤖 Solo Practice';
+  $('btnVoice').classList.toggle('off',!voiceOn);
+  $('btnSound').classList.toggle('off',!soundOn);
+  if(inLobby){renderLobby();return}
+  renderPlay();
+}
+function renderLobby(){
+  $('lobbyCode').textContent=NET.room;
+  var link=INVITE_BASE+'?room='+NET.room;
+  $('inviteLinkText').textContent=link;
+  $('btnWhatsApp').href='https://wa.me/?text='+encodeURIComponent(
+    '🎟️ Tambola Housie khelte hain!\n1. Ye link kholo: '+link+'\n2. Apna naam likho aur Join dabao (code '+NET.room+' pehle se bhara hoga)\n3. Ticket milegi, number aayein toh mark karna, Full House par claim!\nJaldi aao, game shuru hone wala hai! 🎉');
+  if(NET.qrFor!==NET.room){
+    NET.qrFor=NET.room;$('qrBox').innerHTML='';
+    if(window.QRCode){try{new QRCode($('qrBox'),{text:link,width:190,height:190,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qrBox').textContent=link}}
+    else $('qrBox').textContent=link;
+  }
+  $('lobbyCount').textContent='('+CUR.players.length+'/100)';
+  $('lobbyPlayers').innerHTML=CUR.players.map(function(p){
+    return '<span class="pchip'+(p.connected?'':' away')+'"><span class="dot"></span>'+esc(p.name)+(p.host?' 👑':'')+(p.id===MY_ID?' (tum)':'')+'</span>';
+  }).join('');
+  var startBtn=$('btnStart');
+  if(NET.isHost){
+    startBtn.classList.remove('hidden');
+    startBtn.textContent=CUR.players.length<2?'▶️ Game Shuru Karo (akele bhi chalega)':'▶️ Game Shuru Karo ('+CUR.players.length+' khiladi)';
+    $('lobbyHint').textContent=CUR.players.length<2?'Doston ko QR scan karwao, jitne zyada, utna maza! Akele test karna hai toh seedha shuru kar do.':'Sab aa gaye? Shuru karo, tickets sabko mil jayengi!';
+  }else{
+    startBtn.classList.add('hidden');
+    $('lobbyHint').textContent='⏳ Host ke game shuru karne ka intezaar karo… ticket taiyaar milegi!';
+  }
+}
+function renderPlay(){
+  var cs=calledSet(),my=me();
+  $('festiveLine').classList.toggle('hidden',!CUR.settings.festive);
+  var ball=$('ball');
+  if(CUR.current){ball.classList.remove('idle');$('ballNum').textContent=CUR.current}
+  else{ball.classList.add('idle');$('ballNum').textContent='🎟️'}
+  $('ballPhrase').textContent=CUR.phrase||(CUR.phase==='finished'?'Khel khatm! Badhai ho sabko! 🎉':'Taiyaar ho? Pehla number aane wala hai…');
+  $('callMeta').textContent=CUR.called.length+' / 90 numbers aa gaye · '+(90-CUR.called.length)+' baaki';
+  var recent=CUR.called.slice(-8).reverse();
+  $('recentRow').innerHTML=recent.map(function(n){return '<span>'+n+'</span>'}).join('');
+  // call controls
+  var ctrl=isController()&&CUR.phase==='playing';
+  $('callBtns').classList.toggle('hidden',!ctrl);
+  $('btnCall').disabled=CUR.called.length>=90;
+  $('btnCall').textContent=CUR.called.length===0?'🎲 Pehla Number Nikalo':'🎲 Agla Number Nikalo';
+  var auto=CUR.settings.speed>0;
+  $('btnPause').classList.toggle('hidden',!(ctrl&&auto));
+  $('btnPause').textContent=CUR.paused?'▶️':'⏸️';
+  $('autoBarWrap').style.display=(ctrl&&auto&&!CUR.paused)?'block':'none';
+  var wl=$('waitingLine');
+  if(MODE==='online'&&!NET.isHost&&CUR.phase==='playing'){
+    wl.classList.remove('hidden');
+    var host=CUR.players.filter(function(p){return p.host})[0];
+    wl.textContent=auto?'🤖 Auto-caller chal raha hai, ticket par dhyaan do!':'⏳ '+(host?host.name:'Host')+' number nikaal raha hai… ticket par dhyaan do!';
+  }else wl.classList.add('hidden');
+  renderPrizes(cs,my);
+  renderTickets(cs,my);
+  renderBoard(cs);
+  renderPlayers();
+  renderFinish();
+}
+function renderPrizes(cs,my){
+  var hasTicket=my&&my.tickets&&my.tickets.length>0;
+  $('prizeCard').classList.toggle('hidden',!hasTicket);
+  if(!hasTicket)return;
+  var myLocks=(CUR.locks[MY_ID]||[]);
+  $('prizeGrid').innerHTML=PRIZES.filter(function(p){return CUR.settings.prizes[p.key]}).map(function(p){
+    var w=CUR.winners[p.key],locked=myLocks.indexOf(p.key)>=0;
+    var ready=!w&&!locked&&CUR.phase==='playing'&&anyTicketEligible(my.tickets,p.key,cs)>=0;
+    var cls='prize'+(w?' won':locked?' locked':ready?' ready':'');
+    var name=(p.key==='full'&&CUR.settings.festive)?'Midnight Full House':p.name;
+    var sub=w?'<span class="winner">🏅 '+esc(w.name)+'</span>'
+      :locked?'<span class="pt">🔒 galat claim, lock</span>'
+      :ready?'<span class="pt" style="color:var(--mehndi);font-weight:900">✅ Pura hai, dabao!</span>'
+      :'<span class="pt">'+p.pts+' points</span>';
+    return '<button class="'+cls+'" data-prize="'+p.key+'" '+((w||locked||CUR.phase!=='playing')?'disabled':'')+'>'+
+      '<span class="ic">'+(p.key==='full'&&CUR.settings.festive?'🌙':p.icon)+'</span>'+
+      '<span class="nm">'+name+'</span>'+sub+'</button>';
+  }).join('');
+  $('prizeGrid').querySelectorAll('[data-prize]').forEach(function(b){
+    b.addEventListener('click',function(){claimPrize(b.dataset.prize)});
+  });
+}
+function isMarked(ti,r,c,v,cs){
+  if(autoMark)return !!cs[v];
+  return !!marks[ti+'-'+r+'-'+c];
+}
+function renderTickets(cs,my){
+  var hasTicket=my&&my.tickets&&my.tickets.length>0;
+  $('ticketCard').classList.toggle('hidden',!hasTicket);
+  if(!hasTicket)return;
+  $('autoMarkToggle').checked=autoMark;
+  $('ticketsWrap').innerHTML=my.tickets.map(function(t,ti){
+    var markedCount=ticketNumbers(t).filter(function(n){return cs[n]}).length;
+    var cells='';
+    for(var r=0;r<3;r++)for(var c=0;c<9;c++){
+      var v=t[r][c];
+      if(!v){cells+='<div class="cell blank"></div>';continue}
+      var mk=isMarked(ti,r,c,v,cs);
+      var cls='cell'+(mk?' marked':cs[v]?' called-hint':'')+(v===CUR.current?' current':'');
+      cells+='<button class="'+cls+'" data-t="'+ti+'" data-r="'+r+'" data-c="'+c+'" data-v="'+v+'" aria-label="Number '+v+'"><span>'+v+'</span></button>';
+    }
+    return '<div class="ticket"><div class="tlabel"><span>🎟️ Ticket '+(ti+1)+'</span><span>'+markedCount+'/15 number aaye</span></div><div class="tgrid">'+cells+'</div></div>';
+  }).join('');
+  $('ticketsWrap').querySelectorAll('.cell[data-v]').forEach(function(cell){
+    cell.addEventListener('click',function(){tapCell(cell)});
+  });
+  $('ticketHint').textContent=autoMark
+    ?'✨ Auto-mark on hai, number aate hi ticket par gulabi gola ban jayega. Prize pura ho toh upar Claim dabao!'
+    :'👆 Number aaye toh ticket par tap karke mark karo. Prize pura ho toh upar Claim dabao!';
+}
+function tapCell(cell){
+  var v=+cell.dataset.v,cs=calledSet();
+  if(autoMark){toast('✨ Auto-mark on hai, number apne aap mark hota hai!');return}
+  if(!cs[v]){
+    cell.classList.remove('shake');void cell.offsetWidth;cell.classList.add('shake');
+    sfx('wrong');toast('😄 '+v+' abhi aaya hi nahi! Pehle number aane do.');return;
+  }
+  var k=cell.dataset.t+'-'+cell.dataset.r+'-'+cell.dataset.c;
+  marks[k]=!marks[k];sfx('tap');render();saveSession();
+}
+function renderBoard(cs){
+  var html='';
+  for(var n=1;n<=90;n++){
+    html+='<span class="'+(n===CUR.current?'now':cs[n]?'hit':'')+'">'+n+'</span>';
+  }
+  $('calledBoard').innerHTML=html;
+}
+function renderPlayers(){
+  var sorted=CUR.players.slice().sort(function(a,b){return b.score-a.score});
+  $('playersStrip').innerHTML=sorted.map(function(p){
+    return '<span class="pchip'+(p.connected?'':' away')+'"><span class="dot"></span>'+esc(p.name)+(p.host?' 👑':'')+(p.id===MY_ID?' (tum)':'')+'<span class="pts">'+p.score+' pts</span></span>';
+  }).join('');
+}
+function renderFinish(){
+  var fin=CUR.phase==='finished';
+  $('finishPanel').classList.toggle('hidden',!fin);
+  if(!fin)return;
+  var full=CUR.winners.full;
+  $('finishTitle').textContent=full?('🏆 '+full.name+', '+(CUR.settings.festive?'Midnight ':'')+'Full House!'):'🏁 Game Khatm!';
+  $('finishSub').textContent=full?'Kya khel tha! Taaliyan bajao 👏 Phir se khelein?':'Host ne game khatm kiya. Ek aur round ho jaye?';
+  var rows=PRIZES.filter(function(p){return CUR.settings.prizes[p.key]}).map(function(p){
+    var w=CUR.winners[p.key];
+    return '<div class="winrow"><span>'+prizeLabel(p.key)+'</span><span>'+(w?esc(w.name)+' · +'+p.pts:',  koi nahi , ')+'</span></div>';
+  }).join('');
+  var sorted=CUR.players.slice().sort(function(a,b){return b.score-a.score});
+  rows+=sorted.map(function(p,i){
+    return '<div class="winrow"><span>'+(i===0?'👑':'#'+(i+1))+' '+esc(p.name)+'</span><span>'+p.score+' points</span></div>';
+  }).join('');
+  $('winnersList').innerHTML=rows;
+  $('btnRematch').classList.toggle('hidden',!isController());
+  if(MODE==='online'&&!NET.isHost)$('finishSub').textContent+=' Host rematch shuru karega toh nayi ticket mil jayegi.';
+}
+
+/* ---------- core game engine (controller side) ---------- */
+function dealTickets(){
+  CUR.players.forEach(function(p){
+    p.tickets=[];
+    var n=MODE==='caller'?CUR.settings.tickets:CUR.settings.tickets;
+    for(var i=0;i<n;i++)p.tickets.push(genTicket());
+  });
+  marks={};
+}
+function startGame(){
+  if(!isController())return;
+  CUR.seed=Math.floor(Math.random()*1e9);
+  CUR.called=[];CUR.current=null;CUR.winners={};CUR.locks={};CUR.paused=false;CUR.finishedBy=null;
+  dealTickets();
+  CUR.phase='playing';
+  makeEvent('start','🎟️ Tambola shuru! Ticket dekho, kaan khule rakho, pehla number aane wala hai!');
+  syncState();render();scheduleAuto(1600);
+}
+function callNext(){
+  if(!isController()||CUR.phase!=='playing')return;
+  if(CUR.called.length>=90){finishGame(null);return}
+  var deck=shuffledDeck(CUR.seed);
+  var n=deck[CUR.called.length];
+  CUR.called.push(n);CUR.current=n;CUR.phrase=phraseFor(n);
+  makeEvent('call',CUR.phrase,{number:n,phrase:CUR.phrase});
+  syncState();render();scheduleAuto();
+  if(MODE==='solo')scheduleComputerClaims();
+  if(CUR.called.length>=90&&!CUR.winners.full){
+    setTimeout(function(){if(CUR&&CUR.phase==='playing')finishGame(null)},2500);
+  }
+}
+function scheduleAuto(delay){
+  clearTimeout(autoTimer);
+  if(!isController()||!CUR||CUR.phase!=='playing'||CUR.paused)return;
+  var speed=CUR.settings.speed;
+  if(!speed)return;
+  var wait=delay||speed*1000;
+  var bar=$('autoBar');
+  if(bar){bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;
+    bar.style.transition='width '+wait+'ms linear';bar.style.width='0%'}
+  autoTimer=setTimeout(function(){callNext()},wait);
+}
+function processClaim(playerId,prizeKey){
+  if(!CUR||CUR.phase!=='playing')return{ok:false,reason:'not-playing'};
+  var p=playerById(playerId);
+  if(!p||!p.tickets||!p.tickets.length)return{ok:false,reason:'no-ticket'};
+  if(CUR.winners[prizeKey])return{ok:false,reason:'taken'};
+  if((CUR.locks[playerId]||[]).indexOf(prizeKey)>=0)return{ok:false,reason:'locked'};
+  var cs=calledSet(),ti=anyTicketEligible(p.tickets,prizeKey,cs);
+  var prize=PRIZES.filter(function(x){return x.key===prizeKey})[0];
+  if(ti<0){
+    if(!CUR.locks[playerId])CUR.locks[playerId]=[];
+    CUR.locks[playerId].push(prizeKey);
+    var line=WRONG_LINES[Math.floor(Math.random()*WRONG_LINES.length)];
+    makeEvent('wrong',p.name+': '+line,{playerId:playerId,prize:prizeKey});
+    syncState();render();
+    return{ok:false,reason:'wrong'};
+  }
+  CUR.winners[prizeKey]={playerId:playerId,name:p.name,ticket:ti,atCall:CUR.called.length};
+  p.score+=prize.pts;
+  var winText=WIN_LINES[Math.floor(Math.random()*WIN_LINES.length)]
+    .replace('{name}',p.name).replace('{prize}',prizeLabel(prizeKey).replace(/^[^\w]+/,''));
+  if(prizeKey==='full'){
+    CUR.phase='finished';CUR.finishedBy=playerId;clearTimeout(autoTimer);
+    var ft=CUR.settings.festive
+      ?'🌙 Midnight Full House! '+p.name+' ne naye saal ki baazi maar li! Badhai ho! 🎉'
+      :'🏆 Full House! '+p.name+' jeet gaya! Kya khel tha, taaliyan! 🎉';
+    CUR.phrase=ft;
+    makeEvent('finish',ft,{playerId:playerId,prize:prizeKey});
+  }else{
+    makeEvent('win',winText,{playerId:playerId,prize:prizeKey});
+  }
+  syncState();render();
+  return{ok:true,ticket:ti};
+}
+function finishGame(byId){
+  if(!CUR||CUR.phase==='finished')return;
+  CUR.phase='finished';CUR.finishedBy=byId;clearTimeout(autoTimer);
+  makeEvent('finish','🏁 Game khatm! Sabko badhai, ek aur round ho jaye?');
+  syncState();render();
+}
+function claimPrize(prizeKey){
+  ac(); // unlock audio on tap
+  if(MODE==='online'&&!NET.isHost){
+    if(NET.hostConn&&NET.hostConn.open){NET.hostConn.send({type:'claim',prize:prizeKey});toast('📨 Claim bhej diya, host check kar raha hai…')}
+    else toast('⚠️ Connection gaya lagta hai, ek second ruko, wapas jud raha hai…','bad');
+    return;
+  }
+  processClaim(MY_ID,prizeKey);
+}
+/* solo computers */
+function scheduleComputerClaims(){
+  computerTimers.forEach(clearTimeout);computerTimers=[];
+  var cs=calledSet();
+  var order=['full','top','middle','bottom','corners','early5'];
+  CUR.players.filter(function(p){return p.computer}).forEach(function(p){
+    for(var i=0;i<order.length;i++){
+      var key=order[i];
+      if(!CUR.settings.prizes[key]||CUR.winners[key])continue;
+      if((CUR.locks[p.id]||[]).indexOf(key)>=0)continue;
+      if(anyTicketEligible(p.tickets,key,cs)>=0){
+        (function(pid,k){
+          computerTimers.push(setTimeout(function(){
+            if(MODE==='solo'&&CUR&&CUR.phase==='playing')processClaim(pid,k);
+          },1100+Math.random()*1600));
+        })(p.id,key);
+        break;
+      }
+    }
+  });
+}
+</script>
+<script>
+'use strict';
+/* ---------- online (PeerJS, host-authoritative) ---------- */
+var NET={peer:null,room:null,isHost:false,conns:{},hostConn:null,qrFor:null,
+  intentionalLeave:false,lastPing:0,electionTimer:null,reconnectTimer:null,
+  heartbeatTimer:null,watchdogTimer:null,createAttempts:0,connecting:false,lastSeed:null};
+function peerIdFor(code){return 'kheladda-tambola-'+code.toLowerCase()}
+function genCode(){
+  var letters='ABCDEFGHJKMNPQRSTUVWXYZ',s='';
+  for(var i=0;i<6;i++)s+=letters[Math.floor(Math.random()*letters.length)];
+  return s;
+}
+function saveSession(){
+  if(MODE!=='online'||!CUR||!NET.room)return;
+  sSet('tambola-session',{room:NET.room,myId:MY_ID,myName:MY_NAME,isHost:NET.isHost,
+    state:CUR,marks:marks,autoMark:autoMark,voiceOn:voiceOn,soundOn:soundOn});
+}
+function syncState(){
+  if(MODE==='online'&&NET.isHost){
+    var msg={type:'state',state:CUR};
+    Object.keys(NET.conns).forEach(function(id){
+      var c=NET.conns[id];if(c&&c.open){try{c.send(msg)}catch(e){}}
+    });
+  }
+  saveSession();
+}
+function broadcastRaw(msg){
+  Object.keys(NET.conns).forEach(function(id){
+    var c=NET.conns[id];if(c&&c.open){try{c.send(msg)}catch(e){}}
+  });
+}
+function peerReady(){
+  if(!window.Peer){toast('⚠️ Online room ke liye internet chahiye. Caller/Solo mode bina internet chalega!','bad');return false}
+  return true;
+}
+function createRoom(name,settings){
+  if(!peerReady())return;
+  MODE='online';MY_ID=uid();MY_NAME=name;NET.isHost=true;NET.intentionalLeave=false;NET.createAttempts=0;
+  CUR=newState(settings);
+  CUR.players=[{id:MY_ID,name:name,host:true,connected:true,score:0,tickets:[]}];
+  marks={};lastEventId=0;NET.lastSeed=null;
+  tryHostPeer(true);
+  render();
+  toast('🏠 Room ban raha hai…');
+}
+function tryHostPeer(isCreate){
+  NET.room=NET.room&&!isCreate?NET.room:genCode();
+  if(NET.peer&&!NET.peer.destroyed)NET.peer.destroy();
+  NET.peer=new Peer(peerIdFor(NET.room));
+  NET.peer.on('open',function(){
+    NET.isHost=true;NET.connecting=false;
+    setupHostAccept();startHeartbeat();
+    render();saveSession();
+    toast('🎉 Room '+NET.room+' taiyaar! QR dikhao, dost bulao!');
+    sfx('join');
+  });
+  NET.peer.on('error',function(err){
+    if(err&&err.type==='unavailable-id'){
+      if(isCreate&&NET.createAttempts<6){NET.createAttempts++;NET.room=genCode();tryHostPeer(true);render()}
+      else if(!isCreate){ // resume: someone else is host now, join as guest
+        NET.isHost=false;toast('👑 Room me naya host hai, guest banke jud rahe hain…');
+        joinAsGuest();
+      }
+    }else if(err&&(err.type==='network'||err.type==='server-error'||err.type==='socket-error')){
+      toast('⚠️ Network me dikkat hai, internet check karke phir try karo.','bad');
+    }
+  });
+}
+function setupHostAccept(){
+  NET.peer.on('connection',function(conn){
+    conn.on('data',function(msg){hostOnData(conn,msg)});
+    conn.on('close',function(){
+      var pid=conn._playerId;
+      if(pid&&NET.conns[pid]===conn){
+        delete NET.conns[pid];
+        var p=playerById(pid);
+        if(p&&p.connected){p.connected=false;syncState();render();
+          toast('👋 '+p.name+' ka connection gaya, wapas aayega toh seat wahi milegi.')}
+      }
+    });
+  });
+}
+function hostOnData(conn,msg){
+  if(!msg||!msg.type)return;
+  if(msg.type==='join'){
+    var existing=playerById(msg.playerId);
+    if(!existing&&CUR.players.length>=100){
+      try{conn.send({type:'full'})}catch(e){}return;
+    }
+    conn._playerId=msg.playerId;
+    NET.conns[msg.playerId]=conn;
+    if(existing){
+      existing.connected=true;existing.name=msg.name||existing.name;
+      toast('🔄 '+existing.name+' wapas aa gaya!');
+    }else{
+      var np={id:msg.playerId,name:msg.name||'Khiladi',host:false,connected:true,score:0,tickets:[]};
+      if(CUR.phase!=='lobby'){
+        for(var i=0;i<CUR.settings.tickets;i++)np.tickets.push(genTicket());
+      }
+      CUR.players.push(np);
+      toast('🎉 '+np.name+' jud gaya! ('+CUR.players.length+' khiladi)');
+      sfx('join');
+    }
+    try{conn.send({type:'state',state:CUR})}catch(e){}
+    syncState();render();
+  }else if(msg.type==='claim'){
+    if(conn._playerId)processClaim(conn._playerId,msg.prize);
+  }else if(msg.type==='reaction'){
+    floatEmoji(msg.emoji);
+    broadcastRaw({type:'reaction',emoji:msg.emoji});
+  }else if(msg.type==='leave'){
+    var p=playerById(conn._playerId);
+    if(p){p.connected=false;syncState();render()}
+  }
+}
+function startHeartbeat(){
+  clearInterval(NET.heartbeatTimer);
+  NET.heartbeatTimer=setInterval(function(){
+    if(NET.isHost)broadcastRaw({type:'ping'});
+  },3500);
+}
+function joinRoom(code,name,existingId){
+  if(!peerReady())return;
+  MODE='online';MY_ID=existingId||uid();MY_NAME=name;
+  NET.room=code.toUpperCase();NET.isHost=false;NET.intentionalLeave=false;NET.qrFor=null;
+  if(!CUR||CUR.phase===undefined||!existingId){CUR=newState();CUR.players=[]}
+  marks=existingId?marks:{};lastEventId=0;
+  render();
+  toast('🎟️ Room '+NET.room+' me jud rahe hain…');
+  joinAsGuest();
+}
+function joinAsGuest(){
+  clearTimeout(NET.electionTimer);clearTimeout(NET.reconnectTimer);
+  if(!NET.peer||NET.peer.destroyed||NET.peer.id===peerIdFor(NET.room)){
+    if(NET.peer&&!NET.peer.destroyed)NET.peer.destroy();
+    NET.peer=new Peer();
+    NET.peer.on('error',guestPeerError);
+    NET.peer.on('open',function(){guestConnect()});
+  }else if(NET.peer.open){guestConnect()}
+  else NET.peer.on('open',function(){guestConnect()});
+}
+function guestPeerError(err){
+  if(!err)return;
+  if(err.type==='peer-unavailable'){
+    if(MODE==='online'&&!NET.isHost&&!NET.intentionalLeave){
+      // host may be refreshing / election in progress: retry a few times
+      NET.joinRetries=(NET.joinRetries||0)+1;
+      if(NET.joinRetries<=4){
+        toast('⏳ Host mil nahi raha, phir try kar rahe hain ('+NET.joinRetries+'/4)…');
+        NET.reconnectTimer=setTimeout(guestConnect,2500);
+      }else{
+        NET.joinRetries=0;
+        failJoin('Room '+NET.room+' nahi mila. Code check karo, ya host se kaho room phir banaye.');
+      }
+    }
+  }else if(err.type==='network'||err.type==='server-error'||err.type==='socket-error'){
+    toast('⚠️ Network me dikkat hai, internet check karo.','bad');
+  }
+}
+function guestConnect(){
+  if(MODE!=='online'||NET.isHost||NET.intentionalLeave)return;
+  var conn=NET.peer.connect(peerIdFor(NET.room),{reliable:true});
+  NET.hostConn=conn;NET.lastPing=Date.now();
+  var opened=false;
+  conn.on('open',function(){
+    opened=true;NET.joinRetries=0;NET.lastPing=Date.now();
+    clearTimeout(NET.electionTimer);
+    conn.send({type:'join',playerId:MY_ID,name:MY_NAME});
+    startWatchdog();
+  });
+  conn.on('data',function(msg){
+    NET.lastPing=Date.now();
+    if(!msg||!msg.type)return;
+    if(msg.type==='state'){
+      var prevSeed=NET.lastSeed;
+      CUR=msg.state;
+      if(prevSeed!==null&&prevSeed!==CUR.seed)marks={};
+      NET.lastSeed=CUR.seed;
+      if(CUR.event&&CUR.event.id!==lastEventId){lastEventId=CUR.event.id;handleEvent(CUR.event,false)}
+      render();saveSession();
+    }else if(msg.type==='reaction'){floatEmoji(msg.emoji)}
+    else if(msg.type==='host-leaving'){connectionLost(true)}
+    else if(msg.type==='full'){failJoin('Room full hai, 100 khiladi ho gaye! Naya room banao.')}
+  });
+  conn.on('close',function(){if(opened)connectionLost(false)});
+  conn.on('error',function(){if(opened)connectionLost(false)});
+}
+function startWatchdog(){
+  clearInterval(NET.watchdogTimer);
+  NET.watchdogTimer=setInterval(function(){
+    if(MODE==='online'&&!NET.isHost&&!NET.intentionalLeave&&Date.now()-NET.lastPing>14000){
+      connectionLost(false);
+    }
+  },4000);
+}
+function connectionLost(hostLeft){
+  if(MODE!=='online'||NET.isHost||NET.intentionalLeave||NET.electing)return;
+  NET.electing=true;
+  toast(hostLeft?'👑 Host chala gaya, naya host ban raha hai…':'⚠️ Host se connection toota, wapas judne ki koshish…','bad');
+  // first try simple reconnect (host refresh case)
+  NET.reconnectTimer=setTimeout(function(){
+    if(MODE!=='online'||NET.isHost||NET.intentionalLeave)return;
+    guestConnect();
+  },1800);
+  // then election by join order
+  var others=CUR?CUR.players.filter(function(p){return !p.host}):[];
+  var rank=0;
+  for(var i=0;i<others.length;i++)if(others[i].id===MY_ID)rank=i;
+  NET.electionTimer=setTimeout(function(){becomeHost()},4500+rank*4500);
+}
+function becomeHost(){
+  if(MODE!=='online'||NET.isHost||NET.intentionalLeave){NET.electing=false;return}
+  if(NET.hostConn&&NET.hostConn.open){NET.electing=false;return} // reconnected already
+  if(NET.peer&&!NET.peer.destroyed)NET.peer.destroy();
+  NET.peer=new Peer(peerIdFor(NET.room));
+  NET.peer.on('open',function(){
+    NET.isHost=true;NET.electing=false;NET.hostConn=null;
+    CUR.players.forEach(function(p){
+      if(p.host){p.host=false;p.connected=false}
+      if(p.id===MY_ID){p.host=true;p.connected=true}
+    });
+    setupHostAccept();startHeartbeat();
+    makeEvent('info','👑 Host gayab ho gaya tha, ab '+MY_NAME+' host hai, khel jaari hai!',{speak:true});
+    syncState();render();scheduleAuto(2000);
+  });
+  NET.peer.on('error',function(err){
+    NET.electing=false;
+    if(err&&err.type==='unavailable-id'){
+      // someone else won election
+      NET.isHost=false;toast('👑 Naya host ban gaya hai, jud rahe hain…');
+      joinAsGuest();
+    }
+  });
+}
+function failJoin(msg){
+  MODE='home';CUR=null;NET.intentionalLeave=true;
+  if(NET.peer&&!NET.peer.destroyed)NET.peer.destroy();
+  sDel('tambola-session');
+  document.body.classList.remove('festive');
+  render();showScreen();
+  $('joinError').textContent=msg;
+  openModal('joinModal');
+}
+function leaveGame(toHome){
+  clearTimeout(autoTimer);computerTimers.forEach(clearTimeout);
+  clearInterval(NET.heartbeatTimer);clearInterval(NET.watchdogTimer);
+  clearTimeout(NET.electionTimer);clearTimeout(NET.reconnectTimer);
+  if(MODE==='online'){
+    NET.intentionalLeave=true;NET.electing=false;
+    if(NET.isHost){broadcastRaw({type:'host-leaving'})}
+    else if(NET.hostConn&&NET.hostConn.open){try{NET.hostConn.send({type:'leave'})}catch(e){}}
+    setTimeout(function(){if(NET.peer&&!NET.peer.destroyed)NET.peer.destroy()},350);
+    sDel('tambola-session');
+  }
+  MODE='home';CUR=null;NET.room=null;NET.isHost=false;NET.conns={};NET.hostConn=null;NET.qrFor=null;
+  document.body.classList.remove('festive');
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  render();showScreen();checkResumeBanner();
+  if(toHome)toast('🏠 Home aa gaye. Phir khelenge!');
+}
+
+/* ---------- local modes ---------- */
+function startLocal(kind,settings){
+  MODE=kind;MY_ID='me';MY_NAME=kind==='caller'?'Caller':'Tum';
+  CUR=newState(settings);marks={};lastEventId=0;
+  if(kind==='caller'){
+    CUR.players=[{id:'me',name:'Meri Ticket',host:true,connected:true,score:0,tickets:[]}];
+  }else{
+    CUR.players=[
+      {id:'me',name:'Tum 😎',host:true,connected:true,score:0,tickets:[]},
+      {id:'cpu1',name:'Robo Raju 🤖',host:false,connected:true,score:0,tickets:[],computer:true},
+      {id:'cpu2',name:'Computer Guddu 💻',host:false,connected:true,score:0,tickets:[],computer:true},
+      {id:'cpu3',name:'AI Pinky 🌸',host:false,connected:true,score:0,tickets:[],computer:true}
+    ];
+  }
+  render();
+  startGame();
+  if(kind==='caller')toast('📣 Caller mode shuru, number nikalo, zor se bolo!');
+  else toast('🤖 Computer dost taiyaar hain, unse pehle claim karna!');
+}
+
+/* ---------- QR scanner ---------- */
+var scanStream=null,scanTimer=null;
+function stopScan(){
+  if(scanTimer){clearInterval(scanTimer);scanTimer=null}
+  if(scanStream){scanStream.getTracks().forEach(function(t){t.stop()});scanStream=null}
+  var v=$('scanVideo');if(v){v.style.display='none';v.srcObject=null}
+}
+function startScan(){
+  if(!('BarcodeDetector' in window)||!navigator.mediaDevices){
+    toast('📷 Is phone me scanner nahi chala, camera app se QR scan karo, link khul jayega!');return;
+  }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(stream){
+    scanStream=stream;
+    var v=$('scanVideo');v.srcObject=stream;v.style.display='block';v.play();
+    var det=new BarcodeDetector({formats:['qr_code']});
+    scanTimer=setInterval(function(){
+      det.detect(v).then(function(codes){
+        if(codes&&codes.length){
+          var raw=codes[0].rawValue||'',m=raw.match(/room=([A-Za-z]{6})/)||raw.match(/^([A-Za-z]{6})$/);
+          if(m){$('joinCode').value=m[1].toUpperCase();stopScan();toast('✅ QR mil gaya, code bhar diya!');sfx('join')}
+        }
+      }).catch(function(){});
+    },450);
+  }).catch(function(){toast('📷 Camera permission nahi mili, code haath se daal do.','bad')});
+}
+</script>
+<script>
+'use strict';
+/* ---------- wiring ---------- */
+function readName(inputId){
+  var v=$(inputId).value.trim();
+  if(!v){v=NAME_CHIPS[Math.floor(Math.random()*NAME_CHIPS.length)];$(inputId).value=v}
+  return v.slice(0,18);
+}
+$('btnCreateHome').addEventListener('click',function(){ac();$('createError').textContent='';openModal('createModal')});
+$('btnJoinHome').addEventListener('click',function(){ac();$('joinError').textContent='';openModal('joinModal')});
+$('btnGuideHome').addEventListener('click',function(){openModal('guideModal')});
+$('btnGuide2').addEventListener('click',function(){openModal('guideModal')});
+$('btnDoCreate').addEventListener('click',function(){
+  ac();
+  var name=readName('createName');
+  var s=defaultSettings();
+  s.tickets=+segVal('createTickets');s.speed=+segVal('createSpeed');s.festive=$('createFestive').checked;
+  $('createModal').classList.remove('open');
+  NET.room=null;createRoom(name,s);
+});
+$('btnDoJoin').addEventListener('click',function(){
+  ac();stopScan();
+  var code=$('joinCode').value.trim().toUpperCase();
+  if(!/^[A-Z]{6}$/.test(code)){$('joinError').textContent='6-letter ka code daalo, ustaad! Example: KXMPQR';return}
+  var name=readName('joinName');
+  $('joinModal').classList.remove('open');
+  CUR=null;joinRoom(code,name);
+});
+$('joinCode').addEventListener('input',function(){this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')});
+$('btnScan').addEventListener('click',startScan);
+function openSetup(kind){
+  ac();setupKind=kind;
+  var seg=$('setupTickets');seg.innerHTML='';
+  var opts=kind==='caller'
+    ?[['0','Bina ticket'],['1','1 ticket'],['2','2 tickets'],['3','3 tickets']]
+    :[['1','1 ticket'],['2','2 tickets']];
+  opts.forEach(function(o,i){
+    var b=document.createElement('button');b.dataset.v=o[0];b.textContent=o[1];
+    if(i===(kind==='caller'?1:0))b.classList.add('on');
+    seg.appendChild(b);
+  });
+  $('setupTitle').textContent=kind==='caller'?'📣 Caller Mode':'🤖 Solo Practice';
+  $('setupDesc').textContent=kind==='caller'
+    ?'Ek phone number bolega, family paper ticket par khelegi. Chaho toh apni ticket bhi le lo!'
+    :'Robo Raju, Computer Guddu aur AI Pinky ke saath practice, woh bhi claim karenge, tez rehna!';
+  $('setupTicketsLabel').textContent=kind==='caller'?'Meri tickets (caller ki apni)':'Meri tickets';
+  openModal('setupModal');
+}
+$('btnCallerHome').addEventListener('click',function(){openSetup('caller')});
+$('btnSoloHome').addEventListener('click',function(){openSetup('solo')});
+$('btnDoSetup').addEventListener('click',function(){
+  ac();
+  var s=defaultSettings();
+  s.tickets=+segVal('setupTickets');s.speed=+segVal('setupSpeed');s.festive=$('setupFestive').checked;
+  $('setupModal').classList.remove('open');
+  startLocal(setupKind,s);
+});
+$('btnStart').addEventListener('click',function(){ac();startGame()});
+$('btnCall').addEventListener('click',function(){ac();callNext()});
+$('btnPause').addEventListener('click',function(){
+  if(!isController())return;
+  CUR.paused=!CUR.paused;
+  toast(CUR.paused?'⏸️ Auto-caller ruk gaya, chai pee lo!':'▶️ Auto-caller phir shuru!');
+  syncState();render();if(!CUR.paused)scheduleAuto(1200);else clearTimeout(autoTimer);
+});
+$('btnRematch').addEventListener('click',function(){ac();if(isController())startGame()});
+$('btnHome2').addEventListener('click',function(){leaveGame(true)});
+$('btnLeave').addEventListener('click',function(){leaveGame(true)});
+$('btnVoice').addEventListener('click',function(){
+  voiceOn=!voiceOn;
+  if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();
+  toast(voiceOn?'📣 Voice on, caller bolega!':'🔇 Voice off');
+  render();saveSession();
+});
+$('btnSound').addEventListener('click',function(){
+  soundOn=!soundOn;toast(soundOn?'🔊 Sound on':'🔇 Sound off');render();saveSession();
+});
+$('autoMarkToggle').addEventListener('change',function(){
+  autoMark=this.checked;
+  if(!autoMark&&CUR){ // seed manual marks from called numbers
+    var my=me(),cs=calledSet();marks={};
+    if(my)my.tickets.forEach(function(t,ti){
+      for(var r=0;r<3;r++)for(var c=0;c<9;c++)
+        if(t[r][c]&&cs[t[r][c]])marks[ti+'-'+r+'-'+c]=true;
+    });
+    toast('👆 Manual mark on, number aaye toh tap karo!');
+  }else toast('✨ Auto-mark on, number apne aap mark hoga!');
+  render();saveSession();
+});
+$('boardToggle').addEventListener('click',function(){
+  var b=$('calledBoard'),open=b.classList.toggle('hidden');
+  $('boardArrow').textContent=open?'▾':'▴';
+});
+$('btnCopyInvite').addEventListener('click',function(){
+  var link=INVITE_BASE+'?room='+NET.room;
+  function done(){toast('📋 Link copy ho gaya, doston ko bhejo!')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done,function(){fallback()});
+  else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=link;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done()}catch(e){toast(link)}
+    ta.remove();
+  }
+});
+$('reactionBar').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-r]');if(!b)return;
+  ac();floatEmoji(b.dataset.r);sfx('tap');
+  if(MODE==='online'){
+    if(NET.isHost)broadcastRaw({type:'reaction',emoji:b.dataset.r});
+    else if(NET.hostConn&&NET.hostConn.open)NET.hostConn.send({type:'reaction',emoji:b.dataset.r});
+  }else if(MODE==='solo'){
+    setTimeout(function(){floatEmoji(['😂','🔥','👏','😱'][Math.floor(Math.random()*4)])},500+Math.random()*700);
+  }
+});
+/* gear */
+function openGear(){
+  if(!CUR)return;
+  var ctrl=isController();
+  segSet('gearTickets',CUR.settings.tickets||1);
+  segSet('gearSpeed',CUR.settings.speed);
+  $('gearFestive').checked=!!CUR.settings.festive;
+  $('gearPrizes').innerHTML=PRIZES.map(function(p){
+    return '<label><input type="checkbox" data-prize="'+p.key+'" '+(CUR.settings.prizes[p.key]?'checked':'')+(ctrl?'':' disabled')+'> '+p.icon+' '+p.name+'</label>';
+  }).join('');
+  $('gearPrizes').querySelectorAll('input').forEach(function(cb){
+    cb.addEventListener('change',function(){
+      if(!isController())return;
+      CUR.settings.prizes[cb.dataset.prize]=cb.checked;
+      syncState();render();
+    });
+  });
+  ['gearTickets','gearSpeed'].forEach(function(id){
+    $(id).querySelectorAll('button').forEach(function(b){b.disabled=!ctrl});
+  });
+  $('gearFestive').disabled=!ctrl;
+  $('btnGearRestart').classList.toggle('hidden',!ctrl);
+  $('btnGearEnd').classList.toggle('hidden',!ctrl);
+  $('gearNote').textContent=ctrl?'Host yahan se game ki setting badal sakta hai.':'Ye host ki setting hai, badalna host ka kaam hai 👑';
+  openModal('gearModal');
+}
+$('btnGear').addEventListener('click',openGear);
+$('gearTickets').addEventListener('click',function(){
+  if(!isController()||!CUR)return;
+  CUR.settings.tickets=+segVal('gearTickets');syncState();
+  toast('🎟️ Agle game me har khiladi ko '+CUR.settings.tickets+' ticket milegi.');
+});
+$('gearSpeed').addEventListener('click',function(){
+  if(!isController()||!CUR)return;
+  CUR.settings.speed=+segVal('gearSpeed');CUR.paused=false;
+  syncState();render();scheduleAuto(1200);
+  toast(CUR.settings.speed?'🤖 Auto-caller: har '+CUR.settings.speed+' second me number!':'👆 Manual mode, number tum dabaaoge.');
+});
+$('gearFestive').addEventListener('change',function(){
+  if(!isController()||!CUR)return;
+  CUR.settings.festive=this.checked;syncState();render();
+  toast(this.checked?'🎄 Christmas theme on, Midnight Full House taiyaar!':'🎟️ Normal theme on.');
+});
+$('btnGearRestart').addEventListener('click',function(){
+  $('gearModal').classList.remove('open');ac();
+  if(isController()){startGame();toast('🔁 Naya game, fresh tickets sabko!')}
+});
+$('btnGearEnd').addEventListener('click',function(){
+  $('gearModal').classList.remove('open');
+  if(isController())finishGame(MY_ID);
+});
+/* resume */
+function checkResumeBanner(){
+  var s=sGet('tambola-session');
+  var show=!!(s&&s.room&&MODE==='home');
+  $('resumeBanner').style.display=show?'block':'none';
+  if(show)$('resumeText').textContent='Room '+s.room+' me tumhari seat aur ticket intezaar kar rahi hai, '+s.myName+'!';
+  return s;
+}
+$('btnResume').addEventListener('click',function(){
+  ac();
+  var s=sGet('tambola-session');if(!s)return;
+  MODE='online';MY_ID=s.myId;MY_NAME=s.myName;CUR=s.state;marks=s.marks||{};
+  autoMark=s.autoMark!==false;voiceOn=s.voiceOn!==false;soundOn=s.soundOn!==false;
+  NET.room=s.room;NET.intentionalLeave=false;NET.qrFor=null;NET.lastSeed=CUR?CUR.seed:null;
+  lastEventId=CUR&&CUR.event?CUR.event.id:0;
+  $('resumeBanner').style.display='none';
+  render();
+  if(s.isHost){
+    NET.isHost=true;toast('👑 Host ki kursi wapas le rahe hain…');
+    tryHostPeer(false);
+    setTimeout(function(){if(NET.isHost){render();scheduleAuto(2000)}},600);
+  }else{
+    NET.isHost=false;toast('🎟️ Room '+s.room+' me wapas jud rahe hain…');
+    joinAsGuest();
+  }
+});
+$('btnResumeDismiss').addEventListener('click',function(){
+  sDel('tambola-session');checkResumeBanner();toast('🆕 Theek hai, naya game shuru karo!');
+});
+window.addEventListener('beforeunload',saveSession);
+
+/* ---------- init ---------- */
+(function init(){
+  var s=sGet('tambola-session');
+  if(s){voiceOn=s.voiceOn!==false;soundOn=s.soundOn!==false;autoMark=s.autoMark!==false}
+  var params=new URLSearchParams(location.search);
+  var roomParam=(params.get('room')||'').toUpperCase();
+  checkResumeBanner();
+  render();showScreen();
+  if(/^[A-Z]{6}$/.test(roomParam)){
+    $('joinCode').value=roomParam;
+    openModal('joinModal');
+    toast('🎟️ Room '+roomParam+' ka invite mila, naam likho aur join karo!');
+  }else if(!sGet('tambola-guide-seen')){
+    sSet('tambola-guide-seen',1);
+    setTimeout(function(){if(MODE==='home')openModal('guideModal')},700);
+  }
+  if(window.speechSynthesis)speechSynthesis.getVoices();
+})();
+window.__tambola={genTicket:genTicket,validateTicket:validateTicket,claimEligible:claimEligible,
+  shuffledDeck:shuffledDeck,phraseFor:phraseFor,
+  getState:function(){return CUR},getMode:function(){return MODE},
+  startLocal:startLocal,callNext:callNext,processClaim:processClaim,defaultSettings:defaultSettings};
+</script>
+</body>
+</html>

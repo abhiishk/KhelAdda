@@ -1,54 +1,32 @@
-# KhelAdda 🎮 — India's Best Gaming Platform
+# KhelAdda
 
-**Play with the World.** KhelAdda is India's gaming adda — cute, family-friendly games you play with friends on your own phone, no app install needed. More games coming soon!
+India's Best Gaming Platform. Play with the World.
+Made in India. Free browser games for family, couples, kids and friends anywhere in the world. No download, no login.
 
-Software design and build by **Abhishek Sharma** ([gmtworld.space](https://gmtworld.space))
+## Structure
+- index.html : master homepage
+- games/<game-name>/index.html : one self contained file per game
+- games.json : game list. Add a new game folder and one entry here to grow the platform.
 
-## 🎭 Game 1: Undercover Chit Game — Kaun Hai Mr White?
+## Games (15)
+- Undercover Chit Game (games/undercover-chit-game/)
+- Draw Karo Guess Karo (games/draw-guess-desi/)
+- Dil Se Dil Tak (games/dil-se-dil-tak/)
+- Tambola Housie (games/tambola-housie/)
+- Santa Gift Pakdo (games/santa-gift-pakdo/)
+- Ludo (games/ludo/)
+- Chor Police (games/chor-police/)
+- Roz Ka Shabd (games/roz-ka-shabd/)
+- Bollywood Emoji Quiz (games/bollywood-emoji-quiz/)
+- Quiz Buzzer (games/quiz-buzzer/)
+- Antakshari (games/antakshari/)
+- Dumb Charades (games/dumb-charades/)
+- Mafia Night (games/mafia-night/)
+- 5 Second Rule (games/5-second-rule/)
+- Snake and Ladder (games/snake-ladder/)
 
-A cute Indian party word game for friends and family. Everyone picks a secret chit on their own phone — Civilians share one word, the Undercover gets a similar word, and Mr White gets nothing and has to bluff. Give clues, discuss, vote the impostors out!
+## Hosting
+Static site. Deploy the whole folder to Cloudflare Pages as one project (kheladda).
+Online rooms use PeerJS WebRTC, so no server is needed.
 
-**Play now:** https://undercover-chit-game.pages.dev
-**Backup link:** https://undercover-chit-game.netlify.app
-
-Software design and build by **Abhishek Sharma** ([gmtworld.space](https://gmtworld.space))
-
-## How to play
-
-1. **Host** taps **Create Room**, enters their name, chooses settings and gets a 6-letter room code.
-2. **Friends** open the same link, tap **Join Room**, enter their name and the room code.
-3. Chits shuffle with animation and players pick one by one (or all together, host's choice). Each player privately sees their secret word.
-4. Everyone gives one clue without saying the word. Mr White bluffs from others' clues.
-5. Discuss and vote secretly on mobile — lock your vote or skip. If Mr White is caught, he gets one last guess at the Civilians' word.
-6. Civilians win when all impostors are out. Points are awarded every round.
-
-## Features
-
-- 📱 Mobile-first, no app install, no login — just open the link
-- 🏠 Online rooms with 6-letter code + WhatsApp invite link (code pre-filled)
-- 🔄 Refresh-safe sessions — rejoin your room after a browser refresh; host transfers automatically if the host leaves
-- 🎲 Shuffle ceremony, one-by-one or simultaneous chit picking
-- 🇮🇳 154 Indian word pairs across 7 categories (food, Bollywood & cricket, daily life, places, animals, school & college, festivals)
-- ❓ First-time Hinglish guide — "Kaise Khelein?"
-- 🔊 Soft sounds for every action, with mute toggle
-- 👑 Host controls — rounds, timers, pick mode, Mr White on/off, host transfer
-- 🗳️ Secret locked voting with skip option and pending-voter list
-- 🏆 Multi-round scoreboard
-- 📴 Pass & Play mode on one phone as a fallback
-
-## Tech
-
-Single static `index.html` (no build step). Online rooms use PeerJS/WebRTC with a host-authoritative model — the host's phone runs the room, so the host should keep the page open during play. Hosted free on Cloudflare Pages (primary) and Netlify (backup). Vercel can be connected to this repository later for automatic deploys on every push.
-
-## Files
-
-- `index.html` — the complete game
-- `banner.png` — social sharing banner (Open Graph image)
-
-## Deploy
-
-Upload `index.html` and `banner.png` to any static host (Cloudflare Pages, Netlify Drop, Vercel, GitHub Pages). No server or database needed.
-
----
-
-Made with ❤️ in India by Abhishek Sharma — [gmtworld.space](https://gmtworld.space)
+Design and developed by GMT World (gmtworld.space), Abhishek Sharma.

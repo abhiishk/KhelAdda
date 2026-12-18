@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Roz Ka Shabd, Roz ek desi shabd, 6 mauke!</title>
+<meta name="description" content="Roz Ka Shabd: har roz ek naya 5-akshar ka desi shabd guess karo, 6 maukon me. Hint, streak 🔥, WhatsApp share aur bachcho ke liye Aasaan 4-akshar mode. Bina login, muft khelo!" />
+<link rel="canonical" href="https://kheladda.pages.dev/games/roz-ka-shabd/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Roz Ka Shabd 📝, Aaj ka shabd pakad paoge?" />
+<meta property="og:description" content="Har roz ek desi shabd, 6 mauke, ek hint aur 🔥 streak. Doston ko WhatsApp par challenge bhejo!" />
+<meta property="og:url" content="https://kheladda.pages.dev/games/roz-ka-shabd/" />
+<meta property="og:image" content="https://kheladda.pages.dev/games/roz-ka-shabd/banner.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Roz Ka Shabd 📝, Aaj ka shabd pakad paoge?" />
+<meta name="twitter:description" content="Har roz ek desi shabd, 6 mauke, ek hint aur 🔥 streak." />
+<meta name="twitter:image" content="https://kheladda.pages.dev/games/roz-ka-shabd/banner.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='4' width='92' height='92' rx='20' fill='%2316A34A'/%3E%3Ctext x='50' y='72' font-size='62' font-family='Arial Black,Arial' font-weight='900' fill='white' text-anchor='middle'%3E%E0%A4%B6%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFF6E5; --bg2:#FFEFD2; --card:#FFFDF7; --ink:#3B1530; --ink2:#7A5A6E;
+  --marigold:#F59E0B; --marigold-d:#D97706; --gulabi:#EC4899; --gulabi-d:#DB2777;
+  --green:#16A34A; --green-d:#15803D; --yellow:#EAB308; --yellow-d:#CA8A04;
+  --grey:#9C8B94; --tile-empty:#FFFDF7; --tile-border:#E8D5C0; --key:#FFFFFF;
+  --key-shadow:#E8D5C0; --shadow:0 4px 18px rgba(120,53,15,.14);
+  --tile:min(15.2vw,54px,8.6dvh);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1E0F24; --bg2:#2A1533; --card:#2E1A3A; --ink:#FFF3E0; --ink2:#D8BFD2;
+    --tile-empty:#2E1A3A; --tile-border:#57386B; --key:#3A2250; --key-shadow:#1A0B22;
+    --grey:#6E5A78; --shadow:0 4px 18px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(120% 90% at 50% 0%,var(--bg2) 0%,var(--bg) 55%);
+  display:flex;flex-direction:column;align-items:center;
+  min-height:100dvh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gulabi);outline-offset:2px}
+/* toran garland */
+.toran{display:flex;justify-content:center;gap:6px;padding:6px 8px 0;flex-wrap:nowrap;overflow:hidden;width:100%}
+.toran i{width:14px;height:14px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.toran i:nth-child(4n+1){background:var(--marigold)}
+.toran i:nth-child(4n+2){background:var(--gulabi)}
+.toran i:nth-child(4n+3){background:#F97316}
+.toran i:nth-child(4n){background:var(--green);border-radius:0 60% 0 60%}
+header{width:100%;max-width:520px;display:flex;align-items:center;gap:5px;padding:6px 10px 2px}
+.logo{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(17px,5vw,27px);line-height:1;white-space:nowrap;min-width:0}
+.logo .shabd{color:var(--gulabi-d)}
+@media (prefers-color-scheme:dark){.logo .shabd{color:var(--gulabi)}}
+.streak-chip{margin-left:auto;background:var(--card);border:2px solid var(--tile-border);border-radius:999px;
+  padding:4px 8px;font-weight:900;font-size:13.5px;white-space:nowrap;box-shadow:var(--shadow)}
+.icon-btn{width:37px;height:37px;flex:0 0 auto;border-radius:12px;background:var(--card);
+  border:2px solid var(--tile-border);font-size:18px;display:grid;place-items:center;box-shadow:var(--shadow)}
+.icon-btn.off{opacity:.45;filter:grayscale(1)}
+.tabs{display:flex;gap:6px;width:100%;max-width:520px;padding:8px 12px 2px}
+.tab{flex:1;min-height:42px;border-radius:14px;background:var(--card);border:2px solid var(--tile-border);
+  font-family:'Baloo 2',cursive;font-weight:700;font-size:15px;color:var(--ink2);transition:all .15s}
+.tab.active{background:linear-gradient(135deg,var(--marigold),#F97316);color:#fff;border-color:transparent;
+  box-shadow:0 4px 12px rgba(249,115,22,.4)}
+.status{min-height:26px;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:800;font-size:14.5px;color:var(--ink2);padding:4px 14px;text-align:center}
+.status b{color:var(--gulabi-d)}
+@media (prefers-color-scheme:dark){.status b{color:var(--gulabi)}}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:2px 8px}
+.grid{display:grid;gap:6px;justify-content:center}
+.row{display:grid;gap:6px}
+.row.shake{animation:shake .45s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.tile{width:var(--tile);height:var(--tile);border-radius:14px;background:var(--tile-empty);
+  border:2.5px solid var(--tile-border);display:grid;place-items:center;
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:calc(var(--tile)*.52);text-transform:uppercase;
+  user-select:none;transform-style:preserve-3d}
+.tile.filled{border-color:var(--marigold);animation:pop .12s}
+@keyframes pop{50%{transform:scale(1.14)}}
+.tile.flip{animation:flip .55s ease forwards}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.tile.green{background:linear-gradient(160deg,#22C55E,var(--green-d));border-color:transparent;color:#fff}
+.tile.yellow{background:linear-gradient(160deg,#FACC15,var(--yellow-d));border-color:transparent;color:#fff}
+.tile.grey{background:var(--grey);border-color:transparent;color:#fff}
+.tile.bounce{animation:bounce .7s ease}
+@keyframes bounce{0%,20%{transform:translateY(0)}40%{transform:translateY(-16px)}55%{transform:translateY(3px)}70%{transform:translateY(-8px)}85%{transform:translateY(1px)}100%{transform:translateY(0)}}
+.actions{display:flex;gap:8px;padding:10px 12px 4px;width:100%;max-width:520px;justify-content:center;flex-wrap:wrap}
+.pill-btn{min-height:44px;padding:8px 18px;border-radius:999px;font-family:'Baloo 2',cursive;font-weight:700;
+  font-size:15.5px;background:var(--card);border:2px solid var(--tile-border);box-shadow:var(--shadow)}
+.pill-btn.primary{background:linear-gradient(135deg,var(--gulabi),var(--gulabi-d));color:#fff;border-color:transparent;
+  box-shadow:0 5px 14px rgba(236,72,153,.45)}
+.pill-btn.green{background:linear-gradient(135deg,#22C55E,var(--green-d));color:#fff;border-color:transparent;
+  box-shadow:0 5px 14px rgba(22,163,74,.4)}
+.pill-btn:disabled{opacity:.45;cursor:default}
+.pill-btn:active:not(:disabled){transform:scale(.96)}
+.kb{width:100%;max-width:520px;padding:6px 6px 2px;display:flex;flex-direction:column;gap:6px}
+.kb-row{display:flex;gap:5px;justify-content:center}
+.key{flex:1;max-width:46px;height:52px;border-radius:10px;background:var(--key);color:var(--ink);
+  font-family:'Baloo 2',cursive;font-weight:700;font-size:17px;text-transform:uppercase;
+  box-shadow:0 3px 0 var(--key-shadow);display:grid;place-items:center;user-select:none;touch-action:manipulation}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 var(--key-shadow)}
+.key.wide{flex:1.6;max-width:72px;font-size:13.5px}
+.key.green{background:linear-gradient(160deg,#22C55E,var(--green-d));color:#fff;box-shadow:0 3px 0 #14532D}
+.key.yellow{background:linear-gradient(160deg,#FACC15,var(--yellow-d));color:#fff;box-shadow:0 3px 0 #854D0E}
+.key.grey{background:var(--grey);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25);opacity:.75}
+footer{padding:6px 12px 8px;text-align:center;font-size:11.5px;font-weight:700;color:var(--ink2)}
+footer a{color:var(--gulabi-d);text-decoration:none;padding:4px 2px;display:inline-block}
+@media (prefers-color-scheme:dark){footer a{color:var(--gulabi)}}
+/* toast */
+.toast{position:fixed;left:50%;top:74px;transform:translate(-50%,-16px);background:var(--ink);color:var(--bg);
+  padding:10px 18px;border-radius:999px;font-weight:900;font-size:15px;opacity:0;pointer-events:none;
+  transition:all .25s;z-index:60;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(30,8,28,.55);backdrop-filter:blur(3px);z-index:50;
+  display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;
+  border-radius:26px 26px 0 0;padding:16px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:slideup .3s ease;box-shadow:var(--shadow)}
+@media (min-width:640px){.overlay{align-items:center}.sheet{border-radius:26px;margin:16px}}
+@keyframes slideup{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sheet h2{font-family:'Baloo 2',cursive;font-size:24px;margin:0 0 2px;text-align:center}
+.sheet .sub{text-align:center;color:var(--ink2);font-weight:800;margin:0 0 14px;font-size:14.5px}
+.sheet p{font-weight:700;line-height:1.45;font-size:15px;margin:8px 0}
+.ex-row{display:flex;gap:5px;align-items:center;margin:7px 0;flex-wrap:wrap}
+.ex-tile{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:19px;border:2.5px solid var(--tile-border);background:var(--tile-empty)}
+.ex-tile.green{background:linear-gradient(160deg,#22C55E,var(--green-d));color:#fff;border-color:transparent}
+.ex-tile.yellow{background:linear-gradient(160deg,#FACC15,var(--yellow-d));color:#fff;border-color:transparent}
+.ex-tile.grey{background:var(--grey);color:#fff;border-color:transparent}
+.ex-row span{font-weight:800;font-size:14px;flex:1;min-width:130px}
+.name-row{display:flex;gap:8px;margin:10px 0 6px}
+.name-row input{flex:1;min-height:48px;border-radius:14px;border:2.5px solid var(--tile-border);
+  background:var(--bg);color:var(--ink);padding:0 14px;font-family:inherit;font-weight:800;font-size:16px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 10px}
+.chip{min-height:38px;padding:6px 14px;border-radius:999px;background:var(--bg2);border:2px solid var(--tile-border);
+  font-weight:900;font-size:14px}
+.chip:active{transform:scale(.94)}
+.big-btn{width:100%;min-height:54px;border-radius:16px;font-family:'Baloo 2',cursive;font-weight:800;font-size:18px;
+  background:linear-gradient(135deg,var(--marigold),#F97316);color:#fff;box-shadow:0 6px 16px rgba(249,115,22,.45);margin-top:8px}
+.big-btn:active{transform:scale(.98)}
+.btn-row{display:flex;gap:8px;margin-top:8px}
+.btn-row .big-btn{margin-top:0}
+.big-btn.wa{background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 6px 16px rgba(37,211,102,.4)}
+.big-btn.ghost{background:var(--bg2);color:var(--ink);box-shadow:none;border:2px solid var(--tile-border)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.stat-box{background:var(--bg);border:2px solid var(--tile-border);border-radius:16px;padding:10px 4px;text-align:center}
+.stat-box .num{font-family:'Baloo 2',cursive;font-weight:800;font-size:26px;line-height:1}
+.stat-box .lbl{font-size:11px;font-weight:900;color:var(--ink2);margin-top:3px}
+.dist-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-weight:900;font-size:14px}
+.dist-bar{height:22px;border-radius:7px;background:var(--grey);color:#fff;display:flex;align-items:center;
+  justify-content:flex-end;padding:0 8px;font-size:13px;min-width:26px;transition:width .5s ease}
+.dist-bar.hot{background:linear-gradient(90deg,var(--marigold),var(--gulabi))}
+.result-word{font-family:'Baloo 2',cursive;font-weight:800;font-size:34px;text-align:center;letter-spacing:3px;margin:2px 0}
+.result-cat{text-align:center;font-weight:900;color:var(--ink2);margin:0 0 8px}
+.countdown{text-align:center;font-weight:900;font-size:15px;margin:12px 0 2px}
+.countdown .time{font-family:'Baloo 2',cursive;font-size:22px;color:var(--gulabi-d)}
+@media (prefers-color-scheme:dark){.countdown .time{color:var(--gulabi)}}
+.share-preview{background:var(--bg);border:2px dashed var(--tile-border);border-radius:16px;padding:12px 14px;
+  font-weight:800;font-size:14.5px;white-space:pre-wrap;line-height:1.55;margin:10px 0;word-break:break-word}
+.confetti{position:fixed;top:-14px;width:10px;height:15px;border-radius:3px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108dvh) rotate(720deg);opacity:.7}}
+@media (prefers-reduced-motion:reduce){
+  .tile.flip,.tile.bounce,.row.shake,.sheet{animation:none!important}
+  .confetti{display:none}
+}
+@media (max-height:640px){
+  :root{--tile:min(14.5vw,46px,7.6dvh)}
+  .key{height:46px}
+  .logo{font-size:19px}
+  .status{min-height:22px;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<div class="toran" aria-hidden="true" id="toran"></div>
+<header>
+  <div class="logo">📝 Roz Ka <span class="shabd">Shabd</span></div>
+  <div class="streak-chip" id="streakChip" title="Tumhari streak">🔥 0</div>
+  <button class="icon-btn" id="voiceBtn" aria-label="Voice announcement on/off">📣</button>
+  <button class="icon-btn" id="soundBtn" aria-label="Sound on/off">🔊</button>
+  <button class="icon-btn" id="statsBtn" aria-label="Stats dekho">📊</button>
+  <button class="icon-btn" id="guideBtn" aria-label="Kaise khelein">❓</button>
+</header>
+<nav class="tabs" role="tablist" aria-label="Game mode">
+  <button class="tab active" id="tabDaily" role="tab">📅 Roz Ka · 5</button>
+  <button class="tab" id="tabKids" role="tab">🧒 Aasaan · 4</button>
+  <button class="tab" id="tabPractice" role="tab">🎲 Practice</button>
+</nav>
+<div class="status" id="status" aria-live="polite"></div>
+<main>
+  <div class="grid" id="grid" aria-label="Shabd wala board"></div>
+  <div class="actions" id="actions"></div>
+</main>
+<div class="kb" id="kb" aria-label="Keyboard"></div>
+<footer>Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Guide -->
+<div class="overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-label="Kaise khelein">
+  <div class="sheet">
+    <h2>📝 Kaise Khelein?</h2>
+    <p class="sub">Har roz ek naya desi shabd, sabke liye ek hi! 6 maukon me pakdo. 🎯</p>
+    <p>Shabd type karo aur <b>ENTER</b> dabao. Rang batayenge tum kitne paas ho:</p>
+    <div class="ex-row"><div class="ex-tile green">K</div><div class="ex-tile">U</div><div class="ex-tile">L</div><div class="ex-tile">F</div><div class="ex-tile">I</div><span><b>K</b> sahi jagah par hai! 🟩</span></div>
+    <div class="ex-row"><div class="ex-tile">D</div><div class="ex-tile yellow">O</div><div class="ex-tile">S</div><div class="ex-tile">T</div><div class="ex-tile">I</div><span><b>O</b> shabd me hai, par galat jagah par 🟨</span></div>
+    <div class="ex-row"><div class="ex-tile">M</div><div class="ex-tile">A</div><div class="ex-tile">N</div><div class="ex-tile grey">G</div><div class="ex-tile">O</div><span><b>G</b> shabd me hai hi nahi ⬜</span></div>
+    <p>💡 Atak jao toh <b>Ek Hint</b> milega, roz sirf ek! &nbsp;🔥 Roz khelo, streak badhao. &nbsp;🧒 Bachcho ke liye <b>Aasaan 4-akshar</b> mode bhi hai. &nbsp;🎲 Daily ke baad <b>Practice</b> me unlimited khelo.</p>
+    <div class="name-row">
+      <input id="nameInput" maxlength="16" placeholder="Tumhara naam (optional), share me aayega" autocomplete="off" />
+    </div>
+    <div class="chips" id="nameChips"></div>
+    <button class="big-btn" id="guideStart">Chalo, Khel Shuru! 🚀</button>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="overlay" id="statsOverlay" role="dialog" aria-modal="true" aria-label="Tumhare stats">
+  <div class="sheet">
+    <h2>📊 Tumhare Stats</h2>
+    <p class="sub" id="statsSub">Isi phone par save hote hain</p>
+    <div id="statsBody"></div>
+    <button class="big-btn" data-close="statsOverlay">Band Karo 👍</button>
+  </div>
+</div>
+
+<!-- Result -->
+<div class="overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-label="Result">
+  <div class="sheet">
+    <h2 id="resultTitle">🎉</h2>
+    <p class="sub" id="resultLine"></p>
+    <div class="result-word" id="resultWord"></div>
+    <p class="result-cat" id="resultCat"></p>
+    <div class="share-preview" id="sharePreview"></div>
+    <div class="btn-row">
+      <button class="big-btn wa" id="waShare">💬 WhatsApp</button>
+      <button class="big-btn ghost" id="copyShare">📋 Copy</button>
+    </div>
+    <button class="big-btn" id="practiceFromResult">🎲 Practice Khelo, Unlimited!</button>
+    <div class="countdown" id="countdownBox">Kal ka shabd aayega <span class="time" id="countdownTime">--:--:--</span> me 🌅</div>
+    <button class="big-btn ghost" data-close="resultOverlay">Board Dekho 👀</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/*PURE-START*/
+var DATA = {"ANS5": [["KULFI", "Khana-Peena 🍽️"], ["LASSI", "Khana-Peena 🍽️"], ["SABZI", "Khana-Peena 🍽️"], ["ACHAR", "Khana-Peena 🍽️"], ["PAPAD", "Khana-Peena 🍽️"], ["HALWA", "Khana-Peena 🍽️"], ["LADDU", "Khana-Peena 🍽️"], ["BARFI", "Khana-Peena 🍽️"], ["GULAB", "Khana-Peena 🍽️"], ["KHEER", "Khana-Peena 🍽️"], ["CHAAT", "Khana-Peena 🍽️"], ["NIMBU", "Khana-Peena 🍽️"], ["ADRAK", "Khana-Peena 🍽️"], ["GOBHI", "Khana-Peena 🍽️"], ["METHI", "Khana-Peena 🍽️"], ["PALAK", "Khana-Peena 🍽️"], ["GARAM", "Khana-Peena 🍽️"], ["HALDI", "Khana-Peena 🍽️"], ["JEERA", "Khana-Peena 🍽️"], ["KANJI", "Khana-Peena 🍽️"], ["BADAM", "Khana-Peena 🍽️"], ["PISTA", "Khana-Peena 🍽️"], ["JAMUN", "Khana-Peena 🍽️"], ["CHIKU", "Khana-Peena 🍽️"], ["ANGUR", "Khana-Peena 🍽️"], ["MANGO", "Khana-Peena 🍽️"], ["LEMON", "Khana-Peena 🍽️"], ["APPLE", "Khana-Peena 🍽️"], ["GRAPE", "Khana-Peena 🍽️"], ["PEACH", "Khana-Peena 🍽️"], ["MELON", "Khana-Peena 🍽️"], ["BERRY", "Khana-Peena 🍽️"], ["PIZZA", "Khana-Peena 🍽️"], ["PASTA", "Khana-Peena 🍽️"], ["MAGGI", "Khana-Peena 🍽️"], ["SALAD", "Khana-Peena 🍽️"], ["RAITA", "Khana-Peena 🍽️"], ["NAMAK", "Khana-Peena 🍽️"], ["MIRCH", "Khana-Peena 🍽️"], ["LAUNG", "Khana-Peena 🍽️"], ["MOONG", "Khana-Peena 🍽️"], ["CHANA", "Khana-Peena 🍽️"], ["RAJMA", "Khana-Peena 🍽️"], ["ARHAR", "Khana-Peena 🍽️"], ["BAJRA", "Khana-Peena 🍽️"], ["JOWAR", "Khana-Peena 🍽️"], ["MAIDA", "Khana-Peena 🍽️"], ["BESAN", "Khana-Peena 🍽️"], ["SOOJI", "Khana-Peena 🍽️"], ["DALIA", "Khana-Peena 🍽️"], ["PULAO", "Khana-Peena 🍽️"], ["CURRY", "Khana-Peena 🍽️"], ["GRAVY", "Khana-Peena 🍽️"], ["TADKA", "Khana-Peena 🍽️"], ["BHUNA", "Khana-Peena 🍽️"], ["KORMA", "Khana-Peena 🍽️"], ["KEBAB", "Khana-Peena 🍽️"], ["TIKKA", "Khana-Peena 🍽️"], ["SEEKH", "Khana-Peena 🍽️"], ["ANDAA", "Khana-Peena 🍽️"], ["KEKDA", "Khana-Peena 🍽️"], ["PRAWN", "Khana-Peena 🍽️"], ["BREAD", "Khana-Peena 🍽️"], ["SALTY", "Khana-Peena 🍽️"], ["SWEET", "Khana-Peena 🍽️"], ["SPICY", "Khana-Peena 🍽️"], ["TASTY", "Khana-Peena 🍽️"], ["YUMMY", "Khana-Peena 🍽️"], ["FRESH", "Khana-Peena 🍽️"], ["HONEY", "Khana-Peena 🍽️"], ["SUGAR", "Khana-Peena 🍽️"], ["CANDY", "Khana-Peena 🍽️"], ["COCOA", "Khana-Peena 🍽️"], ["MOCHA", "Khana-Peena 🍽️"], ["LATTE", "Khana-Peena 🍽️"], ["JUICE", "Khana-Peena 🍽️"], ["SHAKE", "Khana-Peena 🍽️"], ["DELHI", "Jagah / Sheher 🏙️"], ["PATNA", "Jagah / Sheher 🏙️"], ["BIHAR", "Jagah / Sheher 🏙️"], ["ASSAM", "Jagah / Sheher 🏙️"], ["SURAT", "Jagah / Sheher 🏙️"], ["KOCHI", "Jagah / Sheher 🏙️"], ["SALEM", "Jagah / Sheher 🏙️"], ["ERODE", "Jagah / Sheher 🏙️"], ["HUBLI", "Jagah / Sheher 🏙️"], ["JAMMU", "Jagah / Sheher 🏙️"], ["AJMER", "Jagah / Sheher 🏙️"], ["ALWAR", "Jagah / Sheher 🏙️"], ["SOLAN", "Jagah / Sheher 🏙️"], ["MANDI", "Jagah / Sheher 🏙️"], ["KULLU", "Jagah / Sheher 🏙️"], ["AKOLA", "Jagah / Sheher 🏙️"], ["LATUR", "Jagah / Sheher 🏙️"], ["KORBA", "Jagah / Sheher 🏙️"], ["SAGAR", "Jagah / Sheher 🏙️"], ["SATNA", "Jagah / Sheher 🏙️"], ["DEWAS", "Jagah / Sheher 🏙️"], ["ANAND", "Jagah / Sheher 🏙️"], ["MORBI", "Jagah / Sheher 🏙️"], ["ELURU", "Jagah / Sheher 🏙️"], ["ADONI", "Jagah / Sheher 🏙️"], ["KOLAR", "Jagah / Sheher 🏙️"], ["UDUPI", "Jagah / Sheher 🏙️"], ["GADAG", "Jagah / Sheher 🏙️"], ["BIDAR", "Jagah / Sheher 🏙️"], ["KARUR", "Jagah / Sheher 🏙️"], ["HOSUR", "Jagah / Sheher 🏙️"], ["AMBUR", "Jagah / Sheher 🏙️"], ["ARANI", "Jagah / Sheher 🏙️"], ["MALDA", "Jagah / Sheher 🏙️"], ["HABRA", "Jagah / Sheher 🏙️"], ["NADIA", "Jagah / Sheher 🏙️"], ["BASTI", "Jagah / Sheher 🏙️"], ["SIWAN", "Jagah / Sheher 🏙️"], ["BUXAR", "Jagah / Sheher 🏙️"], ["DUMKA", "Jagah / Sheher 🏙️"], ["GODDA", "Jagah / Sheher 🏙️"], ["PAKUR", "Jagah / Sheher 🏙️"], ["MUMMY", "Parivaar aur Log 👨‍👩‍👧"], ["BEHEN", "Parivaar aur Log 👨‍👩‍👧"], ["LADKA", "Parivaar aur Log 👨‍👩‍👧"], ["LADKI", "Parivaar aur Log 👨‍👩‍👧"], ["AURAT", "Parivaar aur Log 👨‍👩‍👧"], ["AADMI", "Parivaar aur Log 👨‍👩‍👧"], ["INSAN", "Parivaar aur Log 👨‍👩‍👧"], ["DOSTI", "Parivaar aur Log 👨‍👩‍👧"], ["SAKHI", "Parivaar aur Log 👨‍👩‍👧"], ["PREMI", "Parivaar aur Log 👨‍👩‍👧"], ["PATNI", "Parivaar aur Log 👨‍👩‍👧"], ["DULHA", "Parivaar aur Log 👨‍👩‍👧"], ["MAUSI", "Parivaar aur Log 👨‍👩‍👧"], ["MAUSA", "Parivaar aur Log 👨‍👩‍👧"], ["SASUR", "Parivaar aur Log 👨‍👩‍👧"], ["JAMAI", "Parivaar aur Log 👨‍👩‍👧"], ["DAMAD", "Parivaar aur Log 👨‍👩‍👧"], ["DEVAR", "Parivaar aur Log 👨‍👩‍👧"], ["NANAD", "Parivaar aur Log 👨‍👩‍👧"], ["PAATI", "Parivaar aur Log 👨‍👩‍👧"], ["NAATI", "Parivaar aur Log 👨‍👩‍👧"], ["JAWAN", "Parivaar aur Log 👨‍👩‍👧"], ["SAGAI", "Parivaar aur Log 👨‍👩‍👧"], ["TALAQ", "Parivaar aur Log 👨‍👩‍👧"], ["KISAN", "Parivaar aur Log 👨‍👩‍👧"], ["MALIK", "Parivaar aur Log 👨‍👩‍👧"], ["SAHAB", "Parivaar aur Log 👨‍👩‍👧"], ["SURAJ", "Prakriti / Nature 🌿"], ["CHAND", "Prakriti / Nature 🌿"], ["BADAL", "Prakriti / Nature 🌿"], ["PAANI", "Prakriti / Nature 🌿"], ["NAALA", "Prakriti / Nature 🌿"], ["TALAB", "Prakriti / Nature 🌿"], ["JHEEL", "Prakriti / Nature 🌿"], ["PAHAD", "Prakriti / Nature 🌿"], ["PHOOL", "Prakriti / Nature 🌿"], ["PATTA", "Prakriti / Nature 🌿"], ["DAALI", "Prakriti / Nature 🌿"], ["FASAL", "Prakriti / Nature 🌿"], ["MITTI", "Prakriti / Nature 🌿"], ["HIRAN", "Prakriti / Nature 🌿"], ["GHODA", "Prakriti / Nature 🌿"], ["GADHA", "Prakriti / Nature 🌿"], ["BAKRI", "Prakriti / Nature 🌿"], ["KUTTA", "Prakriti / Nature 🌿"], ["BILLI", "Prakriti / Nature 🌿"], ["CHUHA", "Prakriti / Nature 🌿"], ["BHALU", "Prakriti / Nature 🌿"], ["LOMDI", "Prakriti / Nature 🌿"], ["HIRNI", "Prakriti / Nature 🌿"], ["KAUWA", "Prakriti / Nature 🌿"], ["SAANP", "Prakriti / Nature 🌿"], ["MAKDI", "Prakriti / Nature 🌿"], ["GUPHA", "Prakriti / Nature 🌿"], ["NEVLA", "Prakriti / Nature 🌿"], ["MURGA", "Prakriti / Nature 🌿"], ["MURGI", "Prakriti / Nature 🌿"], ["KOYAL", "Prakriti / Nature 🌿"], ["MORNI", "Prakriti / Nature 🌿"], ["MAGAR", "Prakriti / Nature 🌿"], ["ZEBRA", "Prakriti / Nature 🌿"], ["PANDA", "Prakriti / Nature 🌿"], ["KOALA", "Prakriti / Nature 🌿"], ["TIGER", "Prakriti / Nature 🌿"], ["SHEEP", "Prakriti / Nature 🌿"], ["HORSE", "Prakriti / Nature 🌿"], ["CAMEL", "Prakriti / Nature 🌿"], ["MOUSE", "Prakriti / Nature 🌿"], ["SNAKE", "Prakriti / Nature 🌿"], ["SHARK", "Prakriti / Nature 🌿"], ["WHALE", "Prakriti / Nature 🌿"], ["SNAIL", "Prakriti / Nature 🌿"], ["LOTUS", "Prakriti / Nature 🌿"], ["TULIP", "Prakriti / Nature 🌿"], ["KAMAL", "Prakriti / Nature 🌿"], ["MOGRA", "Prakriti / Nature 🌿"], ["TULSI", "Prakriti / Nature 🌿"], ["RIVER", "Prakriti / Nature 🌿"], ["OCEAN", "Prakriti / Nature 🌿"], ["BEACH", "Prakriti / Nature 🌿"], ["CLOUD", "Prakriti / Nature 🌿"], ["EARTH", "Prakriti / Nature 🌿"], ["WORLD", "Prakriti / Nature 🌿"], ["INDIA", "Prakriti / Nature 🌿"], ["MAKAN", "Ghar aur Cheezein 🏠"], ["KAMRA", "Ghar aur Cheezein 🏠"], ["RASOI", "Ghar aur Cheezein 🏠"], ["KITAB", "Ghar aur Cheezein 🏠"], ["KALAM", "Ghar aur Cheezein 🏠"], ["KAGAZ", "Ghar aur Cheezein 🏠"], ["BASTA", "Ghar aur Cheezein 🏠"], ["GHADI", "Ghar aur Cheezein 🏠"], ["CHABI", "Ghar aur Cheezein 🏠"], ["KURSI", "Ghar aur Cheezein 🏠"], ["RAZAI", "Ghar aur Cheezein 🏠"], ["SABUN", "Ghar aur Cheezein 🏠"], ["AAINA", "Ghar aur Cheezein 🏠"], ["BINDI", "Ghar aur Cheezein 🏠"], ["PAYAL", "Ghar aur Cheezein 🏠"], ["KAPDA", "Ghar aur Cheezein 🏠"], ["KURTA", "Ghar aur Cheezein 🏠"], ["SAREE", "Ghar aur Cheezein 🏠"], ["SHIRT", "Ghar aur Cheezein 🏠"], ["SHOES", "Ghar aur Cheezein 🏠"], ["JOOTA", "Ghar aur Cheezein 🏠"], ["RUMAL", "Ghar aur Cheezein 🏠"], ["PURSE", "Ghar aur Cheezein 🏠"], ["PHONE", "Ghar aur Cheezein 🏠"], ["TABLE", "Ghar aur Cheezein 🏠"], ["CHAIR", "Ghar aur Cheezein 🏠"], ["PLATE", "Ghar aur Cheezein 🏠"], ["GLASS", "Ghar aur Cheezein 🏠"], ["SPOON", "Ghar aur Cheezein 🏠"], ["KNIFE", "Ghar aur Cheezein 🏠"], ["MIXER", "Ghar aur Cheezein 🏠"], ["BALTI", "Ghar aur Cheezein 🏠"], ["PAGDI", "Ghar aur Cheezein 🏠"], ["JEANS", "Ghar aur Cheezein 🏠"], ["SHAWL", "Ghar aur Cheezein 🏠"], ["SOCKS", "Ghar aur Cheezein 🏠"], ["TOWEL", "Ghar aur Cheezein 🏠"], ["BRUSH", "Ghar aur Cheezein 🏠"], ["CREAM", "Ghar aur Cheezein 🏠"], ["PASTE", "Ghar aur Cheezein 🏠"], ["RAZOR", "Ghar aur Cheezein 🏠"], ["BLADE", "Ghar aur Cheezein 🏠"], ["QUILT", "Ghar aur Cheezein 🏠"], ["SHEET", "Ghar aur Cheezein 🏠"], ["STOVE", "Ghar aur Cheezein 🏠"], ["THALI", "Ghar aur Cheezein 🏠"], ["BATUA", "Ghar aur Cheezein 🏠"], ["CLOCK", "Ghar aur Cheezein 🏠"], ["ALARM", "Ghar aur Cheezein 🏠"], ["DIARY", "Ghar aur Cheezein 🏠"], ["SCALE", "Ghar aur Cheezein 🏠"], ["RULER", "Ghar aur Cheezein 🏠"], ["GLOBE", "Ghar aur Cheezein 🏠"], ["CHART", "Ghar aur Cheezein 🏠"], ["PHOTO", "Ghar aur Cheezein 🏠"], ["FRAME", "Ghar aur Cheezein 🏠"], ["PLANT", "Ghar aur Cheezein 🏠"], ["FLOOR", "Ghar aur Cheezein 🏠"], ["WATCH", "Ghar aur Cheezein 🏠"], ["HOUSE", "Ghar aur Cheezein 🏠"], ["PYAAR", "Dil aur Jazbaat ❤️"], ["NAZAR", "Dil aur Jazbaat ❤️"], ["HANSI", "Dil aur Jazbaat ❤️"], ["AANSU", "Dil aur Jazbaat ❤️"], ["IZZAT", "Dil aur Jazbaat ❤️"], ["KASAM", "Dil aur Jazbaat ❤️"], ["WAADA", "Dil aur Jazbaat ❤️"], ["KARMA", "Dil aur Jazbaat ❤️"], ["PUNYA", "Dil aur Jazbaat ❤️"], ["GUSSA", "Dil aur Jazbaat ❤️"], ["JALAN", "Dil aur Jazbaat ❤️"], ["UDASI", "Dil aur Jazbaat ❤️"], ["JANAM", "Dil aur Jazbaat ❤️"], ["SAPNA", "Dil aur Jazbaat ❤️"], ["UMEED", "Dil aur Jazbaat ❤️"], ["CHAIN", "Dil aur Jazbaat ❤️"], ["LADAI", "Dil aur Jazbaat ❤️"], ["PAISA", "Dil aur Jazbaat ❤️"], ["RUPYA", "Dil aur Jazbaat ❤️"], ["SIKKA", "Dil aur Jazbaat ❤️"], ["NAMAZ", "Dil aur Jazbaat ❤️"], ["AARTI", "Dil aur Jazbaat ❤️"], ["ALLAH", "Dil aur Jazbaat ❤️"], ["KHUDA", "Dil aur Jazbaat ❤️"], ["HAPPY", "Dil aur Jazbaat ❤️"], ["SMILE", "Dil aur Jazbaat ❤️"], ["LAUGH", "Dil aur Jazbaat ❤️"], ["DREAM", "Dil aur Jazbaat ❤️"], ["MAGIC", "Dil aur Jazbaat ❤️"], ["HEART", "Dil aur Jazbaat ❤️"], ["PEACE", "Dil aur Jazbaat ❤️"], ["ANGER", "Dil aur Jazbaat ❤️"], ["PRIDE", "Dil aur Jazbaat ❤️"], ["SHAME", "Dil aur Jazbaat ❤️"], ["GUILT", "Dil aur Jazbaat ❤️"], ["TRUST", "Dil aur Jazbaat ❤️"], ["FAITH", "Dil aur Jazbaat ❤️"], ["BRAVE", "Dil aur Jazbaat ❤️"], ["CLEAN", "Dil aur Jazbaat ❤️"], ["DIRTY", "Dil aur Jazbaat ❤️"], ["FUNNY", "Dil aur Jazbaat ❤️"], ["SILLY", "Dil aur Jazbaat ❤️"], ["SMART", "Dil aur Jazbaat ❤️"], ["CRAZY", "Dil aur Jazbaat ❤️"], ["ANGRY", "Dil aur Jazbaat ❤️"], ["QUIET", "Dil aur Jazbaat ❤️"], ["SHARP", "Dil aur Jazbaat ❤️"], ["BLUNT", "Dil aur Jazbaat ❤️"], ["LIGHT", "Dil aur Jazbaat ❤️"], ["HEAVY", "Dil aur Jazbaat ❤️"], ["THICK", "Dil aur Jazbaat ❤️"], ["SOLID", "Dil aur Jazbaat ❤️"], ["STEAM", "Dil aur Jazbaat ❤️"], ["SMOKE", "Dil aur Jazbaat ❤️"], ["FLAME", "Dil aur Jazbaat ❤️"], ["SPARK", "Dil aur Jazbaat ❤️"], ["STONE", "Dil aur Jazbaat ❤️"], ["METAL", "Dil aur Jazbaat ❤️"], ["NAACH", "Khel-Kood aur Manoranjan 🎬"], ["MUSIC", "Khel-Kood aur Manoranjan 🎬"], ["TABLA", "Khel-Kood aur Manoranjan 🎬"], ["SITAR", "Khel-Kood aur Manoranjan 🎬"], ["VEENA", "Khel-Kood aur Manoranjan 🎬"], ["PIANO", "Khel-Kood aur Manoranjan 🎬"], ["ACTOR", "Khel-Kood aur Manoranjan 🎬"], ["MATCH", "Khel-Kood aur Manoranjan 🎬"], ["COACH", "Khel-Kood aur Manoranjan 🎬"], ["BALLA", "Khel-Kood aur Manoranjan 🎬"], ["MEDAL", "Khel-Kood aur Manoranjan 🎬"], ["MOVIE", "Khel-Kood aur Manoranjan 🎬"], ["DRAMA", "Khel-Kood aur Manoranjan 🎬"], ["STORY", "Khel-Kood aur Manoranjan 🎬"], ["NOVEL", "Khel-Kood aur Manoranjan 🎬"], ["KATHA", "Khel-Kood aur Manoranjan 🎬"], ["GEETA", "Khel-Kood aur Manoranjan 🎬"], ["QURAN", "Khel-Kood aur Manoranjan 🎬"], ["BIBLE", "Khel-Kood aur Manoranjan 🎬"], ["DANCE", "Khel-Kood aur Manoranjan 🎬"], ["PARTY", "Khel-Kood aur Manoranjan 🎬"], ["SANTA", "Khel-Kood aur Manoranjan 🎬"], ["MERRY", "Khel-Kood aur Manoranjan 🎬"], ["CAROL", "Khel-Kood aur Manoranjan 🎬"], ["SPORT", "Khel-Kood aur Manoranjan 🎬"], ["GAADI", "Safar aur Sadak 🛣️"], ["TRAIN", "Safar aur Sadak 🛣️"], ["METRO", "Safar aur Sadak 🛣️"], ["CYCLE", "Safar aur Sadak 🛣️"], ["TRUCK", "Safar aur Sadak 🛣️"], ["SAFAR", "Safar aur Sadak 🛣️"], ["YATRA", "Safar aur Sadak 🛣️"], ["RASTA", "Safar aur Sadak 🛣️"], ["SADAK", "Safar aur Sadak 🛣️"], ["KASBA", "Safar aur Sadak 🛣️"], ["RAJYA", "Safar aur Sadak 🛣️"], ["HOTEL", "Safar aur Sadak 🛣️"], ["DHABA", "Safar aur Sadak 🛣️"], ["NAUKA", "Safar aur Sadak 🛣️"], ["BRAKE", "Safar aur Sadak 🛣️"], ["WHEEL", "Safar aur Sadak 🛣️"], ["PILOT", "Safar aur Sadak 🛣️"], ["GUIDE", "Safar aur Sadak 🛣️"], ["CLASS", "Padhai aur Kaam 📚"], ["GANIT", "Padhai aur Kaam 📚"], ["HINDI", "Padhai aur Kaam 📚"], ["SABAK", "Padhai aur Kaam 📚"], ["SAWAL", "Padhai aur Kaam 📚"], ["GALTI", "Padhai aur Kaam 📚"], ["GALAT", "Padhai aur Kaam 📚"], ["SUNNA", "Padhai aur Kaam 📚"], ["BOLNA", "Padhai aur Kaam 📚"], ["BIKRI", "Padhai aur Kaam 📚"], ["SASTA", "Padhai aur Kaam 📚"], ["UDHAR", "Padhai aur Kaam 📚"], ["ORDER", "Padhai aur Kaam 📚"], ["STAFF", "Padhai aur Kaam 📚"], ["CLERK", "Padhai aur Kaam 📚"], ["EMAIL", "Padhai aur Kaam 📚"], ["MATHS", "Padhai aur Kaam 📚"], ["ACHHA", "Roz-marra ke Shabd 🗣️"], ["LAMBA", "Roz-marra ke Shabd 🗣️"], ["PATLA", "Roz-marra ke Shabd 🗣️"], ["GARMI", "Roz-marra ke Shabd 🗣️"], ["THAND", "Roz-marra ke Shabd 🗣️"], ["NARAM", "Roz-marra ke Shabd 🗣️"], ["SAKHT", "Roz-marra ke Shabd 🗣️"], ["JALDI", "Roz-marra ke Shabd 🗣️"], ["SUBAH", "Roz-marra ke Shabd 🗣️"], ["SHAAM", "Roz-marra ke Shabd 🗣️"], ["UJALA", "Roz-marra ke Shabd 🗣️"], ["DAMAK", "Roz-marra ke Shabd 🗣️"], ["SAMAY", "Roz-marra ke Shabd 🗣️"], ["HAFTA", "Roz-marra ke Shabd 🗣️"], ["BARAS", "Roz-marra ke Shabd 🗣️"], ["SARDI", "Roz-marra ke Shabd 🗣️"], ["BIJLI", "Roz-marra ke Shabd 🗣️"], ["GARAJ", "Roz-marra ke Shabd 🗣️"], ["KOHRA", "Roz-marra ke Shabd 🗣️"], ["DHUND", "Roz-marra ke Shabd 🗣️"], ["TAAZA", "Roz-marra ke Shabd 🗣️"], ["BAASI", "Roz-marra ke Shabd 🗣️"], ["PAKKA", "Roz-marra ke Shabd 🗣️"], ["KADWA", "Roz-marra ke Shabd 🗣️"], ["NEELA", "Rang aur Mausam 🌈"], ["PEELA", "Rang aur Mausam 🌈"], ["SAFED", "Rang aur Mausam 🌈"], ["KAALA", "Rang aur Mausam 🌈"], ["BHURA", "Rang aur Mausam 🌈"], ["HEERA", "Rang aur Mausam 🌈"], ["BRASS", "Rang aur Mausam 🌈"], ["STEEL", "Rang aur Mausam 🌈"], ["GREEN", "Rang aur Mausam 🌈"], ["BLACK", "Rang aur Mausam 🌈"], ["WHITE", "Rang aur Mausam 🌈"], ["BROWN", "Rang aur Mausam 🌈"], ["RAKHI", "Tyohar Special 🎉"], ["DURGA", "Tyohar Special 🎉"], ["SHIVA", "Tyohar Special 🎉"], ["TORAN", "Tyohar Special 🎉"], ["ABOUT", "Aam English Shabd 🌍"], ["ABOVE", "Aam English Shabd 🌍"], ["AFTER", "Aam English Shabd 🌍"], ["AGAIN", "Aam English Shabd 🌍"], ["AGREE", "Aam English Shabd 🌍"], ["AHEAD", "Aam English Shabd 🌍"], ["ALBUM", "Aam English Shabd 🌍"], ["ALERT", "Aam English Shabd 🌍"], ["ALIVE", "Aam English Shabd 🌍"], ["ALONE", "Aam English Shabd 🌍"], ["AMONG", "Aam English Shabd 🌍"], ["ANGEL", "Aam English Shabd 🌍"], ["ANGLE", "Aam English Shabd 🌍"], ["APART", "Aam English Shabd 🌍"], ["APPLY", "Aam English Shabd 🌍"], ["ARENA", "Aam English Shabd 🌍"], ["ARISE", "Aam English Shabd 🌍"], ["ARROW", "Aam English Shabd 🌍"], ["ASSET", "Aam English Shabd 🌍"], ["ATLAS", "Aam English Shabd 🌍"], ["AUDIO", "Aam English Shabd 🌍"], ["AVOID", "Aam English Shabd 🌍"], ["AWAKE", "Aam English Shabd 🌍"], ["AWARD", "Aam English Shabd 🌍"], ["AWARE", "Aam English Shabd 🌍"], ["BACON", "Aam English Shabd 🌍"], ["BADGE", "Aam English Shabd 🌍"], ["BAKER", "Aam English Shabd 🌍"], ["BANJO", "Aam English Shabd 🌍"], ["BASIC", "Aam English Shabd 🌍"], ["BASIL", "Aam English Shabd 🌍"], ["BASIN", "Aam English Shabd 🌍"], ["BATCH", "Aam English Shabd 🌍"], ["BEARD", "Aam English Shabd 🌍"], ["BEAST", "Aam English Shabd 🌍"], ["BEGAN", "Aam English Shabd 🌍"], ["BEGIN", "Aam English Shabd 🌍"], ["BEIGE", "Aam English Shabd 🌍"], ["BEING", "Aam English Shabd 🌍"], ["BELLY", "Aam English Shabd 🌍"], ["BELOW", "Aam English Shabd 🌍"], ["BENCH", "Aam English Shabd 🌍"], ["BINGO", "Aam English Shabd 🌍"], ["BIRCH", "Aam English Shabd 🌍"], ["BIRTH", "Aam English Shabd 🌍"], ["BISON", "Aam English Shabd 🌍"], ["BLAME", "Aam English Shabd 🌍"], ["BLANK", "Aam English Shabd 🌍"], ["BLAST", "Aam English Shabd 🌍"], ["BLAZE", "Aam English Shabd 🌍"], ["BLEED", "Aam English Shabd 🌍"], ["BLEND", "Aam English Shabd 🌍"], ["BLESS", "Aam English Shabd 🌍"], ["BLIND", "Aam English Shabd 🌍"], ["BLINK", "Aam English Shabd 🌍"], ["BLISS", "Aam English Shabd 🌍"], ["BLOCK", "Aam English Shabd 🌍"], ["BLOND", "Aam English Shabd 🌍"], ["BLOOD", "Aam English Shabd 🌍"], ["BLOOM", "Aam English Shabd 🌍"], ["BLUFF", "Aam English Shabd 🌍"], ["BLUSH", "Aam English Shabd 🌍"], ["BOARD", "Aam English Shabd 🌍"], ["BOAST", "Aam English Shabd 🌍"], ["BONUS", "Aam English Shabd 🌍"], ["BOOST", "Aam English Shabd 🌍"], ["BOOTH", "Aam English Shabd 🌍"], ["BRAIN", "Aam English Shabd 🌍"], ["BRAND", "Aam English Shabd 🌍"], ["BREAK", "Aam English Shabd 🌍"], ["BREED", "Aam English Shabd 🌍"], ["BRIBE", "Aam English Shabd 🌍"], ["BRICK", "Aam English Shabd 🌍"], ["BRIDE", "Aam English Shabd 🌍"], ["BRIEF", "Aam English Shabd 🌍"], ["BRING", "Aam English Shabd 🌍"], ["BRISK", "Aam English Shabd 🌍"], ["BROAD", "Aam English Shabd 🌍"], ["BROKE", "Aam English Shabd 🌍"], ["BROOD", "Aam English Shabd 🌍"], ["BROOK", "Aam English Shabd 🌍"], ["BROOM", "Aam English Shabd 🌍"], ["BRUTE", "Aam English Shabd 🌍"], ["BUDDY", "Aam English Shabd 🌍"], ["BUILD", "Aam English Shabd 🌍"], ["BUILT", "Aam English Shabd 🌍"], ["BULKY", "Aam English Shabd 🌍"], ["BULLY", "Aam English Shabd 🌍"], ["BUNCH", "Aam English Shabd 🌍"], ["BUNNY", "Aam English Shabd 🌍"], ["BURNT", "Aam English Shabd 🌍"], ["BURST", "Aam English Shabd 🌍"], ["BUSHY", "Aam English Shabd 🌍"], ["BUYER", "Aam English Shabd 🌍"], ["CABIN", "Aam English Shabd 🌍"], ["CABLE", "Aam English Shabd 🌍"], ["CANAL", "Aam English Shabd 🌍"], ["CANOE", "Aam English Shabd 🌍"], ["CANON", "Aam English Shabd 🌍"], ["CARGO", "Aam English Shabd 🌍"], ["CARRY", "Aam English Shabd 🌍"], ["CARVE", "Aam English Shabd 🌍"], ["CASTE", "Aam English Shabd 🌍"], ["CATCH", "Aam English Shabd 🌍"], ["CATER", "Aam English Shabd 🌍"], ["CAUSE", "Aam English Shabd 🌍"], ["CEASE", "Aam English Shabd 🌍"], ["CEDAR", "Aam English Shabd 🌍"], ["CELLO", "Aam English Shabd 🌍"], ["CHALK", "Aam English Shabd 🌍"], ["CHAMP", "Aam English Shabd 🌍"], ["CHANT", "Aam English Shabd 🌍"], ["CHAOS", "Aam English Shabd 🌍"], ["CHARM", "Aam English Shabd 🌍"], ["CHASE", "Aam English Shabd 🌍"], ["CHEAP", "Aam English Shabd 🌍"], ["CHEAT", "Aam English Shabd 🌍"], ["CHECK", "Aam English Shabd 🌍"], ["CHEEK", "Aam English Shabd 🌍"], ["CHEER", "Aam English Shabd 🌍"], ["CHESS", "Aam English Shabd 🌍"], ["CHEST", "Aam English Shabd 🌍"], ["CHICK", "Aam English Shabd 🌍"], ["CHIEF", "Aam English Shabd 🌍"], ["CHILD", "Aam English Shabd 🌍"], ["CHILI", "Aam English Shabd 🌍"], ["CHILL", "Aam English Shabd 🌍"], ["CHIME", "Aam English Shabd 🌍"], ["CHIMP", "Aam English Shabd 🌍"], ["CHINA", "Aam English Shabd 🌍"], ["CHIRP", "Aam English Shabd 🌍"], ["CHOIR", "Aam English Shabd 🌍"], ["CHOKE", "Aam English Shabd 🌍"], ["CHORD", "Aam English Shabd 🌍"], ["CHORE", "Aam English Shabd 🌍"], ["CHOSE", "Aam English Shabd 🌍"], ["CHUCK", "Aam English Shabd 🌍"], ["CHUMP", "Aam English Shabd 🌍"], ["CHUNK", "Aam English Shabd 🌍"], ["CHURN", "Aam English Shabd 🌍"], ["CHUTE", "Aam English Shabd 🌍"], ["CIDER", "Aam English Shabd 🌍"], ["CIGAR", "Aam English Shabd 🌍"], ["CINCH", "Aam English Shabd 🌍"], ["CIVIC", "Aam English Shabd 🌍"], ["CIVIL", "Aam English Shabd 🌍"], ["CLAIM", "Aam English Shabd 🌍"], ["CLAMP", "Aam English Shabd 🌍"], ["CLANG", "Aam English Shabd 🌍"], ["CLANK", "Aam English Shabd 🌍"], ["CLASH", "Aam English Shabd 🌍"], ["CLASP", "Aam English Shabd 🌍"], ["CLEAR", "Aam English Shabd 🌍"], ["CLEFT", "Aam English Shabd 🌍"], ["CLICK", "Aam English Shabd 🌍"], ["CLIFF", "Aam English Shabd 🌍"], ["CLIMB", "Aam English Shabd 🌍"], ["CLING", "Aam English Shabd 🌍"], ["CLINK", "Aam English Shabd 🌍"], ["CLOAK", "Aam English Shabd 🌍"], ["CLONE", "Aam English Shabd 🌍"], ["CLOSE", "Aam English Shabd 🌍"], ["CLOTH", "Aam English Shabd 🌍"], ["CLOUT", "Aam English Shabd 🌍"], ["CLOVE", "Aam English Shabd 🌍"], ["CLOWN", "Aam English Shabd 🌍"], ["CLUCK", "Aam English Shabd 🌍"], ["CLUMP", "Aam English Shabd 🌍"], ["CLUNG", "Aam English Shabd 🌍"], ["CLUNK", "Aam English Shabd 🌍"], ["COAST", "Aam English Shabd 🌍"], ["COBRA", "Aam English Shabd 🌍"], ["CODER", "Aam English Shabd 🌍"], ["CODEX", "Aam English Shabd 🌍"], ["COLON", "Aam English Shabd 🌍"], ["COLOR", "Aam English Shabd 🌍"], ["COMBO", "Aam English Shabd 🌍"], ["COMET", "Aam English Shabd 🌍"], ["COMFY", "Aam English Shabd 🌍"], ["COMIC", "Aam English Shabd 🌍"], ["COMMA", "Aam English Shabd 🌍"], ["CONCH", "Aam English Shabd 🌍"], ["CONDO", "Aam English Shabd 🌍"], ["COOKY", "Aam English Shabd 🌍"], ["COOLY", "Aam English Shabd 🌍"], ["COPRA", "Aam English Shabd 🌍"], ["COPSE", "Aam English Shabd 🌍"], ["CORAL", "Aam English Shabd 🌍"], ["CORES", "Aam English Shabd 🌍"], ["CORGI", "Aam English Shabd 🌍"], ["CORKY", "Aam English Shabd 🌍"], ["CORNY", "Aam English Shabd 🌍"], ["CORPS", "Aam English Shabd 🌍"], ["CORSE", "Aam English Shabd 🌍"], ["COSEY", "Aam English Shabd 🌍"], ["COSTA", "Aam English Shabd 🌍"], ["COTTA", "Aam English Shabd 🌍"], ["COUCH", "Aam English Shabd 🌍"], ["COUGH", "Aam English Shabd 🌍"], ["COULD", "Aam English Shabd 🌍"], ["COUNT", "Aam English Shabd 🌍"], ["COUPE", "Aam English Shabd 🌍"], ["COURT", "Aam English Shabd 🌍"], ["COVEN", "Aam English Shabd 🌍"], ["COVER", "Aam English Shabd 🌍"], ["COVET", "Aam English Shabd 🌍"], ["COVEY", "Aam English Shabd 🌍"], ["COWER", "Aam English Shabd 🌍"], ["COYLY", "Aam English Shabd 🌍"], ["COZEN", "Aam English Shabd 🌍"], ["CRACK", "Aam English Shabd 🌍"], ["CRAFT", "Aam English Shabd 🌍"], ["CRAKE", "Aam English Shabd 🌍"], ["CRAMP", "Aam English Shabd 🌍"], ["CRANE", "Aam English Shabd 🌍"], ["CRANK", "Aam English Shabd 🌍"], ["CRAPE", "Aam English Shabd 🌍"], ["CRAPS", "Aam English Shabd 🌍"], ["CRASH", "Aam English Shabd 🌍"], ["CRASS", "Aam English Shabd 🌍"], ["CRATE", "Aam English Shabd 🌍"], ["CRAVE", "Aam English Shabd 🌍"], ["CRAWL", "Aam English Shabd 🌍"], ["CRAZE", "Aam English Shabd 🌍"], ["CREAK", "Aam English Shabd 🌍"], ["CREED", "Aam English Shabd 🌍"], ["CREEK", "Aam English Shabd 🌍"], ["CREEL", "Aam English Shabd 🌍"], ["CREEP", "Aam English Shabd 🌍"], ["CREMA", "Aam English Shabd 🌍"], ["CREME", "Aam English Shabd 🌍"], ["CREPE", "Aam English Shabd 🌍"], ["CREPT", "Aam English Shabd 🌍"], ["CRESS", "Aam English Shabd 🌍"], ["CREST", "Aam English Shabd 🌍"], ["CRICK", "Aam English Shabd 🌍"], ["CRIED", "Aam English Shabd 🌍"], ["CRIER", "Aam English Shabd 🌍"], ["CRIME", "Aam English Shabd 🌍"], ["CRIMP", "Aam English Shabd 🌍"], ["CRISP", "Aam English Shabd 🌍"], ["CROAK", "Aam English Shabd 🌍"], ["CROCK", "Aam English Shabd 🌍"], ["CROFT", "Aam English Shabd 🌍"], ["CRONE", "Aam English Shabd 🌍"], ["CRONY", "Aam English Shabd 🌍"], ["CROOK", "Aam English Shabd 🌍"], ["CROON", "Aam English Shabd 🌍"], ["CRORE", "Aam English Shabd 🌍"], ["CROSS", "Aam English Shabd 🌍"], ["CROUP", "Aam English Shabd 🌍"], ["CROWD", "Aam English Shabd 🌍"], ["CROWN", "Aam English Shabd 🌍"], ["CROWS", "Aam English Shabd 🌍"], ["CRUDE", "Aam English Shabd 🌍"], ["CRUET", "Aam English Shabd 🌍"], ["CRUMB", "Aam English Shabd 🌍"], ["CRUMP", "Aam English Shabd 🌍"], ["CRUNK", "Aam English Shabd 🌍"], ["CRUSE", "Aam English Shabd 🌍"], ["CRUSH", "Aam English Shabd 🌍"], ["CRUST", "Aam English Shabd 🌍"], ["CRYPT", "Aam English Shabd 🌍"]], "KIDS": [["CHAI", "Khana-Peena 🍽️"], ["ROTI", "Khana-Peena 🍽️"], ["DOSA", "Khana-Peena 🍽️"], ["IDLI", "Khana-Peena 🍽️"], ["PURI", "Khana-Peena 🍽️"], ["VADA", "Khana-Peena 🍽️"], ["BHEL", "Khana-Peena 🍽️"], ["DAHI", "Khana-Peena 🍽️"], ["GHEE", "Khana-Peena 🍽️"], ["AATA", "Khana-Peena 🍽️"], ["KELA", "Khana-Peena 🍽️"], ["ANAR", "Khana-Peena 🍽️"], ["PAAN", "Khana-Peena 🍽️"], ["MILK", "Khana-Peena 🍽️"], ["RICE", "Khana-Peena 🍽️"], ["CAKE", "Khana-Peena 🍽️"], ["SALT", "Khana-Peena 🍽️"], ["SOUP", "Khana-Peena 🍽️"], ["DADA", "Parivaar 👨‍👩‍👧"], ["DADI", "Parivaar 👨‍👩‍👧"], ["NANA", "Parivaar 👨‍👩‍👧"], ["NANI", "Parivaar 👨‍👩‍👧"], ["MAMA", "Parivaar 👨‍👩‍👧"], ["MAMI", "Parivaar 👨‍👩‍👧"], ["BHAI", "Parivaar 👨‍👩‍👧"], ["BETI", "Parivaar 👨‍👩‍👧"], ["BETA", "Parivaar 👨‍👩‍👧"], ["DOST", "Parivaar 👨‍👩‍👧"], ["YAAR", "Parivaar 👨‍👩‍👧"], ["DIDI", "Parivaar 👨‍👩‍👧"], ["ANNA", "Parivaar 👨‍👩‍👧"], ["AKKA", "Parivaar 👨‍👩‍👧"], ["BABU", "Parivaar 👨‍👩‍👧"], ["KAKA", "Parivaar 👨‍👩‍👧"], ["KAKI", "Parivaar 👨‍👩‍👧"], ["APPA", "Parivaar 👨‍👩‍👧"], ["AMMA", "Parivaar 👨‍👩‍👧"], ["AAJI", "Parivaar 👨‍👩‍👧"], ["BAHU", "Parivaar 👨‍👩‍👧"], ["SALA", "Parivaar 👨‍👩‍👧"], ["SALI", "Parivaar 👨‍👩‍👧"], ["JETH", "Parivaar 👨‍👩‍👧"], ["SAAS", "Parivaar 👨‍👩‍👧"], ["TARA", "Prakriti 🌿"], ["HAWA", "Prakriti 🌿"], ["DHUP", "Prakriti 🌿"], ["NADI", "Prakriti 🌿"], ["HANS", "Prakriti 🌿"], ["KALI", "Prakriti 🌿"], ["NEEM", "Prakriti 🌿"], ["IMLI", "Prakriti 🌿"], ["RAIN", "Prakriti 🌿"], ["SNOW", "Prakriti 🌿"], ["WIND", "Prakriti 🌿"], ["FIRE", "Prakriti 🌿"], ["MOON", "Prakriti 🌿"], ["STAR", "Prakriti 🌿"], ["TREE", "Prakriti 🌿"], ["LEAF", "Prakriti 🌿"], ["ROSE", "Prakriti 🌿"], ["LILY", "Prakriti 🌿"], ["IRIS", "Prakriti 🌿"], ["FISH", "Prakriti 🌿"], ["BIRD", "Prakriti 🌿"], ["FROG", "Prakriti 🌿"], ["BEAR", "Prakriti 🌿"], ["LION", "Prakriti 🌿"], ["WOLF", "Prakriti 🌿"], ["DEER", "Prakriti 🌿"], ["GOAT", "Prakriti 🌿"], ["CRAB", "Prakriti 🌿"], ["DUCK", "Prakriti 🌿"], ["PONY", "Prakriti 🌿"], ["MULE", "Prakriti 🌿"], ["LAMB", "Prakriti 🌿"], ["CALF", "Prakriti 🌿"], ["FOAL", "Prakriti 🌿"], ["GHAR", "Ghar 🏠"], ["GALI", "Ghar 🏠"], ["MELA", "Ghar 🏠"], ["GAON", "Ghar 🏠"], ["DESH", "Ghar 🏠"], ["ZILA", "Ghar 🏠"], ["HAAT", "Ghar 🏠"], ["HOME", "Ghar 🏠"], ["DOOR", "Ghar 🏠"], ["ROOM", "Ghar 🏠"], ["LAMP", "Ghar 🏠"], ["SOFA", "Ghar 🏠"], ["WALL", "Ghar 🏠"], ["ROOF", "Ghar 🏠"], ["GATE", "Ghar 🏠"], ["BOOK", "Ghar 🏠"], ["PAGE", "Ghar 🏠"], ["COPY", "Ghar 🏠"], ["BALL", "Ghar 🏠"], ["GAME", "Ghar 🏠"], ["KITE", "Ghar 🏠"], ["DOLL", "Ghar 🏠"], ["DRUM", "Ghar 🏠"], ["BELL", "Ghar 🏠"], ["SONG", "Ghar 🏠"], ["HAND", "Ghar 🏠"], ["FOOT", "Ghar 🏠"], ["HEAD", "Ghar 🏠"], ["NOSE", "Ghar 🏠"], ["EARS", "Ghar 🏠"], ["EYES", "Ghar 🏠"], ["HAIR", "Ghar 🏠"], ["FACE", "Ghar 🏠"], ["NECK", "Ghar 🏠"], ["ARMS", "Ghar 🏠"], ["LEGS", "Ghar 🏠"], ["TOES", "Ghar 🏠"], ["PINK", "Ghar 🏠"], ["BLUE", "Ghar 🏠"], ["GREY", "Ghar 🏠"], ["GRAY", "Ghar 🏠"], ["GOLD", "Ghar 🏠"], ["ZERO", "Ghar 🏠"], ["FOUR", "Ghar 🏠"], ["FIVE", "Ghar 🏠"], ["NINE", "Ghar 🏠"], ["HOLI", "Tyohar 🎉"], ["DIYA", "Tyohar 🎉"], ["GIFT", "Tyohar 🎉"], ["LAAL", "Tyohar 🎉"], ["HARA", "Tyohar 🎉"], ["SONA", "Tyohar 🎉"], ["MOTI", "Tyohar 🎉"], ["MANI", "Tyohar 🎉"], ["NOTE", "Tyohar 🎉"], ["BANK", "Tyohar 🎉"], ["CASH", "Tyohar 🎉"], ["AUTO", "Tyohar 🎉"], ["BIKE", "Tyohar 🎉"], ["JEEP", "Tyohar 🎉"], ["ROAD", "Tyohar 🎉"], ["GEET", "Tyohar 🎉"], ["GANA", "Tyohar 🎉"], ["FILM", "Tyohar 🎉"], ["HERO", "Tyohar 🎉"], ["URDU", "Tyohar 🎉"]], "DICT5": "AADMI AAINA AAJIS AANSU AARTI AATAS ABIDE ABLED ABLES ABODE ABORT ABOUT ABOVE ABUSE ABYSS ACHAR ACHHA ACIDS ACORN ACRES ACRID ACTOR ACUTE ADAGE ADAPT ADDER ADEPT ADIOS ADOBE ADONI ADOPT ADORE ADORN ADRAK AFFIX AFIRE AFOOT AFORE AFTER AGAIN AGATE AGEDS AGILE AGING AGLOW AGONY AGORA AGREE AHEAD AIDER AIDES AISLE AJMER AKKAS AKOLA ALARM ALBUM ALDER ALEPH ALERT ALGAE ALIBI ALIEN ALIGN ALIVE ALLAH ALLAY ALLEY ALLOT ALLOW ALLOY ALLYS ALOFT ALOHA ALONE ALONG ALOUD ALPHA ALSOS ALTAR ALTER ALTOS ALWAR AMAZE AMBLE AMBUR AMENS AMIDS AMIGO AMINO AMISS AMITY AMMAS AMMOS AMOKS AMONG AMPLE AMPLY AMUSE ANAND ANARS ANDAA ANEWS ANGEL ANGER ANGLE ANGRY ANGST ANGUR ANIMA ANION ANISE ANNAS ANNEX ANNOY ANNUL ANODE ANOLE ANONS ANTES ANTIC ANTIS ANVIL APART APEDS APEXS APHID APING APNEA APPAL APPAS APPLE APPLY APRIL APTLY ARANI ARBOR ARCHS ARDOR AREAL AREAS ARENA ARGON ARHAR ARIDS ARIEL ARIES ARISE ARMED ARMOR ARMYS AROSE ARRAY ARROW ARSON ARTSY ASCOT ASHEN ASHER ASHES ASHYS ASIAS ASKEW ASPEN ASPIC ASSAM ASSAY ASSET ASTER ASTIR ATILT ATLAS ATMAN ATOLL ATOMS ATONE ATRIA ATTIC ATUNE AUDIO AUDIT AUGHT AUGUR AUNTS AUNTY AURAL AURAS AURAT AUTOS AVAIL AVERS AVERT AVIAN AVOID AVOWS AWAIT AWAKE AWARD AWARE AWASH AWAYS AWEDS AWING AXEDS AXIAL AXIOM AXION AZURE BAASI BABES BABUS BABYS BACKS BACON BADAL BADAM BADES BADGE BAGGY BAHUS BAILS BAIRN BAITS BAIZE BAJRA BAKED BAKER BAKES BAKRI BALDS BALED BALES BALKS BALLA BALLS BALMS BALMY BALTI BANAL BANDS BANED BANES BANGS BANJO BANKS BARAS BARED BARES BARFI BARIC BARKS BARKY BARNS BASAL BASED BASES BASHS BASIC BASIL BASIN BASKS BASSS BASTA BASTE BASTI BATCH BATHE BATHS BATIK BATTY BATUA BAULK BAVIN BAWDS BAWDY BAWLS BAYOU BEACH BEADS BEADY BEAKS BEAKY BEAMS BEAMY BEANS BEARD BEARS BEAST BEATS BEAUS BEAUX BEBOP BECKS BEEFS BEENS BEEPS BEERS BEETS BEGAN BEGIN BEHEN BEIGE BEING BELLS BELLY BELOW BELTS BENCH BENDS BENTS BERGS BERMS BERRY BERYL BESAN BESTS BETAS BETHS BETIS BEVYS BHAIS BHALU BHELS BHUNA BHURA BIBLE BICES BIDAR BIDED BIDES BIERS BIFFS BIHAR BIJLI BIKED BIKES BIKRI BILED BILES BILKS BILLI BILLS BINDI BINDS BINED BINES BINGO BINGS BIRCH BIRDS BIRLS BIRRS BIRTH BISHS BISKS BISON BITED BITES BITTS BIZES BLABS BLACK BLADE BLAES BLAHS BLAME BLAMS BLANK BLAST BLATS BLAWS BLAZE BLEBS BLEDS BLEED BLEND BLESS BLETS BLEWS BLIND BLINK BLINS BLIPS BLISS BLOBS BLOCK BLOCS BLOES BLOGS BLOND BLOOD BLOOM BLOTS BLOWS BLUED BLUES BLUFF BLUNT BLURS BLUSH BOARD BOARS BOAST BOATS BOCKS BODED BODES BODYS BOGSS BOHOS BOILS BOLAS BOLDS BOLED BOLES BOLLS BOLNA BOLOS BOLTS BOMBS BONDS BONED BONES BONGS BONKS BONNS BONUS BONYS BOOBS BOOGS BOOKS BOOLS BOOMS BOONS BOORS BOOSS BOOST BOOTH BOOTS BORAS BORED BORES BORNS BOROS BORTS BOSSS BOTAS BOTHS BOTSS BOTTS BOUKS BOULS BOUNS BOURS BOUTS BOWLS BOWSS BOWYS BOXYS BOYOS BOYSS BOZOS BRADS BRAED BRAES BRAGS BRAIN BRAKE BRAND BRANS BRASS BRATS BRAVE BRAWS BRAYS BREAD BREAK BREDS BREED BREES BREIS BRENS BREWS BREYS BRIBE BRIBS BRICK BRICS BRIDE BRIDS BRIED BRIEF BRIES BRIGS BRIMS BRING BRINS BRIOS BRISK BRISS BRITS BRIXS BROAD BRODS BROGS BROKE BROMS BRONS BROOD BROOK BROOM BROOS BROSS BROWN BROWS BRUMS BRUNS BRUSH BRUSS BRUTE BRUTS BUBAS BUBOS BUBSS BUCKS BUDDY BUDSS BUELS BUFFS BUFOS BUGSS BUHLS BUIKS BUILD BUILT BUKED BUKES BULBS BULKS BULKY BULLS BULLY BUMFS BUMPS BUMSS BUNAS BUNCH BUNDS BUNGS BUNKS BUNNS BUNNY BUNSS BUNTS BUONS BUOYS BURAS BURBS BURDS BURED BURES BURGS BURLS BURNS BURNT BURPS BURRS BURSS BURST BURYS BUSHS BUSHY BUSKS BUSSS BUSTS BUSYS BUTED BUTES BUTSS BUTTS BUTYS BUXAR BUYER BUYSS BUZZS BYDED BYDES BYELS BYERS BYESS BYKED BYKES BYNED BYNES BYRED BYRES BYRLS BYRNS BYSSS BYTED BYTES BYUSS CABIN CABLE CAFED CAFES CAGED CAGES CAKED CAKES CALFS CALLS CALMS CAMED CAMEL CAMES CAMPS CANAL CANDY CANED CANES CANOE CANON CANTS CAPED CAPES CAPSS CARDS CARED CARES CARGO CAROL CARPS CARRY CARTS CARVE CASAS CASED CASES CASHS CASKS CASTE CASTS CATCH CATED CATER CATES CATSS CAUSE CAVED CAVES CAVYS CEASE CEDAR CEDED CEDES CEILS CELLO CELLS CELTS CENTS CERED CERES CERTS CESSS CHAAT CHABI CHADS CHAIN CHAIR CHAIS CHALK CHAMP CHAMS CHANA CHAND CHANS CHANT CHAOS CHAPS CHARM CHARS CHART CHASE CHASS CHATS CHAWS CHEAP CHEAT CHECK CHEEK CHEER CHEFS CHEMS CHENS CHERS CHESS CHEST CHETS CHEWS CHEZS CHIAS CHICK CHICS CHIDS CHIED CHIEF CHIES CHIKU CHILD CHILI CHILL CHIME CHIMP CHINA CHINS CHIPS CHIRP CHIRS CHISS CHITS CHOIR CHOKE CHORD CHORE CHOSE CHOWS CHUBS CHUCK CHUGS CHUHA CHUMP CHUMS CHUNK CHUNS CHURN CHURS CHUSS CHUTE CHUTS CIDED CIDER CIDES CIELS CIGAR CIGSS CILLS CIMED CIMES CINCH CINED CINES CIONS CIRED CIRES CIRLS CIRRS CISTS CITED CITES CITYS CIVED CIVES CIVIC CIVIL CLADS CLAGS CLAIM CLAMP CLAMS CLANG CLANK CLANS CLAPS CLARS CLASH CLASP CLASS CLATS CLAWS CLAYS CLEAN CLEAR CLEFS CLEFT CLEGS CLEMS CLERK CLEWS CLICK CLIFF CLIMB CLING CLINK CLOAK CLOCK CLONE CLOSE CLOTH CLOUD CLOUT CLOVE CLOWN CLUBS CLUCK CLUDS CLUED CLUES CLUFS CLUGS CLUHS CLUIS CLUJS CLUKS CLULS CLUMP CLUMS CLUNG CLUNK CLUNS CLUOS CLUPS CLUQS CLURS CLUSS CLUTS CLUUS CLUVS CLUWS CLUXS CLUYS CLUZS COACH COAST COBRA COCOA CODER CODEX COLON COLOR COMBO COMET COMFY COMIC COMMA CONCH CONDO COOKY COOLY COPRA COPSE COPYS CORAL CORES CORGI CORKY CORNY CORPS CORSE COSEY COSTA COTTA COUCH COUGH COULD COUNT COUPE COURT COVEN COVER COVET COVEY COWER COYLY COZEN CRABS CRACK CRAFT CRAKE CRAMP CRANE CRANK CRAPE CRAPS CRASH CRASS CRATE CRAVE CRAWL CRAZE CRAZY CREAK CREAM CREED CREEK CREEL CREEP CREMA CREME CREPE CREPT CRESS CREST CRICK CRIED CRIER CRIME CRIMP CRISP CROAK CROCK CROFT CRONE CRONY CROOK CROON CRORE CROSS CROUP CROWD CROWN CROWS CRUDE CRUET CRUMB CRUMP CRUNK CRUSE CRUSH CRUST CRYPT CURRY CYCLE DAALI DACED DACES DADAS DADIS DADOS DADSS DAELS DAERS DAESS DAETS DAEWS DAEXS DAEYS DAEZS DAHIS DAILY DAIRY DAISY DALED DALES DALIA DAMAD DAMAK DAMED DAMES DAMPS DANAS DANCE DANDY DANGS DANKS DARED DARES DARKS DARNS DARTS DASHS DATAS DATED DATES DATUM DAUBS DAUGS DAUNT DAURS DAUSS DAUTS DAUVS DAUWS DAUXS DAUYS DAUZS DAVAS DAVBS DAVCS DAVDS DAVED DAVES DAVFS DAVGS DAVHS DAVIS DAVJS DAVKS DAVLS DAVMS DAVNS DAVOS DAVPS DAVQS DAVRS DAVSS DAVTS DAVUS DAVVS DAVWS DAVXS DAVYS DAVZS DAWAS DAWBS DAWCS DAWDS DAWED DAWES DAWFS DAWGS DAWHS DAWIS DAWJS DAWKS DAWLS DAWMS DAWNS DAWOS DAWPS DAWQS DAWRS DAWSS DAWTS DAWUS DAWVS DAWWS DAWXS DAWYS DAWZS DAXAS DAXBS DAXCS DAXDS DAXED DAXES DAXFS DAXGS DAXHS DAXIS DAXJS DAXKS DAXLS DAXMS DAXNS DAXOS DAXPS DAXQS DAXRS DAXSS DAXTS DAXUS DAXVS DAXWS DAXXS DAXYS DAXZS DAYAS DAYBS DAYCS DAYDS DAYED DAYES DAYFS DAYGS DAYHS DAYIS DAYJS DAYKS DAYLS DAYMS DAYNS DAYOS DAYPS DAYQS DAYRS DAYSS DAYTS DAYUS DAYVS DAYWS DAYXS DAYYS DAYZS DAZAS DAZBS DAZCS DAZDS DAZED DAZES DAZFS DAZGS DAZHS DAZIS DAZJS DAZKS DAZLS DAZMS DAZNS DAZOS DAZPS DAZQS DAZRS DAZSS DAZTS DAZUS DAZVS DAZWS DAZXS DAZYS DAZZS DEALT DEATH DEBUT DECAY DECOR DECOY DECRY DEERS DEFER DEITY DELAY DELHI DELTA DELVE DEMON DEMUR DENIM DENSE DEPTH DERBY DESHS DEVAR DEVIL DEWAS DHABA DHUND DHUPS DIARY DICED DICER DICES DICEY DICKY DIDIS DIGIT DIRTY DIYAS DOING DOLLS DOORS DOSAS DOSTI DOSTS DRAMA DREAM DRUMS DUCKS DULHA DUMKA DURGA DUSTY EAGER EAGLE EARLY EARTH EASEL EATEN EATER EAVES EBONY EBOOK EDICT EDIFY EDUCE ELURU EMAIL ERODE FACES FAITH FASAL FENCE FERNY FILMS FIRES FISHS FIVES FLAME FLOOR FOALS FOGGY FOOTS FORCE FOUND FOURS FRAME FRESH FROGS FUNNY FURRY GAADI GADAG GADHA GALAT GALIS GALTI GAMES GANAS GANIT GAONS GARAJ GARAM GARMI GATES GEETA GEETS GHADI GHARS GHEES GHODA GIFTS GLASS GLOBE GOATS GOBHI GODDA GOING GOLDS GRACE GRAPE GRAVY GRAYS GREAT GREEN GREYS GROUP GUIDE GUILT GULAB GUPHA GUSSA HAATS HABRA HAFTA HAIRS HAIRY HALDI HALWA HANDS HANSI HAPPY HARAS HASNA HAWAS HEADS HEART HEAVY HEERA HEROS HINDI HIRAN HIRNI HOLIS HOMES HONEY HORSE HOSUR HOTEL HOUSE HUBLI IDLIS IMLIS INDIA INSAN ISSUE IZZAT JAANA JAGNA JALAN JALDI JAMAI JAMMU JAMUN JANAM JAWAN JEANS JEEPS JEERA JETHS JHEEL JOOTA JOWAR JUICE KAALA KADWA KAGAZ KAKAS KAKIS KALAM KALIS KAMAL KAMRA KANJI KAPDA KARMA KARNA KARUR KASAM KASBA KATHA KAUWA KEBAB KEKDA KELAS KHANA KHEER KHUDA KISAN KITAB KITES KNIFE KOALA KOCHI KOHRA KOLAR KORBA KORMA KOYAL KULFI KULLU KURSI KURTA KUTTA LAALS LADAI LADDU LADKA LADKI LAMBA LAMBS LAMPS LARGE LASSI LATTE LATUR LAUGH LAUNG LEAFS LEAFY LEARN LEAST LEAVE LEMON LEVEL LIGHT LILYS LINEN LIONS LOMDI LOTUS MAGAR MAGGI MAGIC MAIDA MAKAN MAKDI MALDA MALIK MAMAS MAMIS MANDI MANGO MANIS MATCH MATHS MAUSA MAUSI MEDAL MELAS MELON MERRY METAL METHI METRO MILKS MIRCH MISTY MITTI MIXER MOCHA MOGRA MONEY MONTH MOONG MOONS MORBI MORNI MOSSY MOTIS MOUSE MOVIE MULES MUMMY MURGA MURGI MUSIC NAACH NAALA NAATI NADIA NADIS NAMAK NAMAZ NANAD NANAS NANIS NARAM NAUKA NAZAR NECKS NEELA NEEMS NEVLA NIMBU NINES NOSES NOTES NOVEL OCEAN OFFER ORDER OTHER PAANI PAANS PAATI PAGDI PAGES PAHAD PAISA PAKKA PAKUR PALAK PANDA PAPAD PARTY PASTA PASTE PATLA PATNA PATNI PATTA PAYAL PEACE PEACH PEARL PEELA PEENA PHONE PHOOL PHOTO PIANO PILOT PINKS PISTA PIZZA PLACE PLANE PLANT PLATE POINT PONYS PRAWN PREMI PRIDE PULAO PUNYA PURIS PURSE PYAAR QUIET QUILT QURAN RAINS RAINY RAISE RAITA RAJMA RAJYA RAKHI RASOI RASTA RATES RAZAI RAZOR REACH RICES RIGHT RIVER ROADS ROCKY ROOFS ROOMS ROSES ROTIS RUKNA RULER RUMAL RUPYA SAANP SABAK SABUN SABZI SADAK SAFAR SAFED SAGAI SAGAR SAHAB SAKHI SAKHT SALAD SALAS SALEM SALIS SALTS SALTY SAMAY SANDY SANTA SAPNA SARDI SAREE SASTA SASUR SATNA SAWAL SCALE SEEKH SERVE SHAAM SHAKE SHAME SHARK SHARP SHAWL SHEEP SHEET SHIRT SHIVA SHOES SIKKA SILKY SILLY SITAR SIWAN SLATE SMALL SMART SMILE SMOKE SNAIL SNAKE SNOWS SOCKS SOFAS SOLAN SOLID SONAS SONGS SOOJI SOUPS SPACE SPARK SPEAK SPEND SPICY SPIKY SPINY SPOON SPORT STAFF STAND STARE STARS START STATE STEAL STEAM STEEL STONE STONY STORM STORY STOVE STUDY SUBAH SUGAR SUNNA SUNNY SURAJ SURAT SWEET TAAZA TABLA TABLE TADKA TALAB TALAQ TALES TARAS TASTY TEARS THALI THAND THERE THESE THICK THING THINK THOSE TIGER TIKKA TOPAZ TORAN TOWEL TRACE TRACK TRAIN TREES TRUCK TRUST TULIP TULSI UDASI UDHAR UDUPI UJALA UMEED URDUS USING UTHNA VADAS VEENA VINEY WAADA WALLS WATCH WATER WHALE WHEEL WHERE WHICH WHILE WHITE WINDS WINDY WOLFS WOMAN WOODY WORLD WRITE YAARS YATRA YOUNG YUMMY ZEBRA ZEROS ZILAS", "DICT4": "AAJI AATA ABLE ACID ACRE ACTS ADDS AGED AGES AIDE AIMS AIRS AKKA ALAS ALES ALLY ALSO ALTO AMEN AMID AMMA AMMO AMOK AMPS ANAR ANEW ANNA ANON ANTE ANTI ANTS APED APES APEX APPA ARCH AREA ARID ARMS ARMY ARTS ASHY ASIA ASKS ASPS ATOM AUNT AURA AUTO AVER AVOW AWAY AWED AWES AXED AXES AXIS BABE BABU BABY BACK BADE BAGS BAHU BAIL BAIT BAKE BALD BALE BALK BALL BALM BAND BANE BANG BANK BANS BARE BARK BARN BARS BASE BASH BASK BASS BATH BATS BAWD BAWL BAYS BEAD BEAK BEAM BEAN BEAR BEAT BEAU BECK BEDS BEEF BEEN BEEP BEER BEET BEGS BELL BELT BEND BENS BENT BERG BERM BEST BETA BETH BETI BEVY BEYS BHAI BHEL BIAS BIBS BICE BIDE BIDS BIER BIFF BIGS BIKE BILE BILK BILL BIND BINE BING BINS BIRD BIRL BIRR BISH BISK BITE BITS BITT BIZE BLAB BLAE BLAH BLAM BLAT BLAW BLEB BLED BLET BLEW BLIN BLIP BLOB BLOC BLOE BLOG BLOT BLOW BLUE BLUR BOAR BOAS BOAT BOBS BOCK BODE BODY BOGS BOHO BOIL BOIS BOLA BOLD BOLE BOLL BOLO BOLT BOMB BOND BONE BONG BONK BONN BONS BONY BOOB BOOG BOOK BOOL BOOM BOON BOOR BOOS BOOT BORA BORE BORN BORO BORT BOSS BOTA BOTH BOTS BOTT BOUK BOUL BOUN BOUR BOUT BOWL BOWS BOWY BOXY BOYO BOYS BOZO BRAD BRAE BRAG BRAN BRAS BRAT BRAW BRAY BRED BREE BREI BREN BREW BREY BRIB BRIC BRID BRIE BRIG BRIM BRIN BRIO BRIS BRIT BRIX BROD BROG BROM BRON BROO BROS BROW BRUM BRUN BRUS BRUT BUBA BUBO BUBS BUCK BUDS BUEL BUFF BUFO BUGS BUHL BUIK BUKE BULB BULK BULL BUMF BUMP BUMS BUNA BUND BUNG BUNK BUNN BUNS BUNT BUON BUOY BURA BURB BURD BURE BURG BURL BURN BURP BURR BURS BURY BUSH BUSK BUSS BUST BUSY BUTE BUTS BUTT BUTY BUYS BUZZ BYDE BYEL BYER BYES BYKE BYNE BYRE BYRL BYRN BYSS BYTE BYUS CAFE CAGE CAKE CALF CALL CALM CAME CAMP CANE CANT CAPE CAPS CARD CARE CARP CART CASA CASE CASH CASK CAST CATE CATS CAVE CAVY CEDE CEIL CELL CELT CENT CERE CERT CESS CHAD CHAI CHAM CHAN CHAP CHAR CHAS CHAT CHAW CHEF CHEM CHEN CHER CHES CHET CHEW CHEZ CHIA CHIC CHID CHIE CHIN CHIP CHIR CHIS CHIT CHOW CHUB CHUG CHUM CHUN CHUR CHUS CHUT CIDE CIEL CIGS CILL CIME CINE CION CIRE CIRL CIRR CIST CITE CITY CIVE CLAD CLAG CLAM CLAN CLAP CLAR CLAT CLAW CLAY CLEF CLEG CLEM CLEW CLUB CLUD CLUE COPY CRAB DADA DADI DAHI DEER DESH DHUP DIDI DIYA DOLL DOOR DOSA DOST DRUM DUCK EARS EYES FACE FILM FIRE FISH FIVE FOAL FOOT FOUR FROG GALI GAME GANA GAON GATE GEET GHAR GHEE GIFT GOAT GOLD GRAY GREY HAAT HAIR HAND HANS HARA HAWA HEAD HERO HOLI HOME IDLI IMLI IRIS JEEP JETH KAKA KAKI KALI KELA KITE LAAL LAMB LAMP LEAF LEGS LILY LION MAMA MAMI MANI MELA MILK MOON MOTI MULE NADI NANA NANI NECK NEEM NINE NOSE NOTE PAAN PAGE PINK PONY PURI RAIN RICE ROAD ROOF ROOM ROSE ROTI SAAS SALA SALI SALT SNOW SOFA SONA SONG SOUP STAR TARA TOES TREE URDU VADA WALL WIND WOLF YAAR ZERO ZILA"};
+var SPECIAL5 = {"12-24":["ANGEL","Tyohar Special 🎉"],"12-25":["SANTA","Tyohar Special 🎉"],"12-26":["MERRY","Tyohar Special 🎉"],"12-27":["BELLS","Tyohar Special 🎉"],"12-28":["CAROL","Tyohar Special 🎉"],"12-29":["PARTY","Tyohar Special 🎉"],"12-30":["DANCE","Tyohar Special 🎉"],"12-31":["JASHN","Tyohar Special 🎉"],"01-01":["UMEED","Naya Saal 🎆"]};
+var SPECIAL4 = {"12-24":["GIFT","Tyohar Special 🎉"],"12-25":["CAKE","Tyohar Special 🎉"],"12-26":["SNOW","Tyohar Special 🎉"],"12-27":["STAR","Tyohar Special 🎉"],"12-28":["BELL","Tyohar Special 🎉"],"12-29":["DEER","Tyohar Special 🎉"],"12-30":["TREE","Tyohar Special 🎉"],"12-31":["SONG","Tyohar Special 🎉"],"01-01":["NAYA","Naya Saal 🎆"]};
+function scoreGuess(guess, answer){
+  var res = new Array(answer.length).fill("grey");
+  var counts = {};
+  for (var i=0;i<answer.length;i++){
+    if (guess[i]===answer[i]) res[i]="green";
+    else counts[answer[i]] = (counts[answer[i]]||0)+1;
+  }
+  for (var j=0;j<answer.length;j++){
+    if (res[j]==="green") continue;
+    if (counts[guess[j]] > 0){ res[j]="yellow"; counts[guess[j]]--; }
+  }
+  return res;
+}
+function dayNumber(date){
+  var epoch = new Date(2024,0,1);
+  var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  return Math.floor((d - epoch) / 86400000) + 1;
+}
+function dateKey(date){
+  var m = String(date.getMonth()+1).padStart(2,"0");
+  var d = String(date.getDate()).padStart(2,"0");
+  return m+"-"+d;
+}
+function pickDaily(date, len){
+  var special = (len===5 ? SPECIAL5 : SPECIAL4)[dateKey(date)];
+  if (special) return {word:special[0], cat:special[1], special:true};
+  var list = len===5 ? DATA.ANS5 : DATA.KIDS;
+  var n = dayNumber(date);
+  var idx = (n * 137 + 41) % list.length;
+  return {word:list[idx][0], cat:list[idx][1], special:false};
+}
+var WIN_LINES = ["Ek hi baar me?! Shabd ke jadugar ho tum! 🪄","Doosri baar me pakad liya, kya baat hai! 🔥","Teen me teer nishane par! 🎯","Chauke par chhakka! Shabd mil gaya! 🏏","Paanchvi baar me bhi haar nahi maani! 💪","Aakhri mauke par jeet, film wala climax! 🎬"];
+var LOSE_LINE = "Arre, shabd chhup gaya! Kal phir try karna, sher! 🦁";
+function buildShare(opts){
+  var emoji = {green:"🟩", yellow:"🟨", grey:"⬛"};
+  var rows = opts.guesses.map(function(g){
+    return scoreGuess(g, opts.answer).map(function(s){return emoji[s];}).join("");
+  });
+  var title = opts.mode==="kids" ? "🧒 Aasaan Shabd" : (opts.mode==="practice" ? "🎲 Roz Ka Shabd Practice" : "📝 Roz Ka Shabd");
+  var head = title + (opts.dayNum ? " #"+opts.dayNum : "") + " ("+opts.answer.length+" akshar) " +
+    (opts.won ? opts.guesses.length+"/6" : "X/6") + (opts.hintUsed ? " 💡" : "");
+  var lines = [head].concat(rows);
+  if (opts.streak) lines.push("🔥 Streak: "+opts.streak+" din");
+  lines.push(opts.won ? WIN_LINES[Math.min(opts.guesses.length,6)-1] : LOSE_LINE);
+  lines.push("Tum bhi khelo 👉 https://kheladda.pages.dev/games/roz-ka-shabd/");
+  if (opts.name) lines.push(",  "+opts.name);
+  return lines.join("\n");
+}
+function emptyStats(){ return {played:0,wins:0,streak:0,maxStreak:0,dist:[0,0,0,0,0,0],lastDay:0,lastWinDay:0}; }
+function applyResult(stats, dayNum, won, tries){
+  if (stats.lastDay === dayNum) return stats;
+  stats.played++;
+  if (won){
+    stats.wins++;
+    stats.streak = (stats.lastWinDay === dayNum-1) ? stats.streak+1 : 1;
+    stats.lastWinDay = dayNum;
+    if (tries>=1 && tries<=6) stats.dist[tries-1]++;
+  } else {
+    stats.streak = 0;
+  }
+  if (stats.streak > stats.maxStreak) stats.maxStreak = stats.streak;
+  stats.lastDay = dayNum;
+  return stats;
+}
+/*PURE-END*/
+</script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var DICT5 = new Set(DATA.DICT5.split(" ")), DICT4 = new Set(DATA.DICT4.split(" "));
+Object.values(SPECIAL5).forEach(function(s){ DICT5.add(s[0]); });
+Object.values(SPECIAL4).forEach(function(s){ DICT4.add(s[0]); });
+
+function load(key, fallback){
+  try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch(e){ return fallback; }
+}
+function save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+var prefs = load("rks_prefs", {voice:true, sound:true});
+var playerName = load("rks_name", "");
+var stats5 = Object.assign(emptyStats(), load("rks_stats5", {}));
+var stats4 = Object.assign(emptyStats(), load("rks_stats4", {}));
+var mode = "daily", practiceLen = 5, game = null, animating = false, invalidIdx = 0;
+
+var INVALID_LINES = ["Ye shabd hamari dictionary me nahi hai bhai! 📖","Aisa shabd? Mummy bhi confuse ho gayi! 😂","Dictionary bol rahi hai, ye wala nahi chalega! 🙅","Shabd sahi likho, phir ENTER dabao! ✍️","Ye toh alien bhasha lagti hai! 👽 Dusra try karo"];
+var NAME_CHIPS = ["Sheru 🦁","Chintu","Guddu","Pinky","Gabbar","Mogambo","Laddoo","Toofan 🌪️"];
+
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(msg, ms){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, ms || 2600);
+}
+
+/* ---------- sound ---------- */
+var audioCtx = null;
+function beep(freq, dur, type, vol, delay){
+  if (!prefs.sound) return;
+  try{
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    var t0 = audioCtx.currentTime + (delay || 0);
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol || 0.08, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }catch(e){}
+}
+function sndKey(){ beep(620, 0.06, "triangle", 0.05); }
+function sndFlip(i){ beep(440 + i*70, 0.09, "sine", 0.07); }
+function sndInvalid(){ beep(160, 0.18, "square", 0.05); beep(140, 0.2, "square", 0.05, 0.1); }
+function sndWin(){ [523,659,784,1047].forEach(function(f,i){ beep(f, 0.22, "triangle", 0.1, i*0.13); }); }
+function sndLose(){ [392,330,262].forEach(function(f,i){ beep(f, 0.25, "sine", 0.09, i*0.16); }); }
+
+/* ---------- voice ---------- */
+function speak(text){
+  if (!prefs.voice || !("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "hi-IN"; u.rate = 1.02; u.pitch = 1.05;
+    var voices = speechSynthesis.getVoices();
+    var hindi = voices.find(function(v){ return v.lang && v.lang.toLowerCase().indexOf("hi") === 0; });
+    if (hindi) u.voice = hindi;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- grid & keyboard ---------- */
+function buildGrid(){
+  var grid = $("grid"); grid.innerHTML = "";
+  for (var r=0;r<6;r++){
+    var row = document.createElement("div");
+    row.className = "row"; row.id = "row"+r;
+    row.style.gridTemplateColumns = "repeat("+game.len+", var(--tile))";
+    for (var c=0;c<game.len;c++){
+      var tile = document.createElement("div");
+      tile.className = "tile"; tile.id = "tile-"+r+"-"+c;
+      row.appendChild(tile);
+    }
+    grid.appendChild(row);
+  }
+}
+var KB_ROWS = ["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
+function buildKeyboard(){
+  var kb = $("kb"); kb.innerHTML = "";
+  KB_ROWS.forEach(function(letters, ri){
+    var row = document.createElement("div"); row.className = "kb-row";
+    if (ri === 2) row.appendChild(makeKey("ENTER", "wide", "Enter dabao"));
+    letters.split("").forEach(function(ch){ row.appendChild(makeKey(ch, "", ch)); });
+    if (ri === 2) row.appendChild(makeKey("⌫", "wide", "Peeche mitao"));
+    kb.appendChild(row);
+  });
+}
+function makeKey(label, cls, aria){
+  var b = document.createElement("button");
+  b.className = "key " + cls; b.textContent = label;
+  b.dataset.key = label; b.setAttribute("aria-label", aria);
+  b.addEventListener("click", function(){ pressKey(label); });
+  return b;
+}
+function paintKeyboard(){
+  var rank = {grey:1, yellow:2, green:3}, best = {};
+  game.guesses.forEach(function(g){
+    var scores = scoreGuess(g, game.answer);
+    for (var i=0;i<g.length;i++){
+      if (!best[g[i]] || rank[scores[i]] > rank[best[g[i]]]) best[g[i]] = scores[i];
+    }
+  });
+  document.querySelectorAll(".key").forEach(function(k){
+    var ch = k.dataset.key;
+    k.classList.remove("green","yellow","grey");
+    if (best[ch]) k.classList.add(best[ch]);
+  });
+}
+function paintRow(r, instant){
+  var g = game.guesses[r], scores = scoreGuess(g, game.answer);
+  for (var c=0;c<game.len;c++){
+    var tile = $("tile-"+r+"-"+c);
+    tile.textContent = g[c];
+    tile.classList.add("filled", scores[c]);
+    if (!instant){
+      tile.classList.add("flip");
+      tile.style.animationDelay = (c*110)+"ms";
+    }
+  }
+}
+function paintCurrent(){
+  var r = game.guesses.length;
+  if (r >= 6) return;
+  for (var c=0;c<game.len;c++){
+    var tile = $("tile-"+r+"-"+c);
+    var ch = game.current[c] || "";
+    tile.textContent = ch;
+    tile.classList.toggle("filled", !!ch);
+  }
+}
+function renderAll(instant){
+  buildGrid(); buildKeyboard();
+  for (var r=0;r<game.guesses.length;r++) paintRow(r, instant);
+  paintCurrent(); paintKeyboard(); renderActions(); updateStatus(); updateStreakChip();
+}
+
+/* ---------- status & actions ---------- */
+function updateStreakChip(){
+  var s = mode==="kids" ? stats4.streak : stats5.streak;
+  $("streakChip").textContent = "🔥 " + s;
+}
+function updateStatus(){
+  var el = $("status");
+  if (game.done){
+    el.innerHTML = game.won
+      ? "🎉 Shabd mil gaya: <b>"+game.answer+"</b> · "+game.guesses.length+"/6"
+      : "🦁 Shabd tha: <b>"+game.answer+"</b> · kal phir try karo!";
+    return;
+  }
+  if (game.hintUsed){
+    el.innerHTML = "💡 Hint: <b>"+game.cat+"</b> · pehla akshar “<b>"+game.answer[0]+"</b>”";
+    return;
+  }
+  if (mode === "practice"){
+    el.innerHTML = "🎲 Practice mode · jitna chaaho khelo, streak safe hai!";
+  } else if (mode === "kids"){
+    el.innerHTML = "🧒 Aasaan Shabd <b>#"+game.dayNum+"</b> · 4 akshar, 6 mauke"+(game.special ? " · 🎄 Tyohar special!" : "");
+  } else {
+    el.innerHTML = "📅 Aaj ka shabd <b>#"+game.dayNum+"</b> · sabke liye ek hi, 6 mauke"+(game.special ? " · 🎄 Tyohar special!" : "");
+  }
+}
+function renderActions(){
+  var box = $("actions"); box.innerHTML = "";
+  if (mode === "practice"){
+    [5,4].forEach(function(len){
+      var chip = document.createElement("button");
+      chip.className = "pill-btn" + (practiceLen===len ? " primary" : "");
+      chip.textContent = len===5 ? "5 akshar" : "4 akshar 🧒";
+      chip.addEventListener("click", function(){ practiceLen = len; startPractice(); });
+      box.appendChild(chip);
+    });
+    var naya = document.createElement("button");
+    naya.className = "pill-btn"; naya.textContent = "🔁 Naya Shabd";
+    naya.addEventListener("click", function(){ startPractice(); toast("Naya shabd aa gaya! 🎲"); });
+    box.appendChild(naya);
+  }
+  if (!game.done){
+    var hint = document.createElement("button");
+    hint.className = "pill-btn"; hint.id = "hintBtn";
+    hint.textContent = game.hintUsed ? "💡 Hint mil gaya" : "💡 Ek Hint";
+    hint.disabled = game.hintUsed;
+    hint.addEventListener("click", useHint);
+    box.appendChild(hint);
+  } else {
+    var share = document.createElement("button");
+    share.className = "pill-btn green"; share.textContent = "💬 Result Share Karo";
+    share.addEventListener("click", function(){ showResult(false); });
+    box.appendChild(share);
+    if (mode !== "practice"){
+      var prac = document.createElement("button");
+      prac.className = "pill-btn primary"; prac.textContent = "🎲 Practice Khelo";
+      prac.addEventListener("click", function(){ setMode("practice"); });
+      box.appendChild(prac);
+    }
+  }
+}
+
+/* ---------- game setup ---------- */
+function dailySaveKey(len){ return len===5 ? "rks_daily5" : "rks_daily4"; }
+function persistDaily(){
+  if (mode === "practice") return;
+  save(dailySaveKey(game.len), {
+    dayNum: game.dayNum, guesses: game.guesses,
+    hintUsed: game.hintUsed, done: game.done, won: game.won
+  });
+}
+function startDaily(len){
+  var today = new Date();
+  var pick = pickDaily(today, len);
+  var dn = dayNumber(today);
+  game = { len:len, answer:pick.word, cat:pick.cat, special:pick.special,
+           guesses:[], current:"", hintUsed:false, done:false, won:false, dayNum:dn };
+  var saved = load(dailySaveKey(len), null);
+  if (saved && saved.dayNum === dn && Array.isArray(saved.guesses)){
+    game.guesses = saved.guesses.filter(function(g){ return g && g.length===len; }).slice(0,6);
+    game.hintUsed = !!saved.hintUsed;
+    game.done = !!saved.done;
+    game.won = !!saved.won;
+  }
+  renderAll(true);
+}
+function startPractice(){
+  var list = practiceLen===5 ? DATA.ANS5 : DATA.KIDS;
+  var pick = list[Math.floor(Math.random()*list.length)];
+  game = { len:practiceLen, answer:pick[0], cat:pick[1], special:false,
+           guesses:[], current:"", hintUsed:false, done:false, won:false, dayNum:0 };
+  renderAll(true);
+}
+function setMode(m){
+  mode = m;
+  $("tabDaily").classList.toggle("active", m==="daily");
+  $("tabKids").classList.toggle("active", m==="kids");
+  $("tabPractice").classList.toggle("active", m==="practice");
+  if (m === "daily") startDaily(5);
+  else if (m === "kids") startDaily(4);
+  else startPractice();
+}
+
+/* ---------- play ---------- */
+function pressKey(label){
+  if (animating || !game || game.done) return;
+  if (document.querySelector(".overlay.open")) return;
+  if (label === "ENTER"){ submitGuess(); return; }
+  if (label === "⌫"){
+    if (game.current.length){ game.current = game.current.slice(0,-1); sndKey(); paintCurrent(); }
+    return;
+  }
+  if (/^[A-Z]$/.test(label) && game.current.length < game.len){
+    game.current += label; sndKey(); paintCurrent();
+  }
+}
+function shakeRow(){
+  var row = $("row"+game.guesses.length);
+  if (!row) return;
+  row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake");
+}
+function submitGuess(){
+  var guess = game.current;
+  if (guess.length < game.len){
+    shakeRow(); sndInvalid();
+    toast("Pehle poora "+game.len+"-akshar ka shabd likho! ✍️");
+    return;
+  }
+  var dict = game.len===5 ? DICT5 : DICT4;
+  if (!dict.has(guess)){
+    shakeRow(); sndInvalid();
+    toast(INVALID_LINES[invalidIdx++ % INVALID_LINES.length]);
+    return;
+  }
+  animating = true;
+  game.guesses.push(guess);
+  game.current = "";
+  var r = game.guesses.length - 1;
+  var scores = scoreGuess(guess, game.answer);
+  for (var c=0;c<game.len;c++){
+    (function(c){
+      setTimeout(function(){
+        var tile = $("tile-"+r+"-"+c);
+        tile.textContent = guess[c];
+        tile.classList.add("filled","flip");
+        setTimeout(function(){ tile.classList.add(scores[c]); sndFlip(c); }, 260);
+      }, c*110);
+    })(c);
+  }
+  var total = game.len*110 + 620;
+  setTimeout(function(){
+    animating = false;
+    paintKeyboard();
+    var won = guess === game.answer;
+    if (won || game.guesses.length >= 6){
+      finishGame(won);
+    } else {
+      var greens = scores.filter(function(s){ return s==="green"; }).length;
+      var anyHit = scores.some(function(s){ return s!=="grey"; });
+      if (greens === game.len-1){ toast("Bahut paas ho! 🔥 Ek akshar aur!"); speak("Bahut paas ho! Ek akshar aur!"); }
+      else if (!anyHit && game.guesses.length === 1){ toast("Arre, ek bhi nahi mila! Koi baat nahi, 5 mauke bache hain 😄"); }
+      persistDaily(); renderActions(); updateStatus();
+    }
+  }, total);
+}
+function finishGame(won){
+  game.done = true; game.won = won;
+  if (mode !== "practice"){
+    if (game.len === 5){ stats5 = applyResult(stats5, game.dayNum, won, game.guesses.length); save("rks_stats5", stats5); }
+    else { stats4 = applyResult(stats4, game.dayNum, won, game.guesses.length); save("rks_stats4", stats4); }
+  }
+  persistDaily(); renderActions(); updateStatus(); updateStreakChip();
+  if (won){
+    var r = game.guesses.length - 1;
+    for (var c=0;c<game.len;c++){
+      (function(c){ setTimeout(function(){ $("tile-"+r+"-"+c).classList.add("bounce"); }, c*90); })(c);
+    }
+    sndWin(); confetti();
+    speak("Kya baat hai, shabd pakad liya! " + WIN_LINES[Math.min(game.guesses.length,6)-1].replace(/[^\u0900-\u097Fa-zA-Z ,.!]/g,""));
+  } else {
+    sndLose();
+    speak("Arre, shabd chhup gaya! Shabd tha " + game.answer + ". Kal phir try karna!");
+  }
+  setTimeout(function(){ showResult(true); }, won ? 1150 : 700);
+}
+function useHint(){
+  if (game.done || game.hintUsed) return;
+  game.hintUsed = true;
+  persistDaily(); renderActions(); updateStatus();
+  beep(880, 0.15, "triangle", 0.09); beep(1175, 0.2, "triangle", 0.09, 0.12);
+  toast("💡 Hint: "+game.cat+" · pehla akshar “"+game.answer[0]+"”", 4200);
+  speak("Hint mil gaya! Category hai " + game.cat.replace(/[^\u0900-\u097Fa-zA-Z /-]/g,"") + ", aur pehla akshar hai " + game.answer[0]);
+}
+function confetti(){
+  var colors = ["#F59E0B","#EC4899","#22C55E","#F97316","#EAB308"];
+  for (var i=0;i<60;i++){
+    var p = document.createElement("div");
+    p.className = "confetti";
+    p.style.left = Math.random()*100 + "vw";
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (1.6 + Math.random()*1.6) + "s";
+    p.style.animationDelay = (Math.random()*0.5) + "s";
+    document.body.appendChild(p);
+    (function(p){ setTimeout(function(){ p.remove(); }, 4200); })(p);
+  }
+}
+/* ---------- result & share ---------- */
+function currentShare(){
+  return buildShare({
+    mode: mode==="kids" ? "kids" : mode,
+    dayNum: mode==="practice" ? 0 : game.dayNum,
+    answer: game.answer, guesses: game.guesses, won: game.won,
+    hintUsed: game.hintUsed,
+    streak: mode==="practice" ? 0 : (game.len===5 ? stats5.streak : stats4.streak),
+    name: playerName
+  });
+}
+function showResult(announce){
+  $("resultTitle").textContent = game.won ? "🎉 Kya Baat Hai!" : "🦁 Kal Phir Try Karna!";
+  $("resultLine").textContent = game.won
+    ? WIN_LINES[Math.min(game.guesses.length,6)-1]
+    : LOSE_LINE;
+  $("resultWord").textContent = game.answer;
+  $("resultCat").textContent = game.cat + (game.hintUsed ? " · 💡 hint liya tha" : "");
+  $("sharePreview").textContent = currentShare();
+  $("countdownBox").style.display = mode==="practice" ? "none" : "";
+  $("practiceFromResult").textContent = mode==="practice" ? "🔁 Ek Aur Practice Shabd" : "🎲 Practice Khelo, Unlimited!";
+  openOverlay("resultOverlay");
+  updateCountdown();
+}
+function updateCountdown(){
+  var now = new Date();
+  var mid = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
+  var s = Math.max(0, Math.floor((mid - now)/1000));
+  var h = String(Math.floor(s/3600)).padStart(2,"0");
+  var m = String(Math.floor(s%3600/60)).padStart(2,"0");
+  var sec = String(s%60).padStart(2,"0");
+  $("countdownTime").textContent = h+":"+m+":"+sec;
+}
+setInterval(updateCountdown, 1000);
+
+/* ---------- stats ---------- */
+function statsSection(title, st){
+  var winPct = st.played ? Math.round(st.wins/st.played*100) : 0;
+  var maxDist = Math.max.apply(null, st.dist.concat([1]));
+  var html = '<h3 style="font-family:\'Baloo 2\',cursive;margin:14px 0 6px;font-size:19px">'+title+'</h3>';
+  html += '<div class="stat-grid">'
+    + '<div class="stat-box"><div class="num">'+st.played+'</div><div class="lbl">KHELE</div></div>'
+    + '<div class="stat-box"><div class="num">'+winPct+'%</div><div class="lbl">JEET</div></div>'
+    + '<div class="stat-box"><div class="num">🔥'+st.streak+'</div><div class="lbl">STREAK</div></div>'
+    + '<div class="stat-box"><div class="num">'+st.maxStreak+'</div><div class="lbl">BEST STREAK</div></div>'
+    + '</div>';
+  if (!st.played){
+    html += '<p style="text-align:center;color:var(--ink2)">Abhi tak koi game nahi khela, aaj ka shabd tumhara intezaar kar raha hai! 📝</p>';
+    return html;
+  }
+  html += '<p style="font-weight:900;margin:8px 0 4px">Kitne maukon me jeete?</p>';
+  st.dist.forEach(function(n, i){
+    var w = Math.max(9, Math.round(n/maxDist*100));
+    html += '<div class="dist-row"><span style="width:14px">'+(i+1)+'</span>'
+      + '<div class="dist-bar'+(n===maxDist && n>0 ? " hot" : "")+'" style="width:'+w+'%">'+n+'</div></div>';
+  });
+  return html;
+}
+function renderStats(){
+  $("statsBody").innerHTML =
+    statsSection("📅 Roz Ka Shabd · 5 akshar", stats5) +
+    statsSection("🧒 Aasaan Shabd · 4 akshar", stats4);
+}
+
+/* ---------- overlays ---------- */
+function openOverlay(id){ $(id).classList.add("open"); }
+function closeOverlay(id){ $(id).classList.remove("open"); }
+document.querySelectorAll("[data-close]").forEach(function(b){
+  b.addEventListener("click", function(){ closeOverlay(b.dataset.close); });
+});
+document.querySelectorAll(".overlay").forEach(function(ov){
+  ov.addEventListener("click", function(e){ if (e.target === ov) ov.classList.remove("open"); });
+});
+
+/* ---------- events ---------- */
+$("tabDaily").addEventListener("click", function(){ setMode("daily"); });
+$("tabKids").addEventListener("click", function(){ setMode("kids"); });
+$("tabPractice").addEventListener("click", function(){ setMode("practice"); });
+$("statsBtn").addEventListener("click", function(){ renderStats(); openOverlay("statsOverlay"); });
+$("guideBtn").addEventListener("click", function(){
+  $("nameInput").value = playerName; openOverlay("guideOverlay");
+});
+function syncPrefButtons(){
+  $("voiceBtn").classList.toggle("off", !prefs.voice);
+  $("soundBtn").classList.toggle("off", !prefs.sound);
+}
+$("voiceBtn").addEventListener("click", function(){
+  prefs.voice = !prefs.voice; save("rks_prefs", prefs); syncPrefButtons();
+  toast(prefs.voice ? "📣 Voice ON, announcement sunai degi!" : "🔇 Voice OFF");
+  if (prefs.voice) speak("Voice on ho gaya!");
+  else if ("speechSynthesis" in window) speechSynthesis.cancel();
+});
+$("soundBtn").addEventListener("click", function(){
+  prefs.sound = !prefs.sound; save("rks_prefs", prefs); syncPrefButtons();
+  toast(prefs.sound ? "🔊 Sound ON" : "🔇 Sound OFF");
+  if (prefs.sound) sndKey();
+});
+var chipsBox = $("nameChips");
+NAME_CHIPS.forEach(function(n){
+  var c = document.createElement("button");
+  c.className = "chip"; c.textContent = n;
+  c.addEventListener("click", function(){
+    $("nameInput").value = n.replace(/\s*[^\u0900-\u097Fa-zA-Z ]+$/,"").trim() || n;
+    sndKey();
+  });
+  chipsBox.appendChild(c);
+});
+$("guideStart").addEventListener("click", function(){
+  playerName = $("nameInput").value.trim().slice(0,16);
+  save("rks_name", playerName);
+  save("rks_seenGuide", true);
+  closeOverlay("guideOverlay");
+  toast(playerName ? "Chalo "+playerName+", aaj ka shabd pakdo! 🎯" : "Chalo, aaj ka shabd pakdo! 🎯");
+  speak("Chalo, khel shuru! Aaj ka shabd pakdo!");
+});
+$("waShare").addEventListener("click", function(){
+  window.open("https://wa.me/?text=" + encodeURIComponent(currentShare()), "_blank");
+});
+$("copyShare").addEventListener("click", function(){
+  var text = currentShare();
+  function done(){ toast("📋 Result copy ho gaya, kahin bhi paste karo!"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  ta.remove();
+}
+$("practiceFromResult").addEventListener("click", function(){
+  closeOverlay("resultOverlay");
+  if (mode === "practice") startPractice();
+  else setMode("practice");
+});
+document.addEventListener("keydown", function(e){
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var tag = (document.activeElement || {}).tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
+  if (e.key === "Enter"){ e.preventDefault(); pressKey("ENTER"); }
+  else if (e.key === "Backspace"){ e.preventDefault(); pressKey("⌫"); }
+  else if (/^[a-zA-Z]$/.test(e.key)){ pressKey(e.key.toUpperCase()); }
+});
+
+/* ---------- toran + init ---------- */
+(function(){
+  var t = $("toran"), html = "";
+  for (var i=0;i<34;i++) html += "<i></i>";
+  t.innerHTML = html;
+})();
+syncPrefButtons();
+setMode("daily");
+if (!load("rks_seenGuide", false)){
+  $("nameInput").value = playerName;
+  setTimeout(function(){ openOverlay("guideOverlay"); }, 450);
+}
+/* midnight rollover: naya din, naya shabd */
+var bootDay = dayNumber(new Date());
+setInterval(function(){
+  var nowDay = dayNumber(new Date());
+  if (nowDay !== bootDay){
+    bootDay = nowDay;
+    if (mode !== "practice") setMode(mode);
+    toast("🌅 Naya din, naya shabd aa gaya!");
+  }
+}, 30000);
+
+})();
+</script>
+</body>
+</html>

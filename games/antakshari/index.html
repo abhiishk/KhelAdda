@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Antakshari KhelAdda, doston aur family ke saath online ya ek phone par gaano ki team baazi. QR se join karo, akshar se gaana gao!">
+<meta property="og:title" content="Antakshari, KhelAdda 🎤">
+<meta property="og:description" content="Team Sheru vs Team Gabbar! Akshar se gaana shuru karo, voice host, special rounds aur hint bank ke saath.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kheladda.pages.dev/games/antakshari/">
+<meta property="og:image" content="https://kheladda.pages.dev/games/antakshari/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%237b1e5a'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffb703' font-family='sans-serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+<title>Antakshari, KhelAdda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--plum:#4a1042;--plum2:#7b1e5a;--gulabi:#e6397a;--marigold:#ffb703;--orange:#fb8500;--teal:#0a9396;--cream:#fff8ec;--ink:#33102c;--muted:#7a5a72;--card:#fff;--line:#f3d9e8;--good:#12805c;--bad:#c9184a}
+html,body{margin:0;padding:0}
+body{font-family:'Hind',system-ui,sans-serif;background:linear-gradient(180deg,#fff3d6 0,#ffe4ef 46%,#f3e8ff 100%);color:var(--ink);min-height:100dvh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.baloo{font-family:'Baloo 2','Hind',sans-serif}
+button{font-family:inherit;cursor:pointer;border:none;min-height:44px}
+input,select{font-family:inherit;font-size:16px;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;width:100%;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid #ffd166;border-color:var(--orange)}
+.wrap{max-width:640px;margin:0 auto;padding:14px 16px 28px}
+.toran{display:flex;justify-content:space-between;padding:6px 2px 0;pointer-events:none}
+.toran i{width:16px;height:16px;border-radius:50%;display:block;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.toran i:nth-child(odd){background:var(--marigold);transform:translateY(8px)}
+.toran i:nth-child(even){background:var(--orange)}
+.toran i:nth-child(3n){background:var(--gulabi)}
+.hero{text-align:center;padding:14px 0 4px}
+.hero .notes{font-size:26px;letter-spacing:10px;color:var(--plum2)}
+.hero h1{font-size:clamp(44px,13vw,68px);line-height:1;margin:4px 0 2px;color:var(--plum)}
+.hero h1 span{color:var(--gulabi)}
+.hero p{margin:4px auto 0;max-width:460px;color:var(--muted);font-weight:600;font-size:17px}
+.microw{display:flex;justify-content:center;gap:12px;margin:14px 0 4px}
+.face{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;border:3px solid #fff;box-shadow:0 6px 16px rgba(74,16,66,.22)}
+.face.a{background:#ffe0ec}.face.b{background:#d8f3dc}.face.c{background:#fff3bf}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 10px 26px rgba(74,16,66,.10);margin-top:16px}
+.modebtn{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 6px 16px rgba(74,16,66,.08);transition:transform .12s}
+.modebtn:active{transform:scale(.98)}
+.modebtn .ic{font-size:34px;width:58px;height:58px;flex:0 0 58px;border-radius:18px;display:grid;place-items:center}
+.modebtn b{font-family:'Baloo 2';font-size:21px;display:block;color:var(--plum)}
+.modebtn small{color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.35;display:block}
+.btn{width:100%;border-radius:16px;padding:14px 18px;font-family:'Baloo 2';font-size:19px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--gulabi),var(--plum2));box-shadow:0 8px 18px rgba(230,57,122,.35)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.btn.alt{background:linear-gradient(135deg,var(--orange),#e36414);box-shadow:0 8px 18px rgba(251,133,0,.35)}
+.btn.teal{background:linear-gradient(135deg,var(--teal),#046a6d);box-shadow:0 8px 18px rgba(10,147,150,.3)}
+.btn.ghost{background:#fff;color:var(--plum2);border:2px solid var(--line);box-shadow:none}
+.btn.small{width:auto;padding:10px 16px;font-size:16px;border-radius:999px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+label.fl{display:block;font-weight:700;color:var(--plum);margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:#fff0f6;border:2px solid #ffc2d9;color:var(--plum2);border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px}
+.chip:active{background:#ffd6e8}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(74,16,66,.96);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:0 0 16px 16px}
+.topbar .tb-info{font-weight:700;font-size:14.5px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar button{background:rgba(255,255,255,.16);color:#fff;border-radius:999px;width:42px;height:42px;min-height:42px;font-size:19px;flex:0 0 42px}
+.topbar button.off{opacity:.45}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.team{background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px;text-align:center;transition:all .2s}
+.team.active{border-color:var(--marigold);box-shadow:0 0 0 4px #ffe9a8,0 10px 22px rgba(251,133,0,.25);transform:translateY(-2px)}
+.team .tname{font-family:'Baloo 2';font-weight:800;font-size:19px;color:var(--plum);word-break:break-word}
+.team .tscore{font-family:'Baloo 2';font-size:42px;font-weight:800;line-height:1;color:var(--gulabi)}
+.team.b .tscore{color:var(--teal)}
+.team .tplayers{font-size:13px;color:var(--muted);font-weight:600;line-height:1.4}
+.streak{font-weight:800;color:#e36414;min-height:22px}
+.letterstage{text-align:center;margin-top:16px;background:linear-gradient(160deg,var(--plum),var(--plum2));border-radius:26px;color:#fff;padding:18px 14px 20px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(74,16,66,.35)}
+.letterstage:before{content:"♪ ♫ ♪ ♫ ♪";position:absolute;top:8px;left:0;right:0;color:rgba(255,255,255,.25);letter-spacing:14px;font-size:18px}
+.turnline{font-family:'Baloo 2';font-size:20px;font-weight:800;color:#ffd6e8;margin-top:14px}
+.bigletter{font-family:'Baloo 2';font-size:clamp(96px,32vw,140px);line-height:1.02;font-weight:800;color:var(--marigold);text-shadow:0 6px 0 rgba(0,0,0,.25);animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.6) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
+.fromletter{color:#ffe9a8;font-weight:700}
+.special{display:none;background:var(--marigold);color:#5a3400;font-family:'Baloo 2';font-weight:800;border-radius:999px;padding:8px 16px;margin:10px auto 0;width:fit-content;max-width:100%;font-size:16.5px}
+.special.show{display:block;animation:pop .3s ease}
+.timerwrap{display:flex;justify-content:center;margin-top:12px}
+.ring{position:relative;width:92px;height:92px}
+.ring svg{transform:rotate(-90deg)}
+.ring .tnum{position:absolute;inset:0;display:grid;place-items:center;font-family:'Baloo 2';font-size:32px;font-weight:800;color:#fff}
+.ring.danger .tnum{color:#ff8fa3;animation:blink .5s infinite alternate}
+@keyframes blink{from{transform:scale(1)}to{transform:scale(1.14)}}
+.commentary{background:#fff;border:2px dashed #ffc2d9;border-radius:16px;padding:12px 14px;margin-top:14px;font-weight:700;color:var(--plum2);text-align:center;font-size:16.5px}
+.gadiya{font-size:26px;padding:18px;border-radius:20px;margin-top:12px}
+.hintbox{display:none;background:#fff8e1;border:2px solid #ffe082;border-radius:16px;padding:12px 14px;margin-top:12px}
+.hintbox.show{display:block}
+.hintbox b{color:#8a5a00}
+.hintbox li{font-weight:700;margin:4px 0}
+.judgebox{background:#fff;border:3px solid var(--marigold);border-radius:22px;padding:16px;margin-top:14px;text-align:center;box-shadow:0 10px 24px rgba(251,133,0,.2)}
+.judgebox .song{font-family:'Baloo 2';font-size:26px;font-weight:800;color:var(--plum);word-break:break-word}
+.matchtag{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:800;margin-top:8px;font-size:14.5px}
+.matchtag.ok{background:#d3f9d8;color:var(--good)}
+.matchtag.no{background:#ffe0e6;color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chain span{background:#f3e8ff;border:1.5px solid #d8b4fe;color:var(--plum);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(51,16,44,.62);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal.open{display:flex}
+.sheet{background:var(--cream);width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:26px 26px 0 0;padding:22px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet .gadiya{position:sticky;bottom:0;z-index:2}
+.sheet h2{margin:0 0 4px;color:var(--plum);font-size:28px}
+.sheet .sub{color:var(--muted);font-weight:600;margin:0}
+@media(min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:26px}}
+.codebig{font-family:'Baloo 2';font-size:52px;font-weight:800;letter-spacing:8px;text-align:center;color:var(--plum);background:#fff;border:3px dashed var(--gulabi);border-radius:20px;padding:10px 4px 10px 12px;margin-top:12px}
+#qrbox{display:flex;justify-content:center;margin:16px 0 6px}
+#qrbox img,#qrbox canvas{border:8px solid #fff;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.lobbyteams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.lobbyteam{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px}
+.lobbyteam h3{margin:0 0 8px;color:var(--plum);font-size:18px}
+.lobbyteam li{font-weight:600;margin:4px 0;list-style:none}
+.lobbyteam ul{margin:0;padding:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2fbf71;margin-right:6px}
+.dot.off{background:#c9b8c4}
+.endbox{text-align:center}
+.endbox .trophy{font-size:76px;line-height:1.1}
+.endbox h2{font-size:34px;color:var(--plum);margin:4px 0}
+.titlebadge{display:inline-block;background:linear-gradient(135deg,var(--marigold),var(--orange));color:#fff;font-family:'Baloo 2';font-weight:800;border-radius:999px;padding:7px 18px;margin:6px 4px;font-size:16px}
+footer{text-align:center;padding:22px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--muted);font-weight:600;font-size:14.5px}
+footer a{color:var(--plum2);font-weight:800}
+.hidden{display:none!important}
+.waiting{text-align:center;font-weight:700;color:var(--muted);padding:16px 8px;font-size:17px}
+.guide li{margin:9px 0;font-weight:600;line-height:1.45}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--plum);color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;z-index:90;opacity:0;pointer-events:none;transition:all .25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <!-- HOME -->
+  <section id="scr-home">
+    <div class="toran" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hero">
+      <div class="notes" aria-hidden="true">♪ ♫ ♪</div>
+      <h1>Anta<span>kshari</span></h1>
+      <p>Gaano ki team baazi! Pichhle gaane ke aakhri akshar se naya gaana shuru karo, dost, family, sab apne phone se.</p>
+      <div class="microw" aria-hidden="true"><div class="face a">🎤</div><div class="face b">🎹</div><div class="face c">🥁</div></div>
+    </div>
+    <button class="modebtn" id="btn-create-open"><span class="ic" style="background:#ffe0ec">👑</span><span><b>Room Banao (Online)</b><small>2 teams, 2–20 khiladi. QR scan karke sab join karein, kahin se bhi khelo.</small></span></button>
+    <button class="modebtn" id="btn-join-open"><span class="ic" style="background:#d8f3dc">📷</span><span><b>Room Join Karo</b><small>Dost ne code bheja hai? Code daalo, team chuno, gaana shuru!</small></span></button>
+    <button class="modebtn" id="btn-pass-open"><span class="ic" style="background:#fff3bf">📱</span><span><b>Pass &amp; Play</b><small>Ek hi phone, do teams aamne-saamne. Ghar ki party ke liye perfect.</small></span></button>
+    <button class="modebtn" id="btn-solo-open"><span class="ic" style="background:#e7f5ff">🤖</span><span><b>Solo Practice</b><small>Computer team ke khilaf akela khelo aur apni taiyaari pakki karo.</small></span></button>
+    <div class="row" style="margin-top:14px">
+      <button class="btn ghost" id="btn-guide">📖 Kaise Khelein?</button>
+      <button class="btn ghost" id="btn-sound-home">🔊 Sound: On</button>
+    </div>
+    <div class="card" style="text-align:center">
+      <b class="baloo" style="font-size:19px;color:var(--plum)">🎁 Special Rounds har 5th turn par!</b>
+      <p style="margin:6px 0 0;color:var(--muted);font-weight:600">90s ke gaane • Hero ka gaana • Sheher wala gaana • Christmas–New Year • Ek Shabd challenge. Aur atko toh <b>Hint</b>, 400+ gaano ka bank ready hai!</p>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="scr-lobby" class="hidden">
+    <div class="topbar"><span class="tb-info" id="lobby-tb">🎤 Lobby</span>
+      <button id="btn-voice-lobby" title="Voice on/off">📣</button>
+      <button id="btn-sound-lobby" title="Sound on/off">🔊</button>
+      <button id="btn-leave-lobby" title="Leave">🚪</button></div>
+    <div class="card">
+      <h2 class="baloo" style="margin:0;color:var(--plum);font-size:26px">Room code doston ko bhejo!</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-weight:600">QR scan karo ya code batao, naam likho, team chuno, bas!</p>
+      <div class="codebig" id="lobby-code">------</div>
+      <div id="qrbox"></div>
+      <div class="row">
+        <button class="btn alt" id="btn-copy-link">🔗 Join Link Copy</button>
+        <button class="btn ghost" id="btn-share-link">📤 Share Karo</button>
+      </div>
+      <div class="lobbyteams">
+        <div class="lobbyteam"><h3 id="lobby-team-a">Team A</h3><ul id="lobby-players-a"></ul></div>
+        <div class="lobbyteam"><h3 id="lobby-team-b">Team B</h3><ul id="lobby-players-b"></ul></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost" id="btn-switch-team">🔄 Team Badlo</button>
+      </div>
+      <div id="host-settings" class="hidden">
+        <label class="fl" for="set-timer">⏱️ Har turn ka time</label>
+        <select id="set-timer"><option value="20">20 second, tez raftaar!</option><option value="30" selected>30 second, classic</option><option value="45">45 second, aaram se</option></select>
+        <label class="fl" for="set-target">🏁 Game kitna lamba?</label>
+        <select id="set-target"><option value="turns10">10 turns</option><option value="turns20" selected>20 turns</option><option value="first10">Pehle 10 points wala jeeta</option></select>
+      </div>
+      <p class="waiting" id="lobby-wait">Host ke shuru karne ka intezaar… chai pi lo ☕</p>
+      <button class="btn gadiya hidden" id="btn-start-online">🎤 Antakshari Shuru Karo!</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="scr-game" class="hidden">
+    <div class="topbar"><span class="tb-info" id="game-tb">🎤 Antakshari</span>
+      <button id="btn-voice-game" title="Voice on/off">📣</button>
+      <button id="btn-sound-game" title="Sound on/off">🔊</button>
+      <button id="btn-leave-game" title="Leave">🚪</button></div>
+
+    <div class="scores">
+      <div class="team" id="teamcard-0"><div class="tname" id="tname-0">Team A</div><div class="tscore" id="tscore-0">0</div><div class="streak" id="tstreak-0"></div><div class="tplayers" id="tplayers-0"></div></div>
+      <div class="team b" id="teamcard-1"><div class="tname" id="tname-1">Team B</div><div class="tscore" id="tscore-1">0</div><div class="streak" id="tstreak-1"></div><div class="tplayers" id="tplayers-1"></div></div>
+    </div>
+
+    <div class="letterstage">
+      <div class="turnline" id="turnline">Team ki baari</div>
+      <div class="bigletter" id="bigletter">M</div>
+      <div class="fromletter" id="fromletter">‘M’ se gaana shuru karo!</div>
+      <div class="special" id="special-banner"></div>
+      <div class="timerwrap"><div class="ring" id="ring">
+        <svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="9"/><circle id="ring-fg" cx="46" cy="46" r="40" fill="none" stroke="#ffb703" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="0"/></svg>
+        <div class="tnum" id="tnum">30</div></div></div>
+    </div>
+
+    <div class="commentary" id="commentary">Harmonium baj raha hai… 🎹</div>
+
+    <div id="claim-area">
+      <label class="fl" for="song-input">🎵 Gaane ka naam / pehli line likho (sirf claim bhi chalega)</label>
+      <input id="song-input" type="text" maxlength="90" placeholder="Jaise: Mere Sapno Ki Rani…" autocomplete="off">
+      <button class="btn gadiya" id="btn-gadiya">🎤 GA DIYA!</button>
+      <button class="btn ghost" id="btn-hint" style="margin-top:10px">💡 Hint Do! <span style="font-weight:600">(1 point katega)</span></button>
+      <div class="hintbox" id="hintbox"></div>
+    </div>
+    <p class="waiting hidden" id="claim-waiting"></p>
+
+    <div class="judgebox hidden" id="judge-area">
+      <div style="font-weight:800;color:var(--muted)" id="judge-who">Team ne gaya:</div>
+      <div class="song" id="judge-song">, </div>
+      <div><span class="matchtag ok" id="judge-match"></span></div>
+      <p style="font-weight:700;color:var(--muted);margin:10px 0 4px" id="judge-ask">Dusri team batao, sahi gaya ya galat?</p>
+      <div class="row" id="judge-btns">
+        <button class="btn teal" id="btn-sahi">✅ SAHI!</button>
+        <button class="btn" id="btn-galat" style="background:linear-gradient(135deg,#e53888,#c9184a)">❌ GALAT!</button>
+      </div>
+      <p class="waiting hidden" id="judge-waiting">Judge ka faisla aa raha hai… ⚖️</p>
+    </div>
+
+    <div class="card" id="chain-card">
+      <b class="baloo" style="color:var(--plum);font-size:18px">🔗 Gaano ki chain</b>
+      <div class="chain" id="chain"><span>Abhi chain shuru nahi hui</span></div>
+    </div>
+
+    <div class="card endbox hidden" id="end-area">
+      <div class="trophy" id="end-trophy">🏆</div>
+      <h2 id="end-title">Team jeet gayi!</h2>
+      <p id="end-sub" style="font-weight:700;color:var(--muted);margin:4px 0"></p>
+      <div id="end-titles"></div>
+      <button class="btn alt" id="btn-share-result" style="margin-top:14px">📤 Result Share Karo</button>
+      <button class="btn teal hidden" id="btn-rematch" style="margin-top:10px">🔁 Ek Aur Baazi!</button>
+      <button class="btn ghost" id="btn-home-end" style="margin-top:10px">🏠 Home</button>
+    </div>
+  </section>
+
+  <footer>Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma</footer>
+</div>
+
+<!-- CREATE POPUP -->
+<div class="modal" id="modal-create"><div class="sheet">
+  <h2>👑 Room Banao</h2><p class="sub">Naam chuno, teams ke naam rakho, QR ready ho jayega!</p>
+  <label class="fl" for="create-name">Tumhara naam</label>
+  <input id="create-name" maxlength="18" placeholder="Apna naam likho">
+  <div class="chips" data-chips="create-name"></div>
+  <label class="fl" for="create-teama">Team A ka naam (tumhari team)</label>
+  <input id="create-teama" maxlength="20" placeholder="Team Sheru">
+  <div class="chips" data-chips="create-teama"></div>
+  <label class="fl" for="create-teamb">Team B ka naam</label>
+  <input id="create-teamb" maxlength="20" placeholder="Team Gabbar">
+  <div class="chips" data-chips="create-teamb"></div>
+  <button class="btn gadiya" id="btn-create-go">🎤 Room Banao!</button>
+  <button class="btn ghost" data-close style="margin-top:10px">Band Karo</button>
+</div></div>
+
+<!-- JOIN POPUP -->
+<div class="modal" id="modal-join"><div class="sheet">
+  <h2>📷 Room Join Karo</h2><p class="sub">Code daalo, naam likho, team chuno, gaana shuru!</p>
+  <label class="fl" for="join-code">Room code (6 akshar)</label>
+  <input id="join-code" maxlength="6" placeholder="ABC123" style="text-transform:uppercase;letter-spacing:4px;font-weight:800">
+  <label class="fl" for="join-name">Tumhara naam</label>
+  <input id="join-name" maxlength="18" placeholder="Apna naam likho">
+  <div class="chips" data-chips="join-name"></div>
+  <label class="fl" for="join-team">Kaunsi team?</label>
+  <select id="join-team"><option value="0">Team A</option><option value="1">Team B</option></select>
+  <button class="btn gadiya" id="btn-join-go">🎵 Join Karo!</button>
+  <button class="btn ghost" data-close style="margin-top:10px">Band Karo</button>
+</div></div>
+
+<!-- PASS POPUP -->
+<div class="modal" id="modal-pass"><div class="sheet">
+  <h2>📱 Pass &amp; Play</h2><p class="sub">Ek phone, do teams. Phone usi team ko do jiski baari hai!</p>
+  <label class="fl" for="pass-teama">Team A ka naam</label>
+  <input id="pass-teama" maxlength="20" placeholder="Team Sheru">
+  <div class="chips" data-chips="pass-teama"></div>
+  <label class="fl" for="pass-teamb">Team B ka naam</label>
+  <input id="pass-teamb" maxlength="20" placeholder="Team Gabbar">
+  <div class="chips" data-chips="pass-teamb"></div>
+  <div class="row"><div><label class="fl" for="pass-timer">⏱️ Time</label><select id="pass-timer"><option value="20">20 second</option><option value="30" selected>30 second</option><option value="45">45 second</option></select></div><div><label class="fl" for="pass-target">🏁 Lambai</label><select id="pass-target"><option value="turns10">10 turns</option><option value="turns20" selected>20 turns</option><option value="first10">Pehle 10 points wala jeeta</option></select></div></div>
+  <button class="btn gadiya" id="btn-pass-go">🎤 Shuru Karo!</button>
+  <button class="btn ghost" data-close style="margin-top:10px">Band Karo</button>
+</div></div>
+
+<!-- SOLO POPUP -->
+<div class="modal" id="modal-solo"><div class="sheet">
+  <h2>🤖 Solo Practice</h2><p class="sub">Computer Dholak Team tumse takkar legi. Gaane ka naam likhna padega, computer judge sakht hai!</p>
+  <label class="fl" for="solo-name">Tumhara naam</label>
+  <input id="solo-name" maxlength="18" placeholder="Apna naam likho">
+  <div class="chips" data-chips="solo-name"></div>
+  <div class="row"><div><label class="fl" for="solo-timer">⏱️ Time</label><select id="solo-timer"><option value="20">20 second</option><option value="30" selected>30 second</option><option value="45">45 second</option></select></div><div><label class="fl" for="solo-target">🏁 Lambai</label><select id="solo-target"><option value="turns10" selected>10 turns</option><option value="turns20">20 turns</option><option value="first10">Pehle 10 points wala jeeta</option></select></div></div>
+  <button class="btn gadiya" id="btn-solo-go">🎤 Computer Se Bhid Jao!</button>
+  <button class="btn ghost" data-close style="margin-top:10px">Band Karo</button>
+</div></div>
+
+<!-- GUIDE POPUP -->
+<div class="modal" id="modal-guide"><div class="sheet">
+  <h2>📖 Kaise Khelein?</h2><p class="sub">30 second me samajh aa jayega, pakka!</p>
+  <ol class="guide">
+    <li><b>Do teams banti hain</b>, online room me QR scan karke 2–20 dost join karte hain, ya ek phone par Pass &amp; Play.</li>
+    <li>Screen par ek <b>bada akshar</b> aata hai. Jis team ki baari hai, woh us akshar se <b>gaana shuru</b> karke zor se gaaye!</li>
+    <li>Gaana ga liya toh <b>“GA DIYA!”</b> dabao aur gaane ka naam likh do (sirf claim bhi chalega).</li>
+    <li><b>Dusri team judge</b> banti hai, ✅ Sahi ya ❌ Galat. Sahi par point milega aur agla akshar tumhare gaane ke <b>aakhri akshar</b> se aayega!</li>
+    <li>Time khatm ya galat gaana = point dusri team ko, aur naya akshar. ⏱️</li>
+    <li>Atak gaye? <b>💡 Hint</b> dabao, us akshar ke 3 gaane dikhenge, bas 1 point katega.</li>
+    <li>Har <b>5th turn par Special Round</b>: 90s ke gaane, Hero ka gaana, Sheher wala gaana, Christmas–New Year, ya Ek Shabd challenge! 🎁</li>
+    <li>Lagataar 3 sahi gaane = <b>🔥 streak bonus point!</b> End me titles milenge, Antakshari Samrat ya Bathroom Singer! 🚿</li>
+  </ol>
+  <button class="btn" data-close>Samajh Gaya, Gaana Shuru! 🎤</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ SONG BANK (titles / first-line phrases only) ============ */
+var BANK={
+A:["Ajeeb Dastan Hai Ye","Aap Jaisa Koi","Ae Dil Hai Mushkil","Aankhon Mein Teri","Aaya Mausam Dosti Ka","Akele Hain To Kya Gam Hai","Allah Ke Bande","Apna Time Aayega","Aao Huzoor Tumko","Aaj Se Teri","Ainvayi Ainvayi","Aankh Marey","Aate Jaate Hanste Gaate","Aaj Ki Raat","Aashiq Banaya Aapne","Ae Mere Humsafar","Aaja Aaja Main Hoon Pyar Tera","Aaj Kal Tere Mere Pyar Ke Charche","Akele Akele Kahan Ja Rahe Ho","Aa Dekhen Zara"],
+B:["Badtameez Dil","Balam Pichkari","Banjaara","Barso Re","Bheegi Bheegi Raaton Mein","Bole Chudiyan","Bumbro","Baharon Phool Barsao","Bheege Honth Tere","Bin Tere Sanam","Bulla Ki Jaana","Bulleya","Banno Tera Swagger","Baarish","Bekhayali","Besharam Rang","Bhool Bhulaiyaa","Babu Samjho Ishare","Bachna Ae Haseeno","Badan Pe Sitare Lapete Hue"],
+C:["Chaiyya Chaiyya","Channa Mereya","Chura Liya Hai Tumne Jo Dil Ko","Chikni Chameli","Chalte Chalte","Chand Sifarish","Choli Ke Peeche Kya Hai","Chammak Challo","Chhod Do Aanchal Zamana Kya Kahega","Chura Ke Dil Mera","Chaand Baaliyan","Chaleya","Chahun Main Ya Naa","Challa","Chor Bazari","Chunar","Chupke Chupke Raat Din","Chane Ke Khet Mein","Chahat Na Hoti","Chandni O Meri Chandni"],
+D:["Dil Diyan Gallan","Desi Girl","Dilbar","Dard-E-Disco","Deewani Mastani","Dil Ne Ye Kaha Hai Dil Se","Dum Maro Dum","Dhoom Machale","Dil To Pagal Hai","Didi Tera Devar Deewana","Duniya Mein Logon Ko","Dil Chahta Hai","Dard Karara","Dekha Ek Khwab","Dil Dhadakne Do","Dhadak","Dilbaro","Disco Deewane","Dil Kyun Ye Mera","Dheere Dheere Se Meri Zindagi"],
+E:["Ek Ladki Ko Dekha To Aisa Laga","Ek Do Teen","Ek Pyar Ka Nagma Hai","Eena Meena Deeka","Ek Chatur Naar","Ek Ajnabee Haseena Se","Ek Main Aur Ek Tu","Ek Pal Ka Jeena","Ek Haseena Thi","Ek Baar Muskura Do","Ek Din Bik Jayega Maati Ke Mol","Ek Zindagi","Ek Mulaqat","Ek Tarfa","Ek Number","Ek Din Aap Yun Humko Mil Jayenge","Ek Chumma","Ek Dilruba Hai","Ek Tha Raja Ek Thi Rani","Ek Ajnabi"],
+F:["Falak Tak Chal Saath Mere","Fevicol Se","First Class","Fikar Not","Fanaa Kar De","Fitoor Mera","Fursat","Fakeera","Fakira","Faqeerana","Faasle","Farq Hai","Fukra Insaan","Fanaa","Fitoor","Fursat Ke Raat Din"],
+G:["Gulabi Aankhen","Gallan Goodiyaan","Genda Phool","Gerua","Ghungroo","Ghoomar","Gali Mein Aaj Chand Nikla","Gore Gore Mukhde Pe","Gandi Baat","Galti Se Mistake","Ghar More Pardesiya","Gulaabo","Gehra Hua","Garmi","Ghunghat Ki Aad Se","Gal Ban Gayi","Gali Gali","Ghagra","Gori Tere Pyaar Mein","Gaata Rahe Mera Dil"],
+H:["Hawa Hawai","Humko Humise Chura Lo","Haule Haule","Hawayein","Hum Tum","Hai Apna Dil To Aawara","Humsafar","Hookah Bar","Humma Humma","Hasi Ban Gaye","Hamari Adhuri Kahani","Hothon Se Chhu Lo Tum","Hawa Ke Saath Saath","Hum Dono Do Premi","Haal Kaisa Hai Janab Ka","Haan Tu Hai","Halka Halka","Hangover","Hanikarak Bapu","Hawa Mein Udta Jaye"],
+I:["Ishq Wala Love","Ik Vaari Aa","Ishq Sufiyana","Iktara","Ik Junoon","Ishq Bina","In Dino","Ilahi","Ik Kudi","Ishq Mubarak","Isharon Isharon Mein","I Love You","Is Deewane Ladke Ko","Ik Pal","Ishq Hai","I Am A Disco Dancer","Idhar Chala Main Udhar Chala","In Aankhon Ki Masti","Ishq Ka Rang","Ik Vaari"],
+J:["Jai Ho","Jeena Jeena","Jhoom Barabar Jhoom","Jai Jai Shiv Shankar","Jaanam Samjha Karo","Jashn-E-Bahaara","Jaane Kyun","Jiya Dhadak Dhadak","Jhoom","Jugraafiya","Jaan Ban Gaye","Jadoo Teri Nazar","Jee Karda","Jhalla Wallah","Jiya Jale","Jaadu Hai Nasha Hai","Jaan-E-Jaan","Jhumka Gira Re","Jaane Jaan Dhoondta Phir Raha","Jo Jeeta Wohi Sikandar"],
+K:["Kabira","Kajra Re","Kal Ho Naa Ho","Kaho Naa Pyaar Hai","Kamli","Kesariya","Khamoshiyan","Kala Chashma","Kar Gayi Chull","Kun Faya Kun","Kya Hua Tera Wada","Kabhi Kabhi Mere Dil Mein","Khaike Paan Banaras Wala","Kuch Kuch Hota Hai","Koi Mil Gaya","Khuda Jaane","Kabhi Alvida Naa Kehna","Kaun Tujhe","Kisi Ki Muskurahaton Pe","Kya Karoon"],
+L:["Lag Ja Gale","Lal Dupatta","Lungi Dance","London Thumakda","Laila Main Laila","Lut Gaye","Laal Ishq","Luka Chuppi","Lo Safar","Lagdi Lahore Di","Leke Pehla Pehla Pyar","Lae Dooba","Love You Zindagi","Lahu Munh Lag Gaya","Le Gayi","Ladki Badi Anjaani Hai","Lat Lag Gayi","Lamberghini","Laila O Laila","Likhe Jo Khat Tujhe"],
+M:["Mere Sapno Ki Rani","Moh Moh Ke Dhaage","Mast Magan","Meri Aashiqui","Main Hoon Na","Mere Rashke Qamar","Munni Badnam Hui","Main Agar Kahoon","Makhna","Mile Ho Tum","Mast Kalandar","Mera Mann","Mora Piya","Main Shayar To Nahin","Mere Mehboob Qayamat Hogi","Main Pal Do Pal Ka Shayar Hoon","Meri Zindagi Hai Tu","Maahi Ve","Mitwa","Mausam Mastana"],
+N:["Naina","Nagada Sang Dhol","Nachde Ne Saare","Na Tum Jaano Na Hum","Neele Neele Ambar Par","Nazm Nazm","Nainowale Ne","Nachna Onda Nahin","Noor-E-Khuda","Na Jaane Kahan Se Aayi Hai","Nakhrewaali","Nashe Si Chadh Gayi","Naina Da Kya Kasoor","Namo Namo","Naino Mein Sapna","Naagin","Neend Churayi Meri","Naam Ada Likhna","Nazdeekiyan","Naina Thag Lenge"],
+O:["O Saathi Re","O Mere Dil Ke Chain","O Humdum Suniyo Re","O Re Piya","O Rangrez","O Jaane Jaana","O Haseena Zulfon Wali","O Meri Sharmilee","O Saki Saki","Oye Oye","O Bedardeya","O Meri Jaan","O Janiya","O Paalanhaare","O Ajnabi","O Rabba","O Saathi","O Mere Sona Re","O Duniya Ke Rakhwale","O Priya Priya"],
+P:["Pehla Nasha","Pyaar Hua Iqrar Hua","Pal Pal Dil Ke Paas","Pani Da Rang","Phir Bhi Tumko Chaahunga","Pee Loon","Piya Tu Ab To Aaja","Pardesi Pardesi","Pappu Can't Dance","Pinga","Pal","Pyar Kiya To Darna Kya","Piya O Re Piya","Phir Le Aaya Dil","Paani Paani","Pyaar Deewana Hota Hai","Palkon Ke Peeche Se","Paanch Rupaiya Baarah Aana","Pehli Nazar Mein","Pyaar Ka Punchnama"],
+Q:["Qayamat Qayamat","Qurbani Qurbani Qurbani","Qissa Hum Likhenge","Qayamat Hai","Qaafirana","Qismat","Qatra Qatra","Qurban Hua","Qayde Se","Qarib Qarib","Qissa","Qawwali","Qatil","Qayamat Se Qayamat Tak"],
+R:["Raabta","Roop Tera Mastana","Ruk Ja O Dil Deewane","Radha","Raat Baaki Baat Baaki","Rim Jhim Gire Sawan","Ranjha","Raataan Lambiyan","Roke Na Ruke Naina","Roz Shaam Aati Thi","Raat Bhar","Raanjhanaa","Rasiya","Rabba Main To Mar Gaya Oye","Rahe Na Rahe Hum","Rukmini Rukmini","Rang Barse","Raat Ke Dhai Baje","Roobaroo","Ram Chahe Leela"],
+S:["Senorita","Sadda Haq","Saajanji Ghar Aaye","Sawan Aaya Hai","Sanam Re","Suraj Hua Maddham","Saathiya","Samjhawan","Silsila Ye Chahat Ka","Sona Kitna Sona Hai","Sau Tarah Ke","Shiddat","Sun Saathiya","Srivalli","Sajna","Sauda Khara Khara","Sawan Mein Lag Gayi Aag","Sun Raha Hai Na Tu","Sapna Jahan","Sajdaa"],
+T:["Tum Hi Ho","Teri Mitti","Tujhe Dekha To Ye Jaana Sanam","Tere Sang Yaara","Tum Mile","Teri Ore","Tip Tip Barsa Pani","Tu Hi Re","Tera Ban Jaunga","Tere Bina","Tu Jaane Na","Taal Se Taal","Teri Galliyan","Tum Se Hi","Tere Liye","Tu Hi Meri Shab Hai","Teri Deewani","Tujh Mein Rab Dikhta Hai","Tere Naam","Tauba Tumhare Ishare"],
+U:["Udd Gaye","Udi Udi Jaye","Uff Teri Ada","Ude Jab Jab Zulfen Teri","Uncha Lamba Kad","Udja Kale Kawan","Uff","Ullu Ka Pattha","Uparwala Apne Saath Hai","Ujaalon Mein","Un Dino","Usko Nahin Dekha Humne Kabhi","Udi","Uff Yeh Noor","Udaan","Udd Jaa Kaale Kaava","Ulfat","Upar Upar","Umrao Jaan","Uth Ja Kale Kawan"],
+V:["Ve Kamleya","Vaaste","Vande Mataram","Ve Maahi","Vele","Voh Dekhne Mein","Vaada Raha","Ve Haaniyaan","Vaari Vaari","Ve Sajna","Voh Bhi Kya Din The","Vaada Karo Nahin Chhodoge","Veere","Voh Lamhe","Vaaste Jaan Bhi Doon","Vyah","Vichar","Veer Zara"],
+W:["Wada Raha Sanam","Woh Lamhe Woh Baatein","Wajah Tum Ho","Wah Wah Ramji","Waqt Ne Kiya Kya Haseen Sitam","Woh Ladki Hai Kahan","Wada Kar Le Sajna","Woh Din","Waada","Woh Jo Halka Halka Suroor Hai","Woh Pehli Baar","Wakhra Swag","Woh Chali Woh Chali","Woh Din Yaad Karo","Wada Nibha Do","Woh Kaun Thi","Wohi Din Aa Gaya","Watan","Woh Subah Kabhi To Aayegi","Waqt"],
+X:["X se mashhoor gaana mushkil hai, 'Ek Ladki Ko Dekha' chalega!","X se atke ho? 'Ek Do Teen' ga do, judge maan jayega!","X wala akshar bonus hai, 'Ek Pyar Ka Nagma Hai' ga do!"],
+Y:["Yaad Piya Ki Aane Lagi","Yeh Dosti Hum Nahin Todenge","Yeh Shaam Mastani","Yeh Mera Dil","Yaara","Yeh Fitoor Mera","Yeh Ishq Hai","Yeh Dil","Yeh Raaten Yeh Mausam","Yeh Ladka Hai Allah","Yeh Haseen Wadiyan","Yeh Tune Kya Kiya","Yeh Zindagi Usi Ki Hai","Yeh Kahan Aa Gaye Hum","Yaar Bina Chain Kahan Re","Yeh Desh Hai Veer Jawano Ka","Yeh Jo Mohabbat Hai","Yeh Dil Deewana","Yeh Jawaani Hai Deewani","Yaad Aa Raha Hai"],
+Z:["Zindagi Ek Safar Hai Suhana","Zara Zara","Zaroorat","Zindagi Do Pal Ki","Zinda","Zehnaseeb","Zara Sa","Zaroor","Zikr","Zindagi Mein To Sabhi Pyar Kiya Karte Hain","Zindagi Kaisi Hai Paheli","Zameen Se Humein Aasman Par","Zaroori Tha","Zindagi Pyar Ka Geet Hai","Zara Si Dil Mein De Jagah Tu","Zindagi Bhar Nahin Bhoolegi","Zinda Hoon Main","Zubeida","Zindagi Na Milegi Dobara","Zara Zara Behekta Hai"]
+};
+var BANK_COUNT=Object.keys(BANK).reduce(function(s,k){return s+BANK[k].length},0);
+var COMMON_LETTERS="ABCDEFGHIJKLMNOPRSTUVWY".split("");
+var SPECIALS=[
+ {key:"90s",label:"📼 Special: 90s ke gaane hi chalenge!"},
+ {key:"hero",label:"🌟 Special: Hero ka gaana!"},
+ {key:"sheher",label:"🏙️ Special: Sheher wala gaana! (gaane me sheher ka naam)"},
+ {key:"festive",label:"🎄 Special: Christmas / New Year wala gaana!"},
+ {key:"ekshabd",label:"🎯 Special: Ek Shabd challenge!"}
+];
+var HEROES=["Shah Rukh Khan","Salman Khan","Amitabh Bachchan","Aamir Khan","Govinda","Hrithik Roshan","Ranbir Kapoor","Dev Anand","Rajesh Khanna","Akshay Kumar"];
+var EKSHABD=["Dil","Pyaar","Raat","Chand","Baarish","Zindagi","Dost","Aankhen","Mausam","Sheher","Sapna","Mohabbat"];
+var NAME_CHIPS=["Sheru 🦁","Gabbar","Mogambo","Toofan","Laddoo","Pinki","Raja","Babli"];
+var TEAM_CHIPS=["Team Sheru 🦁","Team Gabbar","Team Toofan","Team Laddoo","Team Raja","Team Rani"];
+var PRAISE=["Kya baat hai! Mohalle tak awaaz gayi! 🎤","Wah wah! Harmonium bhi khush ho gaya! 🎹","Sur pakad liya! Bathroom singer se stage singer! 🌟","Dholak bajao, gaana sahi nikla! 🥁","Kya sur hai! Padosi bhi taaliyan baja rahe hain! 👏"];
+var TEASE=["Arre arre! Gaana kahin aur, akshar kahin aur! 😂","Tabla ruk gaya… ye kya gaya? 🙈","Judge ne kaan band kar liye! Galat! 😄","Sur bhatak gaya, point dusri team ko! 🎵"];
+var TIMEOUT_LINES=["Time khatm! Gaana gala me hi reh gaya! ⏰","Ghadi jeet gayi, team haar gayi is turn me! ⏳","Itni der socha, gaana bhool hi gaye! 😂"];
+
+/* ============ HELPERS ============ */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function firstLetter(song){var m=String(song||"").match(/[A-Za-z]/);return m?m[0].toUpperCase():""}
+function lastLetter(song){var m=String(song||"").match(/[A-Za-z](?=[^A-Za-z]*$)/);return m?m[0].toUpperCase():""}
+function randomLetter(){return rnd(COMMON_LETTERS)}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+function showScreen(name){["home","lobby","game"].forEach(function(s){$("scr-"+s).classList.toggle("hidden",s!==name)});window.scrollTo(0,0)}
+
+/* ============ SOUND + VOICE ============ */
+var soundOn=true,voiceOn=true,actx=null;
+function audio(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(actx&&actx.state==="suspended")actx.resume();return actx}
+function tone(freq,dur,type,vol,when,slideTo){if(!soundOn)return;var ctx=audio();if(!ctx)return;var t=ctx.currentTime+(when||0);var o=ctx.createOscillator(),g=ctx.createGain();o.type=type||"sine";o.frequency.setValueAtTime(freq,t);if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.15,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur+0.05)}
+function harmonium(){[261.6,329.6,392].forEach(function(f,i){tone(f,0.7,"sawtooth",0.035,i*0.09)});tone(523.3,0.6,"triangle",0.08,0.27)}
+function tabla(){tone(180,0.18,"sine",0.22,0,90);tone(320,0.12,"sine",0.14,0.16,160);tone(180,0.18,"sine",0.22,0.32,90)}
+function sfx(name){
+ if(name==="turn"){harmonium();tabla()}
+ else if(name==="good"){tabla();[523,659,784,1047].forEach(function(f,i){tone(f,0.35,"triangle",0.14,i*0.11)})}
+ else if(name==="bad"){tone(220,0.4,"sawtooth",0.07,0,140);tone(165,0.5,"sawtooth",0.07,0.18,110)}
+ else if(name==="tick"){tone(950,0.07,"square",0.05)}
+ else if(name==="claim"){tone(784,0.2,"triangle",0.14);tone(1047,0.3,"triangle",0.14,0.12)}
+ else if(name==="win"){harmonium();tabla();[523,659,784,1047,784,1047].forEach(function(f,i){tone(f,0.4,"triangle",0.15,i*0.16)})}
+ else if(name==="click"){tone(660,0.08,"triangle",0.08)}
+}
+function speak(text){if(!voiceOn||!text)return;try{var u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=1.05;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function syncToggles(){
+ [["btn-voice-lobby",voiceOn,"📣"],["btn-voice-game",voiceOn,"📣"],["btn-sound-lobby",soundOn,"🔊"],["btn-sound-game",soundOn,"🔊"]].forEach(function(x){var b=$(x[0]);b.textContent=x[2];b.classList.toggle("off",!x[1])});
+ $("btn-sound-home").textContent=soundOn?"🔊 Sound: On":"🔇 Sound: Off";
+}
+function toggleVoice(){voiceOn=!voiceOn;if(!voiceOn){try{speechSynthesis.cancel()}catch(e){}}syncToggles();toast(voiceOn?"📣 Voice host ON, TV wala maza!":"📣 Voice host OFF")}
+function toggleSound(){soundOn=!soundOn;syncToggles();if(soundOn)sfx("click");toast(soundOn?"🔊 Sound ON":"🔇 Sound OFF")}
+
+/* ============ GAME STATE ============ */
+var mode=null; /* online | pass | solo */
+var S=null;
+var myId="p"+Math.random().toString(36).slice(2,10);
+var myTeam=0,myName="",isHost=false,roomCode="";
+var peer=null,hostConn=null,conns={},clockOffset=0,lastSeq=-1,lastTickSec=-1;
+var soloScheduledFor=-1,reconnectTimer=null,claimHostTimer=null,leaving=false;
+
+function newState(teamNames,timerSec,target,players){
+ return {phase:"lobby",teams:[{name:teamNames[0],score:0,streak:0,bestStreak:0,correct:0},{name:teamNames[1],score:0,streak:0,bestStreak:0,correct:0}],
+ players:players||[],timerSec:timerSec,target:target,turnTeam:0,turnNum:0,letter:"M",special:null,deadline:0,
+ claim:null,history:[],commentary:"Harmonium baj raha hai… 🎹",announce:"",seq:0,hintCount:0,winner:-1,now:Date.now()};
+}
+function announce(text,commentary){S.seq++;S.announce=text;if(commentary)S.commentary=commentary}
+function specialFor(turnNum){
+ if(turnNum%5!==0)return null;
+ var sp=SPECIALS[Math.floor(turnNum/5-1)%SPECIALS.length];
+ var label=sp.label,extra="";
+ if(sp.key==="hero"){extra=rnd(HEROES);label="🌟 Special: "+extra+" ka gaana!"}
+ if(sp.key==="ekshabd"){extra=rnd(EKSHABD);label="🎯 Special: Ek Shabd, gaane me ‘"+extra+"’ aana chahiye!"}
+ return {key:sp.key,label:label,extra:extra};
+}
+function startGame(){
+ S.phase="playing";S.turnNum=1;S.turnTeam=Math.random()<0.5?0:1;S.letter=randomLetter();
+ S.teams.forEach(function(t){t.score=0;t.streak=0;t.bestStreak=0;t.correct=0});
+ S.history=[];S.claim=null;S.winner=-1;S.hintCount=0;S.special=specialFor(1);
+ S.deadline=Date.now()+S.timerSec*1000;
+ var tn=S.teams[S.turnTeam].name;
+ announce("Antakshari shuru! "+tn+", '"+S.letter+"' se gaana shuru karo!","🎤 Baazi shuru! "+tn+" ki pehli baari, ‘"+S.letter+"’ se gao!");
+ afterChange("turn");
+}
+function checkEnd(){
+ if(S.target==="first10"&&(S.teams[0].score>=10||S.teams[1].score>=10))return true;
+ if(S.target==="turns10"&&S.turnNum>10)return true;
+ if(S.target==="turns20"&&S.turnNum>20)return true;
+ return false;
+}
+function endGame(){
+ S.phase="ended";S.claim=null;
+ var a=S.teams[0].score,b=S.teams[1].score;
+ S.winner=a===b?-1:(a>b?0:1);
+ if(S.winner===-1)announce("Barabari! Dono teams Antakshari Samrat!","🤝 Barabari! Dono ne dil jeet liya!");
+ else announce(S.teams[S.winner].name+" jeet gayi! Badhai ho!","🏆 "+S.teams[S.winner].name+" ne baazi maar li!");
+ afterChange("win");
+}
+function advanceTurn(nextLetter,commentary,voiceText,sound){
+ S.turnNum++;S.turnTeam=1-S.turnTeam;S.claim=null;S.hintCount=0;
+ if(checkEnd()){S.commentary=commentary;endGame();return}
+ S.phase="playing";S.letter=nextLetter||randomLetter();S.special=specialFor(S.turnNum);
+ S.deadline=Date.now()+S.timerSec*1000;
+ var tn=S.teams[S.turnTeam].name;
+ var sp=S.special?" "+S.special.label.replace(/^[^\w]+/,""):"";
+ announce(voiceText+" Ab "+tn+", '"+S.letter+"' se gaana shuru karo!"+sp,commentary);
+ afterChange(sound||"turn");
+}
+function applyClaim(team,song,byName){
+ if(!S||S.phase!=="playing"||team!==S.turnTeam)return;
+ S.phase="judge";
+ S.claim={team:team,song:(song||"").trim(),by:byName||S.teams[team].name,letter:S.letter};
+ announce(S.teams[team].name+" ne ga diya! Dusri team, faisla sunao!","🎤 "+S.teams[team].name+" ne gaya, judge sahab, faisla?");
+ afterChange("claim");
+ if(mode==="solo"&&team===0){setTimeout(function(){if(S&&S.phase==="judge"&&S.claim&&S.claim.team===0){var ok=songMatches(S.claim.song,S.claim.letter);applyJudge(ok,true)}},1300)}
+}
+function songMatches(song,letter){
+ if(!song)return false;
+ var f=firstLetter(song);
+ if(f===letter)return true;
+ if(letter==="X"&&f==="E")return true;
+ return false;
+}
+function applyJudge(sahi,auto){
+ if(!S||S.phase!=="judge"||!S.claim)return;
+ var team=S.claim.team,other=1-team,song=S.claim.song,note="";
+ /* Solo anti-cheat: computer ke gaane par jhootha faisla nahi chalega */
+ if(mode==="solo"&&team===1&&song){
+   var actually=songMatches(song,S.claim.letter);
+   if(actually!==sahi){
+     note=actually?"🤖 Computer: ‘Maine sahi gaya tha!’ ":"🤖 Computer: ‘Galat gaana tha!’ ";
+     sahi=actually;
+   }
+ }
+ if(sahi){
+   var t=S.teams[team];t.score+=1;t.correct+=1;t.streak+=1;t.bestStreak=Math.max(t.bestStreak,t.streak);
+   var bonus="";
+   if(t.streak>0&&t.streak%3===0){t.score+=1;bonus=" 🔥 Streak bonus +1!"}
+   if(song)S.history.push({team:team,song:song,letter:S.claim.letter});
+   var nl=song?lastLetter(song):"";
+   advanceTurn(nl||randomLetter(),note+rnd(PRAISE)+" +1 point "+S.teams[team].name+" ko!"+bonus,
+     "Sahi gaana! "+S.teams[team].name+" ko point mila!","good");
+ }else{
+   S.teams[team].streak=0;S.teams[other].score+=1;
+   advanceTurn(randomLetter(),note+rnd(TEASE)+" +1 point "+S.teams[other].name+" ko!",
+     "Galat! Point "+S.teams[other].name+" ko gaya!","bad");
+ }
+}
+function applyTimeout(){
+ if(!S||S.phase!=="playing")return;
+ var team=S.turnTeam,other=1-team;
+ S.teams[team].streak=0;S.teams[other].score+=1;
+ advanceTurn(randomLetter(),rnd(TIMEOUT_LINES)+" +1 point "+S.teams[other].name+" ko!",
+   "Time khatm! Point "+S.teams[other].name+" ko!","bad");
+}
+function applyHint(team,requesterId){
+ if(!S||S.phase!=="playing"||team!==S.turnTeam)return null;
+ S.teams[team].score-=1;S.hintCount++;
+ var pool=shuffle(BANK[S.letter]||[]);
+ var hints=pool.slice(0,3);
+ S.commentary="💡 "+S.teams[team].name+" ne hint liya, 1 point kata! Ab toh gao!";
+ afterChange("click");
+ return hints;
+}
+function authoritative(){return mode!=="online"||isHost}
+function afterChange(sound){
+ if(S){S.now=Date.now();if(sound)S.sfx=sound}
+ if(mode==="online"&&isHost){broadcastState();saveResume()}
+ render();
+ maybeSoloTurn();
+}
+
+/* ============ SOLO COMPUTER ============ */
+function maybeSoloTurn(){
+ if(mode!=="solo"||!S||S.phase!=="playing"||S.turnTeam!==1)return;
+ if(soloScheduledFor===S.turnNum)return;
+ soloScheduledFor=S.turnNum;
+ var turn=S.turnNum;
+ setTimeout(function(){
+   if(mode!=="solo"||!S||S.phase!=="playing"||S.turnTeam!==1||S.turnNum!==turn)return;
+   var song;
+   if(Math.random()<0.82){song=rnd(BANK[S.letter]||["Ek Ladki Ko Dekha"])}
+   else{var other=randomLetter();song=rnd(BANK[other]||["Kabira"])}
+   applyClaim(1,song,"Computer Dholak 🤖");
+ },2600);
+}
+
+/* ============ ONLINE (PeerJS, host-authoritative) ============ */
+var PEER_PREFIX="kheladda-antakshari-";
+function peerIdFor(code){return PEER_PREFIX+code.toLowerCase()}
+function genCode(){var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",c="";for(var i=0;i<6;i++)c+=chars[Math.floor(Math.random()*chars.length)];return c}
+function joinLink(){return "https://kheladda.pages.dev/games/antakshari/?room="+roomCode}
+function saveResume(){
+ try{sessionStorage.setItem("antakshariResume",JSON.stringify({code:roomCode,name:myName,team:myTeam,isHost:isHost,myId:myId,state:isHost?S:null}))}catch(e){}
+}
+function broadcastState(){
+ S.now=Date.now();
+ Object.keys(conns).forEach(function(id){try{conns[id].send({type:"state",state:S})}catch(e){}});
+}
+function sendToHost(msg){if(hostConn&&hostConn.open)hostConn.send(msg);else toast("Connection jud raha hai… ek second! 📶")}
+function hostHandleData(conn,data){
+ if(!data||!data.type)return;
+ if(data.type==="join"){
+   var existing=S.players.filter(function(p){return p.id===data.playerId})[0];
+   if(existing){existing.name=data.name;existing.team=data.team;existing.connected=true}
+   else{
+     if(S.players.filter(function(p){return p.connected}).length>=20){try{conn.send({type:"full"})}catch(e){}return}
+     S.players.push({id:data.playerId,name:data.name,team:data.team,connected:true,host:false});
+   }
+   conns[data.playerId]=conn;conn._pid=data.playerId;
+   announce(data.name+" jud gaya!","👋 "+data.name+" room me aa gaya!");
+   afterChange("click");
+ }else if(data.type==="action"){
+   var p=S.players.filter(function(x){return x.id===conn._pid})[0];if(!p)return;
+   handleAction(data.action,p);
+ }else if(data.type==="leave"){
+   var pl=S.players.filter(function(x){return x.id===conn._pid})[0];
+   if(pl){pl.connected=false;S.commentary="🚪 "+pl.name+" chala gaya.";afterChange()}
+ }
+}
+function handleAction(action,player){
+ /* player = {id,name,team} of actor (host or remote) */
+ if(!action)return;
+ if(action.kind==="claim")applyClaim(player.team,action.song,player.name);
+ else if(action.kind==="judge"){
+   if(!S.claim)return;
+   var isJudgeTeam=player.team!==S.claim.team;
+   var isHostPlayer=S.players.some(function(p){return p.id===player.id&&p.host});
+   if(isJudgeTeam||isHostPlayer)applyJudge(!!action.sahi);
+ }
+ else if(action.kind==="hint"){
+   var hints=applyHint(player.team,player.id);
+   if(hints){
+     if(player.id===myId)showHints(hints);
+     else if(conns[player.id]){try{conns[player.id].send({type:"hintResult",hints:hints})}catch(e){}}
+   }
+ }
+ else if(action.kind==="switchTeam"){
+   if(S.phase!=="lobby")return;
+   var pl=S.players.filter(function(p){return p.id===player.id})[0];
+   if(pl){pl.team=1-pl.team;afterChange("click")}
+ }
+ else if(action.kind==="settings"&&player.id===myId&&isHost){
+   S.timerSec=action.timerSec;S.target=action.target;afterChange();
+ }
+ else if(action.kind==="start"&&player.id===myId&&isHost){
+   var a=S.players.filter(function(p){return p.connected&&p.team===0}).length;
+   var b=S.players.filter(function(p){return p.connected&&p.team===1}).length;
+   if(a<1||b<1){toast("Dono teams me kam se kam 1 khiladi chahiye! 👥");return}
+   startGame();
+ }
+ else if(action.kind==="rematch"&&player.id===myId&&isHost){startGame()}
+}
+function dispatch(action){
+ if(mode==="online"&&!isHost){sendToHost({type:"action",action:action});return}
+ var me=mode==="online"?S.players.filter(function(p){return p.id===myId})[0]:{id:myId,name:myName,team:myTeam};
+ if(mode!=="online"){
+   /* local modes: actor team depends on action */
+   if(action.kind==="claim")applyClaim(S.turnTeam,action.song,mode==="solo"?myName:S.teams[S.turnTeam].name);
+   else if(action.kind==="judge")applyJudge(!!action.sahi);
+   else if(action.kind==="hint"){var h=applyHint(S.turnTeam,myId);if(h)showHints(h)}
+   else if(action.kind==="rematch")startGame();
+   return;
+ }
+ handleAction(action,me||{id:myId,name:myName,team:myTeam});
+}
+function setupHostPeer(code,onReady){
+ if(typeof Peer==="undefined"){toast("Online room ke liye internet chahiye, Pass & Play ya Solo khelo! 📶");return}
+ peer=new Peer(peerIdFor(code),{debug:0});
+ peer.on("open",function(){onReady&&onReady()});
+ peer.on("connection",function(conn){
+   conn.on("data",function(d){hostHandleData(conn,d)});
+   conn.on("close",function(){
+     var pl=S&&S.players.filter(function(p){return p.id===conn._pid})[0];
+     if(pl&&pl.connected){pl.connected=false;S.commentary="📶 "+pl.name+" ka connection gaya…";afterChange()}
+   });
+ });
+ peer.on("error",function(e){
+   if(e.type==="unavailable-id"){toast("Ye code takra gaya, naya room ban raha hai…");roomCode=genCode();try{peer.destroy()}catch(x){}setupHostPeer(roomCode,onReady)}
+   else toast("Connection me dikkat: "+e.type);
+ });
+}
+function createRoom(name,teamA,teamB){
+ mode="online";isHost=true;myName=name;myTeam=0;leaving=false;lastSeq=-1;
+ roomCode=genCode();
+ S=newState([teamA,teamB],30,"turns20",[{id:myId,name:name,team:0,connected:true,host:true}]);
+ showScreen("lobby");render();makeQR();
+ setupHostPeer(roomCode,function(){saveResume();toast("👑 Room ban gaya! QR doston ko dikhao")});
+}
+function joinRoom(code,name,team,resumeState){
+ mode="online";isHost=false;myName=name;myTeam=team;roomCode=code.toUpperCase();leaving=false;lastSeq=-1;
+ if(!S||resumeState)S=resumeState||newState(["Team A","Team B"],30,"turns20",[]);
+ showScreen("lobby");render();makeQR();
+ connectToHost();
+}
+function connectToHost(){
+ if(typeof Peer==="undefined"){toast("Online join ke liye internet chahiye! 📶");return}
+ clearTimeout(reconnectTimer);
+ if(peer){try{peer.destroy()}catch(e){}}
+ peer=new Peer({debug:0});
+ peer.on("open",function(){
+   hostConn=peer.connect(peerIdFor(roomCode),{reliable:true});
+   var joined=false;
+   hostConn.on("open",function(){joined=true;clearTimeout(claimHostTimer);hostConn.send({type:"join",playerId:myId,name:myName,team:myTeam});saveResume()});
+   hostConn.on("data",function(d){
+     if(d.type==="state"){S=d.state;clockOffset=S.now-Date.now();var me=S.players.filter(function(p){return p.id===myId})[0];if(me)myTeam=me.team;render();maybeSoloTurn()}
+     else if(d.type==="hintResult")showHints(d.hints);
+     else if(d.type==="full")toast("Room full hai! 20 khiladi ho gaye 😅");
+     else if(d.type==="transfer"){becomeHost(d.state)}
+   });
+   hostConn.on("close",function(){if(!leaving)scheduleReconnect()});
+   setTimeout(function(){if(!joined&&!leaving){toast("Host nahi mila, code check karo ya dobara try karo 🔍");scheduleReconnect()}},9000);
+ });
+ peer.on("error",function(e){if(e.type==="peer-unavailable")toast("Room nahi mila, code galat hai ya host offline hai 🔍");if(!leaving)scheduleReconnect()});
+}
+function scheduleReconnect(){
+ if(leaving||mode!=="online"||isHost)return;
+ toast("📶 Host se connection gaya, dobara jud rahe hain…");
+ clearTimeout(reconnectTimer);
+ reconnectTimer=setTimeout(connectToHost,2500);
+ /* Host transfer election: agar host wapas na aaye toh baari-baari koi host banega */
+ clearTimeout(claimHostTimer);
+ var others=(S?S.players:[]).filter(function(p){return !p.host});
+ var idx=others.findIndex(function(p){return p.id===myId});
+ claimHostTimer=setTimeout(function(){
+   if(leaving||isHost||(hostConn&&hostConn.open))return;
+   if(S&&S.phase!=="lobby")becomeHost(S);
+ },12000+Math.max(0,idx)*5000);
+}
+function becomeHost(state){
+ if(!state)return;
+ S=state;isHost=true;leaving=false;
+ S.players.forEach(function(p){p.host=(p.id===myId);if(p.id===myId)p.connected=true});
+ S.commentary="👑 Host badal gaya, ab "+myName+" host hai! Khel jaari!";
+ announce("Host badal gaya! Khel jaari rahega!");
+ if(peer){try{peer.destroy()}catch(e){}}
+ setupHostPeer(roomCode,function(){saveResume();afterChange("turn");toast("👑 Tum naye host ban gaye!")});
+ render();
+}
+function leaveGame(){
+ leaving=true;clearTimeout(reconnectTimer);clearTimeout(claimHostTimer);
+ try{speechSynthesis.cancel()}catch(e){}
+ if(mode==="online"&&isHost){
+   var others=S.players.filter(function(p){return p.connected&&p.id!==myId});
+   if(others.length&&conns[others[0].id]){
+     try{conns[others[0].id].send({type:"transfer",state:S})}catch(e){}
+     toast("👑 Host "+others[0].name+" ko de diya");
+   }
+ }else if(mode==="online"&&hostConn&&hostConn.open){
+   try{hostConn.send({type:"leave"})}catch(e){}
+ }
+ setTimeout(function(){if(peer){try{peer.destroy()}catch(e){}}peer=null;hostConn=null;conns={}},400);
+ try{sessionStorage.removeItem("antakshariResume")}catch(e){}
+ mode=null;S=null;isHost=false;lastSeq=-1;soloScheduledFor=-1;
+ showScreen("home");
+}
+function makeQR(){
+ var box=$("qrbox");box.innerHTML="";
+ if(window.QRCode){try{new QRCode(box,{text:joinLink(),width:190,height:190,correctLevel:QRCode.CorrectLevel.M})}catch(e){box.textContent=joinLink()}}
+ else box.textContent=joinLink();
+}
+
+/* ============ RENDER ============ */
+function myTurnToClaim(){
+ if(!S||S.phase!=="playing")return false;
+ if(mode==="pass")return true;
+ if(mode==="solo")return S.turnTeam===0;
+ return myTeam===S.turnTeam;
+}
+function canJudge(){
+ if(!S||S.phase!=="judge"||!S.claim)return false;
+ if(mode==="pass")return true;
+ if(mode==="solo")return S.claim.team===1;
+ return myTeam!==S.claim.team||isHost;
+}
+function render(){
+ if(!S)return;
+ /* voice + sound on new events */
+ if(S.seq!==lastSeq){
+   var first=lastSeq===-1;lastSeq=S.seq;
+   if(!first&&S.announce)speak(S.announce);
+   if(!first&&S.sfx)sfx(S.sfx);
+ }
+ if(mode==="online"&&S.phase==="lobby"){
+   showScreen("lobby");
+   $("lobby-tb").textContent="🎤 Room "+roomCode+" • "+S.players.filter(function(p){return p.connected}).length+" khiladi";
+   $("lobby-code").textContent=roomCode;
+   $("lobby-team-a").textContent="🦁 "+S.teams[0].name;
+   $("lobby-team-b").textContent="🐯 "+S.teams[1].name;
+   [0,1].forEach(function(t){
+     $("lobby-players-"+(t===0?"a":"b")).innerHTML=S.players.filter(function(p){return p.team===t}).map(function(p){
+       return "<li><span class='dot"+(p.connected?"":" off")+"'></span>"+esc(p.name)+(p.host?" 👑":"")+(p.id===myId?" (tum)":"")+"</li>"}).join("")||"<li style='color:var(--muted)'>Abhi koi nahi…</li>";
+   });
+   $("host-settings").classList.toggle("hidden",!isHost);
+   $("btn-start-online").classList.toggle("hidden",!isHost);
+   $("lobby-wait").classList.toggle("hidden",isHost);
+   if(isHost){$("set-timer").value=String(S.timerSec);$("set-target").value=S.target}
+   return;
+ }
+ showScreen("game");
+ var modeLabel=mode==="online"?"🎤 Room "+roomCode:mode==="solo"?"🤖 Solo Practice":"📱 Pass & Play";
+ var targetLabel=S.target==="first10"?"Pehle 10 points":S.target==="turns10"?"10 turns":"20 turns";
+ $("game-tb").textContent=modeLabel+" • Turn "+Math.min(S.turnNum,S.target==="turns10"?10:S.target==="turns20"?20:S.turnNum)+" • "+targetLabel;
+ [0,1].forEach(function(t){
+   $("tname-"+t).textContent=S.teams[t].name;
+   $("tscore-"+t).textContent=S.teams[t].score;
+   $("tstreak-"+t).textContent=S.teams[t].streak>=2?"🔥".repeat(Math.min(5,S.teams[t].streak))+" streak "+S.teams[t].streak:"";
+   $("teamcard-"+t).classList.toggle("active",S.phase!=="ended"&&S.turnTeam===t);
+   var names=mode==="online"?S.players.filter(function(p){return p.team===t&&p.connected}).map(function(p){return p.name}).join(", "):"";
+   $("tplayers-"+t).textContent=names;
+ });
+ $("turnline").textContent=S.phase==="ended"?"🏁 Baazi khatm!":S.teams[S.turnTeam].name+" ki baari"+(mode==="solo"&&S.turnTeam===1?" 🤖":mode!=="pass"&&myTeam===S.turnTeam?", tumhari team!":"");
+ var bl=$("bigletter");
+ if(bl.textContent!==S.letter){bl.textContent=S.letter;bl.style.animation="none";void bl.offsetWidth;bl.style.animation=""}
+ $("fromletter").textContent="‘"+S.letter+"’ se gaana shuru karo!";
+ var sp=$("special-banner");
+ if(S.special&&S.phase==="playing"){sp.textContent=S.special.label;sp.classList.add("show")}else sp.classList.remove("show");
+ $("commentary").textContent=S.commentary;
+ /* claim / judge areas */
+ var ended=S.phase==="ended";
+ $("claim-area").classList.toggle("hidden",ended||S.phase!=="playing"||!myTurnToClaim());
+ $("claim-waiting").classList.toggle("hidden",ended||S.phase!=="playing"||myTurnToClaim());
+ if(S.phase==="playing"&&!myTurnToClaim())
+   $("claim-waiting").textContent=mode==="solo"?"🤖 Computer gaana soch raha hai… dholak taiyaar rakho!":"⏳ "+S.teams[S.turnTeam].name+" gaana soch rahi hai… kaan khule rakho!";
+ if(S.phase==="playing"&&myTurnToClaim()&&document.activeElement!==$("song-input")&&$("song-input").dataset.turn!=String(S.turnNum)){
+   $("song-input").value="";$("song-input").dataset.turn=String(S.turnNum);$("hintbox").classList.remove("show");$("hintbox").innerHTML="";
+ }
+ var judge=S.phase==="judge"&&S.claim;
+ $("judge-area").classList.toggle("hidden",!judge);
+ if(judge){
+   $("judge-who").textContent=S.teams[S.claim.team].name+" ne gaya"+(S.claim.by&&S.claim.by!==S.teams[S.claim.team].name?" ("+S.claim.by+")":"")+":";
+   $("judge-song").textContent=S.claim.song?"“"+S.claim.song+"”":"🎤 (sirf claim, gaana munh-zabaani gaya!)";
+   var tag=$("judge-match");
+   if(S.claim.song){
+     var ok=songMatches(S.claim.song,S.claim.letter);
+     tag.textContent=ok?"✅ ‘"+S.claim.letter+"’ se shuru hota hai":"⚠️ ‘"+S.claim.letter+"’ se shuru nahi lagta!";
+     tag.className="matchtag "+(ok?"ok":"no");
+   }else{tag.textContent="🎧 Suna tumne? Faisla tumhara!";tag.className="matchtag ok"}
+   var cj=canJudge();
+   $("judge-btns").classList.toggle("hidden",!cj);
+   $("judge-waiting").classList.toggle("hidden",cj);
+   $("judge-ask").textContent=mode==="solo"&&S.claim.team===1?"Computer ne sahi gaya ya galat? Sach-sach batao, computer sab jaanta hai 🤖":"Dusri team batao, sahi gaya ya galat?";
+   if(mode==="solo"&&S.claim.team===0)$("judge-waiting").textContent="🤖 Computer judge soch raha hai…";
+ }
+ /* chain */
+ $("chain").innerHTML=S.history.length?S.history.slice(-14).map(function(h){return "<span>"+esc(h.letter)+" → "+esc(h.song)+"</span>"}).join(""):"<span>Abhi chain shuru nahi hui, pehla gaana gao!</span>";
+ /* end */
+ $("end-area").classList.toggle("hidden",!ended);
+ if(ended){
+   $("end-trophy").textContent=S.winner===-1?"🤝":"🏆";
+   $("end-title").textContent=S.winner===-1?"Barabari! Dono jeete!":S.teams[S.winner].name+" jeet gayi! 🎉";
+   $("end-sub").textContent=S.teams[0].name+" "+S.teams[0].score+", "+S.teams[1].score+" "+S.teams[1].name;
+   $("end-titles").innerHTML=[0,1].map(function(t){
+     var title=S.winner===t?"👑 Antakshari Samrat":S.teams[t].correct>=4?"🎤 Suron ke Sartaj":S.teams[t].bestStreak>=3?"🔥 Streak Wale Singers":"🚿 Bathroom Singer";
+     return "<span class='titlebadge'>"+esc(S.teams[t].name)+": "+title+"</span>"}).join("");
+   $("btn-rematch").classList.toggle("hidden",mode==="online"&&!isHost);
+ }
+ updateTimer();
+}
+function showHints(hints){
+ var box=$("hintbox");
+ box.innerHTML="<b>💡 ‘"+esc(S.letter)+"’ se ye gaane chalenge:</b><ul style='margin:6px 0 0;padding-left:20px'>"+hints.map(function(h){return "<li>"+esc(h)+"</li>"}).join("")+"</ul><div style='font-weight:600;color:var(--muted)'>Ek chuno, zor se gao, GA DIYA dabao!</div>";
+ box.classList.add("show");sfx("click");
+}
+function remainingSec(){
+ if(!S||S.phase!=="playing")return S?S.timerSec:30;
+ var now=Date.now()+(mode==="online"&&!isHost?clockOffset:0);
+ return Math.max(0,Math.ceil((S.deadline-now)/1000));
+}
+function updateTimer(){
+ if(!S)return;
+ var r=S.phase==="judge"?0:remainingSec();
+ $("tnum").textContent=S.phase==="judge"?"⚖️":r;
+ var frac=S.timerSec?r/S.timerSec:0;
+ $("ring-fg").style.strokeDashoffset=String(251.3*(1-frac));
+ $("ring-fg").style.stroke=r<=5&&S.phase==="playing"?"#ff8fa3":"#ffb703";
+ $("ring").classList.toggle("danger",S.phase==="playing"&&r<=5);
+}
+setInterval(function(){
+ if(!S||S.phase!=="playing")return;
+ updateTimer();
+ var r=remainingSec();
+ if(r<=5&&r>0&&r!==lastTickSec){lastTickSec=r;sfx("tick")}
+ if(r<=0&&authoritative())applyTimeout();
+},250);
+
+/* ============ UI WIRING ============ */
+function openModal(id){$(id).classList.add("open");audio()}
+function closeModals(){document.querySelectorAll(".modal").forEach(function(m){m.classList.remove("open")})}
+document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",closeModals)});
+document.querySelectorAll(".modal").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m)closeModals()})});
+document.querySelectorAll("[data-chips]").forEach(function(box){
+ var target=box.getAttribute("data-chips");
+ var list=target.indexOf("team")>-1?TEAM_CHIPS:NAME_CHIPS;
+ box.innerHTML=list.map(function(c){return "<button type='button' class='chip'>"+esc(c)+"</button>"}).join("");
+ box.querySelectorAll(".chip").forEach(function(ch){ch.addEventListener("click",function(){$(target).value=ch.textContent;sfx("click")})});
+});
+$("btn-create-open").onclick=function(){openModal("modal-create")};
+$("btn-join-open").onclick=function(){openModal("modal-join")};
+$("btn-pass-open").onclick=function(){openModal("modal-pass")};
+$("btn-solo-open").onclick=function(){openModal("modal-solo")};
+$("btn-guide").onclick=function(){openModal("modal-guide")};
+$("btn-sound-home").onclick=toggleSound;
+["btn-voice-lobby","btn-voice-game"].forEach(function(id){$(id).onclick=toggleVoice});
+["btn-sound-lobby","btn-sound-game"].forEach(function(id){$(id).onclick=toggleSound});
+$("btn-leave-lobby").onclick=leaveGame;
+$("btn-leave-game").onclick=leaveGame;
+$("btn-home-end").onclick=leaveGame;
+
+$("btn-create-go").onclick=function(){
+ var name=$("create-name").value.trim()||"Sheru";
+ var a=$("create-teama").value.trim()||"Team Sheru 🦁";
+ var b=$("create-teamb").value.trim()||"Team Gabbar";
+ closeModals();createRoom(name,a,b);
+};
+$("btn-join-go").onclick=function(){
+ var code=$("join-code").value.trim().toUpperCase();
+ var name=$("join-name").value.trim()||"Chintu";
+ if(code.length!==6){toast("6 akshar ka code daalo! 🔍");return}
+ closeModals();S=null;joinRoom(code,name,parseInt($("join-team").value,10));
+};
+$("btn-pass-go").onclick=function(){
+ mode="pass";myName="";myTeam=0;lastSeq=0;soloScheduledFor=-1;
+ S=newState([$("pass-teama").value.trim()||"Team Sheru 🦁",$("pass-teamb").value.trim()||"Team Gabbar"],
+   parseInt($("pass-timer").value,10),$("pass-target").value,[]);
+ closeModals();startGame();
+};
+$("btn-solo-go").onclick=function(){
+ mode="solo";lastSeq=0;myName=$("solo-name").value.trim()||"Sheru";myTeam=0;soloScheduledFor=-1;
+ S=newState(["Team "+myName+" 🎤","Computer Dholak Team 🤖"],
+   parseInt($("solo-timer").value,10),$("solo-target").value,[]);
+ closeModals();startGame();
+};
+$("btn-start-online").onclick=function(){dispatch({kind:"start"})};
+$("btn-switch-team").onclick=function(){
+ if(isHost){var me=S.players.filter(function(p){return p.id===myId})[0];if(me){me.team=1-me.team;myTeam=me.team;afterChange("click");saveResume()}}
+ else dispatch({kind:"switchTeam"});
+};
+$("set-timer").onchange=function(){dispatch({kind:"settings",timerSec:parseInt(this.value,10),target:S.target})};
+$("set-target").onchange=function(){dispatch({kind:"settings",timerSec:S.timerSec,target:this.value})};
+$("btn-copy-link").onclick=function(){
+ var link=joinLink();
+ if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){toast("🔗 Join link copy ho gaya!")});
+ else toast(link);
+};
+$("btn-share-link").onclick=function(){
+ var text="🎤 Antakshari khelo mere saath! Room code: "+roomCode+"\n"+joinLink();
+ if(navigator.share)navigator.share({title:"Antakshari KhelAdda",text:text,url:joinLink()}).catch(function(){});
+ else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("📤 Share text copy ho gaya!")});
+};
+$("btn-gadiya").onclick=function(){
+ var song=$("song-input").value.trim();
+ if(mode==="solo"&&!song){toast("Gaane ka naam likho, computer judge sakht hai! 🤖");return}
+ dispatch({kind:"claim",song:song});
+};
+$("song-input").addEventListener("keydown",function(e){if(e.key==="Enter")$("btn-gadiya").click()});
+$("btn-hint").onclick=function(){dispatch({kind:"hint"})};
+$("btn-sahi").onclick=function(){dispatch({kind:"judge",sahi:true})};
+$("btn-galat").onclick=function(){dispatch({kind:"judge",sahi:false})};
+$("btn-rematch").onclick=function(){soloScheduledFor=-1;dispatch({kind:"rematch"})};
+$("btn-share-result").onclick=function(){
+ if(!S)return;
+ var text="🎤 Antakshari KhelAdda result!\n"+S.teams[0].name+" "+S.teams[0].score+", "+S.teams[1].score+" "+S.teams[1].name+"\n"+
+   (S.winner===-1?"Barabari! Dono Antakshari Samrat! 🤝":"🏆 "+S.teams[S.winner].name+" jeet gayi, Antakshari Samrat!")+
+   "\nTum bhi khelo: https://kheladda.pages.dev/games/antakshari/";
+ if(navigator.share)navigator.share({title:"Antakshari KhelAdda",text:text}).catch(function(){});
+ else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("📤 Result copy ho gaya, WhatsApp par bhejo!")});
+};
+
+/* ============ BOOT: ?room=CODE + refresh resume ============ */
+(function boot(){
+ syncToggles();
+ var params=new URLSearchParams(location.search);
+ var room=params.get("room");
+ var resume=null;
+ try{resume=JSON.parse(sessionStorage.getItem("antakshariResume")||"null")}catch(e){}
+ if(room&&room.length===6){
+   $("join-code").value=room.toUpperCase();
+   if(resume&&resume.code===room.toUpperCase()){
+     myId=resume.myId||myId;
+     if(resume.isHost&&resume.state){mode="online";isHost=true;myName=resume.name;myTeam=resume.team;roomCode=resume.code;S=resume.state;leaving=false;showScreen(S.phase==="lobby"?"lobby":"game");render();makeQR();setupHostPeer(roomCode,function(){afterChange()});return}
+     joinRoom(room,resume.name,resume.team);return;
+   }
+   openModal("modal-join");
+   toast("🎤 Room "+room.toUpperCase()+" me swagat hai! Naam likho, join karo");
+ }else if(resume&&resume.code){
+   myId=resume.myId||myId;
+   if(resume.isHost&&resume.state){mode="online";isHost=true;myName=resume.name;myTeam=resume.team;roomCode=resume.code;S=resume.state;leaving=false;showScreen(S.phase==="lobby"?"lobby":"game");render();makeQR();setupHostPeer(roomCode,function(){afterChange()});toast("👑 Wapas aa gaye host sahab! Room wahi hai")}
+   else{joinRoom(resume.code,resume.name,resume.team);toast("📶 Room me wapas jud rahe hain…")}
+ }
+})();
+
+/* test hooks (self-test by playing) */
+window.__antakshari={BANK:BANK,BANK_COUNT:BANK_COUNT,getState:function(){return S},getMode:function(){return mode},
+ firstLetter:firstLetter,lastLetter:lastLetter,songMatches:songMatches,specialFor:specialFor,
+ startPass:function(){mode="pass";S=newState(["Team Sheru","Team Gabbar"],30,"turns10",[]);startGame()},
+ claim:function(song){dispatch({kind:"claim",song:song})},
+ judge:function(sahi){dispatch({kind:"judge",sahi:sahi})},
+ hint:function(){dispatch({kind:"hint"})}};
+</script>
+</body>
+</html>

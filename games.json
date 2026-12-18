@@ -1,0 +1,81 @@
+{
+  "platform": "KhelAdda",
+  "tagline": "India's Best Gaming Platform. Play with the World",
+  "games": [
+    {
+      "slug": "undercover-chit-game",
+      "name": "Undercover Chit Game",
+      "path": "games/undercover-chit-game/"
+    },
+    {
+      "slug": "draw-guess-desi",
+      "name": "Draw Karo Guess Karo",
+      "path": "games/draw-guess-desi/"
+    },
+    {
+      "slug": "dil-se-dil-tak",
+      "name": "Dil Se Dil Tak",
+      "path": "games/dil-se-dil-tak/"
+    },
+    {
+      "slug": "tambola-housie",
+      "name": "Tambola Housie",
+      "path": "games/tambola-housie/"
+    },
+    {
+      "slug": "santa-gift-pakdo",
+      "name": "Santa Gift Pakdo",
+      "path": "games/santa-gift-pakdo/"
+    },
+    {
+      "slug": "ludo",
+      "name": "Ludo",
+      "path": "games/ludo/"
+    },
+    {
+      "slug": "chor-police",
+      "name": "Chor Police",
+      "path": "games/chor-police/"
+    },
+    {
+      "slug": "roz-ka-shabd",
+      "name": "Roz Ka Shabd",
+      "path": "games/roz-ka-shabd/"
+    },
+    {
+      "slug": "bollywood-emoji-quiz",
+      "name": "Bollywood Emoji Quiz",
+      "path": "games/bollywood-emoji-quiz/"
+    },
+    {
+      "slug": "quiz-buzzer",
+      "name": "Quiz Buzzer",
+      "path": "games/quiz-buzzer/"
+    },
+    {
+      "slug": "antakshari",
+      "name": "Antakshari",
+      "path": "games/antakshari/"
+    },
+    {
+      "slug": "dumb-charades",
+      "name": "Dumb Charades",
+      "path": "games/dumb-charades/"
+    },
+    {
+      "slug": "mafia-night",
+      "name": "Mafia Night",
+      "path": "games/mafia-night/"
+    },
+    {
+      "slug": "5-second-rule",
+      "name": "5 Second Rule",
+      "path": "games/5-second-rule/"
+    },
+    {
+      "slug": "snake-ladder",
+      "name": "Snake and Ladder",
+      "path": "games/snake-ladder/"
+    }
+  ]
+}
