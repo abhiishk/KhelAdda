@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>The Last Local, Platform 0 ka Raaz | KhelAdda</title>
+<meta name="description" content="Mumbai ki aakhri local, tez baarish aur Platform 0 jo map par hai hi nahi. 2 se 8 dost room code se jud kar apne private clue jodo, junction code kholo aur train chalao. Solo me computer saathi ke saath khelo.">
+<link rel="canonical" href="https://kheladda.pages.dev/games/the-last-local/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Last Local, Platform 0 ka Raaz">
+<meta property="og:description" content="Har khiladi ke paas ek private clue hai. Sab clue jodoge tabhi aakhri local chalegi. Room banao, dost bulao, code kholo.">
+<meta property="og:url" content="https://kheladda.pages.dev/games/the-last-local/">
+<meta property="og:image" content="https://kheladda.pages.dev/games/the-last-local/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Last Local, Platform 0 ka Raaz">
+<meta name="twitter:description" content="2 se 8 dost, ek baarish wali raat, ek band junction code. Apna clue jodo aur aakhri local chalao.">
+<meta name="twitter:image" content="https://kheladda.pages.dev/games/the-last-local/banner.jpg">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#07111f; --bg2:#0b1b30; --card:#10243d; --card2:#142c49;
+  --ink:#f4f7fb; --muted:#a9bdd3; --amber:#ffb627; --amber2:#ff8a00;
+  --teal:#2dd4bf; --red:#ff5d5d; --green:#3ddc84; --line:rgba(255,255,255,.13);
+  --shadow:0 18px 44px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:"Hind",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 480px at 85% -80px, rgba(45,212,191,.18), transparent 60%),
+    radial-gradient(800px 520px at -10% 10%, rgba(255,138,0,.14), transparent 55%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+#rain{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; opacity:.55; z-index:0}
+.wrap{position:relative; z-index:1; max-width:780px; margin:0 auto; padding:12px 14px 34px}
+button,input,select{font:inherit}
+button{cursor:pointer; min-height:44px}
+.topbar{display:flex; align-items:center; gap:8px; padding:4px 0 10px}
+.topbar .spacer{flex:1}
+.pillbtn{
+  display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+  background:rgba(16,36,61,.9); color:var(--ink); border:1px solid var(--line);
+  border-radius:999px; padding:8px 14px; font-weight:700; font-size:14px; min-height:40px;
+}
+.pillbtn:active{transform:scale(.97)}
+.iconbtn{width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:rgba(16,36,61,.9); color:var(--ink); font-size:19px; display:inline-flex; align-items:center; justify-content:center}
+.hero{text-align:center; padding:6px 2px 2px}
+.kicker{color:var(--teal); font-weight:700; letter-spacing:.14em; font-size:12px; text-transform:uppercase}
+h1{font-family:"Baloo 2",cursive; font-size:clamp(38px,9vw,58px); line-height:1.02; margin:6px 0 4px}
+h1 .amber{color:var(--amber)}
+.tagline{color:var(--muted); font-size:16.5px; line-height:1.5; margin:4px auto 12px; max-width:560px}
+.scene{border-radius:20px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); background:#081527}
+.scene svg{display:block; width:100%; height:auto}
+#trainGroup{transition:transform 1.1s cubic-bezier(.6,-0.2,.3,1.2)}
+.scene.rewind #trainGroup{transform:translateX(-26px)}
+.scene.depart #trainGroup{transform:translateX(430px); transition:transform 2.6s ease-in}
+.card{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:20px; padding:18px; margin-top:16px; box-shadow:var(--shadow)}
+.card h2{font-family:"Baloo 2",cursive; margin:0 0 8px; font-size:24px}
+.card h3{font-family:"Baloo 2",cursive; margin:0 0 6px; font-size:19px}
+.muted{color:var(--muted)} .small{font-size:13.5px}
+label.fld{display:block; font-weight:700; margin:12px 0 6px; font-size:14.5px}
+input[type=text]{width:100%; background:#0a1a2e; border:1.5px solid var(--line); color:var(--ink); border-radius:13px; padding:12px 14px; font-size:16px; min-height:48px}
+input[type=text]:focus{outline:2px solid var(--teal); border-color:transparent}
+input.codein{text-transform:uppercase; letter-spacing:.35em; font-family:"JetBrains Mono",monospace; font-weight:800; text-align:center; font-size:20px}
+.seg{display:flex; gap:8px; margin-top:6px}
+.seg button{flex:1; border-radius:13px; border:1.5px solid var(--line); background:#0a1a2e; color:var(--muted); font-weight:700; padding:10px 6px; line-height:1.25}
+.seg button.on{border-color:var(--amber); color:var(--amber); background:rgba(255,182,39,.1)}
+.seg button small{display:block; font-weight:500; font-size:12px; color:var(--muted)}
+.btn{display:block; width:100%; border:none; border-radius:15px; padding:14px 16px; font-weight:800; font-size:17px; margin-top:12px; transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn-amber{background:linear-gradient(180deg,var(--amber),var(--amber2)); color:#2a1600; box-shadow:0 10px 24px rgba(255,138,0,.35)}
+.btn-teal{background:linear-gradient(180deg,#2dd4bf,#0d9488); color:#04241f}
+.btn-ghost{background:#0a1a2e; color:var(--ink); border:1.5px solid var(--line)}
+.btnrow{display:flex; gap:10px} .btnrow .btn{flex:1}
+.modegrid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:6px}
+@media(min-width:620px){.modegrid{grid-template-columns:1fr 1fr 1fr}}
+.modebtn{text-align:left; background:#0a1a2e; border:1.5px solid var(--line); border-radius:16px; padding:14px; color:var(--ink)}
+.modebtn.on{border-color:var(--teal); background:rgba(45,212,191,.09)}
+.modebtn b{font-family:"Baloo 2",cursive; font-size:17px; display:block}
+.modebtn span{color:var(--muted); font-size:13.5px; line-height:1.4; display:block; margin-top:2px}
+details.how{margin-top:16px; background:rgba(16,36,61,.75); border:1px solid var(--line); border-radius:16px; padding:4px 16px}
+details.how summary{cursor:pointer; font-weight:800; padding:12px 0; font-family:"Baloo 2",cursive; font-size:17px; min-height:44px}
+details.how li{margin:7px 0; color:var(--muted); line-height:1.5}
+details.how b{color:var(--ink)}
+.roomcode{font-family:"JetBrains Mono",monospace; font-size:40px; font-weight:800; letter-spacing:.28em; text-align:center; color:var(--amber); margin:8px 0 2px; padding-left:.28em}
+.qrbox{background:#fff; border-radius:16px; padding:12px; width:184px; margin:12px auto 4px; display:flex; align-items:center; justify-content:center; min-height:184px}
+.qrbox img,.qrbox canvas{display:block}
+.players{list-style:none; margin:10px 0 0; padding:0}
+.players li{display:flex; align-items:center; gap:10px; padding:10px 12px; background:#0a1a2e; border:1px solid var(--line); border-radius:13px; margin-top:8px; font-weight:600}
+.players .dot{width:10px; height:10px; border-radius:50%; background:var(--green); flex:none}
+.players .dot.off{background:var(--red)}
+.players .tag{margin-left:auto; font-size:12px; color:var(--amber); font-weight:800}
+.players .tag.ready{color:var(--green)}
+.statusline{text-align:center; color:var(--muted); margin-top:12px; min-height:24px; font-weight:600}
+.statusline.err{color:var(--red)}
+.hud{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+.hud .chip{background:rgba(16,36,61,.9); border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-weight:700; font-size:13.5px}
+.hud .chip b{color:var(--amber)}
+.rolecard{border:1.5px dashed rgba(255,182,39,.55); background:linear-gradient(180deg,rgba(255,182,39,.1),rgba(255,182,39,.03)); border-radius:16px; padding:14px; margin-top:12px}
+.rolecard .rt{font-family:"Baloo 2",cursive; font-size:19px}
+.rolecard .clue{font-size:16.5px; line-height:1.55; margin:6px 0 10px}
+.rolecard .clue.blur{filter:blur(7px); user-select:none}
+.privnote{color:var(--amber); font-size:13px; font-weight:700}
+.minibtn{border:1.5px solid var(--line); background:#0a1a2e; color:var(--ink); border-radius:11px; padding:9px 13px; font-weight:700; font-size:14px; min-height:42px}
+.minibtn:disabled{opacity:.5}
+.minibtn.done{border-color:var(--green); color:var(--green)}
+.stationline{display:flex; align-items:flex-start; justify-content:space-between; position:relative; margin:20px 6px 4px}
+.stationline:before{content:""; position:absolute; left:8%; right:8%; top:13px; height:4px; border-radius:4px; background:repeating-linear-gradient(90deg,var(--amber) 0 12px, transparent 12px 22px); opacity:.65}
+.station{text-align:center; width:31%; position:relative}
+.station .stop{width:28px; height:28px; margin:0 auto; border-radius:50%; background:#0a1a2e; border:3px solid var(--amber); display:flex; align-items:center; justify-content:center; font-size:13px; position:relative; z-index:1}
+.station b{display:block; margin-top:6px; font-family:"Baloo 2",cursive; font-size:16px}
+.station span{color:var(--muted); font-size:12.5px}
+.timeline{list-style:none; margin:8px 0 0; padding:0}
+.timeline li{background:#0a1a2e; border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:13px; padding:11px 13px; margin-top:9px; line-height:1.5}
+.timeline li.ai{border-left-color:var(--amber)}
+.timeline .who{font-weight:800; font-size:13.5px; color:var(--teal)}
+.timeline li.ai .who{color:var(--amber)}
+.timeline .empty{border-left-color:var(--line); color:var(--muted); text-align:center}
+.aibadge{display:inline-block; background:rgba(255,182,39,.16); color:var(--amber); border:1px solid rgba(255,182,39,.5); font-size:11px; font-weight:800; border-radius:999px; padding:1px 8px; margin-left:6px; vertical-align:1px}
+.cctv{background:#04140f; border:1.5px solid rgba(61,220,132,.45); border-radius:16px; padding:14px; margin-top:12px; font-family:"JetBrains Mono",monospace}
+.cctv .screen{color:#3ddc84; font-size:15px; line-height:1.7}
+.cctv .rec{color:var(--red); animation:blink 1.2s steps(2) infinite; font-weight:800}
+@keyframes blink{50%{opacity:.15}}
+.cctvopts{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px}
+.cctvopts button{background:#0a1a2e; border:1.5px solid var(--line); color:var(--ink); border-radius:13px; padding:12px; font-family:"JetBrains Mono",monospace; font-weight:800; font-size:18px}
+.cctvopts button.ok{border-color:var(--green); color:var(--green)}
+.cctvopts button.bad{border-color:var(--red); color:var(--red)}
+.lockboxes{display:flex; gap:12px; justify-content:center; margin:14px 0 6px}
+.lockbox{width:64px; height:76px; border-radius:15px; background:#0a1a2e; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:38px; font-weight:800; color:var(--amber)}
+.lockbox.filled{border-color:var(--amber)}
+.lockbox.win{border-color:var(--green); color:var(--green)}
+.pad{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; max-width:320px; margin:12px auto 0}
+.pad button{background:#0a1a2e; border:1.5px solid var(--line); color:var(--ink); border-radius:14px; padding:14px 0; font-family:"JetBrains Mono",monospace; font-size:22px; font-weight:800; min-height:56px}
+.pad button:active{border-color:var(--amber); color:var(--amber)}
+.pad button:disabled{opacity:.4}
+.feedback{text-align:center; font-weight:700; min-height:26px; margin-top:12px; line-height:1.45}
+.feedback.err{color:var(--red)} .feedback.ok{color:var(--green)} .feedback.hint{color:var(--amber)}
+.chatlog{max-height:150px; overflow-y:auto; margin-top:10px; display:flex; flex-direction:column; gap:7px}
+.chatlog div{background:#0a1a2e; border:1px solid var(--line); border-radius:12px; padding:8px 12px; font-size:14.5px; line-height:1.4}
+.chatlog b{color:var(--teal)}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.chips button{border:1.5px solid var(--line); background:rgba(45,212,191,.08); color:var(--ink); border-radius:999px; padding:9px 14px; font-weight:600; font-size:14px}
+.win{text-align:center}
+.win .stars{font-size:38px; letter-spacing:6px; margin:6px 0}
+.winstats{display:flex; gap:9px; justify-content:center; flex-wrap:wrap; margin:12px 0}
+.winstats .chip{background:#0a1a2e; border:1px solid var(--line); border-radius:13px; padding:10px 16px; font-weight:700}
+.winstats .chip b{color:var(--amber); display:block; font-size:20px}
+.contrib{text-align:left; margin-top:8px}
+.contrib li{margin:6px 0; color:var(--muted); line-height:1.5}
+.contrib b{color:var(--ink)}
+footer{margin-top:26px; text-align:center; color:var(--muted); font-size:13.5px; line-height:1.7}
+footer a{color:var(--amber); font-weight:700; text-decoration:none; padding:6px 2px; display:inline-block}
+.hidden{display:none !important}
+@media (prefers-reduced-motion: reduce){
+  #trainGroup{transition:none} .cctv .rec{animation:none} html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="topbar">
+    <a class="pillbtn" href="../../" aria-label="KhelAdda homepage par wapas jao">🏠 KhelAdda</a>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="muteBtn" aria-label="Awaaz band ya chalu karo" title="Awaaz">🔊</button>
+    <button class="pillbtn" id="shareBtn">↗ Share</button>
+  </div>
+
+  <!-- HOME -->
+  <section id="screen-home">
+    <div class="hero">
+      <div class="kicker">Mumbai ki aakhri local · Raat 11:47</div>
+      <h1>The Last <span class="amber">Local</span></h1>
+      <p class="tagline">Tez baarish hai aur train <b>Platform 0</b> par khadi hai, woh platform jo map par hai hi nahi. Junction ka 3 ank wala code band hai. Har khiladi ke paas ek private clue hai. Saare clue jodoge, tabhi train chalegi.</p>
+    </div>
+
+    <div class="scene" id="sceneHome" aria-hidden="true"></div>
+
+    <div class="card">
+      <h2>Kaise khelna hai, chuno</h2>
+      <label class="fld" for="nameIn">Tumhara naam</label>
+      <input type="text" id="nameIn" maxlength="18" placeholder="Jaise, Abhishek" autocomplete="name">
+
+      <label class="fld">Mode</label>
+      <div class="modegrid" role="group" aria-label="Mode chuno">
+        <button class="modebtn on" data-mode="solo"><b>🧑 Solo</b><span>Computer saathi (AI) ke saath khelo. Saathi saaf taur par computer honge.</span></button>
+        <button class="modebtn" data-mode="host"><b>🚆 Room banao</b><span>2 se 8 dost alag alag jagah se room code se judenge.</span></button>
+        <button class="modebtn" data-mode="join"><b>🎫 Room join karo</b><span>Dost ne code bheja hai to yahan daal kar jud jao.</span></button>
+      </div>
+
+      <div id="joinBox" class="hidden">
+        <label class="fld" for="joinCodeIn">Room code</label>
+        <input type="text" id="joinCodeIn" class="codein" maxlength="6" placeholder="ABC123" autocomplete="off">
+      </div>
+
+      <div id="diffBox">
+        <label class="fld">Mushkil kitni ho</label>
+        <div class="seg" role="group" aria-label="Mushkil chuno">
+          <button id="diffNormal" class="on">Normal<small>Sirf junction code</small></button>
+          <button id="diffHard">Hard<small>CCTV ghadi wala taala bhi</small></button>
+        </div>
+        <p class="muted small" id="diffNote">Hard me pehle CCTV camera ki ghadi ka asli time nikalna hoga, phir junction code khulega.</p>
+      </div>
+
+      <button class="btn btn-amber" id="startBtn">🚦 Train chalao, khel shuru karo</button>
+      <p class="statusline" id="homeStatus" role="status"></p>
+    </div>
+
+    <details class="how">
+      <summary>📖 Khel ke niyam</summary>
+      <ul>
+        <li><b>Har khiladi ko ek role milega,</b> jaise Announcer, Naksha wala, Inspector ya Driver. Uska clue sirf usi ko dikhega.</li>
+        <li><b>Apna clue timeline par lagao</b> jab tum chaho. Tabhi woh sabko dikhega. Bina bataye koi clue public nahi hota.</li>
+        <li><b>Chhoti team me role jud jate hain.</b> 2 khiladiyon me har ek ko 2 role milenge, taaki khel hamesha solve ho sake.</li>
+        <li><b>Galat code lagaya to train junction par wapas</b> aa jayegi. Ghabrana mat, phir se socho aur try karo.</li>
+        <li><b>Hard mode me CCTV taala</b> pehle khulega. Camera ki ghadi peeche chalti hai, asli time nikalna hoga.</li>
+        <li><b>Jeetne ke baad Remix round</b> me naye station aur naya code aayega. Har baar nayi paheli.</li>
+        <li><b>Solo me saathi computer (AI) hain</b> aur unpar saaf likha hoga. Jhootha multiplayer nahi hai.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="screen-lobby" class="hidden">
+    <div class="hero">
+      <div class="kicker">Platform 0 · Room taiyaar hai</div>
+      <h1 style="font-size:clamp(30px,7vw,42px)">Doston ko <span class="amber">bulao</span></h1>
+      <p class="tagline">Ye code doston ko bhejo. Woh apne phone par yehi page khol kar code daalenge aur room me aa jayenge. 2 se 8 khiladi.</p>
+    </div>
+    <div class="card">
+      <div class="roomcode" id="roomCodeOut">------</div>
+      <div class="qrbox" id="qrBox" aria-label="Room join karne ka QR code"></div>
+      <p class="muted small" style="text-align:center">QR scan karke bhi jud sakte hain.</p>
+      <div class="btnrow">
+        <button class="btn btn-ghost" id="copyCodeBtn">Code copy karo</button>
+        <a class="btn btn-teal" id="waBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">WhatsApp par bhejo</a>
+      </div>
+      <h3 style="margin-top:20px">Platform par kaun kaun hai</h3>
+      <ul class="players" id="lobbyPlayers"></ul>
+      <button class="btn btn-ghost" id="readyBtn">Main taiyaar hoon ✋</button>
+      <button class="btn btn-amber hidden" id="hostStartBtn">Sab aa gaye, khel shuru karo</button>
+      <p class="statusline" id="lobbyStatus" role="status"></p>
+      <button class="btn btn-ghost" id="leaveLobbyBtn">Room chhod kar wapas jao</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="hidden">
+    <div class="scene" id="sceneGame" aria-hidden="true"></div>
+    <div class="hud">
+      <span class="chip" id="hudRound">Round 1</span>
+      <span class="chip">⏱ <b id="hudTime">0:00</b></span>
+      <span class="chip">↩ Rewind <b id="hudAttempts">0</b></span>
+      <span class="chip" id="hudMode">Solo</span>
+    </div>
+
+    <div class="card">
+      <h2>🗺️ Aakhri local ka raasta</h2>
+      <div class="stationline" id="stationLine"></div>
+      <p class="muted small" style="text-align:center;margin-top:10px">Station ke number aur sahi order clue me chhupe hain. Board par sirf naam dikhte hain.</p>
+    </div>
+
+    <div class="card">
+      <h2>🎭 Tumhara private role</h2>
+      <p class="privnote">Ye clue sirf tumhe dikh raha hai. Timeline par lagaoge tabhi sabko dikhega.</p>
+      <div id="myRoles"></div>
+      <button class="minibtn" id="hideClueBtn" style="margin-top:12px">🙈 Clue chhupao</button>
+    </div>
+
+    <div class="card">
+      <h2>🧩 Clue timeline</h2>
+      <p class="muted small">Jo clue yahan lag gaya, woh poori team ka hai. Saare tukde jod kar code banao.</p>
+      <ul class="timeline" id="timeline"></ul>
+      <button class="btn btn-teal hidden" id="aiClueBtn">🤖 Computer saathi se agla clue maango</button>
+    </div>
+
+    <div class="card hidden" id="cctvCard">
+      <h2>📹 CCTV taala, Hard mode</h2>
+      <div class="cctv">
+        <div class="screen"><span class="rec">● REC</span> PLATFORM 0 CAM 3<br>
+        Screen par time: <b id="cctvScreen">11:47</b><br>
+        <span id="cctvNote">Camera ki ghadi peeche chalti hai. CCTV wale ka clue timeline par aane do.</span></div>
+      </div>
+      <p style="font-weight:700;margin:14px 0 0">Asli time kya hai. Sahi wala chuno.</p>
+      <div class="cctvopts" id="cctvOpts"></div>
+      <p class="feedback" id="cctvFeedback" role="status"></p>
+    </div>
+
+    <div class="card" id="lockCard">
+      <h2>🚦 Junction code</h2>
+      <p class="muted small" id="lockNote">3 ank ka code lagao. Galat hua to train junction par wapas aa jayegi, khel khatm nahi hoga.</p>
+      <div class="lockboxes" id="lockBoxes">
+        <div class="lockbox">·</div><div class="lockbox">·</div><div class="lockbox">·</div>
+      </div>
+      <div class="pad" id="pad"></div>
+      <button class="btn btn-amber" id="submitCodeBtn">Signal hara karo</button>
+      <p class="feedback" id="codeFeedback" role="status"></p>
+    </div>
+
+    <div class="card hidden" id="chatCard">
+      <h2>💬 Team se baat karo</h2>
+      <div class="chatlog" id="chatLog"></div>
+      <div class="chips" id="chatChips"></div>
+    </div>
+  </section>
+
+  <!-- WIN -->
+  <section id="screen-win" class="hidden">
+    <div class="scene depart" id="sceneWin" aria-hidden="true"></div>
+    <div class="card win">
+      <div class="kicker">Signal hara ho gaya</div>
+      <h2 style="font-size:32px;margin-top:4px">🚆 Aakhri local chal padi</h2>
+      <div class="stars" id="winStars">★★★</div>
+      <p class="muted" id="winLine">Baarish me bheegti train Platform 0 se nikal gayi. Tum sab ne mil kar raaz khola.</p>
+      <div class="winstats">
+        <span class="chip">Samay<b id="winTime">0:00</b></span>
+        <span class="chip">Rewind<b id="winAttempts">0</b></span>
+        <span class="chip">Round<b id="winRound">1</b></span>
+      </div>
+      <h3 style="text-align:left">🧩 Timeline me kisne kya joda</h3>
+      <ul class="contrib" id="winContrib"></ul>
+      <button class="btn btn-amber" id="remixBtn">🔀 Remix round, naye station naya code</button>
+      <p class="statusline hidden" id="remixWait">Host remix round shuru karega, ruko.</p>
+      <div class="btnrow">
+        <button class="btn btn-teal" id="shareWinBtn">Result share karo</button>
+        <a class="btn btn-ghost" href="../../" style="text-decoration:none;text-align:center">Homepage par jao</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma<br>
+    KhelAdda, India ka dost wala gaming adda. Room banao, dost bulao.
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* The Last Local, Platform 0 ka Raaz. KhelAdda group game.
+   Pehla round fixed hai, solution 274. Remix me nayi paheli banti hai. */
+var CANON = "https://kheladda.pages.dev/games/the-last-local/";
+var PEER_PREFIX = "kheladda-lastlocal-";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- Scene SVG ---------- */
+function sceneSVG(){
+  var wins = "";
+  for(var i=0;i<7;i++){ wins += '<rect x="'+(86+i*52)+'" y="118" width="36" height="34" rx="5" fill="#ffe9a8" opacity="'+(i%2?0.95:0.75)+'"/>'; }
+  return '<svg viewBox="0 0 640 250" role="img" aria-label="Baarish me Platform 0 par khadi Mumbai local train">'
+  + '<rect width="640" height="250" fill="#081527"/>'
+  + '<rect x="0" y="0" width="640" height="150" fill="#0b2038"/>'
+  + '<g fill="#0e2a47"><rect x="18" y="34" width="52" height="118"/><rect x="540" y="22" width="66" height="130"/><rect x="462" y="52" width="44" height="100"/></g>'
+  + '<g fill="#ffd97a" opacity=".8"><rect x="30" y="52" width="8" height="10"/><rect x="50" y="76" width="8" height="10"/><rect x="556" y="44" width="8" height="10"/><rect x="580" y="72" width="8" height="10"/><rect x="474" y="70" width="8" height="10"/></g>'
+  + '<circle cx="592" cy="38" r="17" fill="#f4f7fb" opacity=".9"/><circle cx="585" cy="33" r="15" fill="#0b2038" opacity=".55"/>'
+  + '<rect x="238" y="18" width="164" height="40" rx="8" fill="#f7c948"/>'
+  + '<text x="320" y="46" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="23" fill="#14213d">PLATFORM 0</text>'
+  + '<rect x="314" y="58" width="10" height="46" fill="#33506f"/>'
+  + '<g id="trainGroup">'
+  +   '<rect x="60" y="104" width="470" height="82" rx="14" fill="#8c2f39"/>'
+  +   '<rect x="60" y="104" width="470" height="20" rx="10" fill="#f7c948"/>'
+  +   '<rect x="60" y="162" width="470" height="10" fill="#f7c948"/>'
+  +   wins
+  +   '<rect x="60" y="104" width="16" height="82" fill="#5e1f27"/>'
+  +   '<path d="M530 104 h26 a14 14 0 0 1 14 14 v54 a14 14 0 0 1 -14 14 h-26 z" fill="#a83a45"/>'
+  +   '<rect x="538" y="116" width="24" height="30" rx="4" fill="#ffe9a8"/>'
+  +   '<circle cx="566" cy="162" r="7" fill="#fff3c4"/>'
+  +   '<path d="M572 158 L640 146 L640 182 L572 168 Z" fill="#ffe9a8" opacity=".22"/>'
+  +   '<text x="290" y="160" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="700" font-size="15" fill="#ffffff" opacity=".92">Aakhri Local · 11:47</text>'
+  +   '<g fill="#1b2b40"><circle cx="120" cy="192" r="13"/><circle cx="180" cy="192" r="13"/><circle cx="420" cy="192" r="13"/><circle cx="480" cy="192" r="13"/></g>'
+  + '</g>'
+  + '<rect x="0" y="202" width="640" height="48" fill="#0d2138"/>'
+  + '<rect x="0" y="202" width="640" height="6" fill="#f7c948" opacity=".85"/>'
+  + '<g fill="#ffffff" opacity=".1"><ellipse cx="160" cy="226" rx="90" ry="7"/><ellipse cx="430" cy="234" rx="120" ry="8"/><ellipse cx="560" cy="220" rx="60" ry="6"/></g>'
+  + '<g stroke="#9fd8ff" stroke-width="2" opacity=".4" stroke-linecap="round">'
+  + '<path d="M40 20 l-8 26"/><path d="M130 8 l-8 26"/><path d="M450 14 l-8 26"/><path d="M610 60 l-8 26"/><path d="M210 30 l-8 26"/><path d="M520 90 l-8 26"/></g>'
+  + '</svg>';
+}
+$("sceneHome").innerHTML = sceneSVG();
+$("sceneGame").innerHTML = sceneSVG();
+$("sceneWin").innerHTML = sceneSVG();
+
+/* ---------- Rain ---------- */
+(function(){
+  var cv = $("rain"), ctx = cv.getContext("2d"), drops = [], reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+  size(); addEventListener("resize", size);
+  var N = reduced ? 0 : 70;
+  for(var i=0;i<N;i++) drops.push({x:Math.random()*innerWidth, y:Math.random()*innerHeight, l:10+Math.random()*16, s:9+Math.random()*10});
+  (function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.strokeStyle = "rgba(159,216,255,.5)"; ctx.lineWidth = 1.2; ctx.beginPath();
+    drops.forEach(function(d){
+      ctx.moveTo(d.x,d.y); ctx.lineTo(d.x-2,d.y+d.l);
+      d.y += d.s; d.x -= 1.2;
+      if(d.y > cv.height){ d.y = -20; d.x = Math.random()*cv.width; }
+    });
+    ctx.stroke();
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---------- Sound ---------- */
+var Sound = {
+  ctx:null, muted:false, rainGain:null,
+  ensure:function(){
+    if(!this.ctx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return false;
+      this.ctx = new AC();
+    }
+    if(this.ctx.state === "suspended") this.ctx.resume();
+    return true;
+  },
+  tone:function(f,dur,type,vol,when){
+    if(this.muted || !this.ensure()) return;
+    var t = this.ctx.currentTime + (when||0);
+    var o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type||"sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(vol||0.08,t);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t+dur+0.02);
+  },
+  click:function(){ this.tone(660,.07,"triangle",.05); },
+  clue:function(){ this.tone(880,.14,"sine",.07); this.tone(1174,.18,"sine",.06,.1); },
+  wrong:function(){ this.tone(160,.32,"sawtooth",.06); this.tone(120,.36,"sawtooth",.05,.08); },
+  horn:function(){ this.tone(370,.55,"triangle",.1); this.tone(466,.55,"triangle",.09); this.tone(370,.8,"triangle",.1,.62); this.tone(466,.8,"triangle",.09,.62); },
+  rainStart:function(){
+    if(this.muted || !this.ensure() || this.rainGain) return;
+    var len = this.ctx.sampleRate * 2;
+    var buf = this.ctx.createBuffer(1,len,this.ctx.sampleRate);
+    var data = buf.getChannelData(0), last = 0;
+    for(var i=0;i<len;i++){ var w = Math.random()*2-1; last = (last + .02*w)/1.02; data[i] = last*3.2; }
+    var src = this.ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    var f = this.ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900;
+    this.rainGain = this.ctx.createGain(); this.rainGain.gain.value = 0.035;
+    src.connect(f); f.connect(this.rainGain); this.rainGain.connect(this.ctx.destination);
+    src.start();
+  },
+  rainStop:function(){ if(this.rainGain){ try{this.rainGain.disconnect();}catch(e){} this.rainGain = null; } }
+};
+$("muteBtn").addEventListener("click", function(){
+  Sound.muted = !Sound.muted;
+  this.textContent = Sound.muted ? "🔇" : "🔊";
+  if(Sound.muted) Sound.rainStop(); else if(G.phase === "game") Sound.rainStart();
+});
+
+/* ---------- Puzzle ---------- */
+var REMIX_SETS = [
+  ["Mor","Pul","Aam"], ["Mandir","Bandar","Bagicha"], ["Bazaar","College","Samundar"],
+  ["Kila","Jheel","Bagh"], ["Station","Chowk","Nadi"]
+];
+function fmtTime(mins){
+  var h = Math.floor(mins/60)%24, m = mins%60;
+  return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+}
+function makePuzzle(round){
+  if(round === 1){
+    return { stations:["Lotus","Fort","Lake"], numbers:{Lotus:4,Fort:7,Lake:2},
+      order:["Lotus","Fort","Lake"], reverse:true, code:"274",
+      cctv:{screen:"11:47", offset:12, answer:"11:59"} };
+  }
+  var set = REMIX_SETS[Math.floor(Math.random()*REMIX_SETS.length)].slice();
+  var digits = [1,2,3,4,5,6,7,8,9].sort(function(){return Math.random()-.5;}).slice(0,3);
+  var numbers = {}; set.forEach(function(s,i){ numbers[s] = digits[i]; });
+  var order = set.slice().sort(function(){return Math.random()-.5;});
+  var reverse = Math.random() < 0.65;
+  var seq = reverse ? order.slice().reverse() : order.slice();
+  var code = seq.map(function(s){ return numbers[s]; }).join("");
+  var offset = 6 + Math.floor(Math.random()*14);
+  var screenMins = 23*60+47;
+  return { stations:set, numbers:numbers, order:order, reverse:reverse, code:code,
+    cctv:{screen:"11:47", offset:offset, answer:fmtTime(screenMins+offset).replace(/^23/,"11")} };
+}
+function codeSeq(p){ return p.reverse ? p.order.slice().reverse() : p.order.slice(); }
+function roleClues(p, hard){
+  var seq = codeSeq(p);
+  var mapLines = p.stations.slice().sort().map(function(s){ return s+" ka number "+p.numbers[s]; }).join(", ");
+  var firstD = p.numbers[seq[0]], lastD = p.numbers[seq[2]];
+  return {
+    announcer:{icon:"📢", title:"Announcer", text:"Ghoshna suno. Aakhri local pehle "+p.order[0]+", phir "+p.order[1]+", phir "+p.order[2]+" jayegi. Yahi station ka order hai."},
+    map:{icon:"🗺️", title:"Naksha wala", text:"Mere purane nakse par number likhe hain. "+mapLines+"."},
+    inspector:{icon:"🕵️", title:"Inspector", text: p.reverse
+      ? "Ticket par chhapa code hamesha ulta padha jata hai. Jo order suna hai, use ulta karke code lagao."
+      : "Ticket par chhapa code seedha padha jata hai. Jo order suna hai, waisa hi code lagao."},
+    driver:{icon:"🚆", title:"Driver", text: p.reverse
+      ? "Main train peeche wale cabin se chala raha hoon. Isliye aakhri station ka number sabse pehle lagega."
+      : "Main train aage wale cabin se chala raha hoon. Pehle station ka number sabse pehle lagega."},
+    chai:{icon:"☕", title:"Chaiwala", text: seq[0]+" wali chai sabse pehle bikti hai. Code bhi "+seq[0]+" ke number se shuru hota hai."},
+    ticket:{icon:"🎫", title:"Ticket Checker", text:"Maine ticket check kiya hai. "+seq[1]+" ka number code ke beech me aata hai, ye pakka hai."},
+    cctv:{icon:"📹", title:"CCTV Operator", text: hard
+      ? "CCTV screen par "+p.cctv.screen+" dikh raha hai, lekin camera ki ghadi "+p.cctv.offset+" minute peeche chalti hai. Asli time nikaal kar taala kholo."
+      : "CCTV me "+seq[2]+" ka board sabse aakhir me dikha. Uska number code me sabse aakhir me aayega."},
+    signal:{icon:"🚦", title:"Signal wala", text: firstD < lastD
+      ? "Signal ka ishara hai. Code ka pehla ank aakhri ank se chhota hai."
+      : "Signal ka ishara hai. Code ka pehla ank aakhri ank se bada hai."}
+  };
+}
+function bundlesFor(n, hard){
+  var b;
+  if(n === 2) b = [["announcer","inspector"],["map","driver"]];
+  else if(n === 3) b = [["announcer"],["map"],["inspector","driver"]];
+  else {
+    b = [["announcer"],["map"],["inspector"],["driver"]];
+    var extras = hard ? ["chai","ticket","signal"] : ["chai","ticket","cctv","signal"];
+    if(hard && n >= 5) b.push(["cctv"]);
+    var ei = 0;
+    while(b.length < n && ei < extras.length) b.push([extras[ei++]]);
+    while(b.length < n) b.push(["signal"]);
+  }
+  if(hard && n <= 4) b[0].push("cctv");
+  return b;
+}
+
+/* ---------- State ---------- */
+var G = {
+  mode:"solo", hard:false, phase:"home", name:"Khiladi",
+  round:1, puzzle:null, myRoles:[], timeline:[], attempts:0,
+  cctvSolved:false, cctvOptions:[], codeEntry:"", contributed:{},
+  startAt:0, timerInt:null, aiQueue:[], aiIdx:0,
+  peer:null, conn:null, isHost:false, roomCode:"", players:[], myId:"me",
+  ready:false, cluesHidden:false, lastWin:null
+};
+function show(id){
+  ["screen-home","screen-lobby","screen-game","screen-win"].forEach(function(s){
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo(0,0);
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function fmtClock(sec){ var m=Math.floor(sec/60), s=sec%60; return m+":"+(s<10?"0":"")+s; }
+
+/* ---------- Home controls ---------- */
+document.querySelectorAll(".modebtn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".modebtn").forEach(function(b){b.classList.remove("on");});
+    btn.classList.add("on");
+    G.mode = btn.getAttribute("data-mode");
+    $("joinBox").classList.toggle("hidden", G.mode !== "join");
+    $("diffBox").classList.toggle("hidden", G.mode === "join");
+    $("startBtn").textContent = G.mode === "solo" ? "🚦 Train chalao, khel shuru karo"
+      : G.mode === "host" ? "🚆 Room banao" : "🎫 Room me jud jao";
+    Sound.click();
+  });
+});
+$("diffNormal").addEventListener("click", function(){ setDiff(false); });
+$("diffHard").addEventListener("click", function(){ setDiff(true); });
+function setDiff(h){
+  G.hard = h;
+  $("diffNormal").classList.toggle("on", !h);
+  $("diffHard").classList.toggle("on", h);
+  Sound.click();
+}
+(function(){
+  var q = new URLSearchParams(location.search).get("room");
+  if(q){
+    document.querySelector('[data-mode="join"]').click();
+    $("joinCodeIn").value = q.toUpperCase().slice(0,6);
+  }
+})();
+
+$("startBtn").addEventListener("click", function(){
+  G.name = ($("nameIn").value.trim() || "Khiladi").slice(0,18);
+  Sound.ensure(); Sound.click();
+  if(G.mode === "solo") startSolo();
+  else if(G.mode === "host") startHost();
+  else startJoin();
+});
+
+/* ---------- Solo ---------- */
+function startSolo(){
+  G.isHost = true; G.round = 1;
+  setupRound(makePuzzle(1));
+  G.myRoles = [{id:"inspector"}].map(function(r){ return roleObj(r.id); });
+  G.aiQueue = [
+    {name:"Asha", role:"announcer"},
+    {name:"Ravi", role:"map"},
+    {name:"Salim", role:"driver"}
+  ];
+  if(G.hard) G.aiQueue.push({name:"Meera", role:"cctv"});
+  G.aiIdx = 0;
+  enterGame("Solo · Computer saathi");
+  $("aiClueBtn").classList.remove("hidden");
+  $("chatCard").classList.add("hidden");
+  addTimeline({who:"Station Master", role:"Ghoshna", ai:false,
+    text:"Baarish tez hai aur junction band hai. Tum Inspector ho. Tumhare computer saathi Asha, Ravi aur Salim"+(G.hard?", aur Meera":"")+" ke paas baki clue hain. Unse clue maango aur apna clue bhi jodo."});
+}
+function roleObj(id){
+  var c = roleClues(G.puzzle, G.hard)[id];
+  return {id:id, icon:c.icon, title:c.title, text:c.text};
+}
+$("aiClueBtn").addEventListener("click", function(){
+  if(G.aiIdx >= G.aiQueue.length) return;
+  var a = G.aiQueue[G.aiIdx++];
+  var r = roleObj(a.role);
+  addTimeline({who:a.name, role:r.title, ai:true, text:r.text});
+  Sound.clue();
+  if(G.aiIdx >= G.aiQueue.length){
+    this.textContent = "🤖 Saare computer saathi clue de chuke";
+    this.disabled = true;
+  } else {
+    this.textContent = "🤖 Computer saathi se agla clue maango ("+(G.aiQueue.length-G.aiIdx)+" baki)";
+  }
+});
+
+/* ---------- Round setup and rendering ---------- */
+function setupRound(puzzle){
+  G.puzzle = puzzle;
+  G.timeline = []; G.attempts = 0; G.codeEntry = "";
+  G.contributed = {}; G.cctvSolved = !G.hard;
+  G.startAt = Date.now();
+  var ans = puzzle.cctv.answer;
+  var screenMins = 11*60+47;
+  var opts = [ans, puzzle.cctv.screen, fmtTime(screenMins-puzzle.cctv.offset), fmtTime(screenMins+puzzle.cctv.offset+12)];
+  opts = opts.filter(function(v,i){ return opts.indexOf(v) === i; });
+  while(opts.length < 4) opts.push(fmtTime(screenMins + opts.length*7));
+  G.cctvOptions = opts.sort(function(){ return Math.random()-.5; });
+}
+function enterGame(modeLabel){
+  G.phase = "game";
+  show("screen-game");
+  $("sceneGame").classList.remove("rewind","depart");
+  $("hudRound").textContent = "Round "+G.round+(G.round>1?" · Remix":"");
+  $("hudMode").textContent = modeLabel;
+  $("hudAttempts").textContent = G.attempts;
+  renderStations(); renderRoles(); renderTimeline(); renderCctv(); renderLock();
+  setFeedback("codeFeedback","","");
+  clearInterval(G.timerInt);
+  G.timerInt = setInterval(function(){
+    $("hudTime").textContent = fmtClock(Math.floor((Date.now()-G.startAt)/1000));
+  },500);
+  $("hudTime").textContent = "0:00";
+  Sound.rainStart();
+}
+function renderStations(){
+  $("stationLine").innerHTML = G.puzzle.stations.map(function(s){
+    return '<div class="station"><div class="stop">🚉</div><b>'+esc(s)+'</b><span>number ?</span></div>';
+  }).join("");
+}
+function renderRoles(){
+  $("myRoles").innerHTML = G.myRoles.map(function(r){
+    var done = !!G.contributed[r.id];
+    return '<div class="rolecard"><div class="rt">'+r.icon+" "+esc(r.title)+'</div>'
+      + '<p class="clue'+(G.cluesHidden?" blur":"")+'">'+esc(r.text)+'</p>'
+      + '<button class="minibtn'+(done?" done":"")+'" data-contrib="'+r.id+'" '+(done?"disabled":"")+'>'
+      + (done ? "✓ Timeline par lag gaya" : "🧩 Mera clue timeline par lagao") + '</button></div>';
+  }).join("");
+  document.querySelectorAll("[data-contrib]").forEach(function(btn){
+    btn.addEventListener("click", function(){ contribute(btn.getAttribute("data-contrib")); });
+  });
+}
+$("hideClueBtn").addEventListener("click", function(){
+  G.cluesHidden = !G.cluesHidden;
+  this.textContent = G.cluesHidden ? "👀 Clue dikhao" : "🙈 Clue chhupao";
+  renderRoles();
+});
+function renderTimeline(){
+  var el = $("timeline");
+  if(!G.timeline.length){
+    el.innerHTML = '<li class="empty">Abhi koi clue nahi laga hai. Pehla clue tum lagao.</li>';
+    return;
+  }
+  el.innerHTML = G.timeline.map(function(t){
+    return '<li class="'+(t.ai?"ai":"")+'"><span class="who">'+esc(t.who)+" · "+esc(t.role)+'</span>'
+      + (t.ai ? '<span class="aibadge">Computer saathi (AI)</span>' : "")
+      + '<br>'+esc(t.text)+'</li>';
+  }).join("");
+}
+function addTimeline(entry){
+  G.timeline.push(entry);
+  renderTimeline();
+}
+function contribute(roleId){
+  if(G.contributed[roleId]) return;
+  var role = G.myRoles.filter(function(r){return r.id===roleId;})[0];
+  if(!role) return;
+  G.contributed[roleId] = true;
+  Sound.clue();
+  if(G.mode === "solo" || G.isHost){
+    addTimeline({who:G.name, role:role.title, ai:false, text:role.text});
+    if(G.isHost && G.mode !== "solo") broadcastState();
+  } else {
+    sendHost({type:"contrib", role:roleId});
+  }
+  renderRoles();
+}
+function renderCctv(){
+  $("cctvCard").classList.toggle("hidden", !G.hard);
+  if(!G.hard) return;
+  $("cctvScreen").textContent = G.puzzle.cctv.screen;
+  $("cctvOpts").innerHTML = G.cctvOptions.map(function(o){
+    return '<button data-cctv="'+o+'" '+(G.cctvSolved?"disabled":"")+'>'+o+'</button>';
+  }).join("");
+  document.querySelectorAll("[data-cctv]").forEach(function(btn){
+    btn.addEventListener("click", function(){ tryCctv(btn.getAttribute("data-cctv"), btn); });
+  });
+  if(G.cctvSolved){
+    setFeedback("cctvFeedback","ok","✓ CCTV taala khul gaya. Asli time "+G.puzzle.cctv.answer+" hai. Ab junction code lagao.");
+    document.querySelectorAll("[data-cctv]").forEach(function(b){
+      if(b.getAttribute("data-cctv") === G.puzzle.cctv.answer) b.classList.add("ok");
+    });
+  } else setFeedback("cctvFeedback","","");
+}
+function tryCctv(val, btn){
+  if(G.cctvSolved) return;
+  if(G.mode !== "solo" && !G.isHost){ sendHost({type:"cctv", value:val}); return; }
+  validateCctv(val, G.name);
+}
+function validateCctv(val, who){
+  if(val === G.puzzle.cctv.answer){
+    G.cctvSolved = true;
+    Sound.clue();
+    renderCctv(); renderLock();
+    addTimeline({who:who, role:"CCTV taala", ai:false, text:"Asli time "+val+" nikala. CCTV taala khul gaya."});
+    if(G.isHost && G.mode !== "solo") broadcastState();
+  } else {
+    G.attempts++;
+    $("hudAttempts").textContent = G.attempts;
+    Sound.wrong(); rewindFx();
+    setFeedback("cctvFeedback","err","Galat time. Train junction par wapas aa gayi. CCTV wale ka clue phir padho, ghadi kitne minute peeche hai.");
+    document.querySelectorAll("[data-cctv]").forEach(function(b){
+      if(b.getAttribute("data-cctv") === val) b.classList.add("bad");
+    });
+    if(G.isHost && G.mode !== "solo") broadcastState();
+  }
+}
+function renderLock(){
+  var boxes = $("lockBoxes").children;
+  for(var i=0;i<3;i++){
+    boxes[i].textContent = G.codeEntry[i] || "·";
+    boxes[i].classList.toggle("filled", !!G.codeEntry[i]);
+    boxes[i].classList.remove("win");
+  }
+  var locked = G.hard && !G.cctvSolved;
+  $("lockNote").textContent = locked
+    ? "Pehle upar wala CCTV taala kholo. Uske baad junction code chalega."
+    : "3 ank ka code lagao. Galat hua to train junction par wapas aa jayegi, khel khatm nahi hoga.";
+  document.querySelectorAll("#pad button").forEach(function(b){ b.disabled = locked; });
+  $("submitCodeBtn").disabled = locked || G.codeEntry.length !== 3;
+}
+(function buildPad(){
+  var keys = ["1","2","3","4","5","6","7","8","9","C","0","⌫"];
+  $("pad").innerHTML = keys.map(function(k){
+    return '<button data-key="'+k+'" aria-label="Ank '+k+'">'+k+'</button>';
+  }).join("");
+  document.querySelectorAll("#pad button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var k = btn.getAttribute("data-key");
+      if(k === "C") G.codeEntry = "";
+      else if(k === "⌫") G.codeEntry = G.codeEntry.slice(0,-1);
+      else if(G.codeEntry.length < 3) G.codeEntry += k;
+      Sound.click();
+      renderLock();
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if(G.phase !== "game") return;
+    if(/^[0-9]$/.test(e.key) && G.codeEntry.length < 3){ G.codeEntry += e.key; renderLock(); }
+    else if(e.key === "Backspace"){ G.codeEntry = G.codeEntry.slice(0,-1); renderLock(); }
+    else if(e.key === "Enter" && G.codeEntry.length === 3) submitCode();
+  });
+})();
+$("submitCodeBtn").addEventListener("click", submitCode);
+function submitCode(){
+  if(G.codeEntry.length !== 3) return;
+  if(G.hard && !G.cctvSolved) return;
+  var code = G.codeEntry;
+  G.codeEntry = ""; renderLock();
+  if(G.mode !== "solo" && !G.isHost){
+    sendHost({type:"code", code:code});
+    setFeedback("codeFeedback","hint","Code signal room bheja gaya hai, jawab ka intezaar karo.");
+    return;
+  }
+  validateCode(code, G.name);
+}
+function validateCode(code, who){
+  if(code === G.puzzle.code){
+    var secs = Math.floor((Date.now()-G.startAt)/1000);
+    var win = {secs:secs, attempts:G.attempts, round:G.round, by:who,
+      timeline:G.timeline.slice()};
+    if(G.isHost && G.mode !== "solo") broadcast({type:"win", win:win});
+    showWin(win);
+  } else {
+    G.attempts++;
+    $("hudAttempts").textContent = G.attempts;
+    var hint = wrongHint();
+    if(G.isHost && G.mode !== "solo") broadcast({type:"wrong", attempts:G.attempts, hint:hint, by:who});
+    applyWrong(G.attempts, hint);
+  }
+}
+function wrongHint(){
+  if(G.attempts >= 4){
+    var seq = codeSeq(G.puzzle);
+    return "Signal wala ishara. Code "+seq[0]+" ke number se shuru hota hai. Naksha wala number bata de to pehla ank mil jayega.";
+  }
+  if(G.attempts >= 2) return "Inspector aur Driver ke clue phir se padho. Order seedha hai ya ulta, yahi asli baat hai.";
+  return "Galat code. Train junction par wapas aa gayi. Saare clue timeline par jod kar phir socho.";
+}
+function applyWrong(attempts, hint){
+  G.attempts = attempts;
+  $("hudAttempts").textContent = attempts;
+  Sound.wrong(); rewindFx();
+  setFeedback("codeFeedback", attempts >= 2 ? "hint" : "err", "↩ "+hint);
+}
+function rewindFx(){
+  var s = $("sceneGame");
+  s.classList.add("rewind");
+  setTimeout(function(){ s.classList.remove("rewind"); }, 900);
+}
+function setFeedback(id, cls, msg){
+  var el = $(id);
+  el.className = "feedback" + (cls ? " "+cls : "");
+  el.textContent = msg;
+}
+function showWin(win){
+  G.phase = "win"; G.lastWin = win;
+  clearInterval(G.timerInt);
+  Sound.horn();
+  var boxes = $("lockBoxes").children;
+  for(var i=0;i<3;i++){ boxes[i].textContent = G.puzzle.code[i]; boxes[i].classList.add("win"); }
+  setTimeout(function(){
+    show("screen-win");
+    var sc = $("sceneWin");
+    sc.classList.remove("depart");
+    void sc.offsetWidth;
+    sc.classList.add("depart");
+  }, 700);
+  var stars = win.attempts === 0 && win.secs < 240 ? 3 : win.attempts <= 2 ? 2 : 1;
+  $("winStars").textContent = "★★★".slice(0,stars) + "☆☆☆".slice(0,3-stars);
+  $("winStars").style.color = "var(--amber)";
+  $("winTime").textContent = fmtClock(win.secs);
+  $("winAttempts").textContent = win.attempts;
+  $("winRound").textContent = win.round;
+  $("winLine").textContent = win.by+" ne sahi code lagaya. Baarish me bheegti train Platform 0 se nikal gayi. Tum sab ne mil kar raaz khola.";
+  var seen = {};
+  $("winContrib").innerHTML = win.timeline.filter(function(t){
+    var k = t.who+"|"+t.role;
+    if(seen[k]) return false; seen[k] = true; return true;
+  }).map(function(t){
+    return "<li><b>"+esc(t.who)+"</b> ("+esc(t.role)+(t.ai?", computer saathi":"")+") ne clue joda.</li>";
+  }).join("") || "<li>Koi clue timeline par nahi laga, phir bhi code khul gaya. Kamaal hai.</li>";
+  var canRemix = G.mode === "solo" || G.isHost;
+  $("remixBtn").classList.toggle("hidden", !canRemix);
+  $("remixWait").classList.toggle("hidden", canRemix);
+}
+$("remixBtn").addEventListener("click", function(){
+  G.round++;
+  Sound.click();
+  if(G.mode === "solo"){
+    setupRound(makePuzzle(G.round));
+    G.myRoles = [roleObj("inspector")];
+    G.aiIdx = 0;
+    var b = $("aiClueBtn");
+    b.disabled = false;
+    b.textContent = "🤖 Computer saathi se agla clue maango";
+    b.classList.remove("hidden");
+    enterGame("Solo · Computer saathi");
+    addTimeline({who:"Station Master", role:"Remix ghoshna", ai:false,
+      text:"Remix round hai. Naye station hain, "+G.puzzle.stations.join(", ")+". Naya code hai. Saathiyon se phir clue maango."});
+  } else if(G.isHost){
+    hostStartRound(true);
+  }
+});
+
+/* ---------- Share ---------- */
+function shareText(text){
+  if(navigator.share){
+    navigator.share({title:"The Last Local", text:text, url:CANON}).catch(function(){});
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(text+" "+CANON).then(function(){
+      alertShare("Link copy ho gaya. Doston ko bhej do.");
+    });
+  }
+}
+function alertShare(msg){
+  var el = $("homeStatus");
+  if(G.phase === "home"){ el.textContent = msg; el.className = "statusline"; }
+}
+$("shareBtn").addEventListener("click", function(){
+  shareText("The Last Local khelo. Mumbai ki aakhri local, Platform 0 aur ek band junction code. Room banao, dost bulao, clue jod kar train chalao.");
+});
+$("shareWinBtn").addEventListener("click", function(){
+  var w = G.lastWin;
+  shareText("Humne The Last Local ka junction code khol diya. Samay "+(w?fmtClock(w.secs):"")+", rewind "+(w?w.attempts:0)+". Tum bhi apne doston ke saath try karo.");
+});
+
+/* ---------- PeerJS room ---------- */
+function makeRoomCode(){
+  var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", out = "";
+  for(var i=0;i<6;i++) out += chars[Math.floor(Math.random()*chars.length)];
+  return out;
+}
+function peerReady(){
+  if(typeof Peer === "undefined"){
+    $("homeStatus").textContent = "Room wali seva abhi load nahi hui. Internet check karke page phir kholo, ya Solo khelo.";
+    $("homeStatus").className = "statusline err";
+    return false;
+  }
+  return true;
+}
+function startHost(){
+  if(!peerReady()) return;
+  G.isHost = true; G.roomCode = makeRoomCode();
+  G.players = [{id:"host", name:G.name, host:true, ready:true, online:true, roles:[]}];
+  $("homeStatus").textContent = "Room ban raha hai, ek pal ruko.";
+  $("homeStatus").className = "statusline";
+  G.peer = new Peer(PEER_PREFIX + G.roomCode);
+  G.peer.on("open", function(){
+    enterLobby();
+    $("lobbyStatus").textContent = "Room taiyaar hai. Doston ke aane ka intezaar karo.";
+  });
+  G.peer.on("connection", function(conn){ hostOnConnection(conn); });
+  G.peer.on("error", function(err){
+    if(err.type === "unavailable-id"){ G.roomCode = makeRoomCode(); startHostRetry(); }
+    else {
+      $("homeStatus").textContent = "Room nahi ban paya. Internet check karke phir try karo, ya Solo khelo.";
+      $("homeStatus").className = "statusline err";
+    }
+  });
+}
+function startHostRetry(){
+  try{ G.peer.destroy(); }catch(e){}
+  G.peer = new Peer(PEER_PREFIX + G.roomCode);
+  G.peer.on("open", function(){ enterLobby(); });
+  G.peer.on("connection", function(conn){ hostOnConnection(conn); });
+}
+function enterLobby(){
+  G.phase = "lobby";
+  show("screen-lobby");
+  $("roomCodeOut").textContent = G.roomCode;
+  var invite = CANON + "?room=" + G.roomCode;
+  $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(
+    "The Last Local khelo mere saath. Platform 0 par aakhri local khadi hai aur junction code band hai. Room code: "+G.roomCode+"  Link: "+invite);
+  var qr = $("qrBox");
+  qr.innerHTML = "";
+  if(typeof QRCode !== "undefined"){
+    try{ new QRCode(qr, {text:invite, width:160, height:160, correctLevel:QRCode.CorrectLevel.M}); }
+    catch(e){ qr.textContent = invite; }
+  } else qr.textContent = invite;
+  $("hostStartBtn").classList.toggle("hidden", !G.isHost);
+  renderLobby();
+}
+function renderLobby(){
+  $("lobbyPlayers").innerHTML = G.players.map(function(p){
+    return '<li><span class="dot'+(p.online?"":" off")+'"></span>'+esc(p.name)
+      + (p.host ? '<span class="tag">HOST</span>' : p.ready ? '<span class="tag ready">TAIYAAR ✓</span>' : '<span class="tag">INTEZAAR</span>')
+      + '</li>';
+  }).join("");
+  if(G.isHost){
+    var n = G.players.filter(function(p){return p.online;}).length;
+    $("hostStartBtn").disabled = n < 2;
+    $("hostStartBtn").textContent = n < 2
+      ? "Kam se kam 2 khiladi chahiye ("+n+"/8)"
+      : "Sab aa gaye, khel shuru karo ("+n+" khiladi)";
+  }
+}
+$("copyCodeBtn").addEventListener("click", function(){
+  var invite = CANON + "?room=" + G.roomCode;
+  if(navigator.clipboard) navigator.clipboard.writeText("Room code: "+G.roomCode+"  "+invite);
+  $("lobbyStatus").textContent = "Code aur link copy ho gaya.";
+  Sound.click();
+});
+$("readyBtn").addEventListener("click", function(){
+  G.ready = !G.ready;
+  this.textContent = G.ready ? "Main taiyaar hoon ✓" : "Main taiyaar hoon ✋";
+  if(G.isHost){
+    G.players[0].ready = G.ready;
+    renderLobby(); broadcastLobby();
+  } else sendHost({type:"ready", ready:G.ready});
+  Sound.click();
+});
+$("leaveLobbyBtn").addEventListener("click", function(){
+  try{ if(G.peer) G.peer.destroy(); }catch(e){}
+  G.peer = null; G.conn = null; G.phase = "home";
+  show("screen-home");
+});
+$("hostStartBtn").addEventListener("click", function(){
+  G.round = 1;
+  hostStartRound(false);
+});
+function hostStartRound(isRemix){
+  var online = G.players.filter(function(p){ return p.online; });
+  setupRound(makePuzzle(G.round));
+  var bundles = bundlesFor(online.length, G.hard);
+  online.forEach(function(p, i){ p.roles = bundles[i] || ["signal"]; });
+  G.myRoles = G.players[0].roles.map(roleObj);
+  enterGame("Room "+G.roomCode+" · "+online.length+" khiladi");
+  $("aiClueBtn").classList.add("hidden");
+  $("chatCard").classList.remove("hidden");
+  addTimeline({who:"Station Master", role:"Ghoshna", ai:false,
+    text:(isRemix ? "Remix round hai. Naye station hain, "+G.puzzle.stations.join(", ")+". " : "")
+      + "Baarish tez hai aur junction band hai. Har khiladi ko apna private role mil gaya hai. Clue timeline par lagao aur code banao."});
+  online.forEach(function(p){
+    if(p.host || !p.conn) return;
+    p.conn.send({type:"private", roles:p.roles.map(roleObj)});
+  });
+  broadcastState();
+}
+function publicState(){
+  return { type:"state", hard:G.hard, round:G.round, stations:G.puzzle.stations,
+    timeline:G.timeline, attempts:G.attempts, cctvSolved:G.cctvSolved,
+    cctvScreen:G.puzzle.cctv.screen, cctvAnswer:G.cctvSolved ? G.puzzle.cctv.answer : null,
+    cctvOptions:G.cctvOptions, roomCode:G.roomCode,
+    playerCount:G.players.filter(function(p){return p.online;}).length };
+}
+function broadcast(msg){
+  G.players.forEach(function(p){
+    if(!p.host && p.online && p.conn){ try{ p.conn.send(msg); }catch(e){} }
+  });
+}
+function broadcastState(){ broadcast(publicState()); }
+function broadcastLobby(){
+  broadcast({type:"lobby", roomCode:G.roomCode, hard:G.hard,
+    players:G.players.map(function(p){ return {name:p.name, host:!!p.host, ready:!!p.ready, online:!!p.online}; })});
+}
+function hostOnConnection(conn){
+  conn.on("data", function(msg){ hostOnData(conn, msg); });
+  conn.on("close", function(){
+    var p = G.players.filter(function(x){ return x.conn === conn; })[0];
+    if(p){
+      p.online = false;
+      if(G.phase === "lobby"){ renderLobby(); broadcastLobby(); }
+      else addTimeline({who:"Station Master", role:"Khobar", ai:false, text:p.name+" ka connection toot gaya. Woh wahi naam aur code se phir jud sakta hai."});
+      if(G.phase === "game") broadcastState();
+    }
+  });
+}
+function hostOnData(conn, msg){
+  if(!msg || !msg.type) return;
+  if(msg.type === "hello"){
+    var existing = G.players.filter(function(p){ return !p.host && p.name.toLowerCase() === String(msg.name||"").toLowerCase(); })[0];
+    if(existing && !existing.online){
+      existing.conn = conn; existing.online = true;
+      conn.send({type:"welcome", roomCode:G.roomCode, hard:G.hard});
+      if(G.phase === "game" || G.phase === "win"){
+        conn.send({type:"private", roles:(existing.roles||[]).map(roleObj)});
+        conn.send(publicState());
+      } else { renderLobby(); broadcastLobby(); }
+      return;
+    }
+    if(G.phase === "game" || G.phase === "win"){
+      conn.send({type:"reject", reason:"Khel shuru ho chuka hai. Host se naya room banane ko kaho, ya agle round ka intezaar karo."});
+      return;
+    }
+    if(G.players.filter(function(p){return p.online;}).length >= 8){
+      conn.send({type:"reject", reason:"Room bhar gaya hai. Is khel me zyada se zyada 8 khiladi hote hain."});
+      return;
+    }
+    var name = String(msg.name || "Khiladi").slice(0,18);
+    G.players.push({id:conn.peer, name:name, host:false, ready:false, online:true, conn:conn, roles:[]});
+    conn.send({type:"welcome", roomCode:G.roomCode, hard:G.hard});
+    renderLobby(); broadcastLobby();
+    Sound.clue();
+    return;
+  }
+  var player = G.players.filter(function(p){ return p.conn === conn; })[0];
+  if(!player) return;
+  if(msg.type === "ready"){
+    player.ready = !!msg.ready;
+    renderLobby(); broadcastLobby();
+  } else if(msg.type === "contrib" && G.phase === "game"){
+    if((player.roles||[]).indexOf(msg.role) === -1) return;
+    var r = roleObj(msg.role);
+    var already = G.timeline.some(function(t){ return t.who === player.name && t.role === r.title; });
+    if(already) return;
+    addTimeline({who:player.name, role:r.title, ai:false, text:r.text});
+    Sound.clue();
+    broadcastState();
+  } else if(msg.type === "code" && G.phase === "game"){
+    if(G.hard && !G.cctvSolved) return;
+    validateCode(String(msg.code||""), player.name);
+    if(G.phase === "game") broadcastState();
+  } else if(msg.type === "cctv" && G.phase === "game"){
+    validateCctv(String(msg.value||""), player.name);
+  } else if(msg.type === "chat"){
+    var text = String(msg.text||"").slice(0,90);
+    addChat(player.name, text);
+    broadcast({type:"chat", who:player.name, text:text});
+  }
+}
+
+/* ---------- Join ---------- */
+function startJoin(){
+  if(!peerReady()) return;
+  var code = $("joinCodeIn").value.trim().toUpperCase();
+  if(code.length !== 6){
+    $("homeStatus").textContent = "6 ank wala room code daalo jo dost ne bheja hai.";
+    $("homeStatus").className = "statusline err";
+    return;
+  }
+  G.isHost = false; G.roomCode = code;
+  $("homeStatus").textContent = "Room se jud rahe hain, ek pal ruko.";
+  $("homeStatus").className = "statusline";
+  G.peer = new Peer();
+  G.peer.on("open", function(){
+    G.conn = G.peer.connect(PEER_PREFIX + code, {reliable:true});
+    var opened = false;
+    G.conn.on("open", function(){
+      opened = true;
+      G.conn.send({type:"hello", name:G.name});
+    });
+    G.conn.on("data", guestOnData);
+    G.conn.on("close", function(){
+      if(G.phase === "game" || G.phase === "lobby"){
+        setFeedback("codeFeedback","err","Host se connection toot gaya. Wahi naam aur code se phir judne ki koshish karo.");
+        $("lobbyStatus").textContent = "Host se connection toot gaya.";
+        $("lobbyStatus").className = "statusline err";
+      }
+    });
+    setTimeout(function(){
+      if(!opened && G.phase === "home"){
+        $("homeStatus").textContent = "Room nahi mila. Code check karo aur host se poochho ki room khula hai ya nahi.";
+        $("homeStatus").className = "statusline err";
+      }
+    }, 9000);
+  });
+  G.peer.on("error", function(){
+    $("homeStatus").textContent = "Room se jud nahi paye. Code aur internet check karke phir try karo.";
+    $("homeStatus").className = "statusline err";
+  });
+}
+function sendHost(msg){
+  if(G.conn && G.conn.open) G.conn.send(msg);
+}
+function guestOnData(msg){
+  if(!msg || !msg.type) return;
+  if(msg.type === "reject"){
+    $("homeStatus").textContent = msg.reason;
+    $("homeStatus").className = "statusline err";
+    show("screen-home"); G.phase = "home";
+  } else if(msg.type === "welcome"){
+    G.hard = !!msg.hard; G.roomCode = msg.roomCode;
+    enterLobby();
+    $("lobbyStatus").textContent = "Room me aa gaye. Host ke khel shuru karne ka intezaar karo.";
+  } else if(msg.type === "lobby"){
+    G.players = msg.players;
+    G.hard = !!msg.hard;
+    if(G.phase === "lobby") renderLobby();
+  } else if(msg.type === "private"){
+    G.myRoles = msg.roles;
+    G.contributed = {};
+    if(G.phase === "game") renderRoles();
+  } else if(msg.type === "state"){
+    applyState(msg);
+  } else if(msg.type === "wrong"){
+    applyWrong(msg.attempts, msg.hint);
+  } else if(msg.type === "win"){
+    showWin(msg.win);
+  } else if(msg.type === "chat"){
+    addChat(msg.who, msg.text);
+  }
+}
+function applyState(s){
+  var first = G.phase !== "game";
+  G.hard = s.hard; G.round = s.round; G.attempts = s.attempts;
+  G.timeline = s.timeline; G.cctvSolved = s.cctvSolved; G.cctvOptions = s.cctvOptions;
+  G.puzzle = { stations:s.stations, cctv:{screen:s.cctvScreen, answer:s.cctvAnswer || ""}, code:"" };
+  if(first){
+    G.startAt = Date.now();
+    enterGame("Room "+s.roomCode+" · "+s.playerCount+" khiladi");
+    $("aiClueBtn").classList.add("hidden");
+    $("chatCard").classList.remove("hidden");
+  } else {
+    $("hudAttempts").textContent = G.attempts;
+    $("hudRound").textContent = "Round "+G.round+(G.round>1?" · Remix":"");
+    renderStations(); renderTimeline(); renderCctv(); renderLock();
+  }
+  if(s.cctvSolved && G.hard) renderCctv();
+}
+
+/* ---------- Quick chat ---------- */
+var CHATS = ["Mera clue timeline par lag gaya","Order par dhyaan do","Ulta socho","Ruko, pehle saare clue jodo","Code try karun?","Naksha wala number batao"];
+$("chatChips").innerHTML = CHATS.map(function(c){
+  return '<button data-chat="'+esc(c)+'">'+esc(c)+'</button>';
+}).join("");
+document.querySelectorAll("[data-chat]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var text = btn.getAttribute("data-chat");
+    addChat(G.name, text);
+    Sound.click();
+    if(G.isHost) broadcast({type:"chat", who:G.name, text:text});
+    else sendHost({type:"chat", text:text});
+  });
+});
+function addChat(who, text){
+  var log = $("chatLog");
+  var div = document.createElement("div");
+  div.innerHTML = "<b>"+esc(who)+":</b> "+esc(text);
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+</script>
+</body>
+</html>
