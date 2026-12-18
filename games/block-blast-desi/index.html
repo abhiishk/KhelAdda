@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Play Block Puzzle Game Online Free, Block Blast Desi | KhelAdda</title>
+<meta name="description" content="Play Block Blast Desi free online. Drag mithaas blocks on the 8x8 board, clear full rows and columns, make combos, beat levels and try the daily challenge. No download needed." />
+<meta name="keywords" content="block puzzle game, block blast, play block puzzle online free, block game, KhelAdda, desi block game" />
+<link rel="canonical" href="https://kheladda.pages.dev/games/block-blast-desi/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Block Blast Desi, Play Block Puzzle Game Online Free" />
+<meta property="og:description" content="Laddoo, jalebi aur barfi wale blocks rakho, line banao, dhamaka karo. Free block puzzle game, bina download." />
+<meta property="og:url" content="https://kheladda.pages.dev/games/block-blast-desi/" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='40' height='40' rx='10' fill='%23ff8a2a'/%3E%3Crect x='54' y='6' width='40' height='40' rx='10' fill='%23ff4d7e'/%3E%3Crect x='6' y='54' width='40' height='40' rx='10' fill='%232ec4a6'/%3E%3Crect x='54' y='54' width='40' height='40' rx='10' fill='%237c4dff'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Block Blast Desi","url":"https://kheladda.pages.dev/games/block-blast-desi/","genre":"Puzzle","gamePlatform":"Web browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+</script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Nunito",system-ui,sans-serif;color:#fff7ec;min-height:100dvh;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(255,138,42,.35), transparent 60%),
+      radial-gradient(800px 520px at 110% 10%, rgba(255,77,126,.30), transparent 60%),
+      radial-gradient(700px 600px at 50% 115%, rgba(124,77,255,.35), transparent 60%),
+      linear-gradient(180deg,#2a1145 0%,#1d0b36 55%,#150826 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(255,214,150,.16) 1.5px,transparent 1.6px),radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.1px);
+    background-size:34px 34px,22px 22px;background-position:0 0,11px 13px}
+  .wrap{position:relative;max-width:560px;margin:0 auto;padding:14px 14px 26px}
+  button{font-family:inherit;cursor:pointer;border:0;min-height:44px}
+  button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+
+  /* Header */
+  .top{display:flex;align-items:center;gap:12px}
+  .logo{width:58px;height:58px;flex:0 0 auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+  h1{font-family:"Baloo 2",cursive;font-size:clamp(28px,7.4vw,40px);line-height:.98;margin:0;font-weight:800;letter-spacing:.2px;
+     background:linear-gradient(92deg,#ffd166,#ff8a2a 38%,#ff4d7e 72%,#ff8fab);-webkit-background-clip:text;background-clip:text;color:transparent;
+     filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+  .tag{margin:3px 0 0;font-size:13.5px;font-weight:800;color:#ffe3c2}
+  .iconbtn{margin-left:auto;width:46px;height:46px;flex:0 0 auto;border-radius:14px;background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.22);color:#fff;font-size:20px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+  .iconbtn:active{transform:scale(.94)}
+
+  /* HUD */
+  .hud{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:9px;margin-top:14px}
+  .stat{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18);
+    border-radius:16px;padding:8px 12px 9px;box-shadow:0 8px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+  .stat small{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.4px;color:#ffc98f;text-transform:uppercase}
+  .stat b{font-family:"Baloo 2",cursive;font-size:26px;line-height:1.05;display:block}
+  .stat .sub{font-size:11.5px;font-weight:800;color:#e9d8ff}
+  #movesVal.low{color:#ff7b7b;animation:pulse .7s ease-in-out infinite alternate}
+  @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+  .progress{margin-top:10px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);border-radius:999px;height:22px;position:relative;overflow:hidden}
+  .progress .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#2ec4a6,#a7e34d,#ffd166,#ff8a2a);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.65);transition:width .55s cubic-bezier(.2,.9,.25,1)}
+  .progress span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+  .modes{display:flex;gap:9px;margin-top:11px}
+  .modebtn{flex:1;border-radius:15px;padding:10px 8px;font-family:"Baloo 2",cursive;font-size:16.5px;font-weight:800;color:#3a1c00;
+    background:linear-gradient(180deg,#ffe29a,#ffb84d);box-shadow:0 5px 0 #b96a00,0 10px 18px rgba(0,0,0,.35);transition:transform .12s}
+  .modebtn.alt{background:linear-gradient(180deg,#cdb4ff,#8f6bff);color:#fff;box-shadow:0 5px 0 #5530b8,0 10px 18px rgba(0,0,0,.35)}
+  .modebtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+  .modebtn.active{outline:3px solid #fff;outline-offset:1px}
+  .modebtn small{display:block;font-family:"Nunito";font-size:11px;font-weight:900;opacity:.85}
+
+  /* Commentary */
+  .bubble{margin-top:12px;display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,#fff8ec,#ffe9c9);color:#5a2d00;
+    border-radius:18px;padding:9px 14px 9px 10px;box-shadow:0 10px 22px rgba(0,0,0,.32);position:relative;min-height:56px}
+  .bubble::after{content:"";position:absolute;left:44px;bottom:-8px;border:9px solid transparent;border-top-color:#ffe9c9;border-bottom:0}
+  .mascot{width:42px;height:42px;flex:0 0 auto}
+  .bubble p{margin:0;font-weight:900;font-size:15px;line-height:1.3}
+  .bubble p.pop{animation:bpop .35s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes bpop{0%{transform:scale(.92)}100%{transform:scale(1)}}
+  .streak{margin-left:auto;flex:0 0 auto;text-align:center;background:linear-gradient(180deg,#ff8a2a,#ff4d4d);color:#fff;border-radius:13px;
+    padding:5px 10px;font-family:"Baloo 2";font-weight:800;font-size:15px;line-height:1.1;box-shadow:0 5px 12px rgba(255,80,40,.45);display:none}
+  .streak.on{display:block;animation:bpop .35s cubic-bezier(.2,1.6,.4,1)}
+  .streak small{display:block;font-size:9.5px;letter-spacing:1.2px}
+
+  /* Board */
+  .boardwrap{margin-top:16px;position:relative}
+  .board{--gap:5px;width:min(94vw,470px);aspect-ratio:1;margin:0 auto;display:grid;grid-template-columns:repeat(8,1fr);gap:var(--gap);
+    background:linear-gradient(180deg,#3b1a63,#2a1145);border:1px solid rgba(255,255,255,.20);border-radius:22px;padding:10px;
+    box-shadow:0 22px 44px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.18),inset 0 -14px 28px rgba(0,0,0,.35);touch-action:none;position:relative}
+  .cell{border-radius:22%;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.07);position:relative;transition:background .12s}
+  .cell.filled{box-shadow:inset 0 3px 4px rgba(255,255,255,.55),inset 0 -6px 8px rgba(0,0,0,.28),0 3px 6px rgba(0,0,0,.35)}
+  .cell.filled::after,.mini.filled::after,.dragcell::after{content:"";position:absolute;left:12%;top:8%;width:42%;height:26%;border-radius:999px;
+    background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));transform:rotate(-18deg);pointer-events:none}
+  .cell.just{animation:land .32s cubic-bezier(.2,1.8,.4,1)}
+  @keyframes land{0%{transform:scale(1.28)}60%{transform:scale(.92)}100%{transform:scale(1)}}
+  .cell.ghostok{background:rgba(94,234,160,.55)!important;box-shadow:inset 0 0 0 2.5px #5eeaa0,0 0 14px rgba(94,234,160,.65)}
+  .cell.ghostbad{background:rgba(255,80,80,.55)!important;box-shadow:inset 0 0 0 2.5px #ff6b6b,0 0 14px rgba(255,80,80,.6)}
+  .cell.willclear{filter:brightness(1.45) saturate(1.3)}
+  .cell.blasting{animation:blast .42s ease-in forwards;z-index:2}
+  @keyframes blast{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(6deg);filter:brightness(2.1)}100%{transform:scale(0) rotate(-14deg);opacity:0}}
+  .floatpts{position:absolute;z-index:30;font-family:"Baloo 2";font-weight:800;font-size:30px;color:#ffd166;pointer-events:none;
+    text-shadow:0 2px 0 #9a4a00,0 6px 16px rgba(0,0,0,.55);transform:translate(-50%,-50%);white-space:nowrap}
+  .particle{position:absolute;z-index:25;border-radius:50%;pointer-events:none}
+  .confetti{position:fixed;z-index:90;top:-14px;pointer-events:none;border-radius:2px}
+
+  /* Tray */
+  .traylabel{text-align:center;margin:16px 0 4px;font-weight:900;font-size:13px;letter-spacing:1.6px;color:#ffc98f;text-transform:uppercase}
+  .tray{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(94vw,470px);margin:0 auto}
+  .slot{min-height:118px;border-radius:19px;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.045));
+    border:1.5px dashed rgba(255,255,255,.26);display:grid;place-items:center;padding:10px 4px;position:relative;transition:border-color .15s,background .15s}
+  .slot.selected{border:2.5px solid #ffd166;background:rgba(255,209,102,.14);box-shadow:0 0 0 3px rgba(255,209,102,.25),0 10px 22px rgba(0,0,0,.3)}
+  .slot.used{opacity:.45}
+  .slot .empty{font-size:12px;font-weight:900;color:#cdb4ff;text-align:center;line-height:1.35;padding:0 6px}
+  .shape{display:grid;gap:3px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:6px;animation:deal .4s cubic-bezier(.2,1.5,.4,1)}
+  .shape:active{cursor:grabbing}
+  .shape.nofit{filter:grayscale(.75) brightness(.72)}
+  @keyframes deal{0%{transform:translateY(16px) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+  .mini{width:23px;height:23px;border-radius:6px;position:relative}
+  .mini.filled{box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -4px 6px rgba(0,0,0,.28),0 2px 4px rgba(0,0,0,.35)}
+  .shape.small .mini{width:19px;height:19px;border-radius:5px}
+  .shapename{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:11px;font-weight:900;color:#ffe3c2;pointer-events:none}
+  .dragging{position:fixed;z-index:80;display:grid;pointer-events:none;filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
+  .dragcell{border-radius:20%;position:relative;box-shadow:inset 0 3px 4px rgba(255,255,255,.55),inset 0 -6px 8px rgba(0,0,0,.28)}
+  .hint{text-align:center;font-size:13px;font-weight:800;color:#e9d8ff;margin:10px 6px 0;line-height:1.45}
+
+  .actions{display:flex;gap:9px;margin-top:14px}
+  .actbtn{flex:1;border-radius:15px;padding:11px 6px;font-family:"Baloo 2";font-size:16px;font-weight:800;
+    background:rgba(255,255,255,.11);color:#fff;border:1px solid rgba(255,255,255,.24);box-shadow:0 8px 16px rgba(0,0,0,.3)}
+  .actbtn:active{transform:scale(.97)}
+  .actbtn.primary{background:linear-gradient(180deg,#5eeaa0,#1fae74);color:#06351f;border:0;box-shadow:0 5px 0 #0f7a4e,0 10px 18px rgba(0,0,0,.35)}
+
+  /* Overlays */
+  .overlay{position:fixed;inset:0;z-index:100;background:rgba(12,4,28,.72);backdrop-filter:blur(5px);display:none;place-items:center;padding:18px}
+  .overlay.open{display:grid}
+  .sheet{width:min(94vw,440px);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#fff8ec,#ffe4bd);color:#4a2400;border-radius:26px;
+    padding:24px 22px 20px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.55);animation:sheetin .4s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes sheetin{0%{transform:translateY(34px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
+  .sheet h2{font-family:"Baloo 2";font-size:32px;margin:2px 0 4px;line-height:1.05;color:#7a2d00}
+  .sheet p{font-weight:800;font-size:15px;line-height:1.5;margin:7px 0}
+  .bigscore{font-family:"Baloo 2";font-size:58px;line-height:1;color:#e85d04;margin:8px 0 0}
+  .scorerow{display:flex;gap:9px;margin:14px 0 4px}
+  .scorerow div{flex:1;background:rgba(255,255,255,.65);border:1.5px solid #f2c078;border-radius:15px;padding:8px 4px}
+  .scorerow small{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.2px;color:#a35a12;text-transform:uppercase}
+  .scorerow b{font-family:"Baloo 2";font-size:22px}
+  .sheetbtn{display:block;width:100%;margin-top:11px;border-radius:16px;padding:14px;font-family:"Baloo 2";font-size:19px;font-weight:800;
+    background:linear-gradient(180deg,#ffb84d,#ff7b1c);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3);box-shadow:0 5px 0 #b94e00,0 12px 20px rgba(0,0,0,.25);text-decoration:none}
+  .sheetbtn.green{background:linear-gradient(180deg,#3ddc97,#159a63);box-shadow:0 5px 0 #0c6b42,0 12px 20px rgba(0,0,0,.25)}
+  .sheetbtn.wa{background:linear-gradient(180deg,#4be07f,#1da851);box-shadow:0 5px 0 #12733a,0 12px 20px rgba(0,0,0,.25)}
+  .sheetbtn.ghost{background:transparent;color:#8a4a08;box-shadow:none;border:2px solid #e8b877}
+  .sheetbtn:active{transform:translateY(3px)}
+  .steps{text-align:left;margin:12px 0 2px;padding:0;list-style:none}
+  .steps li{display:flex;gap:11px;align-items:flex-start;margin:12px 0;font-weight:800;font-size:15px;line-height:1.45}
+  .steps .n{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-weight:800;
+    background:linear-gradient(180deg,#ff8a2a,#ff4d7e);box-shadow:0 4px 9px rgba(255,90,60,.4)}
+  .legend{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  .legend span{font-size:12.5px;font-weight:900;background:rgba(255,255,255,.7);border:1.5px solid #f2c078;border-radius:999px;padding:5px 11px}
+  .trophy{width:86px;height:86px;margin:0 auto}
+  /* Room Challenge */
+  .modebtn.room{background:linear-gradient(180deg,#7ef0c1,#1fae74);color:#06351f;box-shadow:0 5px 0 #0f7a4e,0 10px 18px rgba(0,0,0,.35)}
+  .scoreboard{display:none;margin-top:11px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:9px 11px}
+  .scoreboard.on{display:block}
+  .scoreboard h3{margin:0 0 7px;font-family:"Baloo 2";font-size:15px;color:#ffd166;display:flex;justify-content:space-between;gap:8px}
+  .scoreboard h3 span:last-child{color:#fff}
+  .sbrow{display:flex;align-items:center;gap:8px;padding:4px 7px;border-radius:10px;font-weight:900;font-size:14px}
+  .sbrow.me{background:rgba(255,209,102,.22);outline:1.5px solid rgba(255,209,102,.6)}
+  .sbrow .rank{width:26px;height:26px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:linear-gradient(180deg,#ff8a2a,#ff4d7e);font-family:"Baloo 2";font-size:14px}
+  .sbrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sbrow .sc{font-family:"Baloo 2";font-size:17px;color:#ffd166}
+  .sbrow.left{opacity:.45}
+  .roomfield{width:100%;border:2px solid #f2c078;border-radius:14px;padding:12px 14px;font:inherit;font-weight:900;font-size:17px;color:#4a2400;background:#fff;text-align:center;margin-top:8px}
+  .roomfield:focus{outline:3px solid #ffb84d}
+  .roomcode{font-family:"Baloo 2";font-size:42px;letter-spacing:6px;color:#e85d04;line-height:1.1;margin:4px 0}
+  #qrBox{display:grid;place-items:center;margin:10px auto 2px;background:#fff;border-radius:16px;padding:12px;width:max-content;max-width:100%}
+  #qrBox img,#qrBox canvas{max-width:190px;height:auto}
+  .lobbylist{text-align:left;margin:12px 0 2px;padding:0;list-style:none}
+  .lobbylist li{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.65);border:1.5px solid #f2c078;border-radius:13px;padding:8px 12px;margin:7px 0;font-weight:900}
+  .lobbylist .dot{width:11px;height:11px;border-radius:50%;background:#1fae74;flex:0 0 auto}
+  .lobbylist .hosttag{margin-left:auto;font-size:11px;background:#ff8a2a;color:#fff;border-radius:999px;padding:3px 9px;letter-spacing:.6px}
+  .roomstatus{font-size:13.5px;color:#8a4a08;min-height:20px}
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:16px 0 6px}
+  .pod{flex:1;max-width:118px;text-align:center;font-weight:900}
+  .pod .pname{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pod .pscore{font-family:"Baloo 2";font-size:20px;color:#e85d04}
+  .pod .pblock{border-radius:12px 12px 0 0;color:#fff;font-family:"Baloo 2";font-size:26px;display:grid;place-items:center;margin-top:5px}
+  .pod.p1 .pblock{height:86px;background:linear-gradient(180deg,#ffc93c,#e09a00)}
+  .pod.p2 .pblock{height:62px;background:linear-gradient(180deg,#cfd8e3,#8fa3b8)}
+  .pod.p3 .pblock{height:46px;background:linear-gradient(180deg,#f0a56b,#c46a2d)}
+  .finalrow{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.65);border:1.5px solid #f2c078;border-radius:12px;padding:7px 12px;margin:6px 0;font-weight:900;text-align:left}
+  .finalrow.me{outline:2px solid #ff8a2a}
+  .finalrow .sc{margin-left:auto;font-family:"Baloo 2";font-size:18px;color:#e85d04}
+  footer{margin-top:26px;text-align:center;font-size:13px;font-weight:800;color:#cdb4ff;line-height:1.7}
+  footer a{color:#ffd166;text-decoration:none;padding:6px 2px;display:inline-block}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:640px){
+    .wrap{padding:10px 12px 22px}
+    .logo{width:44px;height:44px}
+    h1{font-size:27px}
+    .tag{font-size:12px;margin-top:2px}
+    .iconbtn{width:42px;height:42px}
+    .hud{gap:7px;margin-top:10px}
+    .stat{padding:6px 10px 7px;border-radius:14px}
+    .stat b{font-size:21px}
+    .stat small{font-size:9.5px;letter-spacing:1px}
+    .stat .sub{font-size:10.5px}
+    .progress{height:19px;margin-top:8px}
+    .progress span{font-size:11px}
+    .modes{margin-top:8px;gap:7px}
+    .modebtn{padding:7px 6px;font-size:15px;border-radius:13px}
+    .modebtn small{font-size:10px}
+    .bubble{margin-top:9px;min-height:46px;padding:6px 12px 6px 8px;border-radius:15px}
+    .mascot{width:34px;height:34px}
+    .bubble p{font-size:13.5px}
+    .boardwrap{margin-top:12px}
+    .board{width:min(93vw,47dvh);padding:8px;border-radius:19px}
+    .traylabel{margin:11px 0 3px;font-size:12px}
+    .tray{width:min(93vw,470px);gap:8px}
+    .slot{min-height:96px;border-radius:16px;padding:7px 3px 16px}
+    .mini{width:20px;height:20px;border-radius:5px}
+    .shape.small .mini{width:16px;height:16px;border-radius:4px}
+    .hint{font-size:12px;margin-top:8px}
+    .actions{margin-top:11px}
+  }
+  @media (min-width:760px){
+    .wrap{max-width:600px;padding-top:24px}
+    .slot{min-height:132px}.mini{width:27px;height:27px}.shape.small .mini{width:22px;height:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+      <rect x="4" y="4" width="43" height="43" rx="12" fill="#ff8a2a"/><rect x="53" y="4" width="43" height="43" rx="12" fill="#ff4d7e"/>
+      <rect x="4" y="53" width="43" height="43" rx="12" fill="#2ec4a6"/><rect x="53" y="53" width="43" height="43" rx="12" fill="#7c4dff"/>
+      <ellipse cx="22" cy="17" rx="11" ry="5" fill="#fff" opacity=".55" transform="rotate(-18 22 17)"/>
+      <ellipse cx="71" cy="17" rx="11" ry="5" fill="#fff" opacity=".55" transform="rotate(-18 71 17)"/>
+      <ellipse cx="22" cy="66" rx="11" ry="5" fill="#fff" opacity=".55" transform="rotate(-18 22 66)"/>
+      <ellipse cx="71" cy="66" rx="11" ry="5" fill="#fff" opacity=".55" transform="rotate(-18 71 66)"/>
+    </svg>
+    <div>
+      <h1>Block Blast Desi</h1>
+      <p class="tag">Mithaas blocks rakho, line banao, dhamaka karo</p>
+    </div>
+    <button class="iconbtn" id="soundBtn" aria-label="Awaaz band karo" title="Awaaz">🔊</button>
+  </header>
+
+  <section class="hud" aria-label="Score ki jaankari">
+    <div class="stat"><small>Score</small><b id="scoreVal">0</b><span class="sub" id="bestVal">Best 0</span></div>
+    <div class="stat"><small id="levelLabel">Level 1</small><b id="targetVal">750</b><span class="sub" id="targetSub">Target score</span></div>
+    <div class="stat"><small id="movesLabel">Moves Bache</small><b id="movesVal">22</b><span class="sub" id="linesVal">0 line tooti</span></div>
+  </section>
+  <div class="progress" role="progressbar" aria-label="Target tak progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+    <div class="fill" id="progressFill"></div><span id="progressText">Target 750, abhi 0</span>
+  </div>
+
+  <div class="modes">
+    <button class="modebtn active" id="levelModeBtn">Level Mode<small>Level badho, mushkil badhegi</small></button>
+    <button class="modebtn alt" id="dailyModeBtn">Aaj Ka Challenge<small id="dailyDate">Roz naya, sabke liye ek jaisa</small></button>
+    <button class="modebtn room" id="roomModeBtn">Room Challenge<small>Doston ke saath live race</small></button>
+  </div>
+
+  <section class="scoreboard" id="scoreboard" aria-label="Room scoreboard">
+    <h3><span id="sbTitle">Room Scoreboard</span><span id="sbTimer">3:00</span></h3>
+    <div id="sbRows"></div>
+  </section>
+
+  <div class="bubble" aria-live="polite">
+    <svg class="mascot" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="54" r="38" fill="#ff9f2e"/><circle cx="50" cy="54" r="38" fill="none" stroke="#e06f00" stroke-width="4"/>
+      <circle cx="34" cy="42" r="5" fill="#c65300"/><circle cx="62" cy="36" r="5" fill="#c65300"/><circle cx="68" cy="62" r="5" fill="#c65300"/>
+      <circle cx="32" cy="66" r="5" fill="#c65300"/><circle cx="50" cy="78" r="4" fill="#c65300"/>
+      <circle cx="40" cy="52" r="4.5" fill="#3a1c00"/><circle cx="60" cy="52" r="4.5" fill="#3a1c00"/>
+      <path d="M40 64 Q50 73 60 64" stroke="#3a1c00" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="50" cy="14" rx="9" ry="6" fill="#2e9e5b"/>
+    </svg>
+    <p id="commentary">Aao aao, mithaas ki dukaan khuli hai. Neeche se block uthao aur board par rakho.</p>
+    <div class="streak" id="streakBox"><small>STREAK</small><span id="streakVal">x2</span></div>
+  </div>
+
+  <div class="boardwrap" id="boardWrap">
+    <div class="board" id="board" role="grid" aria-label="8 by 8 block board"></div>
+  </div>
+
+  <p class="traylabel">Tumhare Blocks</p>
+  <div class="tray" id="tray"></div>
+  <p class="hint">Block ko ungli ya mouse se kheench kar board par rakho. Ya block par tap karo, phir board ki jagah par tap karo. Poori line ya poora column bharte hi dhamaka hoga.</p>
+
+  <div class="actions">
+    <button class="actbtn" id="guideBtn">Kaise Khelein</button>
+    <button class="actbtn primary" id="restartBtn">Phir Se Shuru</button>
+  </div>
+
+  <footer>
+    KhelAdda par aur bhi mazedaar games hain, doston ke saath khelo aur score share karo.<br>
+    Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma
+  </footer>
+</main>
+
+<!-- Room Challenge -->
+<div class="overlay" id="roomOverlay" role="dialog" aria-modal="true" aria-labelledby="roomTitle">
+  <div class="sheet">
+    <h2 id="roomTitle">Room Challenge</h2>
+    <p>Dost alag alag jagah se judenge. Sabko ek jaisa board aur ek jaise blocks milenge. 3 minute me jiska score sabse zyada, woh jeeta.</p>
+    <div id="roomSetup">
+      <label for="roomName" style="font-weight:900">Tumhara naam</label>
+      <input class="roomfield" id="roomName" maxlength="18" placeholder="Apna naam likho" autocomplete="name" />
+      <button class="sheetbtn green" id="createRoomBtn">Room Banao</button>
+      <p style="margin:14px 0 0">Ya dost ke room me judo</p>
+      <input class="roomfield" id="joinCode" maxlength="6" placeholder="6 akshar ka code" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:4px" />
+      <button class="sheetbtn" id="joinRoomBtn">Room Me Judo</button>
+    </div>
+    <div id="roomLobby" style="display:none">
+      <p style="margin-bottom:0">Room code</p>
+      <div class="roomcode" id="lobbyCode">------</div>
+      <div id="qrBox" aria-label="Room join karne ka QR code"></div>
+      <p style="font-size:13px">Dost QR scan karein ya code daal kar judein.</p>
+      <a class="sheetbtn wa" id="roomWaBtn" href="#" target="_blank" rel="noopener">WhatsApp Par Bulayo</a>
+      <button class="sheetbtn ghost" id="copyCodeBtn">Code Copy Karo</button>
+      <ul class="lobbylist" id="lobbyList"></ul>
+      <p class="roomstatus" id="roomStatus">Doston ke judne ka intezaar hai. Kam se kam 2 khiladi chahiye, zyada se zyada 8.</p>
+      <button class="sheetbtn green" id="startRoomBtn" style="display:none">Race Shuru Karo</button>
+    </div>
+    <p class="roomstatus" id="roomError"></p>
+    <button class="sheetbtn ghost" id="roomCloseBtn">Band Karo</button>
+  </div>
+</div>
+
+<!-- Room Podium -->
+<div class="overlay" id="podiumOverlay" role="dialog" aria-modal="true" aria-labelledby="podiumTitle">
+  <div class="sheet">
+    <h2 id="podiumTitle">Race Khatm</h2>
+    <p id="podiumText">Natija aa gaya hai.</p>
+    <div class="podium" id="podiumBox"></div>
+    <div id="finalList"></div>
+    <button class="sheetbtn green" id="rematchBtn">Rematch Khelo</button>
+    <a class="sheetbtn wa" id="podiumWaBtn" href="#" target="_blank" rel="noopener">WhatsApp Par Natija Bhejo</a>
+    <button class="sheetbtn ghost" id="leaveRoomBtn">Room Chhodo, Akele Khelo</button>
+  </div>
+</div>
+
+<!-- Guide -->
+<div class="overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="sheet">
+    <h2 id="guideTitle">Kaise Khelein</h2>
+    <p>Ek minute me seekh jaoge, phir ghanton kheloge.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><span>Neeche tumhe 3 mithaas blocks milte hain. Ek block ko kheench kar 8x8 board par rakho. Tap karke bhi rakh sakte ho, pehle block tap karo, phir board ki jagah tap karo.</span></li>
+      <li><span class="n">2</span><span>Hari chamak matlab jagah sahi hai. Laal chamak matlab wahan block nahi baithega.</span></li>
+      <li><span class="n">3</span><span>Poori line ya poora column bhar do, woh dhamake ke saath toot jayega aur bade points milenge.</span></li>
+      <li><span class="n">4</span><span>Ek saath 2 ya zyada line todo to Combo bonus. Lagatar har baari line todo to Streak bonus aur bhi bada.</span></li>
+      <li><span class="n">5</span><span>Moves khatm hone se pehle target score poora karo, agla level khul jayega. Level badhega to board par pehle se blocks honge aur bade blocks aayenge.</span></li>
+      <li><span class="n">6</span><span>Phans jao to ghabrana nahi. Ek baar Ek Aur Mauka milega, kuch blocks dhamake se saaf honge aur naye blocks milenge.</span></li>
+      <li><span class="n">7</span><span>Aaj Ka Challenge roz badalta hai aur us din sab khiladiyon ke liye ek jaisa hota hai. Doston ko score bhejo aur dekho kaun jeetta hai.</span></li>
+      <li><span class="n">8</span><span>Room Challenge me room banao ya dost ke code se judo. 2 se 8 khiladi, sabko ek jaisa board aur ek jaise blocks, 3 minute ki race. Live scoreboard par dekho kaun aage hai.</span></li>
+    </ol>
+    <div class="legend"><span>Block rakha, har khaane ke 10 points</span><span>1 line, 100 points</span><span>Combo aur Streak par extra</span></div>
+    <button class="sheetbtn green" id="guideClose">Samajh Gaya, Khelo</button>
+  </div>
+</div>
+
+<!-- Revive -->
+<div class="overlay" id="reviveOverlay" role="dialog" aria-modal="true" aria-labelledby="reviveTitle">
+  <div class="sheet">
+    <svg class="trophy" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="38" fill="#ff9f2e"/><circle cx="40" cy="52" r="4.5" fill="#3a1c00"/><circle cx="60" cy="52" r="4.5" fill="#3a1c00"/><path d="M40 68 Q50 60 60 68" stroke="#3a1c00" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="14" rx="9" ry="6" fill="#2e9e5b"/></svg>
+    <h2 id="reviveTitle">Arre, Ruk Jao</h2>
+    <p id="reviveText">Board bhar gaya hai aur koi block fit nahi ho raha. Lekin mithaas wala tumhe ek mauka aur dega.</p>
+    <p><b>Ek Aur Mauka</b> dabao, kuch blocks dhamake se saaf honge, naye blocks aur 6 moves milenge. Ye mauka ek game me sirf ek baar milta hai.</p>
+    <button class="sheetbtn green" id="reviveBtn">Ek Aur Mauka Do</button>
+    <button class="sheetbtn ghost" id="reviveDecline">Nahi, Khel Khatm Karo</button>
+  </div>
+</div>
+
+<!-- Result -->
+<div class="overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+  <div class="sheet">
+    <svg class="trophy" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M28 14h44v22c0 14-10 24-22 24S28 50 28 36z" fill="#ffc93c" stroke="#e09a00" stroke-width="3"/>
+      <path d="M28 20H12c0 16 8 24 20 26M72 20h16c0 16-8 24-20 26" fill="none" stroke="#e09a00" stroke-width="6" stroke-linecap="round"/>
+      <rect x="44" y="60" width="12" height="14" fill="#e09a00"/><rect x="32" y="74" width="36" height="9" rx="3" fill="#b97a00"/>
+      <path d="M50 24l3.5 7 7.7 1-5.6 5.4 1.4 7.6-7-3.7-7 3.7 1.4-7.6L38.8 32l7.7-1z" fill="#fff3c4"/>
+    </svg>
+    <h2 id="resultTitle">Khel Khatm</h2>
+    <p id="resultText">Bahut badhiya khele.</p>
+    <div class="bigscore" id="resultScore">0</div>
+    <p style="margin-top:2px">tumhara score</p>
+    <div class="scorerow">
+      <div><small>Best Score</small><b id="resultBest">0</b></div>
+      <div><small>Line Tooti</small><b id="resultLines">0</b></div>
+      <div><small>Sabse Badi Streak</small><b id="resultStreak">0</b></div>
+    </div>
+    <button class="sheetbtn" id="resultPrimary">Phir Se Khelo</button>
+    <a class="sheetbtn wa" id="shareBtn" href="#" target="_blank" rel="noopener">WhatsApp Par Score Bhejo</a>
+    <button class="sheetbtn ghost" id="resultClose">Board Dekho</button>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var SIZE=8;
+var COLORS=[
+ {name:"Laddoo",a:"#ffc46b",b:"#ff8a2a",c:"#e05e00"},
+ {name:"Gulab Jamun",a:"#ff9ec4",b:"#ff4d7e",c:"#c2184f"},
+ {name:"Pista Barfi",a:"#8ff0c8",b:"#2ec4a6",c:"#12836c"},
+ {name:"Jamun",a:"#c3a6ff",b:"#7c4dff",c:"#4a21b8"},
+ {name:"Jalebi",a:"#ffe98a",b:"#ffb703",c:"#d97e00"},
+ {name:"Paan",a:"#8be9e2",b:"#22b8cf",c:"#0b7d94"},
+ {name:"Kesar Kulfi",a:"#ffd6a5",b:"#ff7b54",c:"#d63c14"},
+ {name:"Anjeer Roll",a:"#f6b8e0",b:"#d6339e",c:"#9c1470"}
+];
+function S(cells,name,big){return{cells:cells,name:name,big:!!big}}
+var SHAPES=[
+ S([[0,0]],"Ek Laddoo"),S([[0,0],[0,1]],"Do Barfi"),S([[0,0],[1,0]],"Do Barfi"),
+ S([[0,0],[0,1],[0,2]],"Teen Jalebi"),S([[0,0],[1,0],[2,0]],"Teen Jalebi"),
+ S([[0,0],[1,0],[1,1]],"Chhota Kona"),S([[0,1],[1,0],[1,1]],"Chhota Kona"),
+ S([[0,0],[0,1],[1,0]],"Chhota Kona"),S([[0,0],[0,1],[1,1]],"Chhota Kona"),
+ S([[0,0],[0,1],[1,0],[1,1]],"Barfi Chaukor"),
+ S([[0,0],[0,1],[0,2],[0,3]],"Lambi Jalebi",1),S([[0,0],[1,0],[2,0],[3,0]],"Lambi Jalebi",1),
+ S([[0,1],[1,0],[1,1],[1,2]],"T Mithaas",1),S([[0,0],[0,1],[0,2],[1,1]],"T Mithaas",1),
+ S([[0,0],[1,0],[1,1],[2,0]],"T Mithaas",1),S([[0,1],[1,0],[1,1],[2,1]],"T Mithaas",1),
+ S([[0,0],[1,0],[2,0],[2,1]],"Laddoo L",1),S([[0,0],[0,1],[0,2],[1,0]],"Laddoo L",1),
+ S([[0,0],[0,1],[1,1],[2,1]],"Laddoo L",1),S([[0,2],[1,0],[1,1],[1,2]],"Laddoo L",1),
+ S([[0,1],[0,2],[1,0],[1,1]],"S Jalebi",1),S([[0,0],[0,1],[1,1],[1,2]],"S Jalebi",1),
+ S([[0,0],[1,0],[1,1],[2,1]],"S Jalebi",1),S([[0,1],[1,0],[1,1],[2,0]],"S Jalebi",1),
+ S([[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],"Mithaas Thali",1),
+ S([[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]],"Mithaas Thali",1),
+ S([[0,0],[0,1],[0,2],[0,3],[0,4]],"Paanch Jalebi",1),S([[0,0],[1,0],[2,0],[3,0],[4,0]],"Paanch Jalebi",1),
+ S([[0,0],[0,1],[0,2],[1,0],[2,0]],"Bada Kona",1),S([[0,0],[0,1],[0,2],[1,2],[2,2]],"Bada Kona",1),
+ S([[0,0],[1,0],[2,0],[2,1],[2,2]],"Bada Kona",1),S([[0,2],[1,2],[2,0],[2,1],[2,2]],"Bada Kona",1),
+ S([[0,1],[1,0],[1,1],[1,2],[2,1]],"Plus Mithaas",1),
+ S([[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],"Badi Thali",1)
+];
+var LINES={
+ start:["Aao aao, mithaas ki dukaan khuli hai. Neeche se block uthao aur board par rakho.",
+        "Chalo shuru karte hain. Line bharo, dhamaka karo, score badhao.",
+        "Aaj board tumhara hai. Samajhdaari se block rakho, jaldi mat karo."],
+ place:["Wah, sahi jagah rakha.","Badhaai ho, aise hi aage badho.","Soch samajh kar rakha hai, achha laga.",
+        "Ek aur kadam jeet ki taraf.","Board bhar raha hai, nazar line par rakho."],
+ clear:["Dhamaka. Line toot gayi, mithaas bikhar gayi.","Kya baat hai, poori line saaf.",
+        "Wah wah, yahi to chahiye tha.","Line gayi, points aaye, maza aaya."],
+ combo:["Combo dhamaka. Ek saath itni line, dukaan hil gayi.","Arre wah, double dhamaka. Tum to ustaad nikle.",
+        "Kya combo maara hai. Mohalla dekh raha hai."],
+ streak:["Streak chal rahi hai, rukna mat.","Lagatar dhamake, tum aag laga rahe ho.","Ye streak to mithaas se bhi meethi hai."],
+ near:["Bas thoda sa aur, target paas hai.","Jeet dikh rahi hai, ek do dhamake aur.","Target haath bhar door hai, himmat rakho."],
+ lowMoves:["Moves kam bache hain, har block soch kar rakho.","Aakhri moves hain, bada dhamaka chahiye."],
+ stuck:["Arre, board phans gaya. Ek mauka aur milega, ghabrao mat."],
+ revive:["Ek aur mauka mil gaya. Ab dikha do kamaal.","Dhamake se jagah ban gayi. Ab jeet tumhari hai."],
+ win:["Jeet gaye. Aaj mithaas meri taraf se.","Kya khel khela hai, target poora."],
+ lose:["Khel khatm, lekin khel badhiya tha. Ek baar aur try karo."]
+};
+function pick(arr,rng){return arr[Math.floor((rng||Math.random)()*arr.length)]}
+function mulberry32(seed){var t=seed>>>0;return function(){t+=0x6D2B79F5;var r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296}}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function todayLabel(){try{return new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}catch(e){return todayKey()}}
+
+var boardEl=document.getElementById("board"),trayEl=document.getElementById("tray"),wrapEl=document.getElementById("boardWrap");
+var cellEls=[];
+for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++){
+  var d=document.createElement("div");d.className="cell";d.setAttribute("role","gridcell");
+  d.dataset.r=r;d.dataset.c=c;boardEl.appendChild(d);cellEls.push(d);
+}
+function cellEl(r,c){return cellEls[r*SIZE+c]}
+function grad(col){return "linear-gradient(145deg,"+col.a+" 0%,"+col.b+" 55%,"+col.c+" 100%)"}
+
+var state=null;
+var bestScore=0,bestDaily=0,muted=false,audioCtx=null;
+var selected=-1,ghost=null,busy=false,displayScore=0,scoreAnim=null;
+
+function levelConfig(level){return{target:750+(level-1)*400,moves:22+Math.min(8,(level-1)*2),prefill:level===1?0:Math.min(18,4+level*2)}}
+function newGame(mode,level,seed){
+  var cfg, rng;
+  if(mode==="daily"){cfg={target:1200,moves:30,prefill:12};rng=mulberry32(hashStr("kheladda-block-"+todayKey()));}
+  else if(mode==="room"){cfg={target:999999,moves:999,prefill:12};rng=mulberry32((seed||1)>>>0);}
+  else{cfg=levelConfig(level);rng=Math.random;}
+  state={mode:mode,level:level||1,board:[],tray:[null,null,null],score:0,target:cfg.target,
+    moves:cfg.moves,movesTotal:cfg.moves,streak:0,bestStreak:0,lines:0,placed:0,
+    reviveUsed:false,over:false,won:false,rng:rng,seed:seed||0,endsAt:0,
+    seqRng:mode==="room"?mulberry32(((seed||1)^0x9e3779b9)>>>0):null,seqIndex:0};
+  for(var i=0;i<SIZE;i++){state.board.push([null,null,null,null,null,null,null,null])}
+  prefill(cfg.prefill);
+  dealTray(true);
+  selected=-1;ghost=null;busy=false;displayScore=0;
+  document.getElementById("levelModeBtn").classList.toggle("active",mode==="level");
+  document.getElementById("dailyModeBtn").classList.toggle("active",mode==="daily");
+  document.getElementById("roomModeBtn").classList.toggle("active",mode==="room");
+  if(mode!=="room")document.getElementById("scoreboard").classList.remove("on");
+  say(mode==="room"?"Room race shuru. Sabko ek jaisa board mila hai, 3 minute me sabse zyada score banao.":
+      mode==="daily"?"Aaj ka challenge shuru. Ye board aaj sabke liye ek jaisa hai, doston ko hara ke dikhao.":pick(LINES.start));
+  renderAll();
+}
+function prefill(n){
+  var tries=0,placed=0;
+  while(placed<n&&tries<400){tries++;
+    var r=Math.floor(state.rng()*SIZE),c=Math.floor(state.rng()*SIZE);
+    if(state.board[r][c]!==null)continue;
+    var rowCount=0,colCount=0,i;
+    for(i=0;i<SIZE;i++){if(state.board[r][i]!==null)rowCount++;if(state.board[i][c]!==null)colCount++}
+    if(rowCount>=6||colCount>=6)continue;
+    state.board[r][c]=Math.floor(state.rng()*COLORS.length);placed++;
+  }
+}
+function shapeFromRng(rng,diff){
+  var bigChance=Math.min(.62,.30+diff*.05);
+  var wantBig=rng()<bigChance;
+  var list=SHAPES.filter(function(s){return wantBig?s.big:!s.big});
+  if(!list.length)list=SHAPES;
+  var def=list[Math.floor(rng()*list.length)];
+  var maxR=0,maxC=0;
+  def.cells.forEach(function(p){maxR=Math.max(maxR,p[0]);maxC=Math.max(maxC,p[1])});
+  return{cells:def.cells,name:def.name,rows:maxR+1,cols:maxC+1,color:Math.floor(rng()*COLORS.length)};
+}
+function roomSequence(seed,count){
+  var rng=mulberry32(((seed||1)^0x9e3779b9)>>>0),out=[];
+  for(var i=0;i<count;i++){var s=shapeFromRng(rng,3);out.push(s.name+"|"+s.color+"|"+s.cells.map(function(p){return p.join(",")}).join(";"))}
+  return out;
+}
+function randomShape(){
+  if(state.mode==="room"){state.seqIndex++;return shapeFromRng(state.seqRng,3)}
+  var diff=state.mode==="daily"?3:state.level;
+  return shapeFromRng(state.rng,diff);
+}
+function dealTray(first){
+  for(var i=0;i<3;i++)state.tray[i]=randomShape();
+  /* Early game fairness: if nothing fits on a mostly empty board, redeal small shapes */
+  var filled=0;state.board.forEach(function(row){row.forEach(function(v){if(v!==null)filled++})});
+  var guard=0;
+  while(state.mode!=="room"&&!state.tray.some(function(s){return fitsAnywhere(s)})&&filled<34&&guard<12){
+    guard++;for(var j=0;j<3;j++)state.tray[j]=randomShape();
+  }
+  if(!first)say(pick(["Naye blocks aa gaye, dukaan phir bhar gayi.","Teen naye blocks, soch kar rakho.","Fresh mithaas aa gayi, line banao."]));
+}
+function canPlace(shape,r,c){
+  for(var i=0;i<shape.cells.length;i++){
+    var rr=r+shape.cells[i][0],cc=c+shape.cells[i][1];
+    if(rr<0||rr>=SIZE||cc<0||cc>=SIZE||state.board[rr][cc]!==null)return false;
+  }return true;
+}
+function fitsAnywhere(shape){
+  if(!shape)return false;
+  for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(canPlace(shape,r,c))return true;
+  return false;
+}
+function anyMoveLeft(){return state.tray.some(function(s){return s&&fitsAnywhere(s)})}
+function fullLines(){
+  var rows=[],cols=[],r,c,full;
+  for(r=0;r<SIZE;r++){full=true;for(c=0;c<SIZE;c++)if(state.board[r][c]===null)full=false;if(full)rows.push(r)}
+  for(c=0;c<SIZE;c++){full=true;for(r=0;r<SIZE;r++)if(state.board[r][c]===null)full=false;if(full)cols.push(c)}
+  return{rows:rows,cols:cols};
+}
+
+/* ---------- Rendering ---------- */
+function renderBoard(justCells){
+  for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++){
+    var el=cellEl(r,c),v=state.board[r][c];
+    el.className="cell"+(v!==null?" filled":"");
+    el.style.background=v!==null?grad(COLORS[v]):"";
+    if(justCells&&justCells[r+","+c])el.classList.add("just");
+  }
+  if(ghost){
+    ghost.cells.forEach(function(p){
+      if(p[0]>=0&&p[0]<SIZE&&p[1]>=0&&p[1]<SIZE){
+        var el=cellEl(p[0],p[1]);
+        el.classList.add(ghost.valid?"ghostok":"ghostbad");
+      }
+    });
+    if(ghost.valid){
+      /* preview which lines would clear */
+      var saved=[];
+      ghost.cells.forEach(function(p){if(state.board[p[0]][p[1]]===null){state.board[p[0]][p[1]]=0;saved.push(p)}});
+      var fl=fullLines();
+      saved.forEach(function(p){state.board[p[0]][p[1]]=null});
+      fl.rows.forEach(function(rr){for(var cc=0;cc<SIZE;cc++)cellEl(rr,cc).classList.add("willclear")});
+      fl.cols.forEach(function(cc){for(var rr=0;rr<SIZE;rr++)cellEl(rr,cc).classList.add("willclear")});
+    }
+  }
+}
+function shapeEl(shape,mini){
+  var el=document.createElement("div");
+  el.className="shape"+((shape.rows>3||shape.cols>3)?" small":"");
+  el.style.gridTemplateColumns="repeat("+shape.cols+",auto)";
+  var set={};shape.cells.forEach(function(p){set[p[0]+","+p[1]]=1});
+  for(var r=0;r<shape.rows;r++)for(var c=0;c<shape.cols;c++){
+    var m=document.createElement("div");m.className="mini";
+    if(set[r+","+c]){m.classList.add("filled");m.style.background=grad(COLORS[shape.color])}
+    else m.style.visibility="hidden";
+    el.appendChild(m);
+  }
+  return el;
+}
+function renderTray(){
+  trayEl.innerHTML="";
+  state.tray.forEach(function(shape,i){
+    var slot=document.createElement("div");
+    slot.className="slot"+(shape?"":" used")+(selected===i?" selected":"");
+    if(shape){
+      var el=shapeEl(shape);
+      if(!fitsAnywhere(shape))el.classList.add("nofit");
+      el.dataset.index=i;
+      el.setAttribute("role","button");
+      el.setAttribute("aria-label",shape.name+" block, kheench kar ya tap karke rakho");
+      el.addEventListener("pointerdown",function(ev){onShapePointerDown(ev,i)});
+      slot.appendChild(el);
+      var nm=document.createElement("div");nm.className="shapename";nm.textContent=COLORS[shape.color].name;
+      slot.appendChild(nm);
+    }else{
+      var e=document.createElement("div");e.className="empty";e.textContent="Rakha gaya";slot.appendChild(e);
+    }
+    trayEl.appendChild(slot);
+  });
+}
+function fmtTime(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2)}
+function renderHUD(){
+  animateScore();
+  var best=state.mode==="daily"?bestDaily:bestScore;
+  document.getElementById("bestVal").textContent=state.mode==="room"?"Room race":"Best "+best;
+  var mv=document.getElementById("movesVal");
+  document.getElementById("linesVal").textContent=state.lines+" line tooti";
+  var pct;
+  if(state.mode==="room"){
+    var left=state.endsAt?Math.max(0,(state.endsAt-Date.now())/1000):180;
+    document.getElementById("levelLabel").textContent="Room Challenge";
+    document.getElementById("targetVal").textContent="#"+myRank();
+    document.getElementById("targetSub").textContent="Tumhari rank";
+    document.getElementById("movesLabel").textContent="Samay Bacha";
+    mv.textContent=fmtTime(left);
+    mv.classList.toggle("low",left<=30&&!state.over);
+    pct=Math.round(left/180*100);
+    document.getElementById("progressText").textContent="Score "+state.score+", samay "+fmtTime(left)+" bacha";
+    var sbt=document.getElementById("sbTimer");if(sbt)sbt.textContent=fmtTime(left);
+  }else{
+    document.getElementById("levelLabel").textContent=state.mode==="daily"?"Aaj Ka Challenge":"Level "+state.level;
+    document.getElementById("targetVal").textContent=state.target;
+    document.getElementById("targetSub").textContent="Target score";
+    document.getElementById("movesLabel").textContent="Moves Bache";
+    mv.textContent=state.moves;
+    mv.classList.toggle("low",state.moves<=5&&!state.over);
+    pct=Math.min(100,Math.round(state.score/state.target*100));
+    document.getElementById("progressText").textContent="Target "+state.target+", abhi "+state.score+" ("+pct+"%)";
+  }
+  document.getElementById("progressFill").style.width=pct+"%";
+  document.getElementById("progressBar").setAttribute("aria-valuenow",pct);
+  var sb=document.getElementById("streakBox");
+  sb.classList.toggle("on",state.streak>=2);
+  document.getElementById("streakVal").textContent="x"+state.streak;
+}
+function animateScore(){
+  var el=document.getElementById("scoreVal");
+  if(scoreAnim)cancelAnimationFrame(scoreAnim);
+  var from=displayScore,to=state.score,start=performance.now();
+  function step(t){
+    var k=Math.min(1,(t-start)/450);
+    displayScore=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));
+    el.textContent=displayScore;
+    if(k<1)scoreAnim=requestAnimationFrame(step);
+  }
+  scoreAnim=requestAnimationFrame(step);
+}
+function renderAll(justCells){renderBoard(justCells);renderTray();renderHUD()}
+function say(text){
+  var p=document.getElementById("commentary");
+  p.textContent=text;p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop");
+}
+
+/* ---------- Sound, synthesized only, no voice ---------- */
+function tone(freq,dur,type,vol,when,slideTo){
+  if(muted)return;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var t=audioCtx.currentTime+(when||0);
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+    if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol||.16,t+.015);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+.05);
+  }catch(e){}
+}
+function sndPlace(){tone(320,.14,"sine",.18,0,560);tone(640,.1,"triangle",.1,.03)}
+function sndBad(){tone(170,.18,"square",.07,0,120)}
+function sndClear(lines){
+  var base=[523,659,784,1047,1319];
+  for(var i=0;i<Math.min(5,2+lines*2);i++)tone(base[i],.22,"triangle",.17,i*.07);
+  tone(140,.3,"sine",.2,0,60);
+}
+function sndWin(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){tone(f,.3,"triangle",.18,i*.13)})}
+function sndLose(){[392,330,262,196].forEach(function(f,i){tone(f,.32,"sine",.15,i*.17)})}
+function sndSelect(){tone(700,.07,"sine",.08)}
+
+/* ---------- Effects ---------- */
+function boardMetrics(){var rect=boardEl.getBoundingClientRect();var cs2=getComputedStyle(boardEl);var pad=parseFloat(cs2.paddingLeft)||10;var gap=parseFloat(cs2.columnGap)||5;return{rect:rect,pad:pad,gap:gap,cs:(rect.width-2*pad-7*gap)/8}}
+function boardCellSize(){return boardMetrics().cs}
+function cellCenter(r,c){
+  var m=boardMetrics(),rect=m.rect,wrap=wrapEl.getBoundingClientRect(),cs=m.cs;
+  return{x:rect.left-wrap.left+m.pad+c*(cs+m.gap)+cs/2,y:rect.top-wrap.top+m.pad+r*(cs+m.gap)+cs/2};
+}
+function burst(r,c,colorIdx,count){
+  var center=cellCenter(r,c),col=COLORS[colorIdx]||COLORS[0];
+  for(var i=0;i<(count||10);i++){
+    var p=document.createElement("div");p.className="particle";
+    var size=5+Math.random()*7;
+    p.style.width=size+"px";p.style.height=size+"px";
+    p.style.left=center.x+"px";p.style.top=center.y+"px";
+    p.style.background=Math.random()<.3?"#ffd166":col.b;
+    wrapEl.appendChild(p);
+    var ang=Math.random()*Math.PI*2,dist=34+Math.random()*64;
+    var dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-26;
+    p.animate([
+      {transform:"translate(-50%,-50%) scale(1)",opacity:1},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+(dy+54)+"px)) scale(.25)",opacity:0}
+    ],{duration:520+Math.random()*320,easing:"cubic-bezier(.15,.8,.35,1)"}).onfinish=(function(el){return function(){el.remove()}})(p);
+  }
+}
+function floatPoints(text,r,c,big){
+  var center=cellCenter(r,c);
+  var el=document.createElement("div");el.className="floatpts";el.textContent=text;
+  if(big)el.style.fontSize="40px";
+  el.style.left=center.x+"px";el.style.top=center.y+"px";
+  wrapEl.appendChild(el);
+  el.animate([
+    {transform:"translate(-50%,-50%) scale(.7)",opacity:0},
+    {transform:"translate(-50%,-90%) scale(1.12)",opacity:1,offset:.3},
+    {transform:"translate(-50%,-190%) scale(1)",opacity:0}
+  ],{duration:1150,easing:"ease-out"}).onfinish=function(){el.remove()};
+}
+function confettiRain(){
+  var colors=["#ff8a2a","#ff4d7e","#2ec4a6","#7c4dff","#ffd166","#22b8cf"];
+  for(var i=0;i<90;i++){
+    var p=document.createElement("div");p.className="confetti";
+    var w=6+Math.random()*7;
+    p.style.width=w+"px";p.style.height=(w*1.7)+"px";
+    p.style.left=Math.random()*100+"vw";
+    p.style.background=colors[i%colors.length];
+    document.body.appendChild(p);
+    p.animate([
+      {transform:"translateY(0) rotate(0deg)",opacity:1},
+      {transform:"translateY(105dvh) rotate("+(360+Math.random()*540)+"deg)",opacity:.9}
+    ],{duration:1900+Math.random()*1600,delay:Math.random()*450,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=(function(el){return function(){el.remove()}})(p);
+  }
+}
+
+/* ---------- Core move ---------- */
+function placeShape(index,r,c){
+  if(busy||state.over)return false;
+  var shape=state.tray[index];
+  if(!shape||!canPlace(shape,r,c)){sndBad();return false}
+  busy=true;selected=-1;ghost=null;
+  var just={};
+  shape.cells.forEach(function(p){
+    state.board[r+p[0]][c+p[1]]=shape.color;
+    just[(r+p[0])+","+(c+p[1])]=1;
+  });
+  state.tray[index]=null;
+  state.moves--;state.placed++;
+  var pts=shape.cells.length*10;
+  state.score+=pts;
+  sndPlace();
+  renderAll(just);
+  floatPoints("+"+pts,r+shape.rows/2-.5,c+shape.cols/2-.5,false);
+
+  var fl=fullLines(),lineCount=fl.rows.length+fl.cols.length;
+  if(lineCount>0){
+    state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);
+    var clearPts=100*lineCount+50*lineCount*(lineCount-1);
+    var streakPts=state.streak>=2?(state.streak-1)*50:0;
+    var total=clearPts+streakPts;
+    state.score+=total;state.lines+=lineCount;
+    var cellsToClear={},colorsAt={};
+    fl.rows.forEach(function(rr){for(var cc=0;cc<SIZE;cc++){cellsToClear[rr+","+cc]=[rr,cc];colorsAt[rr+","+cc]=state.board[rr][cc]}});
+    fl.cols.forEach(function(cc){for(var rr=0;rr<SIZE;rr++){cellsToClear[rr+","+cc]=[rr,cc];colorsAt[rr+","+cc]=state.board[rr][cc]}});
+    Object.keys(cellsToClear).forEach(function(k){
+      var p=cellsToClear[k];
+      cellEl(p[0],p[1]).classList.add("blasting");
+      burst(p[0],p[1],colorsAt[k],7);
+    });
+    sndClear(lineCount);
+    var midR=fl.rows.length?fl.rows[0]:3.5,midC=fl.cols.length?fl.cols[0]:3.5;
+    floatPoints("+"+total,midR,midC,lineCount>=2||state.streak>=3);
+    if(lineCount>=2)say(pick(LINES.combo)+" "+lineCount+" line ek saath tooti, "+total+" points.");
+    else if(state.streak>=2)say(pick(LINES.streak)+" Streak x"+state.streak+", "+total+" points mile.");
+    else say(pick(LINES.clear)+" "+total+" points mile.");
+    if(lineCount>=3||state.streak>=4)confettiRain();
+    setTimeout(function(){
+      Object.keys(cellsToClear).forEach(function(k){var p=cellsToClear[k];state.board[p[0]][p[1]]=null});
+      busy=false;afterMove();
+    },430);
+  }else{
+    state.streak=0;
+    if(state.score>=state.target){/* handled in afterMove */}
+    else if(state.moves<=5&&state.moves>0)say(pick(LINES.lowMoves));
+    else if(state.score>=state.target*.8)say(pick(LINES.near));
+    else say(pick(LINES.place));
+    busy=false;
+    afterMove();
+  }
+  updateBest();
+  return true;
+}
+function updateBest(){
+  if(state.mode==="daily")bestDaily=Math.max(bestDaily,state.score);
+  else if(state.mode!=="room")bestScore=Math.max(bestScore,state.score);
+}
+function afterMove(){
+  updateBest();
+  if(state.tray.every(function(s){return !s}))dealTray(false);
+  renderAll();
+  if(state.mode==="room"){
+    roomSendScore();
+    if(!state.over&&!anyMoveLeft())roomAutoClear();
+    return;
+  }
+  if(state.score>=state.target){winGame();return}
+  if(state.moves<=0||!anyMoveLeft()){
+    if(!state.reviveUsed){
+      document.getElementById("reviveText").textContent=state.moves<=0?
+        "Moves khatm ho gaye aur target thoda sa reh gaya. Lekin mithaas wala tumhe ek mauka aur dega.":
+        "Board bhar gaya hai aur koi block fit nahi ho raha. Lekin mithaas wala tumhe ek mauka aur dega.";
+      say(pick(LINES.stuck));sndLose();
+      openOverlay("reviveOverlay");
+    }else{
+      loseGame();
+    }
+  }
+}
+function winGame(){
+  state.over=true;state.won=true;updateBest();
+  say(pick(LINES.win));sndWin();confettiRain();
+  showResult(true);
+}
+function loseGame(){
+  state.over=true;state.won=false;updateBest();
+  say(pick(LINES.lose));sndLose();
+  showResult(false);
+}
+function showResult(won){
+  var title,text,primary;
+  if(state.mode==="daily"){
+    title=won?"Aaj Ka Challenge Jeet Gaye":"Aaj Ka Challenge Khatm";
+    text=won?"Aaj ka board tumne hara diya. Score doston ko bhejo, dekho kaun tumse aage nikalta hai.":
+      "Aaj ka challenge mushkil tha. Score doston ko bhejo aur kal phir try karo.";
+    primary="Challenge Phir Khelo";
+  }else if(won){
+    title="Level "+state.level+" Jeet Gaye";
+    text="Target poora ho gaya. Agla level aur mushkil hoga, board par pehle se blocks honge aur bade blocks aayenge.";
+    primary="Agla Level Khelo";
+  }else{
+    title="Khel Khatm";
+    text="Target "+state.target+" tha, tum "+state.score+" tak pahunche. Bas thoda sa reh gaya, ek baar aur try karo.";
+    primary="Phir Se Khelo";
+  }
+  document.getElementById("resultTitle").textContent=title;
+  document.getElementById("resultText").textContent=text;
+  document.getElementById("resultScore").textContent=state.score;
+  document.getElementById("resultBest").textContent=state.mode==="daily"?bestDaily:bestScore;
+  document.getElementById("resultLines").textContent=state.lines;
+  document.getElementById("resultStreak").textContent="x"+state.bestStreak;
+  document.getElementById("resultPrimary").textContent=primary;
+  var shareText=state.mode==="daily"?
+    "Maine KhelAdda ke Block Blast Desi Aaj Ka Challenge ("+todayLabel()+") me "+state.score+" score banaya. Kya tum mujhe hara sakte ho? https://kheladda.pages.dev/games/block-blast-desi/":
+    "Maine KhelAdda ke Block Blast Desi Level "+state.level+" me "+state.score+" score banaya aur "+state.lines+" line todi. Kya tum mujhe hara sakte ho? https://kheladda.pages.dev/games/block-blast-desi/";
+  document.getElementById("shareBtn").href="https://wa.me/?text="+encodeURIComponent(shareText);
+  setTimeout(function(){openOverlay("resultOverlay")},won?650:450);
+  renderAll();
+}
+function revive(){
+  closeOverlay("reviveOverlay");
+  state.reviveUsed=true;busy=true;
+  var filled=[];
+  for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(state.board[r][c]!==null)filled.push([r,c,state.board[r][c]]);
+  /* shuffle with game rng so daily stays fair */
+  for(var i=filled.length-1;i>0;i--){var j=Math.floor(state.rng()*(i+1));var tmp=filled[i];filled[i]=filled[j];filled[j]=tmp}
+  var toClear=filled.slice(0,Math.min(14,filled.length));
+  toClear.forEach(function(p){cellEl(p[0],p[1]).classList.add("blasting");burst(p[0],p[1],p[2],9)});
+  sndClear(3);confettiRain();
+  say(pick(LINES.revive));
+  setTimeout(function(){
+    toClear.forEach(function(p){state.board[p[0]][p[1]]=null});
+    state.moves+=6;
+    dealTray(true);
+    var guard=0;
+    while(!anyMoveLeft()&&guard<20){guard++;dealTray(true)}
+    busy=false;selected=-1;ghost=null;
+    renderAll();
+  },460);
+}
+
+/* ---------- Drag and tap ---------- */
+var drag=null;
+function onShapePointerDown(ev,index){
+  if(busy||state.over||!state.tray[index])return;
+  ev.preventDefault();
+  var shape=state.tray[index];
+  var cs=boardCellSize();
+  drag={index:index,startX:ev.clientX,startY:ev.clientY,moved:false,pointerType:ev.pointerType,
+        shape:shape,cell:cs,el:null,grabDX:0,grabDY:0};
+  var rect=ev.currentTarget.getBoundingClientRect();
+  var scaleX=(shape.cols*cs+(shape.cols-1)*5)/rect.width;
+  drag.grabDX=(ev.clientX-rect.left)*scaleX;
+  drag.grabDY=(ev.clientY-rect.top)*((shape.rows*cs+(shape.rows-1)*5)/rect.height);
+  window.addEventListener("pointermove",onDragMove,{passive:false});
+  window.addEventListener("pointerup",onDragUp,{once:true});
+  window.addEventListener("pointercancel",onDragCancel,{once:true});
+}
+function makeDragEl(shape,cs){
+  var el=document.createElement("div");
+  el.className="dragging";
+  el.style.gridTemplateColumns="repeat("+shape.cols+","+cs+"px)";
+  el.style.gap="5px";
+  var set={};shape.cells.forEach(function(p){set[p[0]+","+p[1]]=1});
+  for(var r=0;r<shape.rows;r++)for(var c=0;c<shape.cols;c++){
+    var m=document.createElement("div");
+    m.style.width=cs+"px";m.style.height=cs+"px";
+    if(set[r+","+c]){m.className="dragcell";m.style.background=grad(COLORS[shape.color])}
+    else m.style.visibility="hidden";
+    el.appendChild(m);
+  }
+  document.body.appendChild(el);
+  return el;
+}
+function dragPos(ev){
+  var lift=drag.pointerType==="touch"?64:14;
+  return{left:ev.clientX-drag.grabDX,top:ev.clientY-drag.grabDY-lift};
+}
+function updateGhostFromDrag(ev){
+  var pos=dragPos(ev);
+  drag.el.style.left=pos.left+"px";drag.el.style.top=pos.top+"px";
+  var m=boardMetrics(),rect=m.rect,cs=drag.cell;
+  var c=Math.round((pos.left-(rect.left+m.pad))/(cs+m.gap));
+  var r=Math.round((pos.top-(rect.top+m.pad))/(cs+m.gap));
+  drag.r=r;drag.c=c;
+  var cells=drag.shape.cells.map(function(p){return[r+p[0],c+p[1]]});
+  var near=r>-drag.shape.rows&&r<SIZE&&c>-drag.shape.cols&&c<SIZE;
+  ghost=near?{cells:cells,valid:canPlace(drag.shape,r,c)}:null;
+  renderBoard();
+}
+function onDragMove(ev){
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(ev.clientX-drag.startX,ev.clientY-drag.startY)<9)return;
+  ev.preventDefault();
+  if(!drag.moved){
+    drag.moved=true;selected=-1;
+    drag.el=makeDragEl(drag.shape,drag.cell);
+    renderTray();
+  }
+  updateGhostFromDrag(ev);
+}
+function endDragListeners(){
+  window.removeEventListener("pointermove",onDragMove);
+}
+function onDragUp(ev){
+  endDragListeners();
+  if(!drag)return;
+  var d=drag;drag=null;
+  if(d.el)d.el.remove();
+  if(!d.moved){
+    /* tap to select */
+    selected=(selected===d.index)?-1:d.index;
+    ghost=null;sndSelect();
+    if(selected>=0)say("Block chuna gaya. Ab board par woh jagah tap karo jahan rakhna hai.");
+    renderAll();
+    return;
+  }
+  var placed=false;
+  if(ghost&&ghost.valid)placed=placeShape(d.index,d.r,d.c);
+  ghost=null;
+  if(!placed){sndBad();say("Wahan block nahi baithega. Hari chamak wali jagah dhundho.");renderAll()}
+}
+function onDragCancel(){
+  endDragListeners();
+  if(drag&&drag.el)drag.el.remove();
+  drag=null;ghost=null;renderBoard();
+}
+boardEl.addEventListener("pointermove",function(ev){
+  if(selected<0||drag||busy||state.over||ev.pointerType!=="mouse")return;
+  var m=boardMetrics(),rect=m.rect,cs=m.cs;
+  var c=Math.floor((ev.clientX-rect.left-m.pad)/(cs+m.gap));
+  var r=Math.floor((ev.clientY-rect.top-m.pad)/(cs+m.gap));
+  var shape=state.tray[selected];
+  if(!shape)return;
+  if(r<0||r>=SIZE||c<0||c>=SIZE){if(ghost){ghost=null;renderBoard()}return}
+  ghost={cells:shape.cells.map(function(p){return[r+p[0],c+p[1]]}),valid:canPlace(shape,r,c)};
+  renderBoard();
+});
+boardEl.addEventListener("pointerleave",function(){
+  if(selected>=0&&!drag){ghost=null;renderBoard()}
+});
+boardEl.addEventListener("click",function(ev){
+  if(selected<0||busy||state.over)return;
+  var shape=state.tray[selected];
+  if(!shape)return;
+  var m=boardMetrics(),rect=m.rect,cs=m.cs;
+  var c=Math.floor((ev.clientX-rect.left-m.pad)/(cs+m.gap));
+  var r=Math.floor((ev.clientY-rect.top-m.pad)/(cs+m.gap));
+  if(r<0||r>=SIZE||c<0||c>=SIZE)return;
+  if(canPlace(shape,r,c)){placeShape(selected,r,c);return}
+  /* smart fallback: nearest valid placement that covers the tapped cell */
+  var best=null,bestDist=1e9;
+  shape.cells.forEach(function(p){
+    var rr=r-p[0],cc=c-p[1];
+    if(canPlace(shape,rr,cc)){
+      var dist=Math.abs(rr-r)+Math.abs(cc-c);
+      if(dist<bestDist){bestDist=dist;best=[rr,cc]}
+    }
+  });
+  if(best){placeShape(selected,best[0],best[1]);return}
+  sndBad();say("Wahan block nahi baithega. Koi khaali jagah tap karo.");
+  ghost={cells:shape.cells.map(function(p){return[r+p[0],c+p[1]]}),valid:false};
+  renderBoard();
+  setTimeout(function(){ghost=null;renderBoard()},450);
+});
+
+/* ---------- Overlays and buttons ---------- */
+function openOverlay(id){document.getElementById(id).classList.add("open")}
+function closeOverlay(id){document.getElementById(id).classList.remove("open")}
+document.getElementById("guideBtn").addEventListener("click",function(){sndSelect();openOverlay("guideOverlay")});
+document.getElementById("guideClose").addEventListener("click",function(){closeOverlay("guideOverlay")});
+document.getElementById("guideOverlay").addEventListener("click",function(ev){if(ev.target===this)closeOverlay("guideOverlay")});
+document.getElementById("reviveBtn").addEventListener("click",revive);
+document.getElementById("reviveDecline").addEventListener("click",function(){closeOverlay("reviveOverlay");loseGame()});
+document.getElementById("resultClose").addEventListener("click",function(){closeOverlay("resultOverlay")});
+document.getElementById("resultPrimary").addEventListener("click",function(){
+  closeOverlay("resultOverlay");
+  if(state.mode==="daily")newGame("daily",1);
+  else if(state.won)newGame("level",state.level+1);
+  else newGame("level",state.level);
+});
+document.getElementById("restartBtn").addEventListener("click",function(){
+  closeOverlay("resultOverlay");closeOverlay("reviveOverlay");
+  if(state.mode==="room"){say("Room race me beech me restart nahi hota. Race khatm hone par rematch khelo.");return}
+  newGame(state.mode,state.mode==="daily"?1:state.level);
+});
+document.getElementById("levelModeBtn").addEventListener("click",function(){
+  if(state.mode==="room")leaveRoom(true);
+  if(state.mode!=="level")newGame("level",1);else say("Tum pehle se Level Mode me ho. Level "+state.level+" ka target poora karo.");
+});
+document.getElementById("dailyModeBtn").addEventListener("click",function(){
+  if(state.mode==="room")leaveRoom(true);
+  if(state.mode!=="daily")newGame("daily",1);else say("Yehi aaj ka challenge hai. Score bana kar doston ko bhejo.");
+});
+document.getElementById("soundBtn").addEventListener("click",function(){
+  muted=!muted;
+  this.textContent=muted?"🔇":"🔊";
+  this.setAttribute("aria-label",muted?"Awaaz chalu karo":"Awaaz band karo");
+  if(!muted)sndSelect();
+});
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"){closeOverlay("guideOverlay");selected=-1;ghost=null;renderAll()}
+});
+
+/* ---------- Room Challenge, PeerJS host authoritative ---------- */
+/* Privacy: sirf naam aur score doston ke saath share hota hai. */
+var ROOM_BASE="https://kheladda.pages.dev/games/block-blast-desi/";
+var ROOM_SECONDS=180;
+var room={peer:null,conn:null,conns:{},isHost:false,code:"",myId:"",myName:"",
+  players:[],playing:false,ended:false,nextId:2,joinOrder:0,transferring:false,finalTimer:null};
+function peerIdFor(code){return "kheladda-blockblast-"+code}
+function makeRoomCode(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",out="";
+  for(var i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+  return out;
+}
+function cleanName(v){
+  v=String(v||"").replace(/[<>&"']/g,"").trim().slice(0,18);
+  return v||("Khiladi "+Math.floor(10+Math.random()*90));
+}
+function escHtml(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function sortedPlayers(list){
+  return (list||room.players).slice().sort(function(a,b){
+    if(b.score!==a.score)return b.score-a.score;
+    return (a.order||0)-(b.order||0);
+  });
+}
+function myRank(){
+  if(!room.players.length)return 1;
+  var sorted=sortedPlayers();
+  for(var i=0;i<sorted.length;i++)if(sorted[i].id===room.myId)return i+1;
+  return sorted.length;
+}
+function me(){for(var i=0;i<room.players.length;i++)if(room.players[i].id===room.myId)return room.players[i];return null}
+function inviteUrl(){return ROOM_BASE+"?room="+room.code}
+function roomError(msg){document.getElementById("roomError").textContent=msg||""}
+function roomStatus(msg){var el=document.getElementById("roomStatus");if(el)el.textContent=msg}
+function safeNum(v){v=Math.floor(Number(v));return isFinite(v)&&v>0?v:0}
+function sanitizePlayers(list){
+  if(!Array.isArray(list))return [];
+  return list.slice(0,8).map(function(p,i){
+    p=p||{};
+    return{id:String(p.id||("p"+i)).slice(0,24),name:cleanName(p.name),score:safeNum(p.score),
+      lines:safeNum(p.lines),left:!!p.left,order:safeNum(p.order),host:!!p.host};
+  });
+}
+function publicPlayers(){
+  return room.players.map(function(p){return{id:p.id,name:p.name,score:p.score||0,lines:p.lines||0,left:!!p.left,order:p.order||0,host:!!p.host}});
+}
+function renderLobby(){
+  var list=document.getElementById("lobbyList");
+  list.innerHTML=room.players.map(function(p){
+    return "<li><span class=\"dot\"></span><span>"+escHtml(p.name)+(p.id===room.myId?" (tum)":"")+"</span>"+
+      (p.host?"<span class=\"hosttag\">HOST</span>":"")+"</li>";
+  }).join("");
+  document.getElementById("lobbyCode").textContent=room.code||"------";
+  var startBtn=document.getElementById("startRoomBtn");
+  if(room.isHost){
+    startBtn.style.display="block";
+    var active=room.players.filter(function(p){return !p.left}).length;
+    startBtn.disabled=active<2;
+    startBtn.style.opacity=active<2?".55":"1";
+    roomStatus(active<2?"Doston ke judne ka intezaar hai. Kam se kam 2 khiladi chahiye, zyada se zyada 8.":
+      active+" khiladi taiyaar hain. Race shuru kar sakte ho.");
+  }else{
+    startBtn.style.display="none";
+    roomStatus("Tum room me jud gaye ho. Host race shuru karega, taiyaar raho.");
+  }
+}
+function showLobby(){
+  document.getElementById("roomSetup").style.display="none";
+  document.getElementById("roomLobby").style.display="block";
+  document.getElementById("roomWaBtn").href="https://wa.me/?text="+encodeURIComponent(
+    "Block Blast Desi Room Challenge me mere saath khelo. Room code "+room.code+" hai. Yahan se judo: "+inviteUrl());
+  var qr=document.getElementById("qrBox");qr.innerHTML="";
+  if(window.QRCode){try{new QRCode(qr,{text:inviteUrl(),width:190,height:190,correctLevel:QRCode.CorrectLevel.M})}catch(e){qr.textContent=inviteUrl()}}
+  else qr.textContent=inviteUrl();
+  renderLobby();
+}
+function renderScoreboard(){
+  var box=document.getElementById("scoreboard");
+  if(state.mode!=="room"||!room.players.length){box.classList.remove("on");return}
+  box.classList.add("on");
+  document.getElementById("sbTitle").textContent="Room "+room.code+" Scoreboard";
+  document.getElementById("sbRows").innerHTML=sortedPlayers().map(function(p,i){
+    return "<div class=\"sbrow"+(p.id===room.myId?" me":"")+(p.left?" left":"")+"\">"+
+      "<span class=\"rank\">"+(i+1)+"</span><span class=\"nm\">"+escHtml(p.name)+(p.id===room.myId?" (tum)":"")+(p.left?" (chala gaya)":"")+"</span>"+
+      "<span class=\"sc\">"+(p.score||0)+"</span></div>";
+  }).join("");
+}
+function hostBroadcast(msg){
+  Object.keys(room.conns).forEach(function(id){
+    var c=room.conns[id];
+    if(c&&c.open){try{c.send(msg)}catch(e){}}
+  });
+}
+function hostSync(kind){
+  hostBroadcast({type:kind||"lobby",code:room.code,players:publicPlayers()});
+  renderLobby();renderScoreboard();
+  if(state.mode==="room")renderHUD();
+}
+function roomSendScore(){
+  var m=me();
+  if(m){m.score=state.score;m.lines=state.lines}
+  renderScoreboard();renderHUD();
+  if(room.isHost){hostBroadcast({type:"scores",players:publicPlayers()})}
+  else if(room.conn&&room.conn.open){
+    try{room.conn.send({type:"score",score:state.score,lines:state.lines})}catch(e){}
+  }
+}
+function roomAutoClear(){
+  if(busy)return;busy=true;
+  var filled=[];
+  for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(state.board[r][c]!==null)filled.push([r,c,state.board[r][c]]);
+  for(var i=filled.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=filled[i];filled[i]=filled[j];filled[j]=t}
+  var toClear=filled.slice(0,Math.min(18,filled.length));
+  toClear.forEach(function(p){cellEl(p[0],p[1]).classList.add("blasting");burst(p[0],p[1],p[2],8)});
+  sndClear(3);
+  say("Board phans gaya tha, dhamake se jagah ban gayi. Race jaari rakho, samay chal raha hai.");
+  setTimeout(function(){
+    toClear.forEach(function(p){state.board[p[0]][p[1]]=null});
+    var guard=0;
+    while(!anyMoveLeft()&&guard<40){
+      guard++;
+      var rest=[];
+      for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(state.board[r][c]!==null)rest.push([r,c]);
+      if(!rest.length)break;
+      var p2=rest[Math.floor(Math.random()*rest.length)];
+      state.board[p2[0]][p2[1]]=null;
+    }
+    busy=false;selected=-1;ghost=null;renderAll();roomSendScore();
+  },460);
+}
+function startRoomGame(seed,duration){
+  closeOverlay("roomOverlay");closeOverlay("podiumOverlay");closeOverlay("resultOverlay");
+  room.playing=true;room.ended=false;
+  room.players.forEach(function(p){p.score=0;p.lines=0;p.final=false});
+  newGame("room",1,seed);
+  state.endsAt=Date.now()+(duration||ROOM_SECONDS)*1000;
+  document.getElementById("scoreboard").classList.add("on");
+  renderScoreboard();renderAll();roomSendScore();
+  sndWin();
+}
+function hostStartRace(){
+  if(!room.isHost)return;
+  var active=room.players.filter(function(p){return !p.left});
+  if(active.length<2){roomError("Race ke liye kam se kam 2 khiladi chahiye.");return}
+  var seed=(Math.floor(Math.random()*4294967295))>>>0;
+  hostBroadcast({type:"start",seed:seed,duration:ROOM_SECONDS,players:publicPlayers()});
+  startRoomGame(seed,ROOM_SECONDS);
+}
+function showPodium(finalPlayers){
+  var sorted=sortedPlayers(finalPlayers||room.players);
+  room.players=finalPlayers||room.players;
+  var winner=sorted[0];
+  document.getElementById("podiumTitle").textContent=
+    winner&&winner.id===room.myId?"Tum Jeet Gaye":"Race Khatm";
+  document.getElementById("podiumText").textContent=winner?
+    (winner.name+" ne "+safeNum(winner.score)+" score ke saath race jeeti. Tumhara score "+(me()?me().score:state.score)+" raha."):
+    "Natija aa gaya hai.";
+  var order=[sorted[1],sorted[0],sorted[2]];
+  var cls=["p2","p1","p3"],nums=["2","1","3"];
+  document.getElementById("podiumBox").innerHTML=order.map(function(p,i){
+    if(!p)return "<div class=\"pod "+cls[i]+"\"></div>";
+    return "<div class=\"pod "+cls[i]+"\"><div class=\"pname\">"+escHtml(p.name)+"</div>"+
+      "<div class=\"pscore\">"+p.score+"</div><div class=\"pblock\">"+nums[i]+"</div></div>";
+  }).join("");
+  document.getElementById("finalList").innerHTML=sorted.map(function(p,i){
+    return "<div class=\"finalrow"+(p.id===room.myId?" me":"")+"\"><span>#"+(i+1)+"</span><span>"+escHtml(p.name)+(p.id===room.myId?" (tum)":"")+"</span>"+
+      "<span class=\"sc\">"+p.score+"</span></div>";
+  }).join("");
+  document.getElementById("rematchBtn").textContent=room.isHost?"Rematch Shuru Karo":"Host Se Rematch Maango";
+  var myScore=me()?me().score:state.score;
+  document.getElementById("podiumWaBtn").href="https://wa.me/?text="+encodeURIComponent(
+    "Block Blast Desi Room Challenge me mera score "+myScore+" raha"+(winner?", "+winner.name+" jeeta":"")+
+    ". Agli race me mere saath khelo: "+ROOM_BASE);
+  openOverlay("podiumOverlay");
+  if(winner&&winner.id===room.myId){sndWin();confettiRain()}else sndLose();
+}
+function endRoomGame(){
+  if(room.ended||!room.playing)return;
+  room.ended=true;room.playing=false;
+  state.over=true;selected=-1;ghost=null;
+  var m=me();if(m){m.score=state.score;m.lines=state.lines;m.final=true}
+  renderAll();renderScoreboard();
+  say("Samay khatm. Natija taiyaar ho raha hai.");
+  if(room.isHost){
+    hostBroadcast({type:"scores",players:publicPlayers()});
+    room.finalTimer=setTimeout(function(){
+      hostBroadcast({type:"results",players:publicPlayers()});
+      showPodium(publicPlayers());
+    },2000);
+  }else if(room.conn&&room.conn.open){
+    try{room.conn.send({type:"final",score:state.score,lines:state.lines})}catch(e){}
+    room.finalTimer=setTimeout(function(){showPodium(publicPlayers())},4500);
+  }else{
+    showPodium(publicPlayers());
+  }
+}
+setInterval(function(){
+  if(room.playing&&state.mode==="room"){
+    renderHUD();
+    if(state.endsAt&&Date.now()>=state.endsAt)endRoomGame();
+  }
+},250);
+
+/* Host side */
+function hostHandleConn(conn){
+  conn.on("data",function(msg){
+    if(!msg||!msg.type)return;
+    if(msg.type==="hello"){
+      var existing=null;
+      room.players.forEach(function(p){if(msg.reclaimId&&p.id===msg.reclaimId)existing=p});
+      if(!existing&&room.players.filter(function(p){return !p.left}).length>=8){
+        try{conn.send({type:"error",msg:"Room bhar gaya hai. Is room me 8 khiladi pehle se hain."})}catch(e){}
+        setTimeout(function(){try{conn.close()}catch(e){}},400);return;
+      }
+      if(room.playing&&!existing){
+        try{conn.send({type:"error",msg:"Race shuru ho chuki hai. Agli race ka intezaar karo ya naya room banao."})}catch(e){}
+        setTimeout(function(){try{conn.close()}catch(e){}},400);return;
+      }
+      var player=existing||{id:"p"+(room.nextId++),name:cleanName(msg.name),score:0,lines:0,left:false,order:room.players.length,host:false};
+      player.name=cleanName(msg.name);player.left=false;
+      if(!existing)room.players.push(player);
+      room.conns[player.id]=conn;conn._playerId=player.id;
+      try{conn.send({type:"welcome",id:player.id,code:room.code,players:publicPlayers(),
+        playing:room.playing,seed:state.mode==="room"?state.seed:0,
+        secondsLeft:room.playing&&state.endsAt?Math.max(1,Math.round((state.endsAt-Date.now())/1000)):0})}catch(e){}
+      hostSync("lobby");
+      if(room.playing)hostBroadcast({type:"scores",players:publicPlayers()});
+    }
+    else if(msg.type==="score"||msg.type==="final"){
+      var p=null;room.players.forEach(function(x){if(x.id===conn._playerId)p=x});
+      if(p){p.score=Math.max(0,Math.floor(msg.score||0));p.lines=Math.max(0,Math.floor(msg.lines||0));if(msg.type==="final")p.final=true}
+      hostBroadcast({type:"scores",players:publicPlayers()});
+      renderScoreboard();if(state.mode==="room")renderHUD();
+    }
+    else if(msg.type==="rematchReq"){
+      var rp=null;room.players.forEach(function(x){if(x.id===conn._playerId)rp=x});
+      say((rp?rp.name:"Ek khiladi")+" rematch chahta hai. Rematch button dabao to nayi race shuru hogi.");
+      roomStatus((rp?rp.name:"Ek khiladi")+" ne rematch maanga hai.");
+    }
+    else if(msg.type==="leave"){
+      markLeft(conn._playerId);
+    }
+  });
+  conn.on("close",function(){markLeft(conn._playerId)});
+  conn.on("error",function(){markLeft(conn._playerId)});
+}
+function markLeft(id){
+  if(!id)return;
+  var p=null;room.players.forEach(function(x){if(x.id===id)p=x});
+  if(p&&!p.left){
+    p.left=true;
+    if(room.conns[id])delete room.conns[id];
+    say(p.name+" room se chala gaya. Race baaki khiladiyon ke saath jaari hai.");
+    hostSync(room.playing?"scores":"lobby");
+  }
+}
+function createRoom(){
+  if(!window.Peer){roomError("Room service load nahi hui. Internet check karke phir try karo.");return}
+  leaveRoom(true);
+  room.myName=cleanName(document.getElementById("roomName").value);
+  room.code=makeRoomCode();room.isHost=true;room.myId="host";room.nextId=2;
+  room.players=[{id:"host",name:room.myName,score:0,lines:0,left:false,order:0,host:true}];
+  roomError("Room ban raha hai, ek pal ruko.");
+  var peer=new Peer(peerIdFor(room.code));
+  room.peer=peer;
+  peer.on("open",function(){roomError("");showLobby();say("Room ban gaya. Code "+room.code+" doston ko bhejo.");});
+  peer.on("connection",hostHandleConn);
+  peer.on("error",function(err){
+    if(err&&err.type==="unavailable-id"){
+      room.code=makeRoomCode();
+      var retry=new Peer(peerIdFor(room.code));room.peer=retry;
+      retry.on("open",function(){roomError("");showLobby()});
+      retry.on("connection",hostHandleConn);
+      retry.on("error",function(){roomError("Room nahi ban paya. Phir try karo.")});
+    }else roomError("Room nahi ban paya. Internet check karke phir try karo.");
+  });
+}
+/* Guest side */
+function joinRoom(code,reclaim){
+  if(!window.Peer){roomError("Room service load nahi hui. Internet check karke phir try karo.");return}
+  code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+  if(code.length!==6){roomError("6 akshar ka sahi room code daalo.");return}
+  if(!reclaim)leaveRoom(true);
+  room.myName=cleanName(document.getElementById("roomName").value||room.myName);
+  room.code=code;room.isHost=false;
+  roomError("Room se jud rahe hain, ek pal ruko.");
+  var peer=new Peer();
+  room.peer=peer;
+  var settled=false;
+  peer.on("open",function(){
+    var conn=peer.connect(peerIdFor(code),{reliable:true});
+    room.conn=conn;
+    conn.on("open",function(){
+      settled=true;
+      conn.send({type:"hello",name:room.myName,reclaimId:reclaim?room.myId:""});
+    });
+    conn.on("data",guestHandleMsg);
+    conn.on("close",function(){onHostLost()});
+    conn.on("error",function(){if(!settled)roomError("Room nahi mila. Code check karo, host ka room khula hona chahiye.")});
+    setTimeout(function(){
+      if(!settled&&!room.myId)roomError("Room nahi mila. Code check karo, host ka room khula hona chahiye.");
+    },9000);
+  });
+  peer.on("error",function(err){
+    if(err&&err.type==="peer-unavailable")roomError("Room nahi mila. Code check karo, host ka room khula hona chahiye.");
+    else if(!settled)roomError("Jud nahi paye. Internet check karke phir try karo.");
+  });
+}
+function guestHandleMsg(msg){
+  if(!msg||!msg.type)return;
+  if(msg.type==="welcome"){
+    room.myId=String(msg.id||"").slice(0,24);room.code=String(msg.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);room.players=sanitizePlayers(msg.players);
+    roomError("");showLobby();
+    say("Room me jud gaye. Host race shuru karega.");
+    if(msg.playing&&msg.seed&&state.mode==="room"&&state.seed===msg.seed&&!room.ended){
+      room.playing=true;
+      if(msg.secondsLeft)state.endsAt=Date.now()+msg.secondsLeft*1000;
+      closeOverlay("roomOverlay");renderScoreboard();renderAll();roomSendScore();
+      say("Room se phir jud gaye. Tumhara board aur score waisa hi hai, race jaari rakho.");
+    }else if(msg.playing&&msg.seed){
+      startRoomGame(msg.seed,msg.secondsLeft||ROOM_SECONDS);
+      say("Race chal rahi hai, tum beech me jud gaye ho. Jaldi score banao.");
+    }
+  }
+  else if(msg.type==="lobby"||msg.type==="scores"){
+    room.players=sanitizePlayers(msg.players);
+    renderLobby();renderScoreboard();
+    if(state.mode==="room")renderHUD();
+  }
+  else if(msg.type==="start"){
+    room.players=sanitizePlayers(msg.players);
+    startRoomGame(msg.seed,msg.duration||ROOM_SECONDS);
+  }
+  else if(msg.type==="results"){
+    if(room.finalTimer)clearTimeout(room.finalTimer);
+    room.playing=false;room.ended=true;state.over=true;
+    showPodium(sanitizePlayers(msg.players));
+  }
+  else if(msg.type==="error"){
+    roomError(msg.msg||"Room me jud nahi paye.");
+    document.getElementById("roomSetup").style.display="block";
+    document.getElementById("roomLobby").style.display="none";
+  }
+}
+function onHostLost(){
+  if(room.isHost||room.transferring||!room.code)return;
+  if(!room.myId)return;
+  var remaining=room.players.filter(function(p){return !p.host&&!p.left});
+  remaining.sort(function(a,b){return (a.order||0)-(b.order||0)});
+  var iAmNext=remaining.length&&remaining[0].id===room.myId;
+  room.transferring=true;
+  say("Host ka connection toot gaya. Room ko phir jodne ki koshish ho rahi hai.");
+  roomStatus("Host chala gaya. Naya host banne ki koshish ho rahi hai, ek pal ruko.");
+  if(iAmNext){
+    setTimeout(function(){becomeHost()},1400);
+  }else{
+    setTimeout(function(){
+      room.transferring=false;
+      var oldId=room.myId;
+      joinRoom(room.code,true);
+      room.myId=oldId;
+      setTimeout(function(){
+        if(!room.conn||!room.conn.open){
+          say("Room phir nahi jud paya. Naya room bana kar doston ko naya code bhejo.");
+          roomError("Host chala gaya aur room phir nahi juda. Naya room banao ya dost ke naye code se judo.");
+          openOverlay("roomOverlay");
+          document.getElementById("roomSetup").style.display="block";
+          document.getElementById("roomLobby").style.display="none";
+        }
+      },7000);
+    },3200);
+  }
+}
+function becomeHost(){
+  var code=room.code;
+  var kept=room.players.filter(function(p){return !p.host});
+  try{if(room.peer)room.peer.destroy()}catch(e){}
+  var peer=new Peer(peerIdFor(code));
+  room.peer=peer;
+  var done=false;
+  peer.on("open",function(){
+    done=true;room.isHost=true;room.transferring=false;room.conn=null;room.conns={};
+    room.players=kept;
+    var m=me();if(m){m.host=true;m.left=false}
+    room.nextId=room.players.length+2;
+    peer.on("connection",hostHandleConn);
+    say("Tum naye host ban gaye ho. Dost apne aap phir jud jayenge, race jaari hai.");
+    roomStatus("Tum naye host ho. Dost phir jud rahe hain.");
+    renderLobby();renderScoreboard();
+    if(room.ended)hostBroadcast({type:"results",players:publicPlayers()});
+  });
+  peer.on("error",function(){
+    if(done)return;
+    room.transferring=false;
+    say("Naya host nahi ban paya. Naya room bana kar doston ko naya code bhejo.");
+    roomError("Host chala gaya aur room phir nahi juda. Naya room banao.");
+    openOverlay("roomOverlay");
+    document.getElementById("roomSetup").style.display="block";
+    document.getElementById("roomLobby").style.display="none";
+  });
+}
+function leaveRoom(silent){
+  try{if(room.conn&&room.conn.open)room.conn.send({type:"leave"})}catch(e){}
+  try{if(room.peer)room.peer.destroy()}catch(e){}
+  if(room.finalTimer)clearTimeout(room.finalTimer);
+  room={peer:null,conn:null,conns:{},isHost:false,code:"",myId:"",myName:room.myName||"",
+    players:[],playing:false,ended:false,nextId:2,joinOrder:0,transferring:false,finalTimer:null};
+  document.getElementById("scoreboard").classList.remove("on");
+  if(!silent){
+    closeOverlay("podiumOverlay");closeOverlay("roomOverlay");
+    document.getElementById("roomSetup").style.display="block";
+    document.getElementById("roomLobby").style.display="none";
+    newGame("level",1);
+    say("Room chhod diya. Ab akele Level Mode me khelo.");
+  }
+}
+/* Room buttons */
+document.getElementById("roomModeBtn").addEventListener("click",function(){
+  sndSelect();roomError("");
+  if(room.code&&room.players.length){showLobby()}
+  openOverlay("roomOverlay");
+});
+document.getElementById("createRoomBtn").addEventListener("click",function(){sndSelect();createRoom()});
+document.getElementById("joinRoomBtn").addEventListener("click",function(){
+  sndSelect();joinRoom(document.getElementById("joinCode").value,false);
+});
+document.getElementById("startRoomBtn").addEventListener("click",function(){sndSelect();hostStartRace()});
+document.getElementById("copyCodeBtn").addEventListener("click",function(){
+  var done=function(){roomStatus("Code copy ho gaya. Doston ko bhej do.")};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(room.code).then(done,function(){roomStatus("Code hai "+room.code)});
+  }else roomStatus("Code hai "+room.code);
+});
+document.getElementById("roomCloseBtn").addEventListener("click",function(){
+  closeOverlay("roomOverlay");
+  if(room.code&&!room.playing&&state.mode!=="room"){
+    say("Room khula hai, code "+room.code+". Room Challenge button se wapas aa sakte ho.");
+  }
+});
+document.getElementById("rematchBtn").addEventListener("click",function(){
+  sndSelect();
+  if(room.isHost){hostStartRace()}
+  else if(room.conn&&room.conn.open){
+    try{room.conn.send({type:"rematchReq"})}catch(e){}
+    document.getElementById("podiumText").textContent="Host ko rematch ki khabar bhej di hai. Host shuru karega to nayi race apne aap shuru ho jayegi.";
+  }else{
+    document.getElementById("podiumText").textContent="Room se connection toot gaya hai. Naya room banao ya dost ke code se phir judo.";
+  }
+});
+document.getElementById("leaveRoomBtn").addEventListener("click",function(){sndSelect();leaveRoom(false)});
+window.addEventListener("beforeunload",function(){
+  try{if(room.conn&&room.conn.open)room.conn.send({type:"leave"})}catch(e){}
+});
+/* Invite link se aaye ho to code pehle se bhar do */
+try{
+  var params=new URLSearchParams(window.location.search);
+  var inviteCode=(params.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+  if(inviteCode.length===6){
+    document.getElementById("joinCode").value=inviteCode;
+    setTimeout(function(){
+      openOverlay("roomOverlay");
+      roomError("Dost ke room "+inviteCode+" me judne ke liye apna naam likho aur Room Me Judo dabao.");
+    },350);
+  }
+}catch(e){}
+window.KhelAddaBlockTest={mulberry32:mulberry32,roomSequence:roomSequence,makeRoomCode:makeRoomCode,
+  sortedPlayers:sortedPlayers,peerIdFor:peerIdFor};
+
+document.getElementById("dailyDate").textContent=todayLabel()+", sabke liye ek jaisa";
+newGame("level",1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Play Traffic Jam Puzzle Game Online Free | Traffic Jam India | KhelAdda</title>
+<meta name="description" content="Play Traffic Jam India free online. Slide buses, autos, cars, trucks and scooters, open the jam and take the red bus or ambulance to the exit gate. 50 levels, daily challenge, hints, stars and room challenge race with friends." />
+<meta name="keywords" content="traffic jam game, traffic jam puzzle, bus puzzle game, car parking puzzle, sliding puzzle game online free, KhelAdda games" />
+<link rel="canonical" href="https://kheladda.pages.dev/games/traffic-jam-india/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Traffic Jam India | Play Free Online | KhelAdda" />
+<meta property="og:description" content="Jam kholo, laal bus ko gate tak nikalo. 50 level wala desi traffic puzzle, bilkul free." />
+<meta property="og:url" content="https://kheladda.pages.dev/games/traffic-jam-india/" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Traffic Jam India","url":"https://kheladda.pages.dev/games/traffic-jam-india/","genre":"Puzzle","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"GMT World"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; overflow-x: clip; }
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    color: #fff7e8;
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(255,138,0,.28), transparent 60%),
+      radial-gradient(800px 520px at -10% 20%, rgba(0,184,169,.22), transparent 60%),
+      linear-gradient(180deg, #101736 0%, #0b1026 55%, #070b1d 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button, a.btn { min-height: 44px; font-family: inherit; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 14px 14px 28px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 22px; align-items: start; justify-content: center; }
+  @media (max-width: 880px) { .layout { grid-template-columns: minmax(0, 600px); } }
+
+  .topbar { display: flex; align-items: center; gap: 12px; margin: 2px 0 10px; }
+  .signal { flex: 0 0 auto; width: 30px; padding: 6px 0; border-radius: 10px; background: #141a33; border: 2px solid #2b3560;
+    display: flex; flex-direction: column; align-items: center; gap: 5px; box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+  .signal i { width: 15px; height: 15px; border-radius: 50%; display: block; opacity: .22; }
+  .signal .r { background: #ff3b30; animation: sig 4.5s infinite; }
+  .signal .y { background: #ffcc00; animation: sig 4.5s infinite; animation-delay: 1.5s; }
+  .signal .g { background: #2ee66b; animation: sig 4.5s infinite; animation-delay: 3s; }
+  @keyframes sig { 0%, 30% { opacity: 1; box-shadow: 0 0 12px currentColor; } 36%, 100% { opacity: .22; box-shadow: none; } }
+  h1 { font-family: "Baloo 2", sans-serif; font-size: clamp(26px, 6vw, 40px); line-height: 1.02; margin: 0; letter-spacing: .2px; }
+  h1 .jam { color: #ffb020; }
+  .tagline { margin: 3px 0 0; color: #cfd6ff; font-weight: 800; font-size: clamp(13px, 3.4vw, 16px); }
+  .daily-chip { display: none; margin-left: auto; flex: 0 0 auto; background: linear-gradient(135deg,#ff8a00,#ff3d68); color: #fff;
+    font-weight: 900; font-size: 12px; padding: 8px 12px; border-radius: 999px; box-shadow: 0 8px 20px rgba(255,61,104,.35); text-align: center; }
+  .daily-chip.on { display: block; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 10px; }
+  .stat { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13); border-radius: 14px; padding: 7px 6px 6px; text-align: center; }
+  .stat b { display: block; font-family: "Baloo 2", sans-serif; font-size: 20px; line-height: 1.05; color: #fff; }
+  .stat > span { display: block; font-size: 10.5px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; color: #aab4e8; white-space: nowrap; }
+  .stat .gold { color: #ffcf4d; }
+
+  .mission { display: flex; align-items: center; gap: 9px; background: linear-gradient(90deg, rgba(255,176,32,.16), rgba(255,61,104,.12));
+    border: 1px solid rgba(255,176,32,.4); border-radius: 14px; padding: 9px 12px; font-weight: 900; font-size: 14.5px; margin-bottom: 12px; }
+  .mission .dot { width: 12px; height: 12px; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 0 4px rgba(255,59,48,.25); flex: 0 0 auto; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(255,59,48,.08); } }
+
+  /* Street frame and board */
+  .street { position: relative; overflow: hidden; background: linear-gradient(180deg,#3a3f52,#262b40); border-radius: 24px; padding: 34px 30px 30px 12px;
+    box-shadow: 0 24px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.14); }
+  .shops { position: absolute; top: 7px; left: 12px; right: 34px; display: flex; gap: 6px; overflow: hidden; }
+  .shops span { font-family: "Baloo 2", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .6px; padding: 3px 9px; border-radius: 6px; color: #1b1206; white-space: nowrap; }
+  .shops .s1 { background: #ffb020; } .shops .s2 { background: #2ee6c8; } .shops .s3 { background: #ff7ab6; }
+  .shops .s4 { background: #ffd93d; } .shops .s5 { background: #8be04e; }
+  .footpath { position: absolute; left: 12px; right: 34px; bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    color: #c9d2ff; font-size: 10px; font-weight: 900; letter-spacing: .4px; white-space: nowrap; }
+  .footpath .trees { letter-spacing: 2px; color: #57d977; font-size: 12px; }
+  .board-zone { position: relative; }
+  .board { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: visible;
+    background:
+      linear-gradient(90deg, rgba(46,230,107,.13), rgba(46,230,107,.13)) 0 33.333% / 100% 16.666% no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 calc(16.666% - 2px), rgba(255,255,255,.14) calc(16.666% - 2px) 16.666%),
+      repeating-linear-gradient(0deg, transparent 0 calc(16.666% - 2px), rgba(255,255,255,.14) calc(16.666% - 2px) 16.666%),
+      radial-gradient(120% 120% at 30% 20%, #3d4350, #23272f 70%);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.22), inset 0 14px 34px rgba(0,0,0,.55); }
+  .board::before { content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px); background-size: 9px 9px; }
+  .gate { position: absolute; right: -29px; top: 33.333%; height: 16.666%; width: 27px; z-index: 5;
+    display: flex; align-items: center; justify-content: center; }
+  .gate .sign { writing-mode: vertical-rl; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 2px;
+    background: linear-gradient(180deg,#19c85c,#0d8a3e); color: #fff; border-radius: 8px; padding: 8px 4px;
+    box-shadow: 0 8px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.5); border: 2px solid #b6ffd2; }
+  .gate-arrow { position: absolute; right: 2px; top: calc(33.333% + 8.333%); transform: translateY(-50%); z-index: 4;
+    color: #2ee66b; font-size: clamp(18px, 5vw, 28px); font-weight: 900; text-shadow: 0 2px 8px rgba(0,0,0,.6); animation: nudge 1.1s infinite; pointer-events: none; }
+  @keyframes nudge { 50% { transform: translate(5px,-50%); } }
+
+  /* Vehicles */
+  .veh { position: absolute; touch-action: none; cursor: grab; z-index: 10; outline: none; transition: left .18s ease, top .18s ease; }
+  .veh.dragging { transition: none; cursor: grabbing; z-index: 40; filter: drop-shadow(0 14px 16px rgba(0,0,0,.55)); }
+  .veh:focus-visible .vbody { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ffb020, 0 10px 18px rgba(0,0,0,.5); }
+  .veh.selected .vbody { box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 10px 18px rgba(0,0,0,.5); }
+  .veh.hinted .vbody { animation: hintPulse .7s infinite alternate; }
+  @keyframes hintPulse { from { box-shadow: 0 0 0 3px #ffcf4d, 0 0 6px #ffcf4d; } to { box-shadow: 0 0 0 5px #ffcf4d, 0 0 26px #ffcf4d; } }
+  .veh.shake .vbody { animation: shake .32s; }
+  @keyframes shake { 25% { transform: translateX(-3px); } 55% { transform: translateX(3px); } 80% { transform: translateX(-2px); } }
+  .vbody { position: absolute; inset: 4px; border-radius: 15px; overflow: hidden;
+    background: linear-gradient(140deg, var(--c1) 0%, var(--c2) 48%, var(--c3) 100%);
+    box-shadow: inset 0 2px 3px rgba(255,255,255,.75), inset 0 -7px 12px rgba(0,0,0,.35), inset 3px 0 6px rgba(255,255,255,.25), 0 9px 16px rgba(0,0,0,.5);
+    border: 1px solid rgba(0,0,0,.35); }
+  .veh.len3 .vbody { border-radius: 13px; }
+  .veh.scooter .vbody { border-radius: 999px; }
+  .veh.h.scooter .vbody { inset: 26% 3px; }
+  .veh.v.scooter .vbody { inset: 3px 26%; }
+  .veh.h.auto .vbody { inset: 9% 3px; border-radius: 18px; }
+  .veh.v.auto .vbody { inset: 3px 9%; border-radius: 18px; }
+  .glass { position: absolute; background: linear-gradient(160deg, #cfeeff, #5d7f9e 55%, #2c4258); border-radius: 6px;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.9), inset 0 -3px 5px rgba(0,0,0,.4); }
+  .veh.h .glass.front { right: 7%; top: 14%; width: 15%; height: 72%; }
+  .veh.h .glass.back { left: 6%; top: 18%; width: 10%; height: 64%; opacity: .85; }
+  .veh.v .glass.front { bottom: 7%; left: 14%; height: 15%; width: 72%; }
+  .veh.v .glass.back { top: 6%; left: 18%; height: 10%; width: 64%; opacity: .85; }
+  .roof { position: absolute; border-radius: 9px; background: linear-gradient(150deg, rgba(255,255,255,.5), rgba(255,255,255,.08) 55%, rgba(0,0,0,.16));
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.8), inset 0 -4px 7px rgba(0,0,0,.25);
+    display: flex; align-items: center; justify-content: center; text-align: center; }
+  .veh.h .roof { left: 21%; right: 27%; top: 15%; bottom: 15%; }
+  .veh.v .roof { top: 21%; bottom: 27%; left: 15%; right: 15%; }
+  .veh.len3.h .roof { left: 9%; right: 24%; }
+  .veh.len3.v .roof { top: 9%; bottom: 24%; }
+  .vlabel { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: clamp(8px, 2.2vw, 12px); letter-spacing: .7px;
+    color: rgba(255,255,255,.96); text-shadow: 0 1px 3px rgba(0,0,0,.65); padding: 0 2px; line-height: 1.05; pointer-events: none; }
+  .veh.v .vlabel { writing-mode: vertical-rl; }
+  .stripe { position: absolute; background: rgba(255,255,255,.85); pointer-events: none; }
+  .veh.h .stripe { left: 0; right: 0; top: 46%; height: 9%; }
+  .veh.v .stripe { top: 0; bottom: 0; left: 46%; width: 9%; }
+  .wheel { position: absolute; background: #111318; border-radius: 4px; box-shadow: inset 0 0 0 2px #2c3038, 0 2px 4px rgba(0,0,0,.6); z-index: 2; pointer-events: none; }
+  .veh.h .wheel { width: 13%; height: 9%; }
+  .veh.h .w1 { left: 12%; top: -2px; } .veh.h .w2 { right: 12%; top: -2px; }
+  .veh.h .w3 { left: 12%; bottom: -2px; } .veh.h .w4 { right: 12%; bottom: -2px; }
+  .veh.v .wheel { height: 13%; width: 9%; }
+  .veh.v .w1 { top: 12%; left: -2px; } .veh.v .w2 { bottom: 12%; left: -2px; }
+  .veh.v .w3 { top: 12%; right: -2px; } .veh.v .w4 { bottom: 12%; right: -2px; }
+  .veh.scooter .wheel { display: none; }
+  .light-dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #fff6bf;
+    box-shadow: 0 0 8px 2px rgba(255,240,160,.85); z-index: 3; pointer-events: none; }
+  .veh.h .ld1 { right: 2px; top: 12%; } .veh.h .ld2 { right: 2px; bottom: 12%; }
+  .veh.v .ld1 { bottom: 2px; left: 12%; } .veh.v .ld2 { bottom: 2px; right: 12%; }
+  .truck-cargo { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.22) 0 7px, rgba(0,0,0,.10) 7px 14px); }
+  .cross { color: #e11d2e; font-size: clamp(16px, 4.6vw, 26px); font-weight: 900; text-shadow: none; line-height: 1; }
+  .rider { position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; z-index: 3; pointer-events: none;
+    background: radial-gradient(circle at 35% 30%, #ffe3c2, #d99a63 60%, #9a6538); box-shadow: 0 3px 6px rgba(0,0,0,.45), inset 0 -3px 5px rgba(0,0,0,.3); }
+  .veh.h .rider { left: 34%; top: 50%; transform: translateY(-50%); width: 22%; }
+  .veh.v .rider { top: 34%; left: 50%; transform: translateX(-50%); }
+  .hint-arrow { position: absolute; z-index: 50; width: 34px; height: 34px; border-radius: 50%; background: #ffcf4d; color: #4a2c00;
+    display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900;
+    box-shadow: 0 8px 18px rgba(0,0,0,.5); pointer-events: none; animation: arrowBob .55s infinite alternate; }
+  @keyframes arrowBob { from { scale: 1; } to { scale: 1.18; } }
+
+  .line-box { min-height: 52px; display: flex; align-items: center; gap: 10px; margin: 12px 0 4px;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13); border-radius: 14px; padding: 9px 13px; }
+  .line-box .face { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(140deg,#ffd93d,#ff8a00); font-size: 19px; box-shadow: inset 0 2px 3px rgba(255,255,255,.8), 0 5px 10px rgba(0,0,0,.4); }
+  #funLine { font-weight: 900; font-size: 15px; line-height: 1.3; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .cbtn { flex: 1 1 30%; border: 0; border-radius: 14px; padding: 10px 8px; cursor: pointer; font-weight: 900; font-size: 14.5px;
+    color: #fff; background: linear-gradient(160deg,#2b3560,#1a2145); border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 8px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); transition: transform .12s, filter .12s; }
+  .cbtn:active { transform: translateY(2px) scale(.98); }
+  .cbtn:disabled { opacity: .42; cursor: not-allowed; }
+  .cbtn.primary { background: linear-gradient(160deg,#ffb020,#ff7a00); color: #3a1e00; }
+  .cbtn.green { background: linear-gradient(160deg,#22c55e,#0d8a3e); }
+  .cbtn.pink { background: linear-gradient(160deg,#ff5f8f,#e11d63); }
+  .level-nav { display: flex; gap: 8px; align-items: stretch; margin-top: 8px; }
+  .level-nav .cbtn { flex: 0 0 52px; font-size: 19px; }
+  .level-nav .lvl-mid { flex: 1; }
+
+  .side { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 18px; }
+  .side h2 { font-family: "Baloo 2", sans-serif; margin: 0 0 8px; font-size: 23px; }
+  .side p, .side li { color: #dbe1ff; font-weight: 700; line-height: 1.55; font-size: 15px; }
+  .side ol { margin: 8px 0; padding-left: 22px; }
+  .side .stars-legend { background: rgba(255,207,77,.12); border: 1px solid rgba(255,207,77,.35); border-radius: 14px; padding: 11px 13px; margin-top: 12px; }
+  .progress-wrap { margin-top: 14px; }
+  .progress-wrap .plabel { display: flex; justify-content: space-between; font-weight: 900; font-size: 13px; color: #aab4e8; margin-bottom: 6px; }
+  .progress { height: 12px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg,#2ee6c8,#ffb020,#ff3d68); transition: width .5s ease; }
+  @media (max-width: 880px) { .side { display: none; } }
+
+  footer { text-align: center; color: #8f9ad6; font-weight: 800; font-size: 13px; margin-top: 26px; line-height: 1.6; }
+  footer a { color: #ffcf4d; text-decoration: none; padding: 6px 2px; display: inline-block; }
+
+  .modal-back { position: fixed; inset: 0; width: 100vw; max-width: 100vw; background: rgba(4,6,18,.72); backdrop-filter: blur(4px); z-index: 90;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  .modal-back.open { display: flex; }
+  .modal { width: min(520px, calc(100vw - 32px)); min-width: 0; max-height: 88vh; overflow: auto; background: linear-gradient(180deg,#1c2450,#121836);
+    border: 1px solid rgba(255,255,255,.2); border-radius: 24px; padding: 22px; box-shadow: 0 30px 70px rgba(0,0,0,.6); text-align: center; }
+  .modal h2 { font-family: "Baloo 2", sans-serif; margin: 0 0 6px; font-size: 30px; }
+  .modal p { color: #dbe1ff; font-weight: 800; line-height: 1.55; }
+  .win-stars { font-size: 52px; letter-spacing: 8px; line-height: 1.1; }
+  .win-stars .off { color: rgba(255,255,255,.22); }
+  .win-stars .on { color: #ffcf4d; text-shadow: 0 4px 18px rgba(255,207,77,.55); display: inline-block; animation: starPop .5s backwards; }
+  .win-stars .on:nth-child(2) { animation-delay: .15s; } .win-stars .on:nth-child(3) { animation-delay: .3s; }
+  @keyframes starPop { from { transform: scale(.2) rotate(-30deg); opacity: 0; } }
+  .win-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+  .modal .controls .cbtn { flex: 1 1 40%; min-width: 0; }
+  .level-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .lvl-btn { border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); color: #fff; border-radius: 13px;
+    padding: 8px 2px 6px; cursor: pointer; font-weight: 900; min-height: 56px; }
+  .lvl-btn b { display: block; font-family: "Baloo 2", sans-serif; font-size: 18px; line-height: 1; }
+  .lvl-btn small { display: block; color: #ffcf4d; font-size: 11px; margin-top: 3px; letter-spacing: 1px; }
+  .lvl-btn small.par { color: #93a0dd; letter-spacing: 0; }
+  .lvl-btn.current { background: linear-gradient(160deg,#ffb020,#ff7a00); color: #3a1e00; }
+  .lvl-btn.current small { color: #6b3d00; }
+  .guide-list { text-align: left; margin: 10px 0; padding-left: 22px; }
+  .guide-list li { color: #dbe1ff; font-weight: 800; font-size: 14.5px; line-height: 1.45; margin-bottom: 5px; }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 120; }
+  /* Room Challenge */
+  .room-cta { width: 100%; margin-top: 10px; font-size: 16px; padding: 13px 10px; }
+  .scoreboard { display: none; background: rgba(255,255,255,.07); border: 1px solid rgba(255,176,32,.45);
+    border-radius: 16px; padding: 10px 12px; margin-bottom: 12px; }
+  .scoreboard.on { display: block; }
+  .scoreboard h3 { margin: 0 0 8px; font-family: "Baloo 2", sans-serif; font-size: 17px; color: #ffcf4d; }
+  .sbrow { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 10px; font-weight: 800; font-size: 14px; }
+  .sbrow.me { background: rgba(255,176,32,.18); }
+  .sbrow.left { opacity: .45; }
+  .sbrow .rank { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; background: #2b3560; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .sbrow .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+  .sbrow .st { color: #aab4e8; font-size: 12.5px; text-align: right; }
+  .sbrow .st.win { color: #2ee66b; }
+  .scoreboard .cbtn { width: 100%; margin-top: 8px; }
+  .room-input { width: 100%; min-height: 48px; border-radius: 13px; border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.09); color: #fff; font-family: inherit; font-weight: 900; font-size: 16px;
+    padding: 10px 13px; margin: 6px 0 10px; text-align: center; }
+  .room-input::placeholder { color: #8f9ad6; }
+  #joinCodeInput { text-transform: uppercase; letter-spacing: 4px; font-size: 20px; }
+  .room-code-big { font-family: "Baloo 2", sans-serif; font-size: 40px; letter-spacing: 7px; color: #ffcf4d; margin: 4px 0; }
+  #qrBox { display: flex; justify-content: center; margin: 10px auto; background: #fff; padding: 10px;
+    border-radius: 14px; width: fit-content; max-width: 100%; word-break: break-all; color: #111; font-size: 12px; font-weight: 800; }
+  #qrBox img, #qrBox canvas { max-width: 190px; height: auto; }
+  .lobby-list { list-style: none; margin: 10px 0; padding: 0; text-align: left; }
+  .lobby-list li { display: flex; align-items: center; gap: 9px; background: rgba(255,255,255,.07);
+    border-radius: 11px; padding: 9px 12px; margin-bottom: 7px; font-weight: 900; }
+  .lobby-list .dot { width: 10px; height: 10px; border-radius: 50%; background: #2ee66b; flex: 0 0 auto; }
+  .lobby-list .hosttag { margin-left: auto; background: #ffb020; color: #3a1e00; font-size: 11px;
+    padding: 3px 8px; border-radius: 999px; letter-spacing: .5px; }
+  .room-error { color: #ff8fa3; font-weight: 900; min-height: 20px; }
+  .room-status { color: #cfd6ff; font-weight: 800; }
+  .podium-row { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.07);
+    border-radius: 13px; padding: 11px 13px; margin-bottom: 8px; font-weight: 900; text-align: left; }
+  .podium-row.first { background: linear-gradient(90deg, rgba(255,207,77,.35), rgba(255,138,0,.18)); border: 1px solid #ffcf4d; }
+  .podium-row .medal { font-size: 24px; flex: 0 0 auto; }
+  .podium-row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .podium-row .st { color: #cfd6ff; font-size: 13px; text-align: right; }
+  select.room-input { appearance: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    .signal i, .gate-arrow, .mission .dot, .hint-arrow { animation: none; }
+    .veh { transition: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="layout">
+    <main>
+      <div class="topbar">
+        <div class="signal" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+        <div>
+          <h1>Traffic <span class="jam">Jam</span> India</h1>
+          <p class="tagline">Jam kholo, laal bus ko gate tak nikalo. Dhakka nahi, dimaag lagao.</p>
+        </div>
+        <div class="daily-chip" id="dailyChip">Aaj Ka Jam</div>
+      </div>
+
+      <div class="stats" role="status" aria-label="Game score">
+        <div class="stat"><b id="statLevel">1</b><span>Level</span></div>
+        <div class="stat"><b><span id="statMoves">0</span><span style="color:#8f9ad6"> / </span><span class="gold" id="statPar">0</span></b><span>Moves/Par</span></div>
+        <div class="stat"><b id="statTime">0:00</b><span>Samay</span></div>
+        <div class="stat"><b class="gold" id="statStars">0 ★</b><span>Taare</span></div>
+      </div>
+
+      <div class="mission"><span class="dot"></span><span id="missionText">Laal bus ko hare NIKAS gate tak pahunchao.</span></div>
+
+      <div class="scoreboard" id="scoreboard" aria-live="polite">
+        <h3 id="sbTitle">Room Race</h3>
+        <div id="sbRows"></div>
+        <button class="cbtn pink" id="endRaceBtn" type="button" style="display:none">Race Khatm Karo, Podium Dikhao</button>
+        <button class="cbtn" id="leaveRaceBtn" type="button" style="display:none">Room Chhodo</button>
+      </div>
+
+      <div class="street">
+        <div class="shops" aria-hidden="true"><span class="s1">CHAI</span><span class="s2">PAAN</span><span class="s3">DHABA</span><span class="s4">MOBILE</span><span class="s5">MITHAAS</span></div>
+        <div class="board-zone">
+          <div class="board" id="board" aria-label="Traffic jam board. Vehicles ko unki disha me drag karo."></div>
+          <div class="gate-arrow" aria-hidden="true">&#10132;</div>
+          <div class="gate" aria-hidden="true"><span class="sign">NIKAS</span></div>
+        </div>
+        <div class="footpath" aria-hidden="true"><span class="trees">&#10047; &#10047; &#10047;</span><span>KAUN BANEGA TRAFFIC RAJA</span><span class="trees">&#10047; &#10047; &#10047;</span></div>
+      </div>
+
+      <div class="line-box"><span class="face" aria-hidden="true">&#128522;</span><span id="funLine">Auto, car, truck sab phanse hain. Ek ek karke raasta banao.</span></div>
+
+      <button class="cbtn pink room-cta" id="roomBtn" type="button">Doston Ke Saath Room Challenge</button>
+      <div class="controls">
+        <button class="cbtn primary" id="hintBtn" type="button">Hint Do</button>
+        <button class="cbtn" id="undoBtn" type="button">Undo</button>
+        <button class="cbtn" id="restartBtn" type="button">Restart</button>
+        <button class="cbtn pink" id="dailyBtn" type="button">Aaj Ka Jam</button>
+        <button class="cbtn green" id="hornBtn" type="button">Horn Bajao</button>
+        <button class="cbtn" id="soundBtn" type="button" aria-pressed="true">Awaaz: On</button>
+      </div>
+      <div class="level-nav">
+        <button class="cbtn" id="prevBtn" type="button" aria-label="Pichhla level">&#8249;</button>
+        <button class="cbtn lvl-mid" id="levelsBtn" type="button">Level Chuno (50 Level)</button>
+        <button class="cbtn" id="nextBtn" type="button" aria-label="Agla level">&#8250;</button>
+      </div>
+      <div class="controls">
+        <button class="cbtn" id="guideBtn" type="button">Kaise Khelein</button>
+        <a class="cbtn green" id="shareBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none; text-align:center; display:flex; align-items:center; justify-content:center;">WhatsApp Par Bhejo</a>
+      </div>
+    </main>
+
+    <aside class="side">
+      <h2>Jam khulne ka asli maza</h2>
+      <p>Ye wohi wala jam hai jo roz office jaate waqt milta hai. Bas yahan horn bajane se nahi, sahi chaal sochne se raasta khulta hai.</p>
+      <ol>
+        <li>Har gaadi sirf apni disha me sarakti hai. Aadi gaadi aade, khadi gaadi khade.</li>
+        <li>Laal bus ya ambulance ko right wale hare NIKAS gate tak le jana hai.</li>
+        <li>Par moves ke andar solve karo to pure 3 taare milenge.</li>
+      </ol>
+      <div class="stars-legend">
+        <p style="margin:0"><b style="color:#ffcf4d">3 taare</b> par ya usse kam moves me. <b style="color:#ffcf4d">2 taare</b> par se thoda zyada. <b style="color:#ffcf4d">1 taara</b> jam khula, wahi jeet hai.</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="plabel"><span>Tumhari progress</span><span id="progressText">0 / 50 level</span></div>
+        <div class="progress"><i id="progressBar"></i></div>
+      </div>
+      <p style="margin-top:14px">Roz ek <b style="color:#fff">Aaj Ka Jam</b> challenge aata hai. Wahi level sabke liye, to doston se race lagao ki kaun kam moves me nikaalta hai.</p>
+    </aside>
+  </div>
+
+  <footer>
+    Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma<br />
+    KhelAdda par aur bhi desi games khelo. Progress is session me rehti hai.
+  </footer>
+</div>
+
+<div class="modal-back" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="modal">
+    <div class="win-stars" id="winStars"></div>
+    <h2 id="winTitle">Jam Khatm!</h2>
+    <p id="winText">Sadak saaf, dil khush.</p>
+    <div class="win-grid">
+      <div class="stat"><b id="winMoves">0</b><span>Moves</span></div>
+      <div class="stat"><b class="gold" id="winPar">0</b><span>Par</span></div>
+      <div class="stat"><b id="winTime">0:00</b><span>Samay</span></div>
+      <div class="stat"><b class="gold" id="winScore">0</b><span>Score</span></div>
+    </div>
+    <div class="controls">
+      <button class="cbtn primary" id="winNextBtn" type="button">Agla Level</button>
+      <button class="cbtn" id="winReplayBtn" type="button">Phir Se Khelo</button>
+      <a class="cbtn green" id="winShareBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">WhatsApp Share</a>
+      <button class="cbtn" id="winCloseBtn" type="button">Board Dekho</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="levelsModal" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
+  <div class="modal">
+    <h2 id="levelsTitle">Level Chuno</h2>
+    <p>Level badhega to jam bhi ghana hoga. Saare 50 level khule hain, jahan se man kare wahan se shuru karo.</p>
+    <div class="level-grid" id="levelGrid"></div>
+    <div class="controls"><button class="cbtn primary" id="levelsCloseBtn" type="button">Band Karo</button></div>
+  </div>
+</div>
+
+<div class="modal-back" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modal">
+    <h2 id="guideTitle">Kaise Khelein</h2>
+    <ol class="guide-list">
+      <li>Gaadi ko ungli ya mouse se pakdo aur usi disha me ghaseeto jis disha me woh khadi hai. Aadi gaadi left right, khadi gaadi upar neeche.</li>
+      <li>Laal bus ya ambulance ko right side wale hare <b>NIKAS</b> gate tak pahunchao. Wahi jeet hai.</li>
+      <li>Ek baar gaadi sarakana ek move hai, chahe ek khana sarke ya teen.</li>
+      <li><b>Par</b> matlab sabse kam moves jisme level solve ho sakta hai. Par ke andar solve to 3 taare pakke.</li>
+      <li>Phans jao to <b>Hint Do</b> dabao. Sahi gaadi chamkegi aur teer disha dikhayega.</li>
+      <li>Galat chaal ho jaye to <b>Undo</b> hai. Poora jam phir se lagana ho to <b>Restart</b>.</li>
+      <li><b>Aaj Ka Jam</b> roz ka challenge hai. Ek din, ek level, sabke liye ek jaisa.</li>
+      <li><b>Room Challenge</b> me doston ke saath race lagao. Room banao, 6 akshar ka code ya QR WhatsApp par bhejo, 2 se 8 khiladi jud sakte hain. Sabko ek jaisa jam milega, jo pehle bus nikaalega wahi jeetega. Race me hint band rehta hai aur undo par moves kam nahi hote, taaki khel fair rahe.</li>
+      <li>Keyboard se bhi khel sakte ho. Gaadi par tap karke arrow key dabao. Ek hi gaadi ko ek disha me lagatar chalana ek hi move gina jayega.</li>
+    </ol>
+    <div class="controls"><button class="cbtn primary" id="guideCloseBtn" type="button">Samajh Gaya, Khelo</button></div>
+  </div>
+</div>
+
+<div class="modal-back" id="roomModal" role="dialog" aria-modal="true" aria-labelledby="roomTitle">
+  <div class="modal">
+    <h2 id="roomTitle">Room Challenge</h2>
+    <div id="roomSetup">
+      <p>Room banao ya dost ke code se judo. 2 se 8 khiladi, sabko ek jaisa jam milega. Jo pehle bus nikaalega, wahi jeetega.</p>
+      <label for="roomNameInput" style="font-weight:900">Tumhara naam</label>
+      <input class="room-input" id="roomNameInput" type="text" maxlength="18" placeholder="Naam likho, jaise Rahul" autocomplete="off" />
+      <div class="controls">
+        <button class="cbtn primary" id="createRoomBtn" type="button">Room Banao</button>
+      </div>
+      <p style="margin:14px 0 2px">Dost ka code hai to yahan daalo:</p>
+      <input class="room-input" id="joinCodeInput" type="text" maxlength="6" placeholder="ABC123" autocomplete="off" />
+      <div class="controls">
+        <button class="cbtn green" id="joinRoomBtn" type="button">Room Me Judo</button>
+        <button class="cbtn" id="roomCloseBtn" type="button">Band Karo</button>
+      </div>
+    </div>
+    <div id="roomLobby" style="display:none">
+      <p style="margin-bottom:0">Room code doston ko bhejo:</p>
+      <div class="room-code-big" id="lobbyCode">------</div>
+      <div id="qrBox" aria-label="Room join karne ka QR code"></div>
+      <div class="controls">
+        <a class="cbtn green" id="roomWaBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">WhatsApp Par Invite Bhejo</a>
+      </div>
+      <label for="roomLevelSelect" style="font-weight:900; display:block; margin-top:12px">Race wala level (sabko ek jaisa board)</label>
+      <select class="room-input" id="roomLevelSelect"></select>
+      <ul class="lobby-list" id="lobbyList"></ul>
+      <p class="room-status" id="roomStatus"></p>
+      <div class="controls">
+        <button class="cbtn primary" id="startRoomBtn" type="button">Race Shuru Karo</button>
+        <button class="cbtn" id="leaveRoomBtn" type="button">Room Chhodo</button>
+      </div>
+    </div>
+    <p class="room-error" id="roomError" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="modal-back" id="podiumModal" role="dialog" aria-modal="true" aria-labelledby="podiumTitle">
+  <div class="modal">
+    <h2 id="podiumTitle">Podium</h2>
+    <p id="podiumText"></p>
+    <div id="podiumRows"></div>
+    <div class="controls">
+      <button class="cbtn primary" id="rematchBtn" type="button">Rematch, Wahi Level</button>
+      <button class="cbtn green" id="rematchNextBtn" type="button">Agla Level Race</button>
+      <button class="cbtn" id="podiumLeaveBtn" type="button">Room Chhodo, Solo Khelo</button>
+    </div>
+    <p class="room-status" id="podiumWait"></p>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* Level data: "par:xydl,xydl,..." pehli gaadi hamesha hero hai (laal bus ya ambulance).
+   Har level solver se check kiya gaya hai, par sabse kam moves hai. */
+var LEVELS = [
+  "3:12H2,52V2,42V3,00V2,33V3,24V2,05H2,50V2,30H2,03V2",
+  "4:12H2,42V2,32V2,52V2,04H3,25H3,40H2,20V2,01V2,00H2,05H2",
+  "4:02H2,21V3,52V2,41V2,05H2,33H2,34V2,50V2,10H2,13V2,00V2",
+  "5:02H2,40V3,31V2,51V2,20H2,10V2,35H3,00V2,14H2,03H2",
+  "5:12H2,51V2,41V2,10H3,31V2,44V2,03H3,33H2,01V2,04H3",
+  "6:02H2,21V3,42V2,32V2,44V2,04H2,10H3,05H3,53V2,01H2",
+  "6:12H2,42V2,31V3,35H3,52V3,24H2,50V2,13H2,00V3,10H2,30H2",
+  "7:02H2,22V2,42V2,31V2,05H2,11H2,34H2,10H2,51V2,04H3,54V2",
+  "7:12H2,51V3,21H3,05H3,23V2,00V2,10V2,35H2,03H2,34H2,30H2,42V2",
+  "8:02H2,22V3,52V3,41V2,40H2,04H2,01H2,25H3,03H2,00H3",
+  "8:12H2,41V2,50V3,01H2,45H2,23H2,44H2,00H2,04V2,25H2,20H3,43H2",
+  "9:02H2,20V3,52V3,42V2,15H3,00V2,40H2,23H2,31H3,10V2",
+  "9:02H2,31V2,41V3,51V2,30H2,35H3,24V2,21V2,13H2,53V2,33V2",
+  "10:02H2,50V3,42V2,22V3,30H2,20V2,01H2,03V2,35H3,34H2",
+  "10:02H2,21V3,51V3,42V2,03V2,30H2,00V2,10H2,45H2,13V2,24H2",
+  "10:12H2,31V2,41V3,51V2,23V2,45H2,03V2,10V2,20V2,44H2,30H2",
+  "11:02H2,22V2,52V2,42V2,01H3,10H2,04V2,41H2,34H2,40H2",
+  "11:02H2,22V3,31V3,52V2,00V2,40H2,34H2,14V2,35H2,10H2,42V2,03V2",
+  "12:02H2,21V2,52V3,40V3,23H3,35H2,03V2,00H3,14H2,34H2",
+  "12:02H2,31V2,21V3,41V2,43H2,13V2,15H3,03V2,00H2,44V2,54V2",
+  "12:02H2,21V2,51V2,40V3,14H2,31V2,33H3,35H2,03V3,34H2,10H2",
+  "13:02H2,22V2,52V2,42V2,40V2,01H3,03H2,44H2,04V2,20H2",
+  "13:02H2,22V2,52V2,41V3,40H2,34H3,05H2,25H2,21H2,10V2,20H2",
+  "14:02H2,21V2,51V2,40V3,30V2,32V2,10H2,23V2,00V2,53V3",
+  "14:02H2,52V2,41V3,22V2,20V2,15H2,44H2,04V2,10V2,03H2,30H2",
+  "14:12H2,31V2,51V2,42V3,20H2,34V2,10V2,03H2,05H2,40V2,53V3",
+  "15:02H2,31V2,42V3,21V2,50V3,10H3,24H2,13V2,03V2,25H2",
+  "15:02H2,50V3,30V3,41V3,14V2,04V2,20V2,00V2,23H2,35H2,24V2",
+  "15:02H2,31V2,22V2,10V2,41H2,14H2,52V3,25H2,43V3,03V2,20H2,40H2",
+  "16:02H2,52V3,42V2,30V3,22V2,25H2,24H2,13V2,40V2,20V2",
+  "16:12H2,42V3,51V2,00V3,13H2,35H3,20V2,31V3,14V2,04V2",
+  "16:02H2,21V2,41V3,50V3,32V2,34H2,45H2,03H2,20H2,14V2,24V2",
+  "17:02H2,32V2,41V2,21V2,40H2,13H2,10H2,04H3,34V2,00V2",
+  "17:02H2,22V2,40V3,31V2,45H2,13V2,03V3,10H3,43H2,24H2",
+  "17:02H2,32V2,41V3,52V3,23V3,35H2,34H2,00H3,03V2,14V2",
+  "18:02H2,41V2,22V2,31V2,52V3,05H2,40H2,20V2,10V2,14H3",
+  "18:02H2,31V3,42V2,51V2,34H2,14V2,01H2,24V2,10H3,22V2,04V2",
+  "18:12H2,51V3,40V3,00H3,24V2,34H2,05H2,32V2,02V2,13V2,11H2,35H2",
+  "19:02H2,21V2,51V2,31V3,54V2,13V2,25H2,24H2,10H3,43V2",
+  "19:02H2,21V3,32V2,51V2,44V2,13V2,42V2,00H2,15H3,24H2,04V2",
+  "19:02H2,21V2,52V2,42V3,14H2,00H3,32V2,35H2,40H2,54V2,04V2",
+  "20:02H2,30V3,40V3,51V2,14V2,04V2,03H2,35H2,21V3,34H2",
+  "20:02H2,31V2,42V2,52V3,35H3,24H2,21V3,40H2,03V2,00H2,13V2",
+  "20:02H2,30V3,42V2,52V2,40V2,24V2,23H2,35H2,01H3,04V2,34H2",
+  "21:02H2,32V2,41V2,20V3,24H2,40H2,43V2,03V2,30V2,25H3",
+  "21:02H2,31V2,42V2,52V3,20V3,13V2,25H2,24H2,40H2,04V2,44V2",
+  "21:12H2,31V3,41V2,52V3,01V2,43V2,03H3,05H3,20V2,14H2,30H2",
+  "22:12H2,51V3,41V2,14V2,03H2,10H2,35H2,32V2,30V2,44H2,23V3",
+  "22:02H2,31V3,40V3,52V2,21V2,03V3,50V2,44H2,13V2,35H2,00V2,10H3",
+  "23:12H2,52V3,42V3,13H3,31V2,01V3,05H2,24V2,20H2,45H2,34V2"
+];
+
+var GRID = 6;
+var boardEl = document.getElementById("board");
+var state = {
+  levelIndex: 0, daily: false, vehicles: [], moves: 0, par: 0,
+  undoStack: [], won: false, startedAt: null, elapsedBefore: 0, timerId: null,
+  hintsUsed: 0, selected: -1, soundOn: true, lineIdx: 0, lastKeySlide: null
+};
+var progress = {}; /* levelIndex -> stars, session only */
+
+var PALETTE = [
+  { name: "Neeli", c1: "#6fd3ff", c2: "#1e88e5", c3: "#0d47a1" },
+  { name: "Hari", c1: "#9be15d", c2: "#43a047", c3: "#1b5e20" },
+  { name: "Narangi", c1: "#ffcf7d", c2: "#fb8c00", c3: "#e65100" },
+  { name: "Gulabi", c1: "#ffb3d9", c2: "#ec407a", c3: "#ad1457" },
+  { name: "Baingani", c1: "#c9a7ff", c2: "#8e24aa", c3: "#4a148c" },
+  { name: "Firozi", c1: "#8ff5e4", c2: "#00acc1", c3: "#006064" },
+  { name: "Peeli", c1: "#fff59d", c2: "#fdd835", c3: "#f9a825" },
+  { name: "Mehroon", c1: "#ef9a9a", c2: "#c62828", c3: "#6d0f14" },
+  { name: "Aasmani", c1: "#b3e5fc", c2: "#29b6f6", c3: "#01579b" },
+  { name: "Santri", c1: "#ffccbc", c2: "#ff7043", c3: "#bf360c" }
+];
+var TYPE_INFO = {
+  bus:     { label: "BUS", word: "Bus" },
+  truck:   { label: "HORN OK", word: "Truck" },
+  tempo:   { label: "TEMPO", word: "Tempo" },
+  auto:    { label: "AUTO", word: "Auto" },
+  car:     { label: "CAR", word: "Car" },
+  taxi:    { label: "TAXI", word: "Taxi" },
+  scooter: { label: "", word: "Scooter" },
+  police:  { label: "POLICE", word: "Police Car" },
+  heroBus: { label: "LAAL BUS", word: "Laal Bus" },
+  ambulance: { label: "", word: "Ambulance" }
+};
+var BLOCKED_LINES = [
+  "Arre bhai, aage jam hai. Horn se raasta nahi khulega, chaal se khulega.",
+  "Bhaiya, thoda side do na. Gaadi wahan phansi hai.",
+  "Aage wali gaadi hataye bina ye nahi sarkegi.",
+  "Traffic police bol raha hai, pehle aage ka raasta saaf karo."
+];
+var MOVE_LINES = [
+  "Wah, ek gaadi sarki. Jam dheere dheere khul raha hai.",
+  "Sahi chaal. Traffic police bhi khush hai.",
+  "Bas aise hi, ek ek karke sabko side karo.",
+  "Dimaag laga rahe ho, horn nahi. Yahi sahi tareeka hai.",
+  "Chai wala bhi dekh raha hai, jam khulega ya nahi."
+];
+var HERO_LINES = [
+  "Laal bus aage badhi. Gate paas aa raha hai.",
+  "Bus nikalne wali hai, bas thoda sa raasta aur.",
+  "Sawariyan khush hain, bus chal padi."
+];
+
+function $(id) { return document.getElementById(id); }
+function seededRng(seed) {
+  var s = seed >>> 0;
+  return function () {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+function hashStr(str) {
+  var h = 2166136261;
+  for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function todayStr(d) {
+  d = d || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function dailyLevelFor(dateStr) {
+  var h = hashStr("kheladda-jam-" + dateStr);
+  return 25 + (h % 25); /* level 26 to 50 me se ek, roz ek jaisa sabke liye */
+}
+function parseLevel(idx) {
+  var raw = LEVELS[idx];
+  var parts = raw.split(":");
+  var par = parseInt(parts[0], 10);
+  var vehs = parts[1].split(",").map(function (tok) {
+    return { x: +tok[0], y: +tok[1], d: tok[2], l: +tok[3] };
+  });
+  return { par: par, vehs: vehs };
+}
+function assignTypes(idx, vehs) {
+  var rng = seededRng(7919 * (idx + 3));
+  var isAmbulance = (idx % 5 === 4);
+  var len3Types = ["truck", "bus", "tempo"];
+  var len2Types = ["auto", "car", "taxi", "scooter", "car", "auto", "police", "car"];
+  /* shuffle copy */
+  function shuffled(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  var pool3 = shuffled(len3Types), pool2 = shuffled(len2Types);
+  var i3 = 0, i2 = 0, colorIdx = Math.floor(rng() * PALETTE.length);
+  vehs.forEach(function (v, i) {
+    if (i === 0) {
+      v.type = isAmbulance ? "ambulance" : "heroBus";
+      v.color = isAmbulance
+        ? { name: "Safed", c1: "#ffffff", c2: "#f2f4f8", c3: "#c9d2e0" }
+        : { name: "Laal", c1: "#ff8a7a", c2: "#e53935", c3: "#8e1414" };
+      v.displayName = TYPE_INFO[v.type].word;
+      return;
+    }
+    if (v.l === 3) { v.type = pool3[i3++ % pool3.length]; }
+    else { v.type = pool2[i2++ % pool2.length]; }
+    if (v.type === "auto") v.color = { name: "Peeli Hari", c1: "#ffe082", c2: "#7cb342", c3: "#33691e" };
+    else if (v.type === "taxi") v.color = { name: "Peeli", c1: "#fff59d", c2: "#fdd835", c3: "#212121" };
+    else if (v.type === "police") v.color = { name: "Safed Neeli", c1: "#ffffff", c2: "#dbe7ff", c3: "#1e3a8a" };
+    else { v.color = PALETTE[colorIdx % PALETTE.length]; colorIdx += 1 + Math.floor(rng() * 3); }
+    v.displayName = v.color.name + " " + TYPE_INFO[v.type].word;
+  });
+  return vehs;
+}
+
+/* ---------- Sound: synthesized horn and effects, no voice ---------- */
+var audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq, dur, type, vol, when, slideTo) {
+  if (!state.soundOn) return;
+  var ctx = ensureAudio(); if (!ctx) return;
+  var t = ctx.currentTime + (when || 0);
+  var osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = type || "sine"; osc.frequency.setValueAtTime(freq, t);
+  if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(t); osc.stop(t + dur + 0.05);
+}
+function hornSound(long) {
+  var d = long ? 0.42 : 0.2;
+  tone(392, d, "square", 0.055);
+  tone(494, d, "square", 0.05);
+  tone(196, d, "triangle", 0.07);
+}
+function slideSound() { tone(180, 0.16, "triangle", 0.06, 0, 320); }
+function blockedSound() { tone(140, 0.14, "square", 0.045); hornSound(false); }
+function clickSound() { tone(660, 0.07, "sine", 0.07); }
+function winSound() {
+  [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.34, "triangle", 0.13, i * 0.13); });
+  hornSound(true);
+  setTimeout(function () { hornSound(false); }, 620);
+}
+
+/* ---------- Board rendering ---------- */
+function vehicleHTML(v) {
+  var info = TYPE_INFO[v.type];
+  var label = v.type === "ambulance"
+    ? '<span class="cross">&#10010;</span>'
+    : '<span class="vlabel">' + info.label + "</span>";
+  var cargo = v.type === "truck" ? " truck-cargo" : "";
+  var stripe = (v.type === "heroBus" || v.type === "ambulance" || v.type === "police" || v.type === "taxi")
+    ? '<span class="stripe" style="' + (v.type === "ambulance" ? "background:#e11d2e" : v.type === "police" ? "background:#1e50c8" : v.type === "taxi" ? "background:#212121" : "background:#ffcf4d") + '"></span>' : "";
+  var rider = v.type === "scooter" ? '<span class="rider"></span>' : "";
+  return '<span class="wheel w1"></span><span class="wheel w2"></span><span class="wheel w3"></span><span class="wheel w4"></span>' +
+    '<div class="vbody">' + stripe +
+    '<span class="glass back"></span>' +
+    '<span class="roof' + cargo + '">' + label + "</span>" +
+    '<span class="glass front"></span>' + rider +
+    '<span class="light-dot ld1"></span><span class="light-dot ld2"></span>' +
+    "</div>";
+}
+function renderVehicles() {
+  boardEl.innerHTML = "";
+  state.vehicles.forEach(function (v, i) {
+    var el = document.createElement("div");
+    el.className = "veh " + (v.d === "H" ? "h" : "v") + " len" + v.l + " " + v.type;
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-label", v.displayName + (v.d === "H" ? ", left right sarakti hai" : ", upar neeche sarakti hai"));
+    el.dataset.index = i;
+    el.style.setProperty("--c1", v.color.c1);
+    el.style.setProperty("--c2", v.color.c2);
+    el.style.setProperty("--c3", v.color.c3);
+    el.innerHTML = vehicleHTML(v);
+    boardEl.appendChild(el);
+    v.el = el;
+    attachDrag(el, i);
+    el.addEventListener("keydown", onVehicleKey);
+    el.addEventListener("focus", function () { selectVehicle(i); });
+  });
+  layoutVehicles();
+}
+function layoutVehicles() {
+  var cell = 100 / GRID;
+  state.vehicles.forEach(function (v) {
+    v.el.style.left = (v.x * cell) + "%";
+    v.el.style.top = (v.y * cell) + "%";
+    v.el.style.width = ((v.d === "H" ? v.l : 1) * cell) + "%";
+    v.el.style.height = ((v.d === "V" ? v.l : 1) * cell) + "%";
+    v.el.style.zIndex = v.type === "heroBus" || v.type === "ambulance" ? 20 : 10;
+  });
+}
+function selectVehicle(i) {
+  state.selected = i;
+  state.vehicles.forEach(function (v, j) { v.el.classList.toggle("selected", j === i); });
+}
+function clearHint() {
+  state.vehicles.forEach(function (v) { v.el.classList.remove("hinted"); });
+  var old = boardEl.querySelector(".hint-arrow");
+  if (old) old.remove();
+}
+
+/* ---------- Movement rules ---------- */
+function occupancy(exceptIdx) {
+  var occ = [];
+  for (var y = 0; y < GRID; y++) { occ.push([-1, -1, -1, -1, -1, -1]); }
+  state.vehicles.forEach(function (v, i) {
+    if (i === exceptIdx) return;
+    for (var k = 0; k < v.l; k++) {
+      var cx = v.d === "H" ? v.x + k : v.x;
+      var cy = v.d === "H" ? v.y : v.y + k;
+      if (cx >= 0 && cx < GRID && cy >= 0 && cy < GRID) occ[cy][cx] = i;
+    }
+  });
+  return occ;
+}
+function slideLimits(i) {
+  var v = state.vehicles[i];
+  var occ = occupancy(i);
+  var min, max;
+  if (v.d === "H") {
+    min = v.x; while (min - 1 >= 0 && occ[v.y][min - 1] === -1) min--;
+    max = v.x; while (max + v.l < GRID && occ[v.y][max + v.l] === -1) max++;
+  } else {
+    min = v.y; while (min - 1 >= 0 && occ[min - 1][v.x] === -1) min--;
+    max = v.y; while (max + v.l < GRID && occ[max + v.l][v.x] === -1) max++;
+  }
+  return { min: min, max: max };
+}
+function snapshot() {
+  return {
+    pos: state.vehicles.map(function (v) { return { x: v.x, y: v.y }; }),
+    moves: state.moves
+  };
+}
+function applyMove(i, newPos, opts) {
+  opts = opts || {};
+  var v = state.vehicles[i];
+  var oldPos = v.d === "H" ? v.x : v.y;
+  if (newPos === oldPos) return false;
+  var lim = slideLimits(i);
+  if (newPos < lim.min || newPos > lim.max) return false;
+  var sign = newPos > oldPos ? 1 : -1;
+  var continuing = !!(opts.keyboard && state.lastKeySlide &&
+    state.lastKeySlide.index === i && state.lastKeySlide.sign === sign);
+  if (!continuing) {
+    if (!opts.skipUndo) state.undoStack.push(snapshot());
+    state.moves++;
+  }
+  state.lastKeySlide = opts.keyboard ? { index: i, sign: sign } : null;
+  if (v.d === "H") v.x = newPos; else v.y = newPos;
+  if (!state.startedAt && !state.won) startTimer();
+  clearHint();
+  layoutVehicles();
+  updateStats();
+  if (typeof room !== "undefined" && room.playing) roomSendProgress();
+  if (!opts.quiet) {
+    slideSound();
+    if (i === 0) say(pick(HERO_LINES));
+    else if (state.moves % 4 === 0) say(pick(MOVE_LINES));
+  }
+  if (i === 0 && v.x >= GRID - v.l) onWin();
+  return true;
+}
+function pick(arr) {
+  state.lineIdx = (state.lineIdx + 1 + Math.floor(Math.random() * 2)) % arr.length;
+  return arr[state.lineIdx];
+}
+function say(text) { $("funLine").textContent = text; }
+
+/* ---------- Drag ---------- */
+function attachDrag(el, i) {
+  var dragging = null;
+  el.addEventListener("pointerdown", function (e) {
+    if (state.won) return;
+    ensureAudio();
+    selectVehicle(i);
+    var v = state.vehicles[i];
+    var lim = slideLimits(i);
+    dragging = {
+      startX: e.clientX, startY: e.clientY,
+      startPos: v.d === "H" ? v.x : v.y,
+      min: lim.min, max: lim.max, cur: v.d === "H" ? v.x : v.y,
+      blockedTold: false, moved: false
+    };
+    el.setPointerCapture(e.pointerId);
+    el.classList.add("dragging");
+    e.preventDefault();
+  });
+  el.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var v = state.vehicles[i];
+    var cellPx = boardEl.clientWidth / GRID;
+    var deltaCells = (v.d === "H" ? (e.clientX - dragging.startX) : (e.clientY - dragging.startY)) / cellPx;
+    var wanted = dragging.startPos + deltaCells;
+    var clamped = Math.max(dragging.min, Math.min(dragging.max, wanted));
+    if (Math.abs(deltaCells) > 0.06) dragging.moved = true;
+    if ((wanted < dragging.min - 0.38 || wanted > dragging.max + 0.38) && !dragging.blockedTold) {
+      dragging.blockedTold = true;
+      el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+      say(pick(BLOCKED_LINES));
+      blockedSound();
+    }
+    dragging.cur = clamped;
+    var off = (clamped - dragging.startPos) * cellPx;
+    el.style.transform = v.d === "H" ? "translateX(" + off + "px)" : "translateY(" + off + "px)";
+  });
+  function finish(e) {
+    if (!dragging) return;
+    var d = dragging; dragging = null;
+    el.classList.remove("dragging");
+    el.style.transform = "";
+    var snapped = Math.round(d.cur);
+    if (snapped !== d.startPos) {
+      applyMove(i, snapped);
+    } else if (!d.moved) {
+      clickSound();
+    }
+  }
+  el.addEventListener("pointerup", finish);
+  el.addEventListener("pointercancel", finish);
+}
+function onVehicleKey(e) {
+  if (state.won) return;
+  var i = +e.currentTarget.dataset.index;
+  var v = state.vehicles[i];
+  var cur = v.d === "H" ? v.x : v.y;
+  var target = null;
+  if (v.d === "H" && e.key === "ArrowLeft") target = cur - 1;
+  if (v.d === "H" && e.key === "ArrowRight") target = cur + 1;
+  if (v.d === "V" && e.key === "ArrowUp") target = cur - 1;
+  if (v.d === "V" && e.key === "ArrowDown") target = cur + 1;
+  if (target === null) return;
+  e.preventDefault();
+  ensureAudio();
+  if (!applyMove(i, target, { keyboard: true })) {
+    v.el.classList.remove("shake"); void v.el.offsetWidth; v.el.classList.add("shake");
+    say(pick(BLOCKED_LINES)); blockedSound();
+  }
+}
+
+/* ---------- Solver for hints (breadth first, sabse kam moves) ---------- */
+function solveFrom(vehicles) {
+  var n = vehicles.length;
+  var pow = [], p = 1, i;
+  for (i = 0; i < n; i++) { pow.push(p); p *= 6; }
+  var start = vehicles.map(function (v) { return v.d === "H" ? v.x : v.y; });
+  if (start[0] >= GRID - vehicles[0].l) return { moves: 0, first: null };
+  var sk = 0; for (i = 0; i < n; i++) sk += start[i] * pow[i];
+  var parent = new Map(); parent.set(sk, null);
+  var dist = new Map(); dist.set(sk, 0);
+  var q = [start], qk = [sk], head = 0;
+  var occ = new Int8Array(36);
+  var LIMIT = 700000;
+  while (head < q.length) {
+    var s = q[head], kk = qk[head]; head++;
+    var d = dist.get(kk);
+    occ.fill(-1);
+    for (i = 0; i < n; i++) {
+      var v = vehicles[i];
+      var x = v.d === "H" ? s[i] : v.x, y = v.d === "H" ? v.y : s[i];
+      for (var k = 0; k < v.l; k++) occ[(v.d === "H" ? y : y + k) * 6 + (v.d === "H" ? x + k : x)] = i;
+    }
+    for (i = 0; i < n; i++) {
+      var veh = vehicles[i];
+      var dirs = [];
+      if (veh.d === "H") {
+        for (var nx = s[i] - 1; nx >= 0 && occ[veh.y * 6 + nx] === -1; nx--) dirs.push(nx);
+        for (var mx = s[i] + 1; mx + veh.l <= 6 && occ[veh.y * 6 + mx + veh.l - 1] === -1; mx++) dirs.push(mx);
+      } else {
+        for (var ny = s[i] - 1; ny >= 0 && occ[ny * 6 + veh.x] === -1; ny--) dirs.push(ny);
+        for (var my = s[i] + 1; my + veh.l <= 6 && occ[(my + veh.l - 1) * 6 + veh.x] === -1; my++) dirs.push(my);
+      }
+      for (var t = 0; t < dirs.length; t++) {
+        var np = dirs[t];
+        if (i === 0 && np >= GRID - veh.l) {
+          /* pehli chaal tak wapas jao */
+          var firstMove = { index: 0, to: np };
+          var curKey = kk;
+          while (parent.get(curKey)) {
+            var rec = parent.get(curKey);
+            firstMove = { index: rec.index, to: rec.to };
+            curKey = rec.prev;
+          }
+          return { moves: d + 1, first: firstMove };
+        }
+        var nk = kk + (np - s[i]) * pow[i];
+        if (!dist.has(nk)) {
+          dist.set(nk, d + 1);
+          parent.set(nk, { prev: kk, index: i, to: np });
+          var ns = s.slice(); ns[i] = np;
+          q.push(ns); qk.push(nk);
+        }
+      }
+    }
+    if (dist.size > LIMIT) return null;
+  }
+  return null;
+}
+function doHint() {
+  if (state.won) return;
+  ensureAudio(); clickSound();
+  var btn = $("hintBtn");
+  btn.disabled = true; btn.textContent = "Soch raha hoon...";
+  setTimeout(function () {
+    var sol = solveFrom(state.vehicles);
+    btn.disabled = false; btn.textContent = "Hint Do";
+    if (!sol || !sol.first) {
+      say("Hint abhi nahi mil raha. Undo karke ek chaal peeche jao, phir socho.");
+      return;
+    }
+    state.hintsUsed++;
+    clearHint();
+    var v = state.vehicles[sol.first.index];
+    var cur = v.d === "H" ? v.x : v.y;
+    var dirWord, arrow;
+    if (v.d === "H") { dirWord = sol.first.to > cur ? "right ki taraf" : "left ki taraf"; arrow = sol.first.to > cur ? "\u2192" : "\u2190"; }
+    else { dirWord = sol.first.to > cur ? "neeche ki taraf" : "upar ki taraf"; arrow = sol.first.to > cur ? "\u2193" : "\u2191"; }
+    v.el.classList.add("hinted");
+    selectVehicle(sol.first.index);
+    var badge = document.createElement("div");
+    badge.className = "hint-arrow";
+    badge.textContent = arrow;
+    var cell = 100 / GRID;
+    var cx = (v.x + (v.d === "H" ? v.l / 2 : 0.5)) * cell;
+    var cy = (v.y + (v.d === "V" ? v.l / 2 : 0.5)) * cell;
+    badge.style.left = "calc(" + cx + "% - 17px)";
+    badge.style.top = "calc(" + cy + "% - 17px)";
+    boardEl.appendChild(badge);
+    say("Hint: " + v.displayName + " ko " + dirWord + " sarkao. Yahan se jeet " + sol.moves + " moves me hai.");
+    updateStats();
+  }, 30);
+}
+
+/* ---------- Timer, stats, score ---------- */
+function fmtTime(sec) {
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return m + ":" + String(s).padStart(2, "0");
+}
+function elapsedSec() {
+  if (!state.startedAt) return state.elapsedBefore;
+  return state.elapsedBefore + Math.floor((Date.now() - state.startedAt) / 1000);
+}
+function startTimer() {
+  state.startedAt = Date.now();
+  if (state.timerId) clearInterval(state.timerId);
+  state.timerId = setInterval(function () { $("statTime").textContent = fmtTime(elapsedSec()); }, 500);
+}
+function stopTimer() {
+  state.elapsedBefore = elapsedSec();
+  state.startedAt = null;
+  if (state.timerId) clearInterval(state.timerId);
+  state.timerId = null;
+}
+function totalStars() {
+  return Object.keys(progress).reduce(function (sum, k) { return sum + progress[k]; }, 0);
+}
+function starsFor(moves, par) {
+  if (moves <= par) return 3;
+  if (moves <= par + Math.ceil(par * 0.6)) return 2;
+  return 1;
+}
+function scoreFor(moves, par, sec, hints) {
+  var base = 600 + par * 60;
+  var score = base - Math.max(0, moves - par) * 35 - Math.floor(sec / 5) * 5 - hints * 60;
+  return Math.max(100, score);
+}
+function updateStats() {
+  $("statLevel").textContent = state.daily ? "Daily" : (state.levelIndex + 1);
+  $("statMoves").textContent = state.moves;
+  $("statPar").textContent = state.par;
+  $("statStars").textContent = totalStars() + " \u2605";
+  $("statTime").textContent = fmtTime(elapsedSec());
+  $("undoBtn").disabled = state.undoStack.length === 0 || state.won;
+  var done = Object.keys(progress).length;
+  var pt = $("progressText"), pb = $("progressBar");
+  if (pt) pt.textContent = done + " / 50 level";
+  if (pb) pb.style.width = (done / 50 * 100) + "%";
+  updateShareLinks();
+}
+function shareText() {
+  var stars = progress[state.levelIndex] || 0;
+  var what = state.daily ? "Aaj Ka Jam challenge" : ("Level " + (state.levelIndex + 1));
+  if (state.won) {
+    return "Maine Traffic Jam India ka " + what + " " + state.moves + " moves me solve kiya aur " + stars + " taare jeete. Tum kitne moves me jam khologe? Khelo: https://kheladda.pages.dev/games/traffic-jam-india/";
+  }
+  return "Traffic Jam India khelo, laal bus ko jam se nikalo. 50 level, roz ka challenge, bilkul free: https://kheladda.pages.dev/games/traffic-jam-india/";
+}
+function updateShareLinks() {
+  var url = "https://wa.me/?text=" + encodeURIComponent(shareText());
+  $("shareBtn").href = url;
+  $("winShareBtn").href = url;
+}
+
+/* ---------- Level flow ---------- */
+function loadLevel(idx, daily) {
+  state.levelIndex = ((idx % LEVELS.length) + LEVELS.length) % LEVELS.length;
+  state.daily = !!daily;
+  var parsed = parseLevel(state.levelIndex);
+  state.par = parsed.par;
+  state.vehicles = assignTypes(state.levelIndex, parsed.vehs);
+  state.moves = 0;
+  state.undoStack = [];
+  state.won = false;
+  state.hintsUsed = 0;
+  state.selected = -1;
+  state.lastKeySlide = null;
+  stopTimer(); state.elapsedBefore = 0; state.startedAt = null;
+  var hero = state.vehicles[0];
+  var diff = state.par <= 6 ? "Aasan Jam" : state.par <= 11 ? "Medium Jam" : state.par <= 16 ? "Mushkil Jam" : "Boss Jam";
+  $("missionText").textContent = diff + ". " + (hero.type === "ambulance"
+    ? "Ambulance ko hare NIKAS gate tak pahunchao. Mareez intezaar kar raha hai."
+    : "Laal bus ko hare NIKAS gate tak pahunchao. Sawariyan intezaar kar rahi hain.");
+  $("dailyChip").classList.toggle("on", state.daily);
+  if (state.daily) {
+    var d = new Date();
+    $("dailyChip").textContent = "Aaj Ka Jam, " + d.getDate() + "/" + (d.getMonth() + 1);
+    say("Aaj ka challenge shuru. Yehi jam aaj sabke saamne hai, kam moves me kholo.");
+  } else if (state.levelIndex === 0) {
+    say("Pehla jam. Gaadiyon ko unki disha me ghaseet kar laal bus ka raasta kholo.");
+  } else if (state.levelIndex >= 40) {
+    say("Ye ghana jam hai. Jaldi nahi, har chaal soch kar chalo.");
+  } else {
+    say(pick(MOVE_LINES));
+  }
+  renderVehicles();
+  updateStats();
+}
+function onWin() {
+  state.won = true;
+  stopTimer();
+  var hero = state.vehicles[0];
+  /* bus gate se bahar niklegi */
+  setTimeout(function () {
+    hero.el.style.transition = "left .85s cubic-bezier(.3,.7,.4,1)";
+    hero.el.style.left = "104%";
+    hero.el.style.zIndex = 45;
+  }, 120);
+  var stars = starsFor(state.moves, state.par);
+  var prevBest = progress[state.levelIndex] || 0;
+  if (stars > prevBest) progress[state.levelIndex] = stars;
+  var sec = elapsedSec();
+  var score = scoreFor(state.moves, state.par, sec, state.hintsUsed);
+  say("Jam khatm. Sadak saaf, dil khush. " + stars + " taare mile.");
+  winSound();
+  confettiBurst();
+  updateStats();
+  $("winStars").innerHTML = [1, 2, 3].map(function (n) {
+    return '<span class="' + (n <= stars ? "on" : "off") + '">\u2605</span>';
+  }).join("");
+  $("winTitle").textContent = state.daily ? "Aaj Ka Jam Khatm!" : "Jam Khatm!";
+  $("winText").textContent = stars === 3
+    ? "Par ke andar solve. Tum to asli Traffic Raja ho."
+    : stars === 2
+      ? "Bahut badhiya. Thodi aur soch aur 3 taare pakke."
+      : "Jam khul gaya, wahi sabse badi jeet hai.";
+  $("winMoves").textContent = state.moves;
+  $("winPar").textContent = state.par;
+  $("winTime").textContent = fmtTime(sec);
+  $("winScore").textContent = score;
+  updateShareLinks();
+  if (typeof room !== "undefined" && room.playing) { roomOnLocalFinish(sec); }
+  else setTimeout(function () { openModal("winModal"); }, 1050);
+}
+function doUndo() {
+  if (!state.undoStack.length || state.won) return;
+  ensureAudio(); clickSound();
+  var snap = state.undoStack.pop();
+  snap.pos.forEach(function (p, i) { state.vehicles[i].x = p.x; state.vehicles[i].y = p.y; });
+  if (!(typeof room !== "undefined" && room.playing)) state.moves = snap.moves; /* race me undo par moves kam nahi hote, fair rahe */
+  state.lastKeySlide = null;
+  clearHint();
+  layoutVehicles();
+  updateStats();
+  if (typeof room !== "undefined" && room.playing) roomSendProgress();
+  say("Ek chaal peeche. Ab nayi soch se aage badho.");
+}
+
+/* ---------- Confetti ---------- */
+function confettiBurst() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var canvas = $("confetti");
+  var ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  var colors = ["#ffb020", "#ff3d68", "#2ee6c8", "#2ee66b", "#6fd3ff", "#ffcf4d"];
+  var parts = [];
+  for (var i = 0; i < 160; i++) {
+    parts.push({
+      x: canvas.width / 2 + (Math.random() - 0.5) * canvas.width * 0.5,
+      y: canvas.height * 0.35,
+      vx: (Math.random() - 0.5) * 11,
+      vy: -(Math.random() * 10 + 5),
+      w: Math.random() * 9 + 5, h: Math.random() * 6 + 4,
+      rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+      color: colors[i % colors.length]
+    });
+  }
+  var start = Date.now();
+  function frame() {
+    var t = Date.now() - start;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    parts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (t < 2600) requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- Modals and buttons ---------- */
+function openModal(id) { $(id).classList.add("open"); }
+function closeModal(id) { $(id).classList.remove("open"); }
+function buildLevelGrid() {
+  var grid = $("levelGrid");
+  grid.innerHTML = "";
+  LEVELS.forEach(function (_, i) {
+    var par = parseLevel(i).par;
+    var stars = progress[i] || 0;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lvl-btn" + (i === state.levelIndex && !state.daily ? " current" : "");
+    btn.innerHTML = "<b>" + (i + 1) + "</b><small>" +
+      (stars ? "\u2605".repeat(stars) + "\u2606".repeat(3 - stars) : "\u2606\u2606\u2606") +
+      '</small><small class="par">Par ' + par + "</small>";
+    btn.addEventListener("click", function () {
+      ensureAudio(); clickSound();
+      closeModal("levelsModal");
+      loadLevel(i, false);
+    });
+    grid.appendChild(btn);
+  });
+}
+
+$("hintBtn").addEventListener("click", doHint);
+$("undoBtn").addEventListener("click", doUndo);
+$("restartBtn").addEventListener("click", function () {
+  ensureAudio(); clickSound();
+  loadLevel(state.levelIndex, state.daily);
+  say("Jam phir se lag gaya. Is baar par ke andar nikaalo.");
+});
+$("dailyBtn").addEventListener("click", function () {
+  ensureAudio(); hornSound(false);
+  loadLevel(dailyLevelFor(todayStr()), true);
+});
+$("hornBtn").addEventListener("click", function () {
+  ensureAudio(); hornSound(true);
+  say(pick(["Poooon. Horn baj gaya, par jam chaal se hi khulega.", "Horn OK Please. Ab dimaag bhi lagao."]));
+});
+$("soundBtn").addEventListener("click", function () {
+  state.soundOn = !state.soundOn;
+  this.textContent = state.soundOn ? "Awaaz: On" : "Awaaz: Off";
+  this.setAttribute("aria-pressed", String(state.soundOn));
+  if (state.soundOn) { ensureAudio(); clickSound(); }
+});
+$("prevBtn").addEventListener("click", function () { ensureAudio(); clickSound(); loadLevel(state.levelIndex - 1, false); });
+$("nextBtn").addEventListener("click", function () { ensureAudio(); clickSound(); loadLevel(state.levelIndex + 1, false); });
+$("levelsBtn").addEventListener("click", function () { ensureAudio(); clickSound(); buildLevelGrid(); openModal("levelsModal"); });
+$("guideBtn").addEventListener("click", function () { ensureAudio(); clickSound(); openModal("guideModal"); });
+$("levelsCloseBtn").addEventListener("click", function () { closeModal("levelsModal"); });
+$("guideCloseBtn").addEventListener("click", function () { closeModal("guideModal"); });
+$("winCloseBtn").addEventListener("click", function () { closeModal("winModal"); });
+$("winReplayBtn").addEventListener("click", function () { closeModal("winModal"); loadLevel(state.levelIndex, state.daily); });
+$("winNextBtn").addEventListener("click", function () {
+  closeModal("winModal");
+  if (state.levelIndex >= LEVELS.length - 1) {
+    loadLevel(0, false);
+    say("Saare 50 level paar. Ab Aaj Ka Jam me roz apna record todo.");
+  } else {
+    loadLevel(state.levelIndex + 1, false);
+  }
+});
+document.querySelectorAll(".modal-back").forEach(function (back) {
+  back.addEventListener("click", function (e) { if (e.target === back) back.classList.remove("open"); });
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") document.querySelectorAll(".modal-back.open").forEach(function (m) { m.classList.remove("open"); });
+});
+
+/* ---------- Room Challenge, PeerJS host authoritative ---------- */
+/* Sirf naam, moves aur bus ki position doston ke saath share hoti hai. */
+var ROOM_BASE = "https://kheladda.pages.dev/games/traffic-jam-india/";
+var room = { peer: null, conn: null, conns: {}, isHost: false, code: "", myId: "", myName: "",
+  players: [], playing: false, ended: false, nextId: 2, levelIndex: 0, finishCount: 0, joinTimer: null };
+function peerIdFor(code) { return "kheladda-trafficjam-" + code; }
+function makeRoomCode() {
+  var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", out = "";
+  for (var i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  return out;
+}
+function cleanName(v) {
+  v = String(v == null ? "" : v).replace(/[<>&"'`\\]/g, "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 18);
+  return v || "Khiladi";
+}
+function escHtml(v) { return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function safeNum(v, max) {
+  v = Math.floor(Number(v));
+  if (!isFinite(v) || v < 0) return 0;
+  return Math.min(v, max || 9999);
+}
+function clampHero(v) { return safeNum(v, GRID - 2); }
+function clampLevel(v) {
+  v = Math.floor(Number(v));
+  return (isFinite(v) && v >= 0 && v < LEVELS.length) ? v : -1;
+}
+function boardSignature(levelIndex) { return LEVELS[levelIndex]; }
+function sanitizePlayers(list) {
+  if (!Array.isArray(list)) return [];
+  return list.slice(0, 8).map(function (p, i) {
+    p = (p && typeof p === "object") ? p : {};
+    return {
+      id: String(p.id || ("p" + i)).slice(0, 24), name: cleanName(p.name),
+      host: !!p.host, left: !!p.left, moves: safeNum(p.moves, 9999),
+      heroX: clampHero(p.heroX), finished: !!p.finished,
+      finishOrder: safeNum(p.finishOrder, 8), finishTime: safeNum(p.finishTime, 86400),
+      order: safeNum(p.order, 99)
+    };
+  });
+}
+function publicPlayers() { return sanitizePlayers(room.players); }
+function sortedRacePlayers(list) {
+  return (list || room.players).slice().sort(function (a, b) {
+    var aOut = a.left && !a.finished, bOut = b.left && !b.finished;
+    if (aOut !== bOut) return aOut ? 1 : -1;
+    if (a.finished && b.finished) return a.finishOrder - b.finishOrder;
+    if (a.finished !== b.finished) return a.finished ? -1 : 1;
+    if (b.heroX !== a.heroX) return b.heroX - a.heroX;
+    if (a.moves !== b.moves) return a.moves - b.moves;
+    return (a.order || 0) - (b.order || 0);
+  });
+}
+function me() {
+  for (var i = 0; i < room.players.length; i++) if (room.players[i].id === room.myId) return room.players[i];
+  return null;
+}
+function inviteUrl() { return ROOM_BASE + "?room=" + room.code; }
+function roomError(msg) { $("roomError").textContent = msg || ""; }
+function roomStatus(msg) { $("roomStatus").textContent = msg || ""; }
+function activePlayers() { return room.players.filter(function (p) { return !p.left; }); }
+
+function renderLobby() {
+  $("lobbyList").innerHTML = room.players.map(function (p) {
+    return '<li><span class="dot"></span><span>' + escHtml(p.name) + (p.id === room.myId ? " (tum)" : "") +
+      (p.left ? " (chala gaya)" : "") + "</span>" + (p.host ? '<span class="hosttag">HOST</span>' : "") + "</li>";
+  }).join("");
+  $("lobbyCode").textContent = room.code || "------";
+  var sel = $("roomLevelSelect");
+  sel.value = String(room.levelIndex);
+  sel.disabled = !room.isHost;
+  var startBtn = $("startRoomBtn");
+  var active = activePlayers().length;
+  if (room.isHost) {
+    startBtn.style.display = "";
+    startBtn.disabled = active < 2;
+    roomStatus(active < 2
+      ? "Doston ke judne ka intezaar hai. Kam se kam 2 khiladi chahiye, zyada se zyada 8. Code ya QR WhatsApp par bhejo."
+      : active + " khiladi taiyaar hain. Level " + (room.levelIndex + 1) + " ka ek jaisa board sabko milega. Race shuru karo.");
+  } else {
+    startBtn.style.display = "none";
+    roomStatus("Tum room me jud gaye ho. Host Level " + (room.levelIndex + 1) + " ki race shuru karega, taiyaar raho.");
+  }
+}
+function showLobby() {
+  $("roomSetup").style.display = "none";
+  $("roomLobby").style.display = "block";
+  roomError("");
+  $("roomWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(
+    "Traffic Jam India Room Challenge me mere saath khelo. Room code " + room.code + " hai. Yahan se judo: " + inviteUrl());
+  var qr = $("qrBox"); qr.innerHTML = "";
+  if (window.QRCode) {
+    try { new QRCode(qr, { text: inviteUrl(), width: 190, height: 190, correctLevel: QRCode.CorrectLevel.M }); }
+    catch (e) { qr.textContent = inviteUrl(); }
+  } else qr.textContent = inviteUrl();
+  renderLobby();
+}
+function showSetup() {
+  $("roomSetup").style.display = "block";
+  $("roomLobby").style.display = "none";
+}
+function playerStatusText(p) {
+  if (p.finished) return { text: "Bus nikal gayi, " + p.moves + " moves, " + fmtTime(p.finishTime), win: true };
+  if (p.left) return { text: "Room chhod gaya", win: false };
+  var door = (GRID - 2) - p.heroX;
+  return { text: (door > 0 ? "Gate se " + door + " kadam door" : "Gate par hai") + ", " + p.moves + " moves", win: false };
+}
+function renderScoreboard() {
+  var box = $("scoreboard");
+  if (!room.code || !room.players.length || (!room.playing && !room.ended)) { box.classList.remove("on"); return; }
+  box.classList.add("on");
+  $("sbTitle").textContent = "Room " + room.code + " Race, Level " + (room.levelIndex + 1) + " (Par " + parseLevel(room.levelIndex).par + ")";
+  $("sbRows").innerHTML = sortedRacePlayers().map(function (p, i) {
+    var st = playerStatusText(p);
+    return '<div class="sbrow' + (p.id === room.myId ? " me" : "") + (p.left && !p.finished ? " left" : "") + '">' +
+      '<span class="rank">' + (i + 1) + '</span><span class="nm">' + escHtml(p.name) + (p.id === room.myId ? " (tum)" : "") + "</span>" +
+      '<span class="st' + (st.win ? " win" : "") + '">' + escHtml(st.text) + "</span></div>";
+  }).join("");
+  $("endRaceBtn").style.display = (room.isHost && room.playing) ? "block" : "none";
+  $("leaveRaceBtn").style.display = room.playing ? "block" : "none";
+}
+function setRaceButtons(disabled) {
+  ["hintBtn", "restartBtn", "dailyBtn", "prevBtn", "nextBtn", "levelsBtn"].forEach(function (id) {
+    $(id).disabled = disabled;
+  });
+  if (!disabled) updateStats();
+}
+function hostBroadcast(msg) {
+  Object.keys(room.conns).forEach(function (id) {
+    var c = room.conns[id];
+    if (c && c.open) { try { c.send(msg); } catch (e) {} }
+  });
+}
+function hostSync(kind, extra) {
+  var msg = { type: kind || "lobby", code: room.code, levelIndex: room.levelIndex, players: publicPlayers() };
+  if (extra) for (var k in extra) msg[k] = extra[k];
+  hostBroadcast(msg);
+  renderLobby(); renderScoreboard();
+}
+function resetPlayerStats() {
+  room.finishCount = 0;
+  room.players.forEach(function (p) {
+    p.moves = 0; p.heroX = parseLevel(room.levelIndex).vehs[0].x;
+    p.finished = false; p.finishOrder = 0; p.finishTime = 0;
+  });
+}
+function beginRace(levelIndex) {
+  room.levelIndex = levelIndex;
+  room.playing = true;
+  room.ended = false;
+  closeModal("roomModal"); closeModal("podiumModal"); closeModal("winModal");
+  loadLevel(levelIndex, false);
+  startTimer();
+  setRaceButtons(true);
+  renderScoreboard();
+  say("Race shuru. Sabke saamne ek jaisa jam hai. Jo pehle " +
+    (state.vehicles[0].type === "ambulance" ? "ambulance" : "laal bus") + " nikaalega, wahi jeetega.");
+  roomSendProgress();
+}
+function hostStartRace(levelIndex) {
+  if (!room.isHost || activePlayers().length < 2) return;
+  room.levelIndex = levelIndex;
+  resetPlayerStats();
+  hostBroadcast({ type: "start", code: room.code, levelIndex: levelIndex,
+    board: boardSignature(levelIndex), players: publicPlayers() });
+  beginRace(levelIndex);
+}
+function roomSendProgress() {
+  if (!room.playing) return;
+  var m = me();
+  if (m && !m.finished) { m.moves = state.moves; m.heroX = state.vehicles[0].x; }
+  if (room.isHost) { hostSync("standings"); }
+  else if (room.conn && room.conn.open) {
+    try { room.conn.send({ type: "progress", moves: state.moves, heroX: state.vehicles[0].x }); } catch (e) {}
+    renderScoreboard();
+  }
+}
+function roomOnLocalFinish(sec) {
+  var m = me();
+  if (m) { m.moves = state.moves; m.heroX = GRID - 2; }
+  if (room.isHost) {
+    recordFinish(room.myId, state.moves, sec);
+  } else {
+    if (room.conn && room.conn.open) {
+      try { room.conn.send({ type: "finish", moves: state.moves, time: sec }); } catch (e) {}
+    }
+    say("Tumhari bus nikal gayi. Baaki doston ka intezaar karo, podium jald aayega.");
+    renderScoreboard();
+  }
+}
+function recordFinish(id, moves, time) {
+  var p = null;
+  room.players.forEach(function (x) { if (x.id === id) p = x; });
+  if (!p || p.finished || !room.playing) return;
+  p.finished = true;
+  p.moves = safeNum(moves, 9999);
+  p.finishTime = safeNum(time, 86400);
+  p.heroX = GRID - 2;
+  p.finishOrder = ++room.finishCount;
+  if (p.finishOrder === 1) {
+    say(p.id === room.myId ? "Tum sabse pehle bus nikaal le gaye. Jeet tumhari." :
+      p.name + " sabse pehle bus nikaal gaya. Baaki log podium ke liye khelo.");
+    hostSync("standings", { winner: p.name });
+  } else {
+    hostSync("standings");
+  }
+  maybeShowPodium();
+}
+function maybeShowPodium() {
+  if (!room.isHost || !room.playing) return;
+  var active = activePlayers();
+  if (active.length && active.every(function (p) { return p.finished; })) hostEndRace();
+}
+function hostEndRace() {
+  if (!room.isHost) return;
+  room.playing = false;
+  room.ended = true;
+  hostBroadcast({ type: "podium", code: room.code, levelIndex: room.levelIndex, players: publicPlayers() });
+  showPodium();
+}
+function showPodium() {
+  room.playing = false;
+  room.ended = true;
+  setRaceButtons(false);
+  renderScoreboard();
+  var sorted = sortedRacePlayers();
+  var winner = sorted.filter(function (p) { return p.finished; })[0];
+  $("podiumText").textContent = winner
+    ? winner.name + " ne sabse pehle jam khola. Level " + (room.levelIndex + 1) + ", par " + parseLevel(room.levelIndex).par + " moves."
+    : "Race khatm. Kisi ki bus gate tak nahi pahunchi, rematch me badla lo.";
+  var medals = ["\uD83E\uDD47", "\uD83E\uDD48", "\uD83E\uDD49"];
+  $("podiumRows").innerHTML = sorted.map(function (p, i) {
+    var st = playerStatusText(p);
+    return '<div class="podium-row' + (i === 0 && p.finished ? " first" : "") + '">' +
+      '<span class="medal">' + (medals[i] || (i + 1) + ".") + '</span>' +
+      '<span class="nm">' + escHtml(p.name) + (p.id === room.myId ? " (tum)" : "") + "</span>" +
+      '<span class="st">' + escHtml(st.text) + "</span></div>";
+  }).join("");
+  $("rematchBtn").style.display = room.isHost ? "" : "none";
+  $("rematchNextBtn").style.display = room.isHost ? "" : "none";
+  $("podiumWait").textContent = room.isHost
+    ? "Rematch dabate hi sabko naya board milega, wahi dost, nayi race."
+    : "Host rematch shuru karega to nayi race apne aap shuru ho jayegi.";
+  if (winner && winner.id === room.myId) confettiBurst();
+  openModal("podiumModal");
+}
+function resetRoom() {
+  if (room.joinTimer) clearTimeout(room.joinTimer);
+  room = { peer: null, conn: null, conns: {}, isHost: false, code: "", myId: "", myName: "",
+    players: [], playing: false, ended: false, nextId: 2, levelIndex: state.levelIndex, finishCount: 0, joinTimer: null };
+}
+function leaveRoom(toSolo) {
+  var oldPeer = room.peer;
+  var lvl = room.levelIndex;
+  resetRoom();
+  if (oldPeer) { try { oldPeer.destroy(); } catch (e) {} }
+  setRaceButtons(false);
+  renderScoreboard();
+  closeModal("roomModal"); closeModal("podiumModal");
+  showSetup();
+  if (toSolo) {
+    loadLevel(lvl, false);
+    say("Room chhod diya. Ab solo khelo, apni speed se jam kholo.");
+  }
+}
+function peerUnavailable() {
+  roomError("Room wala connection nahi ban paya. Internet check karke phir try karo. Solo game waise hi chal raha hai.");
+}
+function hostHandleConn(conn) {
+  conn.on("data", function (data) {
+    if (!data || typeof data !== "object") return;
+    if (data.type === "hello") {
+      if (conn._playerId) return;
+      if (room.playing) { try { conn.send({ type: "busy" }); } catch (e) {} return; }
+      if (activePlayers().length >= 8) { try { conn.send({ type: "full" }); } catch (e) {} return; }
+      var id = "p" + (room.nextId++);
+      conn._playerId = id;
+      room.conns[id] = conn;
+      room.players.push({ id: id, name: cleanName(data.name), host: false, left: false,
+        moves: 0, heroX: parseLevel(room.levelIndex).vehs[0].x, finished: false,
+        finishOrder: 0, finishTime: 0, order: room.players.length });
+      try { conn.send({ type: "welcome", id: id, code: room.code, levelIndex: room.levelIndex, players: publicPlayers() }); } catch (e) {}
+      hostSync("lobby");
+      say(cleanName(data.name) + " room me jud gaya. Ab " + activePlayers().length + " khiladi hain.");
+      return;
+    }
+    var pid = conn._playerId;
+    if (!pid) return;
+    var p = null;
+    room.players.forEach(function (x) { if (x.id === pid) p = x; });
+    if (!p || p.left) return;
+    if (data.type === "progress" && room.playing && !p.finished) {
+      var now = Date.now();
+      if (conn._lastProgress && now - conn._lastProgress < 50) return;
+      conn._lastProgress = now;
+      p.moves = safeNum(data.moves, 9999);
+      p.heroX = clampHero(data.heroX);
+      hostSync("standings");
+    } else if (data.type === "finish" && room.playing) {
+      recordFinish(pid, data.moves, data.time);
+    }
+  });
+  conn.on("close", function () {
+    var pid = conn._playerId;
+    if (!pid) return;
+    delete room.conns[pid];
+    room.players.forEach(function (x) { if (x.id === pid) x.left = true; });
+    if (room.playing) { hostSync("standings"); maybeShowPodium(); }
+    else hostSync("lobby");
+  });
+  conn.on("error", function () {});
+}
+function createRoom(retries) {
+  if (!window.Peer) { peerUnavailable(); return; }
+  room.myName = cleanName($("roomNameInput").value);
+  room.code = makeRoomCode();
+  room.isHost = true;
+  room.myId = "p1";
+  room.levelIndex = state.levelIndex;
+  room.players = [{ id: "p1", name: room.myName, host: true, left: false, moves: 0,
+    heroX: parseLevel(room.levelIndex).vehs[0].x, finished: false, finishOrder: 0, finishTime: 0, order: 0 }];
+  roomError("Room ban raha hai...");
+  var peer = new Peer(peerIdFor(room.code));
+  room.peer = peer;
+  peer.on("open", function () { roomError(""); showLobby(); });
+  peer.on("connection", hostHandleConn);
+  peer.on("error", function (err) {
+    if (err && err.type === "unavailable-id" && (retries || 0) < 3) {
+      try { peer.destroy(); } catch (e) {}
+      createRoom((retries || 0) + 1);
+    } else if (room.code) {
+      roomError("Room nahi ban paya. Internet check karke phir try karo.");
+    }
+  });
+}
+function guestHandleData(data) {
+  if (!data || typeof data !== "object") return;
+  if (data.type === "welcome") {
+    if (room.joinTimer) clearTimeout(room.joinTimer);
+    room.myId = String(data.id || "").slice(0, 24);
+    room.code = String(data.code || room.code).slice(0, 6).toUpperCase();
+    var lvl = clampLevel(data.levelIndex);
+    if (lvl >= 0) room.levelIndex = lvl;
+    room.players = sanitizePlayers(data.players);
+    showLobby();
+  } else if (data.type === "full") {
+    leaveRoom(false); showSetup(); openModal("roomModal");
+    roomError("Ye room bhar gaya hai, 8 khiladi poore hain. Dusra room banao.");
+  } else if (data.type === "busy") {
+    leaveRoom(false); showSetup(); openModal("roomModal");
+    roomError("Is room me race chal rahi hai. Race khatm hone par judna, ya naya room banao.");
+  } else if (data.type === "lobby") {
+    var l2 = clampLevel(data.levelIndex);
+    if (l2 >= 0) room.levelIndex = l2;
+    room.players = sanitizePlayers(data.players);
+    if (!room.playing) renderLobby();
+  } else if (data.type === "start") {
+    var l3 = clampLevel(data.levelIndex);
+    if (l3 < 0) return;
+    if (String(data.board || "") !== boardSignature(l3)) {
+      say("Board match nahi hua, game ka naya version chahiye. Page refresh karke phir judo.");
+      return;
+    }
+    room.players = sanitizePlayers(data.players);
+    beginRace(l3);
+  } else if (data.type === "standings") {
+    room.players = sanitizePlayers(data.players);
+    renderScoreboard();
+    if (data.winner) {
+      var w = cleanName(data.winner);
+      var m = me();
+      say(m && m.name === w ? "Tum sabse pehle bus nikaal le gaye. Jeet tumhari." :
+        w + " sabse pehle bus nikaal gaya. Podium ke liye khelte raho.");
+    }
+  } else if (data.type === "podium") {
+    var l4 = clampLevel(data.levelIndex);
+    if (l4 >= 0) room.levelIndex = l4;
+    room.players = sanitizePlayers(data.players);
+    showPodium();
+  }
+}
+function joinRoom(code) {
+  if (!window.Peer) { peerUnavailable(); return; }
+  code = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  if (code.length !== 6) { roomError("6 akshar ka room code daalo, jaise dost ne bheja hai."); return; }
+  room.myName = cleanName($("roomNameInput").value);
+  room.code = code;
+  room.isHost = false;
+  roomError("Room se jud rahe hain...");
+  var peer = new Peer();
+  room.peer = peer;
+  room.joinTimer = setTimeout(function () {
+    if (!room.myId) {
+      leaveRoom(false); showSetup(); openModal("roomModal");
+      roomError("Room nahi mila. Code check karo, aur host ka game khula hona chahiye.");
+    }
+  }, 14000);
+  peer.on("open", function () {
+    var conn = peer.connect(peerIdFor(code), { reliable: true });
+    room.conn = conn;
+    conn.on("open", function () {
+      try { conn.send({ type: "hello", name: room.myName }); } catch (e) {}
+    });
+    conn.on("data", guestHandleData);
+    conn.on("close", function () {
+      if (room.code && !room.isHost) {
+        var wasPlaying = room.playing;
+        leaveRoom(true);
+        say(wasPlaying ? "Host ka connection toot gaya, race ruk gayi. Solo game chal raha hai." :
+          "Host ne room band kar diya. Solo khelo ya apna room banao.");
+      }
+    });
+    conn.on("error", function () {});
+  });
+  peer.on("error", function (err) {
+    if (err && err.type === "peer-unavailable" && !room.myId) {
+      if (room.joinTimer) clearTimeout(room.joinTimer);
+      leaveRoom(false); showSetup(); openModal("roomModal");
+      roomError("Room nahi mila. Code check karo, aur host ka game khula hona chahiye.");
+    }
+  });
+}
+function buildRoomLevelSelect() {
+  var sel = $("roomLevelSelect");
+  sel.innerHTML = LEVELS.map(function (_, i) {
+    return '<option value="' + i + '">Level ' + (i + 1) + ", Par " + parseLevel(i).par + " moves</option>";
+  }).join("");
+  sel.value = String(state.levelIndex);
+}
+$("roomBtn").addEventListener("click", function () {
+  ensureAudio(); clickSound();
+  if (room.playing) { say("Race chal rahi hai, scoreboard upar dikh raha hai. Bus nikaalo."); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  if (room.code) showLobby(); else showSetup();
+  openModal("roomModal");
+});
+$("roomCloseBtn").addEventListener("click", function () { closeModal("roomModal"); });
+$("createRoomBtn").addEventListener("click", function () { ensureAudio(); clickSound(); createRoom(0); });
+$("joinRoomBtn").addEventListener("click", function () { ensureAudio(); clickSound(); joinRoom($("joinCodeInput").value); });
+$("leaveRoomBtn").addEventListener("click", function () { clickSound(); leaveRoom(true); });
+$("leaveRaceBtn").addEventListener("click", function () { clickSound(); leaveRoom(true); });
+$("startRoomBtn").addEventListener("click", function () { ensureAudio(); hornSound(false); hostStartRace(room.levelIndex); });
+$("endRaceBtn").addEventListener("click", function () { clickSound(); hostEndRace(); });
+$("rematchBtn").addEventListener("click", function () { ensureAudio(); hornSound(false); hostStartRace(room.levelIndex); });
+$("rematchNextBtn").addEventListener("click", function () {
+  ensureAudio(); hornSound(false);
+  hostStartRace((room.levelIndex + 1) % LEVELS.length);
+});
+$("podiumLeaveBtn").addEventListener("click", function () { clickSound(); leaveRoom(true); });
+$("roomLevelSelect").addEventListener("change", function () {
+  if (!room.isHost) return;
+  var lvl = clampLevel(this.value);
+  if (lvl < 0) return;
+  room.levelIndex = lvl;
+  hostSync("lobby");
+});
+buildRoomLevelSelect();
+function roomInitFromUrl() {
+  var m = /[?&]room=([A-Za-z0-9]{6})/.exec(window.location.search || "");
+  if (!m) return;
+  $("joinCodeInput").value = m[1].toUpperCase();
+  showSetup();
+  openModal("roomModal");
+  roomError("Dost ne room " + m[1].toUpperCase() + " me bulaya hai. Naam likho aur Room Me Judo dabao.");
+}
+
+loadLevel(0, false);
+roomInitFromUrl();
+
+/* Test hooks: solver aur levels bahar se check karne ke liye */
+window.TrafficJam = {
+  levels: LEVELS,
+  parseLevel: parseLevel,
+  solveFrom: solveFrom,
+  dailyLevelFor: dailyLevelFor,
+  loadLevel: loadLevel,
+  applyMove: applyMove,
+  slideLimits: slideLimits,
+  boardSignature: boardSignature,
+  sanitizePlayers: sanitizePlayers,
+  sortedRacePlayers: sortedRacePlayers,
+  cleanName: cleanName,
+  getRoom: function () { return { code: room.code, isHost: room.isHost, playing: room.playing, players: publicPlayers(), levelIndex: room.levelIndex }; },
+  getState: function () {
+    return {
+      levelIndex: state.levelIndex, daily: state.daily, moves: state.moves, par: state.par,
+      won: state.won, undoDepth: state.undoStack.length,
+      vehicles: state.vehicles.map(function (v) { return { x: v.x, y: v.y, d: v.d, l: v.l, type: v.type }; })
+    };
+  }
+};
+</script>
+</body>
+</html>
