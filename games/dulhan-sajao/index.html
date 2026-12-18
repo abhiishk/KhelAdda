@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Dulhan Sajao | Shaadi Wala Dress Up Game | KhelAdda</title>
+<meta name="description" content="Dulhan Sajao is a free Indian wedding dress up game. Sajao the bride with lehenga, saree, makeup, jewellery and mehndi, dress the groom, join a room fashion contest with friends, get judges scores and download your look photo. No download, no login.">
+<meta name="keywords" content="dulhan sajao, shaadi wala game, bride dress up game, indian wedding game, lehenga game, makeup game, KhelAdda">
+<link rel="canonical" href="https://kheladda.pages.dev/games/dulhan-sajao/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dulhan Sajao | Shaadi Wala Dress Up Game">
+<meta property="og:description" content="Lehenga, makeup, jewellery, mehndi aur dulha bhi. Apni dulhan sajao, fashion show me judges se score lo, doston ke saath room contest khelo.">
+<meta property="og:url" content="https://kheladda.pages.dev/games/dulhan-sajao/">
+<meta property="og:image" content="https://kheladda.pages.dev/games/dulhan-sajao/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dulhan Sajao | Shaadi Wala Dress Up Game">
+<meta name="twitter:description" content="Sajao apni dulhan, fashion show jeeto, doston ke saath room contest khelo. Free, no download.">
+<meta name="twitter:image" content="https://kheladda.pages.dev/games/dulhan-sajao/banner.jpg">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --maroon:#4a0e24; --maroon2:#6d1236; --rani:#c2185b; --rani2:#e91e63;
+  --gold:#f2b63c; --gold2:#ffd97a; --ivory:#fff8ec; --cream:#fff1d6;
+  --ink:#3b1024; --muted:#7a5566; --green:#1d7a4f; --card:#fffdf7;
+  --shadow:0 14px 34px rgba(40,2,20,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 15% -5%, #8e1b4d 0%, transparent 60%),
+    radial-gradient(800px 500px at 95% 0%, #7a3b12 0%, transparent 55%),
+    linear-gradient(180deg,#3d0a20 0%,#5c1030 45%,#3d0a20 100%);
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select{font-family:inherit}
+button{min-height:40px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 28px}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(46,6,26,.92);backdrop-filter:blur(8px);border-bottom:2px solid rgba(242,182,60,.55)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.home-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#1d7a4f,#145c3a);color:#fff;text-decoration:none;font-weight:900;padding:9px 14px;border-radius:999px;border:2px solid var(--gold);min-height:40px;font-size:15px}
+.top-title{font-family:"Baloo 2",cursive;color:var(--gold2);font-weight:800;font-size:20px;letter-spacing:.2px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{background:#6d1236;color:#fff;border:2px solid rgba(255,217,122,.7);border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px}
+/* garland */
+.garland{display:flex;justify-content:center;gap:2px;padding:8px 6px 0;overflow:hidden}
+.garland span{width:16px;height:16px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 -3px 5px rgba(0,0,0,.25)}
+.garland span:nth-child(3n+1){background:radial-gradient(circle at 35% 35%,#ffd97a,#f28c13)}
+.garland span:nth-child(3n+2){background:radial-gradient(circle at 35% 35%,#ffb3c8,#e91e63)}
+.garland span:nth-child(3n){background:radial-gradient(circle at 35% 35%,#fff3b0,#eab308)}
+.garland span:nth-child(even){transform:translateY(7px)}
+/* hero */
+.hero{text-align:center;color:var(--ivory);padding:14px 8px 6px}
+.hero h1{font-family:"Baloo 2",cursive;font-size:clamp(38px,7vw,64px);line-height:1.02;margin:4px 0 6px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.hero h1 .gold{color:var(--gold2)}
+.hero p{margin:0 auto;max-width:720px;font-size:clamp(15px,2.6vw,18px);font-weight:700;color:#ffe9c9}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.hero-badges span{background:rgba(255,248,236,.14);border:1.5px solid rgba(255,217,122,.65);color:#fff3d6;font-weight:900;font-size:13px;padding:6px 12px;border-radius:999px}
+/* layout */
+.game-grid{display:grid;grid-template-columns:minmax(320px,520px) 1fr;gap:16px;margin-top:16px;align-items:start}
+@media(max-width:880px){.game-grid{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);border:2px solid rgba(242,182,60,.75)}
+.stage-card{overflow:hidden;position:relative}
+.stage-head{display:flex;align-items:center;gap:10px;padding:12px 14px 0}
+.stage-head h2{font-family:"Baloo 2",cursive;margin:0;font-size:22px;flex:1}
+.score-pill{background:linear-gradient(180deg,#c2185b,#8e0f42);color:#fff;font-weight:900;border-radius:999px;padding:7px 13px;font-size:14px;border:2px solid var(--gold)}
+.stage-wrap{position:relative;margin:10px 12px 0;border-radius:18px;overflow:hidden;border:3px solid var(--gold);background:#2b0718}
+.stage-wrap svg{display:block;width:100%;height:auto}
+.spot{position:absolute;top:-10%;width:34%;height:75%;background:linear-gradient(180deg,rgba(255,240,180,.5),rgba(255,240,180,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:0;pointer-events:none;transition:opacity .4s}
+.spot.left{left:4%;transform:rotate(10deg)} .spot.right{right:4%;transform:rotate(-10deg)}
+.stage-wrap.showtime .spot{opacity:1;animation:sway 1.1s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(12deg)}}
+.stage-wrap.showtime svg{animation:walk 2.6s ease-in-out}
+@keyframes walk{0%{transform:scale(.94) translateY(8px)}35%{transform:scale(1.03) translateY(-4px)}55%{transform:scale(1.06) rotate(-1deg)}75%{transform:scale(1.06) rotate(1deg)}100%{transform:scale(1)}}
+.petal{position:absolute;top:-14px;width:12px;height:16px;border-radius:80% 0 80% 0;background:#ff7aa8;opacity:.95;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(560px) rotate(560deg);opacity:.15}}
+.nameplate{display:flex;gap:8px;align-items:center;padding:12px 14px 4px}
+.nameplate input{flex:1;min-width:0;min-height:44px;border:2px solid #ecc9a3;border-radius:12px;padding:9px 12px;font-weight:800;font-size:16px;color:var(--ink);background:#fff}
+.nameplate .btn{white-space:nowrap}
+@media(max-width:520px){.top-title{display:none}.nameplate{flex-wrap:wrap}.nameplate input{flex:1 1 140px}.nameplate .btn{flex:1}}
+.meter{padding:8px 14px 2px}
+.meter-row{display:flex;justify-content:space-between;font-weight:900;font-size:13px;color:var(--muted)}
+.meter-bar{height:12px;background:#f3ddc2;border-radius:999px;overflow:hidden;margin-top:5px}
+.meter-fill{height:100%;width:40%;background:linear-gradient(90deg,#f28c13,#e91e63,#8e1b4d);border-radius:999px;transition:width .5s}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.btn{border:none;border-radius:14px;padding:12px 10px;font-weight:900;font-size:16px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.btn.rani{background:linear-gradient(180deg,#e91e63,#ad1457)}
+.btn.gold{background:linear-gradient(180deg,#f6b73c,#dd8a06);color:#4a2400}
+.btn.green{background:linear-gradient(180deg,#25a35f,#14663c)}
+.btn.plum{background:linear-gradient(180deg,#7b1e57,#4a0e35)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.look-summary{padding:0 14px 14px;color:var(--muted);font-weight:700;font-size:14px;line-height:1.5}
+/* controls */
+.controls-card{padding:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:2px solid #ecc9a3;background:#fff7e8;color:var(--ink);font-weight:900;border-radius:999px;padding:9px 15px;font-size:15px}
+.tab.active{background:linear-gradient(180deg,#c2185b,#8e0f42);color:#fff;border-color:var(--gold)}
+.panel{padding-top:6px}
+.group{margin-top:14px}
+.group h3{margin:0 0 8px;font-family:"Baloo 2",cursive;font-size:18px;color:var(--maroon2)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #ecc9a3;background:#fff;border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.chip.active{border-color:var(--rani);background:#ffe3ef;box-shadow:0 0 0 2px rgba(233,30,99,.25)}
+.swatch{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d9b98c,0 3px 8px rgba(0,0,0,.2);padding:0;position:relative}
+.swatch.active{box-shadow:0 0 0 3px var(--rani),0 3px 8px rgba(0,0,0,.25)}
+.swatch.active::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:900;text-shadow:0 1px 3px #000;font-size:19px}
+.opt-label{font-size:12px;font-weight:900;color:var(--muted);text-align:center;width:56px;line-height:1.15}
+.opt-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}
+.hint{color:var(--muted);font-weight:700;font-size:14px;line-height:1.55}
+/* sections below */
+.below-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:880px){.below-grid{grid-template-columns:1fr}}
+.section-card{padding:18px}
+.section-card h2{font-family:"Baloo 2",cursive;margin:0 0 6px;font-size:26px;color:var(--maroon2)}
+.section-card p{margin:6px 0;color:#5b3547;font-weight:700;line-height:1.6}
+.challenge-box{background:linear-gradient(160deg,#fff3d6,#ffe3ef);border:2px dashed #d98a2b;border-radius:16px;padding:14px;margin:12px 0}
+.challenge-box .cname{font-family:"Baloo 2",cursive;font-size:22px;color:#8e0f42}
+.check-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.check-list li{background:#fff;border:1.5px solid #f0d3ae;border-radius:11px;padding:9px 12px;font-weight:800;display:flex;gap:9px;align-items:center}
+.check-list li.done{border-color:#25a35f;background:#e9f9ef}
+.check-list .mark{width:24px;height:24px;border-radius:50%;background:#f3ddc2;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+.check-list li.done .mark{background:#25a35f;color:#fff}
+.room-row{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.room-row input{flex:1;min-width:130px;min-height:46px;border:2px solid #ecc9a3;border-radius:12px;padding:9px 12px;font-weight:800;font-size:16px;text-transform:uppercase}
+.room-row input.plain{text-transform:none}
+.room-status{background:#fff7e8;border:1.5px solid #f0d3ae;border-radius:13px;padding:11px 13px;font-weight:800;color:#5b3547;line-height:1.55;word-break:break-word}
+.room-code-big{font-family:"Baloo 2",cursive;font-size:34px;letter-spacing:5px;color:#8e0f42;text-align:center}
+.qr-box{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0}
+.qr-box img,.qr-box canvas{border:3px solid var(--gold);border-radius:12px;background:#fff;padding:6px}
+.players{display:grid;gap:9px;margin-top:12px}
+.player{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #f0d3ae;border-radius:13px;padding:10px 12px}
+.player .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;flex:0 0 auto;border:2px solid var(--gold)}
+.player .pinfo{flex:1;min-width:0}
+.player .pname{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .plook{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:inline-flex;gap:3px;vertical-align:middle;margin-left:5px}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px #cbb;display:inline-block}
+.vote-btn{background:linear-gradient(180deg,#e91e63,#ad1457);color:#fff;border:none;border-radius:999px;padding:9px 15px;font-weight:900}
+.vote-btn:disabled{background:#c9a7b4}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;align-items:end;margin-top:14px;text-align:center}
+.pod{border-radius:15px 15px 0 0;padding:12px 6px;color:#fff;font-weight:900}
+.pod .medal{font-size:30px;display:block}
+.pod.p1{background:linear-gradient(180deg,#f6b73c,#c77d05);min-height:128px;color:#4a2400}
+.pod.p2{background:linear-gradient(180deg,#b8c4cc,#7d8b94);min-height:102px}
+.pod.p3{background:linear-gradient(180deg,#d08a4e,#9c5a24);min-height:86px}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media(max-width:880px){.how-grid{grid-template-columns:1fr 1fr}}
+.how{background:rgba(255,248,236,.1);border:1.5px solid rgba(255,217,122,.5);border-radius:17px;padding:15px;color:#fff3d6}
+.how b{font-family:"Baloo 2",cursive;font-size:18px;color:var(--gold2);display:block;margin-bottom:5px}
+.how p{margin:0;font-weight:700;font-size:14px;line-height:1.55}
+footer{text-align:center;color:#ffd9a8;font-weight:800;padding:24px 12px 8px;line-height:1.7}
+footer a{color:var(--gold2)}
+/* modal */
+.modal-back{position:fixed;inset:0;background:rgba(30,2,18,.72);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-back.open{display:flex}
+.modal{background:var(--ivory);border:3px solid var(--gold);border-radius:24px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px;text-align:center;box-shadow:var(--shadow)}
+.modal h2{font-family:"Baloo 2",cursive;margin:0 0 4px;font-size:30px;color:#8e0f42}
+.modal .sub{color:var(--muted);font-weight:800;margin:0 0 14px}
+.judges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:520px){.judges{grid-template-columns:1fr}}
+.judge{background:#fff;border:2px solid #f0d3ae;border-radius:17px;padding:13px;opacity:.25;transform:translateY(8px);transition:all .45s}
+.judge.revealed{opacity:1;transform:none}
+.judge .javatar{width:52px;height:52px;border-radius:50%;margin:0 auto 7px;display:grid;place-items:center;color:#fff;font-family:"Baloo 2",cursive;font-size:22px;border:2.5px solid var(--gold)}
+.judge .jname{font-weight:900}
+.judge .jrole{font-size:12px;color:var(--muted);font-weight:800}
+.judge .jscore{font-family:"Baloo 2",cursive;font-size:34px;color:#c2185b;line-height:1.1}
+.judge .jcomment{font-size:13.5px;font-weight:700;color:#5b3547;line-height:1.5}
+.total-score{font-family:"Baloo 2",cursive;font-size:44px;color:#8e0f42;margin:14px 0 0}
+.stars{font-size:30px;letter-spacing:4px;color:#f2b63c;text-shadow:0 1px 0 #a86e00}
+.modal .actions{padding:14px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(90px);opacity:0;visibility:hidden;background:#2b0718;color:#fff3d6;border:2px solid var(--gold);font-weight:900;padding:12px 19px;border-radius:999px;z-index:100;transition:transform .35s,opacity .35s,visibility .35s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+.toast.show{transform:translateX(-50%);opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="home-btn" href="../../" aria-label="KhelAdda home par wapas jao">🏠 KhelAdda</a>
+  <div class="top-title">Dulhan Sajao</div>
+  <button class="icon-btn" id="soundBtn" aria-pressed="true">🔊 Sound</button>
+  <button class="icon-btn" id="topShareBtn">Share</button>
+</div></div>
+
+<div class="wrap">
+  <div class="garland" id="garland" aria-hidden="true"></div>
+  <header class="hero">
+    <h1>Dulhan <span class="gold">Sajao</span></h1>
+    <p>Shaadi wala dress up game. Lehenga, saree, makeup, jewellery, mehndi, sab kuch apni pasand se sajao. Dulha ko bhi taiyaar karo, fashion show me judges se score lo aur doston ke saath room contest khelo.</p>
+    <div class="hero-badges"><span>Free Game</span><span>No Download</span><span>No Login</span><span>2 se 8 Doston Ka Room</span><span>Photo Download</span></div>
+  </header>
+
+  <main class="game-grid">
+    <section class="card stage-card" aria-label="Dulhan stage">
+      <div class="stage-head"><h2>✨ Saj Dhaj Stage</h2><div class="score-pill" id="scorePill">Style 0/100</div></div>
+      <div class="stage-wrap" id="stageWrap">
+        <div class="spot left"></div><div class="spot right"></div>
+        <svg id="stageSvg" viewBox="0 0 600 700" role="img" aria-label="Saji hui dulhan aur dulha" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="bgStop1" offset="0" stop-color="#7b1e57"/><stop id="bgStop2" offset="1" stop-color="#3d0a20"/>
+            </linearGradient>
+            <linearGradient id="skirtGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="skirtStop1" offset="0" stop-color="#e91e63"/><stop id="skirtStop2" offset="1" stop-color="#8e0f42"/>
+            </linearGradient>
+            <linearGradient id="sherGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="sherStop1" offset="0" stop-color="#fff3d6"/><stop id="sherStop2" offset="1" stop-color="#e8cf9e"/>
+            </linearGradient>
+            <clipPath id="skirtClip"><path id="skirtClipPath" d="M-42,332 L42,332 L128,642 Q0,668 -128,642 Z"/></clipPath>
+          </defs>
+          <rect x="0" y="0" width="600" height="700" fill="url(#bgGrad)"/>
+          <g id="bgMandap">
+            <path d="M70,660 L70,210 Q300,40 530,210 L530,660 L478,660 L478,238 Q300,105 122,238 L122,660 Z" fill="#f2b63c" opacity="0.9"/>
+            <path d="M96,660 L96,228 Q300,82 504,228 L504,660 L478,660 L478,238 Q300,105 122,238 L122,660 Z" fill="#c2185b" opacity="0.85"/>
+            <g fill="#f28c13"><circle cx="150" cy="180" r="13"/><circle cx="210" cy="132" r="13"/><circle cx="300" cy="112" r="14"/><circle cx="390" cy="132" r="13"/><circle cx="450" cy="180" r="13"/></g>
+            <g fill="#e91e63"><circle cx="180" cy="152" r="11"/><circle cx="255" cy="118" r="11"/><circle cx="345" cy="118" r="11"/><circle cx="420" cy="152" r="11"/></g>
+            <g stroke="#ffd97a" stroke-width="3" opacity="0.8"><path d="M150,195 L150,300"/><path d="M450,195 L450,300"/><path d="M300,128 L300,205"/></g>
+            <g fill="#ffd97a"><circle cx="150" cy="312" r="9"/><circle cx="450" cy="312" r="9"/><circle cx="300" cy="216" r="9"/></g>
+          </g>
+          <g id="bgHaldi" style="display:none">
+            <circle cx="500" cy="110" r="52" fill="#ffd97a"/><circle cx="500" cy="110" r="70" fill="#ffd97a" opacity="0.3"/>
+            <g fill="#f28c13"><circle cx="70" cy="120" r="26"/><circle cx="140" cy="80" r="20"/><circle cx="60" cy="230" r="18"/><circle cx="540" cy="250" r="22"/><circle cx="90" cy="560" r="24"/><circle cx="515" cy="560" r="26"/></g>
+            <g fill="#e91e63"><circle cx="105" cy="165" r="16"/><circle cx="500" cy="175" r="15"/><circle cx="70" cy="430" r="15"/><circle cx="535" cy="420" r="16"/></g>
+            <path d="M0,640 Q150,590 300,640 Q450,690 600,640 L600,700 L0,700 Z" fill="#2e7d32" opacity="0.85"/>
+          </g>
+          <g id="bgSangeet" style="display:none">
+            <g opacity="0.35"><polygon points="90,0 150,0 300,560 60,560" fill="#ff7aa8"/><polygon points="450,0 510,0 540,560 300,560" fill="#7ad0ff"/><polygon points="270,0 330,0 430,560 170,560" fill="#ffe27a"/></g>
+            <circle cx="300" cy="86" r="40" fill="#cfd8dc"/><g stroke="#90a4ae" stroke-width="2"><path d="M262,86 L338,86"/><path d="M300,46 L300,126"/><path d="M272,58 Q300,86 328,58"/><path d="M272,114 Q300,86 328,114"/></g>
+            <g fill="#fff"><circle cx="80" cy="150" r="5"/><circle cx="520" cy="140" r="5"/><circle cx="150" cy="300" r="4"/><circle cx="470" cy="320" r="4"/><circle cx="110" cy="470" r="4"/><circle cx="500" cy="480" r="4"/></g>
+          </g>
+          <g id="bgPalace" style="display:none">
+            <g fill="#f2b63c" opacity="0.9"><path d="M40,660 L40,260 Q110,170 180,260 L180,660 L150,660 L150,285 Q110,225 70,285 L70,660 Z"/><path d="M420,660 L420,260 Q490,170 560,260 L560,660 L530,660 L530,285 Q490,225 450,285 L450,660 Z"/></g>
+            <circle cx="300" cy="105" r="34" fill="#ffd97a"/><g fill="#fff3d6"><circle cx="110" cy="380" r="10"/><circle cx="490" cy="380" r="10"/><circle cx="110" cy="470" r="10"/><circle cx="490" cy="470" r="10"/></g>
+          </g>
+          <g id="bgSunset" style="display:none">
+            <circle cx="300" cy="300" r="86" fill="#ffb74d"/><circle cx="300" cy="300" r="112" fill="#ffb74d" opacity="0.3"/>
+            <path d="M0,520 Q150,485 300,520 Q450,555 600,520 L600,700 L0,700 Z" fill="#1565c0" opacity="0.9"/>
+            <path d="M0,575 Q150,545 300,575 Q450,605 600,575 L600,700 L0,700 Z" fill="#0d47a1"/>
+            <g stroke="#fff" stroke-width="4" fill="none" opacity="0.75"><path d="M60,560 Q110,545 160,560"/><path d="M400,600 Q450,585 500,600"/><path d="M180,635 Q230,620 280,635"/></g>
+          </g>
+          <ellipse cx="300" cy="658" rx="235" ry="30" fill="#000" opacity="0.28"/>
+          <ellipse cx="300" cy="650" rx="205" ry="24" fill="#f2b63c" opacity="0.35"/>
+
+          <!-- DULHA -->
+          <g id="groomGroup">
+            <path d="M-34,505 L-8,505 L-12,632 L-38,632 Z" fill="#5d4037"/>
+            <path d="M8,505 L34,505 L38,632 L12,632 Z" fill="#4e342e"/>
+            <ellipse cx="-30" cy="644" rx="27" ry="11" fill="#8d5a2b"/><ellipse cx="30" cy="644" rx="27" ry="11" fill="#7a4a20"/>
+            <path class="groomArm" d="M-58,262 Q-92,350 -84,452" stroke="#c68642" stroke-width="27" fill="none" stroke-linecap="round"/>
+            <path class="groomArm" d="M58,262 Q92,350 84,452" stroke="#c68642" stroke-width="27" fill="none" stroke-linecap="round"/>
+            <circle class="groomSkin" cx="-84" cy="462" r="17" fill="#c68642"/><circle class="groomSkin" cx="84" cy="462" r="17" fill="#c68642"/>
+            <path id="sherwaniPath" d="M-60,240 Q0,222 60,240 L70,520 Q0,542 -70,520 Z" fill="url(#sherGrad)"/>
+            <path id="stolePath" d="M-58,248 L30,520 L66,520 L-14,240 Q-40,238 -58,248 Z" fill="#c2185b" opacity="0.92"/>
+            <path d="M0,238 L0,528" stroke="#b8860b" stroke-width="4"/>
+            <g fill="#f2b63c" stroke="#a86e00"><circle cx="0" cy="285" r="7"/><circle cx="0" cy="330" r="7"/><circle cx="0" cy="375" r="7"/><circle cx="0" cy="420" r="7"/></g>
+            <circle cx="-34" cy="300" r="13" fill="#e91e63" stroke="#ffd97a" stroke-width="4"/>
+            <path d="M34,282 L54,282 L44,306 Z" fill="#e91e63"/>
+            <circle class="sherSleeve" cx="-60" cy="258" r="24" fill="#e8cf9e"/><circle class="sherSleeve" cx="60" cy="258" r="24" fill="#e8cf9e"/>
+            <rect class="groomSkin" x="-16" y="200" width="32" height="46" rx="10" fill="#c68642"/>
+            <ellipse class="groomSkin" cx="-52" cy="160" rx="11" ry="16" fill="#c68642"/><ellipse class="groomSkin" cx="52" cy="160" rx="11" ry="16" fill="#c68642"/>
+            <ellipse class="groomSkin" cx="0" cy="152" rx="52" ry="62" fill="#c68642"/>
+            <g id="beardFull"><path d="M-46,168 Q-42,228 0,232 Q42,228 46,168 Q30,202 0,204 Q-30,202 -46,168 Z" fill="#2b1a12"/></g>
+            <g id="beardLight" style="display:none"><path d="M-40,182 Q-30,222 0,224 Q30,222 40,182 Q24,208 0,208 Q-24,208 -40,182 Z" fill="#2b1a12" opacity="0.55"/></g>
+            <g stroke="#241016" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M-34,138 Q-20,130 -6,138"/><path d="M6,138 Q20,130 34,138"/></g>
+            <ellipse cx="-20" cy="154" rx="8" ry="9" fill="#fff"/><ellipse cx="20" cy="154" rx="8" ry="9" fill="#fff"/>
+            <circle cx="-20" cy="155" r="4.4" fill="#241016"/><circle cx="20" cy="155" r="4.4" fill="#241016"/>
+            <path d="M0,158 Q5,174 -2,180" stroke="#8d5a2b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M-15,196 Q0,207 15,196" stroke="#7a2e2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <g id="pagdiRajasthani">
+              <path class="pagdiFill" d="M-62,118 Q-66,52 0,44 Q66,52 62,118 Q0,96 -62,118 Z" fill="#e65100"/>
+              <path d="M-62,112 Q0,86 62,112" stroke="#ffd97a" stroke-width="7" fill="none"/>
+              <path d="M-48,82 Q0,58 48,82" stroke="#000" stroke-width="4" fill="none" opacity="0.22"/>
+              <circle cx="0" cy="70" r="12" fill="#e91e63" stroke="#ffd97a" stroke-width="4"/>
+              <path d="M8,62 Q34,22 52,18 Q38,48 16,68 Z" fill="#26a69a"/>
+            </g>
+            <g id="pagdiSafa" style="display:none">
+              <path class="pagdiFill" d="M-58,120 Q-40,58 22,50 Q70,58 58,120 Q0,100 -58,120 Z" fill="#e65100"/>
+              <path d="M52,66 Q86,96 78,168 L52,160 Q58,104 40,76 Z" class="pagdiFill" fill="#e65100"/>
+              <path d="M-58,114 Q0,92 58,114" stroke="#ffd97a" stroke-width="6" fill="none"/>
+              <circle cx="-24" cy="78" r="10" fill="#ffd97a" stroke="#a86e00" stroke-width="3"/>
+            </g>
+            <g id="pagdiSehra" style="display:none">
+              <path class="pagdiFill" d="M-60,116 Q-58,50 0,44 Q58,50 60,116 Q0,96 -60,116 Z" fill="#e65100"/>
+              <g stroke="#fff3d6" stroke-width="3.5"><path d="M-48,108 L-48,196"/><path d="M-32,102 L-32,208"/><path d="M-16,99 L-16,214"/><path d="M0,98 L0,216"/><path d="M16,99 L16,214"/><path d="M32,102 L32,208"/><path d="M48,108 L48,196"/></g>
+              <g fill="#e91e63"><circle cx="-48" cy="202" r="6"/><circle cx="-16" cy="220" r="6"/><circle cx="16" cy="220" r="6"/><circle cx="48" cy="202" r="6"/></g>
+            </g>
+            <g id="pagdiMaratha" style="display:none">
+              <path class="pagdiFill" d="M-64,122 Q-72,70 -30,52 L34,40 Q70,58 62,122 Q0,100 -64,122 Z" fill="#e65100"/>
+              <path d="M-64,116 L62,92" stroke="#ffd97a" stroke-width="8"/>
+              <path d="M30,44 Q58,10 76,14 Q56,44 38,56 Z" class="pagdiFill" fill="#e65100"/>
+              <circle cx="18" cy="66" r="10" fill="#26a69a" stroke="#ffd97a" stroke-width="3.5"/>
+            </g>
+          </g>
+
+          <!-- DULHAN -->
+          <g id="brideGroup">
+            <path id="hairBack" d="M-64,120 Q-78,300 -58,420 L58,420 Q78,300 64,120 Q0,66 -64,120 Z" fill="#1d1016"/>
+            <path id="veilPath" d="M-78,150 Q0,40 78,150 L96,470 Q0,510 -96,470 Z" fill="#ff7aa8" opacity="0.28"/>
+            <path class="brideArm" d="M-56,262 Q-94,352 -80,452" stroke="#e0ac69" stroke-width="26" fill="none" stroke-linecap="round"/>
+            <path class="brideArm" d="M56,262 Q94,352 80,452" stroke="#e0ac69" stroke-width="26" fill="none" stroke-linecap="round"/>
+            <path id="skirtPath" d="M-42,332 L42,332 L128,642 Q0,668 -128,642 Z" fill="url(#skirtGrad)"/>
+            <g clip-path="url(#skirtClip)"><g id="patternLayer"></g>
+              <g stroke="#000" stroke-width="3" opacity="0.14"><path d="M-24,340 L-66,650"/><path d="M0,342 L0,656"/><path d="M24,340 L66,650"/></g>
+            </g>
+            <path id="skirtHem" d="M-128,642 Q0,668 128,642 L122,612 Q0,636 -122,612 Z" fill="#f2b63c"/>
+            <g id="sareeOverlay" style="display:none">
+              <path d="M-26,336 L30,336 L44,640 Q0,652 -40,640 Z" fill="#000" opacity="0.16"/>
+              <g stroke="#ffd97a" stroke-width="4" opacity="0.85"><path d="M-14,345 L-20,638"/><path d="M4,345 L4,644"/><path d="M22,345 L28,638"/></g>
+            </g>
+            <g id="anarkaliOverlay" style="display:none">
+              <path id="anarkaliPath" d="M-58,246 L58,246 L96,500 Q0,532 -96,500 Z" fill="#c2185b" opacity="0.96"/>
+              <path d="M-96,500 Q0,532 96,500 L90,472 Q0,500 -90,472 Z" fill="#f2b63c"/>
+            </g>
+            <path id="blousePath" d="M-58,244 Q0,226 58,244 L42,340 Q0,354 -42,340 Z" fill="#ad1457"/>
+            <path id="dupattaPath" d="M-58,252 L34,344 L58,330 L-30,238 Q-50,240 -58,252 Z" fill="#ff7aa8" opacity="0.88"/>
+            <path id="dupattaEdge" d="M-58,252 L34,344" stroke="#ffd97a" stroke-width="6"/>
+            <circle class="blouseSleeve" cx="-58" cy="260" r="23" fill="#ad1457"/><circle class="blouseSleeve" cx="58" cy="260" r="23" fill="#ad1457"/>
+            <g id="banglesLeft"></g><g id="banglesRight"></g>
+            <circle class="brideSkin" cx="-80" cy="464" r="18" fill="#e0ac69"/><circle class="brideSkin" cx="80" cy="464" r="18" fill="#e0ac69"/>
+            <g id="mehndiLayer"></g>
+            <rect class="brideSkin" x="-16" y="200" width="32" height="48" rx="10" fill="#e0ac69"/>
+            <g id="necklaceLayer"></g>
+            <ellipse class="brideSkin" cx="-52" cy="162" rx="11" ry="16" fill="#e0ac69"/><ellipse class="brideSkin" cx="52" cy="162" rx="11" ry="16" fill="#e0ac69"/>
+            <g id="earringsLayer"></g>
+            <ellipse class="brideSkin" cx="0" cy="154" rx="52" ry="63" fill="#e0ac69"/>
+            <ellipse id="blushL" cx="-33" cy="182" rx="14" ry="9" fill="#ff7aa8" opacity="0.55"/>
+            <ellipse id="blushR" cx="33" cy="182" rx="14" ry="9" fill="#ff7aa8" opacity="0.55"/>
+            <path id="shadowL" d="M-34,150 Q-20,136 -6,150 Q-20,144 -34,150 Z" fill="#8e24aa" opacity="0.8"/>
+            <path id="shadowR" d="M6,150 Q20,136 34,150 Q20,144 6,150 Z" fill="#8e24aa" opacity="0.8"/>
+            <g stroke="#241016" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M-35,136 Q-20,128 -5,136"/><path d="M5,136 Q20,128 35,136"/></g>
+            <ellipse cx="-20" cy="156" rx="9" ry="10" fill="#fff"/><ellipse cx="20" cy="156" rx="9" ry="10" fill="#fff"/>
+            <circle cx="-20" cy="157" r="4.8" fill="#241016"/><circle cx="20" cy="157" r="4.8" fill="#241016"/>
+            <circle cx="-18.5" cy="155" r="1.6" fill="#fff"/><circle cx="21.5" cy="155" r="1.6" fill="#fff"/>
+            <g stroke="#241016" stroke-width="3" stroke-linecap="round"><path d="M-29,150 L-35,145"/><path d="M29,150 L35,145"/></g>
+            <path d="M0,160 Q5,176 -2,182" stroke="#a06a35" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path id="lipsPath" d="M-17,197 Q-6,188 0,194 Q6,188 17,197 Q10,210 0,210 Q-10,210 -17,197 Z" fill="#c2185b"/>
+            <g id="bindiLayer"></g>
+            <g id="nathLayer"></g>
+            <path id="hairTop" d="M-54,150 Q-58,82 0,78 Q58,82 54,150 Q40,104 0,102 Q-40,104 -54,150 Z" fill="#1d1016"/>
+            <g id="hairBun">
+              <circle class="hairFill" cx="0" cy="72" r="27" fill="#1d1016"/>
+              <path d="M-24,64 Q0,48 24,64" stroke="#f2b63c" stroke-width="5" fill="none"/>
+            </g>
+            <g id="hairGajra" style="display:none">
+              <circle class="hairFill" cx="0" cy="72" r="27" fill="#1d1016"/>
+              <g fill="#fff8ec" stroke="#e8cf9e"><circle cx="-26" cy="66" r="8"/><circle cx="-15" cy="50" r="8"/><circle cx="0" cy="44" r="8"/><circle cx="15" cy="50" r="8"/><circle cx="26" cy="66" r="8"/></g>
+              <g fill="#f28c13"><circle cx="-21" cy="56" r="5"/><circle cx="21" cy="56" r="5"/><circle cx="0" cy="52" r="5"/></g>
+            </g>
+            <g id="hairBraid" style="display:none">
+              <g class="hairFill" fill="#1d1016"><ellipse cx="56" cy="210" rx="17" ry="26"/><ellipse cx="62" cy="262" rx="16" ry="25"/><ellipse cx="58" cy="314" rx="15" ry="24"/><ellipse cx="64" cy="364" rx="13" ry="22"/><ellipse cx="60" cy="410" rx="11" ry="19"/></g>
+              <g fill="#f2b63c"><circle cx="58" cy="238" r="6"/><circle cx="60" cy="290" r="6"/><circle cx="62" cy="340" r="6"/><circle cx="62" cy="390" r="6"/></g>
+              <circle cx="60" cy="436" r="9" fill="#e91e63"/>
+            </g>
+            <g id="hairWaves" style="display:none">
+              <path class="hairFill" d="M-56,130 Q-76,260 -58,380 Q-38,360 -44,260 Q-48,180 -38,140 Z" fill="#1d1016"/>
+              <path class="hairFill" d="M56,130 Q76,260 58,380 Q38,360 44,260 Q48,180 38,140 Z" fill="#1d1016"/>
+              <circle cx="-46" cy="150" r="10" fill="#e91e63"/><circle cx="46" cy="150" r="10" fill="#f28c13"/>
+            </g>
+            <g id="tikkaLayer">
+              <path d="M0,86 L0,122" stroke="#f2b63c" stroke-width="3.5"/>
+              <circle cx="0" cy="92" r="5" fill="#ffd97a"/><circle cx="0" cy="106" r="4" fill="#ffd97a"/>
+              <path d="M0,118 L11,134 Q0,148 -11,134 Z" fill="#e91e63" stroke="#ffd97a" stroke-width="3.5"/>
+            </g>
+            <ellipse cx="-30" cy="652" rx="24" ry="9" fill="#8e0f42"/><ellipse cx="30" cy="652" rx="24" ry="9" fill="#8e0f42"/>
+          </g>
+        </svg>
+      </div>
+      <div class="nameplate">
+        <input id="lookName" maxlength="28" value="Meri Dulhan" aria-label="Look ka naam">
+        <button class="btn gold" id="randomBtn" style="flex:0 0 auto;padding:11px 16px">🎲 Surprise Look</button>
+      </div>
+      <div class="meter"><div class="meter-row"><span>Saj Dhaj Complete</span><span id="meterText">0%</span></div>
+        <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div></div>
+      <div class="actions">
+        <button class="btn rani" id="showBtn">👑 Fashion Show</button>
+        <button class="btn plum" id="photoBtn">📸 Photo Download</button>
+        <button class="btn green" id="shareLookBtn">💬 WhatsApp Share</button>
+        <button class="btn gold" id="resetBtn">↺ Naya Look</button>
+      </div>
+      <div class="look-summary" id="lookSummary"></div>
+    </section>
+
+    <section class="card controls-card" aria-label="Sajao controls">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="panel" id="panel"></div>
+      <p class="hint" style="margin-top:16px">Tip: Dulha tab me Jodi chuno to dulhan aur dulha saath khade honge. Stage tab se mandap, haldi, sangeet, mahal ya sunset background badlo. Har change par Style Score apne aap badalta hai.</p>
+    </section>
+  </main>
+
+  <div class="below-grid">
+    <section class="card section-card" aria-label="Daily look challenge">
+      <h2>🌼 Aaj Ka Look Challenge</h2>
+      <p id="challengeDate"></p>
+      <div class="challenge-box">
+        <div class="cname" id="challengeName"></div>
+        <p id="challengeDesc" style="margin:4px 0 0"></p>
+        <ul class="check-list" id="challengeChecks"></ul>
+      </div>
+      <button class="btn rani" id="challengeBtn" style="width:100%">Challenge Check Karo</button>
+      <p id="challengeResult" aria-live="polite"></p>
+    </section>
+
+    <section class="card section-card" aria-label="Room fashion contest">
+      <h2>🏆 Room Fashion Contest</h2>
+      <p>Room banao, code ya QR doston ko bhejo. 2 se 8 dost apni apni dulhan sajakar judenge, phir sab vote karenge aur podium par winner khada hoga.</p>
+      <div class="room-row">
+        <input class="plain" id="playerName" maxlength="20" placeholder="Tumhara naam" aria-label="Tumhara naam">
+      </div>
+      <div class="room-row">
+        <button class="btn rani" id="createRoomBtn" style="flex:1">Room Banao</button>
+        <input id="joinCode" maxlength="6" placeholder="CODE" aria-label="Room code">
+        <button class="btn green" id="joinRoomBtn" style="flex:0 0 auto;padding:11px 18px">Join Karo</button>
+      </div>
+      <div class="room-status" id="roomStatus">Abhi koi room nahi hai. Pehle apni dulhan sajao, phir Room Banao ya dost ka code daal kar Join Karo.</div>
+      <div id="roomExtra"></div>
+      <div class="players" id="playersList"></div>
+      <div id="podiumBox"></div>
+    </section>
+  </div>
+
+  <div class="how-grid">
+    <div class="how"><b>1. Sajao</b><p>Skin tone, lehenga ya saree, hairstyle, makeup, jewellery aur mehndi apni pasand se chuno.</p></div>
+    <div class="how"><b>2. Dulha Taiyaar Karo</b><p>Sherwani aur pagdi ke rang milao, Jodi mode me dono ko saath khada karo.</p></div>
+    <div class="how"><b>3. Fashion Show</b><p>Ramp walk ke baad teen judges score aur mazedaar comment denge. 30 me se kitne mile?</p></div>
+    <div class="how"><b>4. Doston Se Muqabla</b><p>Room code bhejo, sab apna look bhejen, vote karo aur podium winner bano.</p></div>
+  </div>
+
+  <footer>
+    Dulhan Sajao, KhelAdda ka shaadi wala game. Room banao, code bhejo, duniya bhar ke dost ek saath khelo.<br>
+    Design and developed by <b>GMT World</b> (<a href="https://gmtworld.space" target="_blank" rel="noopener">gmtworld.space</a>), Abhishek Sharma.
+  </footer>
+</div>
+
+<div class="modal-back" id="judgeModal" role="dialog" aria-modal="true" aria-labelledby="judgeTitle">
+  <div class="modal">
+    <h2 id="judgeTitle">👑 Fashion Show Result</h2>
+    <p class="sub" id="judgeSub">Teen judges ne tumhara look dekha</p>
+    <div class="judges" id="judgesBox"></div>
+    <div class="total-score" id="totalScore"></div>
+    <div class="stars" id="starsBox"></div>
+    <p class="sub" id="verdictText" style="margin-top:8px"></p>
+    <div class="actions">
+      <button class="btn rani" id="modalPhotoBtn">📸 Photo Lo</button>
+      <button class="btn green" id="modalShareBtn">💬 Score Share Karo</button>
+      <button class="btn gold" id="modalCloseBtn">Aur Sajao</button>
+      <button class="btn plum" id="modalAgainBtn">Phir Se Show</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- data ---------- */
+var SKINS=[["fair","Gora","#f1c27d"],["wheat","Gehua","#e0ac69"],["warm","Sunehra","#c68642"],["deep","Gehra","#a0662c"],["rich","Rich Brown","#7c4a21"]];
+var HAIRCOL=[["black","Kaale","#1d1016"],["brown","Brown","#4a2a18"],["burgundy","Burgundy","#6d1236"],["auburn","Mehndi Lal","#8a3324"]];
+var OUTFIT_COL=[["rani","Rani Pink","#c2185b","#8e0f42"],["lal","Dulhan Lal","#b71c1c","#7f1010"],["maroon","Maroon","#6d1236","#43091f"],["kesariya","Kesariya","#ef6c00","#bf4e00"],["haldi","Haldi Peela","#f2b63c","#d18a06"],["hara","Mehndi Hara","#1d7a4f","#0f4d30"],["neela","Royal Neela","#283593","#171f5e"],["baingani","Baingani","#6a1b9a","#43106b"],["gulabi","Gulabi","#f48fb1","#d96b93"],["ivory","Ivory Sunehra","#f3e2b8","#d9b978"]];
+var DUPATTA_COL=[["gulabi","Gulabi","#ff7aa8"],["sunehra","Sunehra","#f2b63c"],["hara","Hara","#2e9e6b"],["neela","Neela","#42a5f5"],["lal","Lal","#d32f2f"],["baingani","Baingani","#9c4dcc"],["ivory","Ivory","#fff3d6"],["kesariya","Kesariya","#ff8f3c"]];
+var LIPSTICK=[["rani","Rani","#c2185b"],["lal","Classic Lal","#b71c1c"],["gulabi","Gulabi","#ec7fa5"],["coral","Coral","#f06a4d"],["maroon","Maroon","#6d1236"],["nude","Nude","#c98a6b"],["baingani","Baingani","#8e24aa"],["kesariya","Kesariya","#e65100"]];
+var SHADOW=[["baingani","Baingani","#8e24aa"],["sunehra","Sunehra","#d9a41f"],["hara","Hara","#2e9e6b"],["neela","Neela","#3949ab"],["gulabi","Gulabi","#ec7fa5"],["smoky","Smoky","#4a4453"]];
+var SHERWANI=[["ivory","Ivory","#fff3d6","#e8cf9e"],["maroon","Maroon","#6d1236","#43091f"],["neela","Royal Neela","#283593","#171f5e"],["hara","Bottle Hara","#14532d","#0b3520"],["kesariya","Kesariya","#ef6c00","#bf4e00"],["kaala","Kaala Royal","#263238","#12181c"],["gulabi","Gulabi","#f2a7bb","#d97d97"],["sunehra","Sunehra","#e8b84b","#c08d1e"]];
+var PAGDI_COL=[["kesariya","Kesariya","#e65100"],["lal","Lal","#b71c1c"],["gulabi","Gulabi","#ec407a"],["sunehra","Sunehra","#d9a41f"],["hara","Hara","#1d7a4f"],["neela","Neela","#283593"],["ivory","Ivory","#f3e2b8"]];
+var BANGLE_SETS=[["lalSunehra","Lal Sunehra",["#c2185b","#f2b63c"]],["haraSunehra","Hara Sunehra",["#1d7a4f","#f2b63c"]],["gulabiChandi","Gulabi Chandi",["#ec7fa5","#e8e8ec"]],["neelaSunehra","Neela Sunehra",["#283593","#f2b63c"]],["rainbow","Rang Birangi",["#e91e63","#f28c13","#2e9e6b","#3949ab"]],["none","Koi Nahi",[]]];
+
+function colOf(list,v){for(var i=0;i<list.length;i++)if(list[i][0]===v)return list[i];return list[0]}
+function labelOf(list,v){return colOf(list,v)[1]}
+
+var DEFAULTS={skin:"wheat",hairStyle:"bun",hairColor:"black",outfitType:"lehenga",outfitColor:"rani",dupattaColor:"gulabi",pattern:"booti",border:"gold",
+lipstick:"rani",eyeshadow:"baingani",blush:"glow",bindi:"lal",necklace:"kundan",earrings:"jhumka",nath:"big",bangles:"lalSunehra",mehndi:"full",tikka:"on",
+mode:"bride",groomSkin:"warm",sherwani:"ivory",pagdiStyle:"rajasthani",pagdiColor:"kesariya",stole:"rani",beard:"full",bg:"mandap"};
+var state=JSON.parse(JSON.stringify(DEFAULTS));
+var touched={};
+
+var TABS=[
+ {id:"look",label:"💄 Look",groups:[
+   {key:"skin",title:"Skin Tone",type:"swatch",list:SKINS},
+   {key:"hairStyle",title:"Hairstyle",type:"chip",opts:[["bun","Juda Bun"],["gajra","Gajra Juda"],["braid","Lambi Choti"],["waves","Khule Baal"]]},
+   {key:"hairColor",title:"Baalon Ka Rang",type:"swatch",list:HAIRCOL}]},
+ {id:"outfit",label:"👗 Outfit",groups:[
+   {key:"outfitType",title:"Pehnaava",type:"chip",opts:[["lehenga","Lehenga Choli"],["saree","Saree"],["anarkali","Anarkali"]]},
+   {key:"outfitColor",title:"Outfit Ka Rang",type:"swatch",list:OUTFIT_COL},
+   {key:"dupattaColor",title:"Dupatta Ka Rang",type:"swatch",list:DUPATTA_COL},
+   {key:"pattern",title:"Design Pattern",type:"chip",opts:[["booti","Sunehri Booti"],["paisley","Paisley Kairi"],["bandhej","Bandhej Dots"],["plain","Plain Royal"]]},
+   {key:"border",title:"Kinari Border",type:"chip",opts:[["gold","Sunehri"],["silver","Chandi"],["rose","Rose Gold"]]}]},
+ {id:"makeup",label:"✨ Makeup",groups:[
+   {key:"lipstick",title:"Lipstick",type:"swatch",list:LIPSTICK},
+   {key:"eyeshadow",title:"Eyeshadow",type:"swatch",list:SHADOW},
+   {key:"blush",title:"Blush",type:"chip",opts:[["none","Bilkul Nahi"],["light","Halka"],["glow","Dulhan Glow"]]},
+   {key:"bindi",title:"Bindi",type:"chip",opts:[["lal","Lal Gole"],["maroon","Maroon"],["sunehri","Sunehri"],["chand","Chand Bindi"],["none","Koi Nahi"]]}]},
+ {id:"jewellery",label:"👑 Jewellery",groups:[
+   {key:"necklace",title:"Gale Ka Haar",type:"chip",opts:[["kundan","Kundan Set"],["polki","Polki Moti"],["temple","Temple Gold"],["none","Koi Nahi"]]},
+   {key:"earrings",title:"Kaan Ke Jhumke",type:"chip",opts:[["jhumka","Jhumka"],["chandbali","Chandbali"],["pearl","Moti Drop"],["none","Koi Nahi"]]},
+   {key:"nath",title:"Naak Ki Nath",type:"chip",opts:[["big","Badi Nath Chain Wali"],["small","Chhoti Nath"],["none","Koi Nahi"]]},
+   {key:"tikka",title:"Maang Tikka",type:"chip",opts:[["on","Lagao"],["off","Hatao"]]},
+   {key:"bangles",title:"Choodiyan",type:"chip",opts:BANGLE_SETS.map(function(b){return [b[0],b[1]]})},
+   {key:"mehndi",title:"Mehndi Design",type:"chip",opts:[["full","Full Dulhan Mehndi"],["arabic","Arabic Bel"],["minimal","Halki Si"],["none","Koi Nahi"]]}]},
+ {id:"dulha",label:"🤵 Dulha",groups:[
+   {key:"mode",title:"Stage Par Kaun",type:"chip",opts:[["bride","Sirf Dulhan"],["jodi","Dulhan Dulha Jodi"],["groom","Sirf Dulha"]]},
+   {key:"groomSkin",title:"Dulhe Ki Skin Tone",type:"swatch",list:SKINS},
+   {key:"sherwani",title:"Sherwani Ka Rang",type:"swatch",list:SHERWANI},
+   {key:"pagdiStyle",title:"Pagdi Style",type:"chip",opts:[["rajasthani","Rajasthani Pagdi"],["safa","Safa"],["sehra","Sehra Wali"],["maratha","Maratha Pagdi"]]},
+   {key:"pagdiColor",title:"Pagdi Ka Rang",type:"swatch",list:PAGDI_COL},
+   {key:"stole",title:"Stole Ka Rang",type:"swatch",list:DUPATTA_COL},
+   {key:"beard",title:"Daadhi Style",type:"chip",opts:[["full","Full Daadhi"],["light","Halki Daadhi"],["clean","Clean Shave"]]}]},
+ {id:"stage",label:"🎪 Stage",groups:[
+   {key:"bg",title:"Background Sajawat",type:"chip",opts:[["mandap","Shaadi Mandap"],["haldi","Haldi Bagicha"],["sangeet","Sangeet Stage"],["palace","Shahi Mahal"],["sunset","Samundar Sunset"]]}]}
+];
+var activeTab="look";
+
+/* ---------- sound ---------- */
+var soundOn=true,audioCtx=null;
+function beep(freq,dur,type,vol,when){
+  if(!soundOn)return;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var t=audioCtx.currentTime+(when||0),o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.15));
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+(dur||0.15)+0.02);
+  }catch(e){}
+}
+function popSound(){beep(660,0.09,"triangle",0.1);beep(990,0.1,"triangle",0.07,0.05)}
+function fanfare(){[523,659,784,1047,784,1047].forEach(function(f,i){beep(f,0.24,"triangle",0.13,i*0.13)});beep(131,0.3,"sine",0.2,0);beep(131,0.3,"sine",0.2,0.26);beep(131,0.4,"sine",0.22,0.52)}
+$("soundBtn").addEventListener("click",function(){
+  soundOn=!soundOn;this.textContent=soundOn?"🔊 Sound":"🔇 Mute";this.setAttribute("aria-pressed",soundOn?"true":"false");
+  if(soundOn)popSound();toast(soundOn?"Sound chalu ho gaya":"Sound band ho gaya");
+});
+
+/* ---------- toast ---------- */
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2800)}
+
+/* ---------- controls render ---------- */
+function renderTabs(){
+  $("tabs").innerHTML=TABS.map(function(t){
+    return '<button class="tab'+(t.id===activeTab?" active":"")+'" role="tab" aria-selected="'+(t.id===activeTab)+'" data-tab="'+t.id+'">'+t.label+'</button>';
+  }).join("");
+  $$("#tabs .tab").forEach(function(b){b.addEventListener("click",function(){activeTab=b.getAttribute("data-tab");popSound();renderTabs();renderPanel()})});
+}
+function renderPanel(){
+  var tab=TABS.filter(function(t){return t.id===activeTab})[0];
+  var html="";
+  tab.groups.forEach(function(g){
+    html+='<div class="group"><h3>'+g.title+'</h3><div class="opts">';
+    if(g.type==="swatch"){
+      g.list.forEach(function(o){
+        html+='<div class="opt-wrap"><button class="swatch'+(state[g.key]===o[0]?" active":"")+'" style="background:'+o[2]+'" data-key="'+g.key+'" data-val="'+o[0]+'" aria-label="'+g.title+": "+o[1]+'" aria-pressed="'+(state[g.key]===o[0])+'"></button><span class="opt-label">'+o[1]+'</span></div>';
+      });
+    }else{
+      g.opts.forEach(function(o){
+        html+='<button class="chip'+(state[g.key]===o[0]?" active":"")+'" data-key="'+g.key+'" data-val="'+o[0]+'" aria-pressed="'+(state[g.key]===o[0])+'">'+o[1]+'</button>';
+      });
+    }
+    html+="</div></div>";
+  });
+  $("panel").innerHTML=html;
+  $$("#panel [data-key]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state[b.getAttribute("data-key")]=b.getAttribute("data-val");
+      touched[b.getAttribute("data-key")]=true;popSound();applyState();renderPanel();
+    });
+  });
+}
+
+/* ---------- SVG apply ---------- */
+var BGS={mandap:["#7b1e57","#3d0a20","bgMandap"],haldi:["#ffe9a8","#f2b63c","bgHaldi"],sangeet:["#2a1a5e","#12082e","bgSangeet"],palace:["#8e5a1e","#4a2400","bgPalace"],sunset:["#ff9e57","#c2185b","bgSunset"]};
+var BORDER_COL={gold:"#f2b63c",silver:"#e8e8ec",rose:"#e8a0a8"};
+var SKIRT_D={lehenga:"M-42,332 L42,332 L128,642 Q0,668 -128,642 Z",saree:"M-40,332 L40,332 L88,642 Q0,662 -88,642 Z",anarkali:"M-42,332 L42,332 L112,642 Q0,666 -112,642 Z"};
+var HEM_D={lehenga:"M-128,642 Q0,668 128,642 L122,612 Q0,636 -122,612 Z",saree:"M-88,642 Q0,662 88,642 L84,614 Q0,632 -84,614 Z",anarkali:"M-112,642 Q0,666 112,642 L106,614 Q0,636 -106,614 Z"};
+
+function svgEl(tag,attrs){var e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e}
+
+function drawPattern(){
+  var layer=$("patternLayer");layer.innerHTML="";
+  var bc=BORDER_COL[state.border];
+  if(state.pattern==="plain"){
+    for(var i=0;i<7;i++){layer.appendChild(svgEl("circle",{cx:-90+i*30,cy:600,r:5,fill:bc,opacity:.8}))}
+    return;
+  }
+  var rows=[385,445,505,565];
+  rows.forEach(function(y,ri){
+    var spread=52+ri*22;
+    for(var x=-spread;x<=spread;x+=44){
+      var cx=x+(ri%2?22:0);
+      if(state.pattern==="booti"){
+        layer.appendChild(svgEl("circle",{cx:cx,cy:y,r:8,fill:bc,opacity:.9}));
+        layer.appendChild(svgEl("circle",{cx:cx,cy:y,r:3.5,fill:"#fff3d6"}));
+      }else if(state.pattern==="paisley"){
+        layer.appendChild(svgEl("path",{d:"M"+cx+","+(y-15)+" Q"+(cx+15)+","+y+" "+cx+","+(y+16)+" Q"+(cx-15)+","+y+" "+cx+","+(y-15)+" Z",fill:"none",stroke:bc,"stroke-width":3.5,opacity:.95}));
+        layer.appendChild(svgEl("circle",{cx:cx,cy:y+2,r:4,fill:bc}));
+      }else if(state.pattern==="bandhej"){
+        layer.appendChild(svgEl("circle",{cx:cx,cy:y,r:10,fill:"none",stroke:"#fff3d6","stroke-width":3,"stroke-dasharray":"4 4",opacity:.95}));
+        layer.appendChild(svgEl("circle",{cx:cx,cy:y,r:3,fill:"#fff3d6"}));
+      }
+    }
+  });
+}
+function drawBangles(){
+  var set=colOf(BANGLE_SETS,state.bangles)[2];
+  [["banglesLeft",-84,418,-18],["banglesRight",84,418,18]].forEach(function(cfg){
+    var g=$(cfg[0]);g.innerHTML="";
+    if(!set.length)return;
+    for(var i=0;i<6;i++){
+      g.appendChild(svgEl("rect",{x:cfg[1]-17,y:cfg[2]+i*7,width:34,height:5.5,rx:2.7,fill:set[i%set.length],stroke:"rgba(0,0,0,.18)","stroke-width":.7,transform:"rotate("+cfg[3]+" "+cfg[1]+" "+(cfg[2]+i*7)+")"}));
+    }
+  });
+}
+function drawMehndi(){
+  var g=$("mehndiLayer");g.innerHTML="";
+  if(state.mehndi==="none")return;
+  var col="#7a2e12";
+  [-80,80].forEach(function(cx){
+    g.appendChild(svgEl("circle",{cx:cx,cy:464,r:9,fill:"none",stroke:col,"stroke-width":2.6}));
+    g.appendChild(svgEl("circle",{cx:cx,cy:464,r:3.5,fill:col}));
+    if(state.mehndi!=="minimal"){
+      for(var i=0;i<8;i++){var a=i*Math.PI/4;g.appendChild(svgEl("circle",{cx:cx+Math.cos(a)*14,cy:464+Math.sin(a)*14,r:2.2,fill:col}))}
+    }
+    if(state.mehndi==="full"){
+      var dir=cx<0?1:-1;
+      for(var j=0;j<4;j++){
+        var y=428-j*26,x=cx+dir*j*3;
+        g.appendChild(svgEl("circle",{cx:x,cy:y,r:8-j,fill:"none",stroke:col,"stroke-width":2.4}));
+        g.appendChild(svgEl("path",{d:"M"+(x-13)+","+y+" Q"+x+","+(y-12)+" "+(x+13)+","+y,fill:"none",stroke:col,"stroke-width":2.2}));
+      }
+    }
+    if(state.mehndi==="arabic"){
+      var d=cx<0?1:-1;
+      g.appendChild(svgEl("path",{d:"M"+cx+",448 Q"+(cx+d*20)+",420 "+(cx+d*8)+",392 Q"+(cx+d*24)+",366 "+(cx+d*14)+",340",fill:"none",stroke:col,"stroke-width":3.4,"stroke-linecap":"round"}));
+      [430,400,368].forEach(function(y){g.appendChild(svgEl("circle",{cx:cx+d*16,cy:y,r:5,fill:col}))});
+    }
+  });
+}
+function drawNecklace(){
+  var g=$("necklaceLayer");g.innerHTML="";
+  if(state.necklace==="none")return;
+  if(state.necklace==="kundan"){
+    g.appendChild(svgEl("path",{d:"M-34,222 Q0,262 34,222",fill:"none",stroke:"#f2b63c","stroke-width":7}));
+    g.appendChild(svgEl("path",{d:"M-40,232 Q0,288 40,232",fill:"none",stroke:"#f2b63c","stroke-width":5}));
+    [-30,-15,0,15,30].forEach(function(x){var y=252-Math.abs(x)*0.55;g.appendChild(svgEl("circle",{cx:x,cy:y+16,r:7,fill:"#e91e63",stroke:"#ffd97a","stroke-width":3}))});
+    g.appendChild(svgEl("path",{d:"M0,272 L13,292 Q0,308 -13,292 Z",fill:"#1d7a4f",stroke:"#ffd97a","stroke-width":3.5}));
+  }else if(state.necklace==="polki"){
+    for(var i=0;i<11;i++){var t=i/10,a=Math.PI*(0.12+0.76*t);g.appendChild(svgEl("circle",{cx:Math.cos(a)*-42,cy:222+Math.sin(a)*46,r:6,fill:"#fff8ec",stroke:"#d9b978","stroke-width":2}))}
+    g.appendChild(svgEl("circle",{cx:0,cy:282,r:12,fill:"#e91e63",stroke:"#ffd97a","stroke-width":4}));
+    g.appendChild(svgEl("circle",{cx:0,cy:282,r:5,fill:"#fff3d6"}));
+  }else if(state.necklace==="temple"){
+    g.appendChild(svgEl("path",{d:"M-36,220 Q0,268 36,220",fill:"none",stroke:"#d9a41f","stroke-width":9}));
+    [-28,-14,0,14,28].forEach(function(x){var y=250-Math.abs(x)*0.6;g.appendChild(svgEl("circle",{cx:x,cy:y+10,r:8,fill:"#f2b63c",stroke:"#a86e00","stroke-width":2.5}));g.appendChild(svgEl("circle",{cx:x,cy:y+10,r:3,fill:"#b71c1c"}))});
+    g.appendChild(svgEl("rect",{x:-13,y:262,width:26,height:30,rx:8,fill:"#f2b63c",stroke:"#a86e00","stroke-width":3}));
+    g.appendChild(svgEl("circle",{cx:0,cy:277,r:7,fill:"#b71c1c"}));
+  }
+}
+function drawEarrings(){
+  var g=$("earringsLayer");g.innerHTML="";
+  if(state.earrings==="none")return;
+  [-54,54].forEach(function(cx){
+    g.appendChild(svgEl("circle",{cx:cx,cy:176,r:6,fill:"#f2b63c",stroke:"#a86e00","stroke-width":2}));
+    if(state.earrings==="jhumka"){
+      g.appendChild(svgEl("path",{d:"M"+(cx-13)+",204 Q"+cx+",178 "+(cx+13)+",204 Q"+cx+",214 "+(cx-13)+",204 Z",fill:"#f2b63c",stroke:"#a86e00","stroke-width":2.5}));
+      [-10,0,10].forEach(function(dx){g.appendChild(svgEl("circle",{cx:cx+dx,cy:216,r:4.5,fill:"#e91e63"}))});
+    }else if(state.earrings==="chandbali"){
+      g.appendChild(svgEl("path",{d:"M"+(cx-15)+",188 Q"+cx+",226 "+(cx+15)+",188 Q"+cx+",206 "+(cx-15)+",188 Z",fill:"#f2b63c",stroke:"#a86e00","stroke-width":2.5}));
+      g.appendChild(svgEl("circle",{cx:cx,cy:196,r:5,fill:"#e91e63"}));
+      [-11,0,11].forEach(function(dx){g.appendChild(svgEl("circle",{cx:cx+dx,cy:220-Math.abs(dx)*0.4,r:4,fill:"#fff8ec",stroke:"#d9b978"}))});
+    }else if(state.earrings==="pearl"){
+      g.appendChild(svgEl("path",{d:"M"+cx+",182 L"+cx+",208",stroke:"#f2b63c","stroke-width":3}));
+      g.appendChild(svgEl("ellipse",{cx:cx,cy:220,rx:8,ry:12,fill:"#fff8ec",stroke:"#d9b978","stroke-width":2.5}));
+    }
+  });
+}
+function drawBindiNath(){
+  var b=$("bindiLayer");b.innerHTML="";
+  if(state.bindi==="lal")b.appendChild(svgEl("circle",{cx:0,cy:130,r:6,fill:"#b71c1c"}));
+  if(state.bindi==="maroon")b.appendChild(svgEl("circle",{cx:0,cy:130,r:6,fill:"#6d1236"}));
+  if(state.bindi==="sunehri"){b.appendChild(svgEl("circle",{cx:0,cy:130,r:6,fill:"#f2b63c",stroke:"#a86e00","stroke-width":1.6}));b.appendChild(svgEl("circle",{cx:0,cy:130,r:2.4,fill:"#b71c1c"}))}
+  if(state.bindi==="chand"){b.appendChild(svgEl("path",{d:"M8,120 Q-6,130 8,140 Q-2,130 8,120 Z",fill:"#b71c1c"}));b.appendChild(svgEl("circle",{cx:0,cy:146,r:3,fill:"#b71c1c"}))}
+  var n=$("nathLayer");n.innerHTML="";
+  if(state.nath==="none")return;
+  var r=state.nath==="big"?12:7;
+  n.appendChild(svgEl("circle",{cx:-16,cy:186,r:r,fill:"none",stroke:"#f2b63c","stroke-width":3.5}));
+  n.appendChild(svgEl("circle",{cx:-16,cy:186+r,r:4,fill:"#e91e63"}));
+  if(state.nath==="big")n.appendChild(svgEl("path",{d:"M-27,180 Q-48,168 -53,178",fill:"none",stroke:"#f2b63c","stroke-width":2.6,"stroke-dasharray":"4 3"}));
+}
+
+function applyState(){
+  var skin=colOf(SKINS,state.skin)[2],gskin=colOf(SKINS,state.groomSkin)[2];
+  var hair=colOf(HAIRCOL,state.hairColor)[2];
+  var outfit=colOf(OUTFIT_COL,state.outfitColor),dup=colOf(DUPATTA_COL,state.dupattaColor)[2];
+  $$(".brideSkin").forEach(function(e){e.setAttribute("fill",skin)});
+  $$(".brideArm").forEach(function(e){e.setAttribute("stroke",skin)});
+  $$(".groomSkin").forEach(function(e){e.setAttribute("fill",gskin)});
+  $$(".groomArm").forEach(function(e){e.setAttribute("stroke",gskin)});
+  $("hairBack").setAttribute("fill",hair);$("hairTop").setAttribute("fill",hair);
+  $$(".hairFill").forEach(function(e){e.setAttribute("fill",hair)});
+  $("hairBun").style.display=state.hairStyle==="bun"?"":"none";
+  $("hairGajra").style.display=state.hairStyle==="gajra"?"":"none";
+  $("hairBraid").style.display=state.hairStyle==="braid"?"":"none";
+  $("hairWaves").style.display=state.hairStyle==="waves"?"":"none";
+  $("hairBack").style.display=state.hairStyle==="waves"?"":"none";
+  $("skirtStop1").setAttribute("stop-color",outfit[2]);$("skirtStop2").setAttribute("stop-color",outfit[3]);
+  $("skirtPath").setAttribute("d",SKIRT_D[state.outfitType]);
+  $("skirtClipPath").setAttribute("d",SKIRT_D[state.outfitType]);
+  $("skirtHem").setAttribute("d",HEM_D[state.outfitType]);
+  $("skirtHem").setAttribute("fill",BORDER_COL[state.border]);
+  $("blousePath").setAttribute("fill",outfit[3]);
+  $$(".blouseSleeve").forEach(function(e){e.setAttribute("fill",outfit[3])});
+  $("anarkaliPath").setAttribute("fill",outfit[2]);
+  $("sareeOverlay").style.display=state.outfitType==="saree"?"":"none";
+  $("anarkaliOverlay").style.display=state.outfitType==="anarkali"?"":"none";
+  $("dupattaPath").setAttribute("fill",dup);$("veilPath").setAttribute("fill",dup);
+  $("dupattaPath").style.display=state.outfitType==="anarkali"?"none":"";
+  $("dupattaEdge").style.display=state.outfitType==="anarkali"?"none":"";
+  $("lipsPath").setAttribute("fill",colOf(LIPSTICK,state.lipstick)[2]);
+  var shadow=colOf(SHADOW,state.eyeshadow)[2];
+  $("shadowL").setAttribute("fill",shadow);$("shadowR").setAttribute("fill",shadow);
+  var blushOp=state.blush==="none"?0:(state.blush==="light"?0.3:0.6);
+  $("blushL").setAttribute("opacity",blushOp);$("blushR").setAttribute("opacity",blushOp);
+  $("tikkaLayer").style.display=state.tikka==="on"?"":"none";
+  var sher=colOf(SHERWANI,state.sherwani);
+  $("sherStop1").setAttribute("stop-color",sher[2]);$("sherStop2").setAttribute("stop-color",sher[3]);
+  $$(".sherSleeve").forEach(function(e){e.setAttribute("fill",sher[3])});
+  $("stolePath").setAttribute("fill",colOf(DUPATTA_COL,state.stole)[2]);
+  $$(".pagdiFill").forEach(function(e){e.setAttribute("fill",colOf(PAGDI_COL,state.pagdiColor)[2])});
+  $("pagdiRajasthani").style.display=state.pagdiStyle==="rajasthani"?"":"none";
+  $("pagdiSafa").style.display=state.pagdiStyle==="safa"?"":"none";
+  $("pagdiSehra").style.display=state.pagdiStyle==="sehra"?"":"none";
+  $("pagdiMaratha").style.display=state.pagdiStyle==="maratha"?"":"none";
+  $("beardFull").style.display=state.beard==="full"?"":"none";
+  $("beardLight").style.display=state.beard==="light"?"":"none";
+  var bg=BGS[state.bg];
+  $("bgStop1").setAttribute("stop-color",bg[0]);$("bgStop2").setAttribute("stop-color",bg[1]);
+  ["bgMandap","bgHaldi","bgSangeet","bgPalace","bgSunset"].forEach(function(id){$(id).style.display=id===bg[2]?"":"none"});
+  var bride=$("brideGroup"),groom=$("groomGroup");
+  if(state.mode==="bride"){bride.style.display="";groom.style.display="none";bride.setAttribute("transform","translate(300,14)")}
+  if(state.mode==="groom"){bride.style.display="none";groom.style.display="";groom.setAttribute("transform","translate(300,14)")}
+  if(state.mode==="jodi"){bride.style.display="";groom.style.display="";bride.setAttribute("transform","translate(192,52) scale(0.9)");groom.setAttribute("transform","translate(412,52) scale(0.9)")}
+  drawPattern();drawBangles();drawMehndi();drawNecklace();drawEarrings();drawBindiNath();
+  updateScore();updateSummary();renderChallengeChecks();
+}
+
+/* ---------- scoring ---------- */
+function styleScore(){
+  var s=34;
+  if(state.necklace!=="none")s+=8; if(state.earrings!=="none")s+=6;
+  if(state.nath!=="none")s+=5; if(state.bangles!=="none")s+=6;
+  if(state.mehndi==="full")s+=8; else if(state.mehndi!=="none")s+=5;
+  if(state.bindi!=="none")s+=4; if(state.tikka==="on")s+=4;
+  if(state.blush!=="none")s+=3; if(state.pattern!=="plain")s+=6;
+  if(state.dupattaColor!==state.outfitColor)s+=6;
+  if(state.lipstick===state.outfitColor)s+=4;
+  if(state.mode==="jodi")s+=4;
+  var keys=Object.keys(touched).length; s+=Math.min(8,keys);
+  return Math.min(100,s);
+}
+function completeness(){
+  var checks=[state.necklace!=="none",state.earrings!=="none",state.nath!=="none",state.bangles!=="none",state.mehndi!=="none",state.bindi!=="none",state.tikka==="on",state.blush!=="none",state.pattern!=="plain",state.hairStyle!=="bun"||true];
+  var done=checks.filter(Boolean).length;
+  return Math.round(done/checks.length*100);
+}
+function updateScore(){
+  var sc=styleScore(),comp=completeness();
+  $("scorePill").textContent="Style "+sc+"/100";
+  $("meterFill").style.width=comp+"%";$("meterText").textContent=comp+"%";
+}
+function outfitLabel(){return {lehenga:"Lehenga Choli",saree:"Saree",anarkali:"Anarkali"}[state.outfitType]}
+function lookSummaryText(){
+  var name=($("lookName").value||"Meri Dulhan").trim();
+  var t=name+": "+labelOf(OUTFIT_COL,state.outfitColor)+" "+outfitLabel()+", "+labelOf(DUPATTA_COL,state.dupattaColor)+" dupatta, "+labelOf(LIPSTICK,state.lipstick)+" lipstick";
+  if(state.necklace!=="none")t+=", "+{kundan:"Kundan haar",polki:"Polki moti haar",temple:"Temple gold haar"}[state.necklace];
+  if(state.mehndi!=="none")t+=", "+{full:"full dulhan mehndi",arabic:"Arabic mehndi",minimal:"halki mehndi"}[state.mehndi];
+  if(state.mode!=="bride")t+=". Dulha: "+labelOf(SHERWANI,state.sherwani)+" sherwani, "+labelOf(PAGDI_COL,state.pagdiColor)+" pagdi";
+  t+=". Style Score "+styleScore()+"/100.";
+  return t;
+}
+function updateSummary(){$("lookSummary").textContent=lookSummaryText()}
+$("lookName").addEventListener("input",updateSummary);
+
+/* ---------- random and reset ---------- */
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)][0]}
+$("randomBtn").addEventListener("click",function(){
+  state.skin=pick(SKINS);state.hairStyle=pick([["bun"],["gajra"],["braid"],["waves"]]);state.hairColor=pick(HAIRCOL);
+  state.outfitType=pick([["lehenga"],["saree"],["anarkali"]]);state.outfitColor=pick(OUTFIT_COL);state.dupattaColor=pick(DUPATTA_COL);
+  state.pattern=pick([["booti"],["paisley"],["bandhej"],["plain"]]);state.border=pick([["gold"],["silver"],["rose"]]);
+  state.lipstick=pick(LIPSTICK);state.eyeshadow=pick(SHADOW);state.blush=pick([["light"],["glow"]]);
+  state.bindi=pick([["lal"],["maroon"],["sunehri"],["chand"]]);
+  state.necklace=pick([["kundan"],["polki"],["temple"]]);state.earrings=pick([["jhumka"],["chandbali"],["pearl"]]);
+  state.nath=pick([["big"],["small"]]);state.bangles=pick(BANGLE_SETS.slice(0,5));state.mehndi=pick([["full"],["arabic"],["minimal"]]);
+  state.tikka="on";state.sherwani=pick(SHERWANI);state.pagdiStyle=pick([["rajasthani"],["safa"],["sehra"],["maratha"]]);
+  state.pagdiColor=pick(PAGDI_COL);state.stole=pick(DUPATTA_COL);state.beard=pick([["full"],["light"],["clean"]]);
+  state.bg=pick([["mandap"],["haldi"],["sangeet"],["palace"],["sunset"]]);
+  Object.keys(state).forEach(function(k){touched[k]=true});
+  fanfare();applyState();renderPanel();spawnPetals(16);toast("Surprise look taiyaar hai. Kaisa laga?");
+});
+$("resetBtn").addEventListener("click",function(){
+  state=JSON.parse(JSON.stringify(DEFAULTS));touched={};popSound();applyState();renderPanel();toast("Naya look shuru. Apni pasand se sajao");
+});
+
+/* ---------- petals ---------- */
+function spawnPetals(n){
+  var wrap=$("stageWrap");
+  for(var i=0;i<n;i++){
+    var p=document.createElement("span");p.className="petal";
+    p.style.left=(Math.random()*96)+"%";
+    p.style.background=["#ff7aa8","#f2b63c","#e91e63","#ffb74d"][i%4];
+    p.style.animationDuration=(1.6+Math.random()*1.6)+"s";
+    p.style.animationDelay=(Math.random()*0.7)+"s";
+    wrap.appendChild(p);
+    (function(el){setTimeout(function(){el.remove()},4200)})(p);
+  }
+}
+
+/* ---------- fashion show ---------- */
+var lastShowTotal=null;
+function seededRand(seedStr){
+  var h=2166136261;
+  for(var i=0;i<seedStr.length;i++){h^=seedStr.charCodeAt(i);h=Math.imul(h,16777619)}
+  return function(){h=Math.imul(h^h>>>15,2246822519);h^=h>>>13;return ((h>>>0)%1000)/1000};
+}
+var JUDGES=[
+ {name:"Bua Ji",role:"Parampara Expert",color:"#c2185b",initial:"B",
+  good:["Beta, bilkul sanskari dulhan lag rahi ho. Nazar na lage.","Mehndi aur choodiyan dekh kar dil khush ho gaya.","Hamare zamane se bhi sundar sajaya hai."],
+  mid:["Achha hai beta, thodi aur choodiyan pehna do.","Look pyara hai, bas bindi aur badi kar do."],
+  low:["Beta, dulhan adhuri lag rahi hai. Jewellery kahan hai?","Itni feeki dulhan? Thoda rang bharo beta."]},
+ {name:"Designer Diva",role:"Fashion Designer",color:"#6a1b9a",initial:"D",
+  good:["Color combination ekdum runway ready hai. Bravo.","Dupatta aur outfit ka contrast kamaal ka hai.","Ye look magazine ke cover par ja sakta hai."],
+  mid:["Nice try. Lipstick outfit se match karo to aur nikhar aayega.","Pattern achha hai, border aur bold karo."],
+  low:["Hmm, colors aapas me lad rahe hain. Phir se socho.","Plain look hai. Kuch statement piece add karo."]},
+ {name:"DJ Chacha",role:"Sangeet King",color:"#ef6c00",initial:"C",
+  good:["Wah wah. Is look par to poora sangeet nachega.","Entry hogi to sab phone nikaal lenge. Superhit.","Dhol bajao. Dulhan ekdum chamak rahi hai."],
+  mid:["Badhaai ho. Thoda glow aur badhao, phir party shuru.","Look set hai, bas hairstyle me gajra laga do."],
+  low:["Arre, sangeet shuru hone wala hai aur sajawat adhuri hai.","Thoda chamak dhamak lao, phir entry maro."]}
+];
+function judgeScores(){
+  var base=styleScore()/100*10;
+  var rand=seededRand(JSON.stringify(state));
+  return JUDGES.map(function(j,i){
+    var score=base+(rand()*2.4-1.2)+(i===0?(state.mehndi==="full"?0.6:-0.2):0)+(i===1?(state.dupattaColor!==state.outfitColor?0.5:-0.4):0)+(i===2?(state.blush==="glow"?0.4:0):0);
+    score=Math.max(3,Math.min(10,Math.round(score*10)/10));
+    var pool=score>=8?j.good:(score>=6?j.mid:j.low);
+    var comment=pool[Math.floor(rand()*pool.length)];
+    return {judge:j,score:score,comment:comment};
+  });
+}
+$("showBtn").addEventListener("click",startShow);
+$("modalAgainBtn").addEventListener("click",function(){$("judgeModal").classList.remove("open");startShow()});
+function startShow(){
+  var wrap=$("stageWrap");wrap.classList.remove("showtime");void wrap.offsetWidth;wrap.classList.add("showtime");
+  fanfare();spawnPetals(26);toast("Ramp walk shuru. Judges dekh rahe hain");
+  wrap.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(function(){
+    wrap.classList.remove("showtime");
+    var results=judgeScores();
+    lastShowTotal=Math.round(results.reduce(function(a,r){return a+r.score},0)*10)/10;
+    $("judgeSub").textContent=($("lookName").value||"Meri Dulhan")+" ke look par judges ka faisla";
+    $("judgesBox").innerHTML=results.map(function(r){
+      return '<div class="judge"><div class="javatar" style="background:'+r.judge.color+'">'+r.judge.initial+'</div><div class="jname">'+r.judge.name+'</div><div class="jrole">'+r.judge.role+'</div><div class="jscore">'+r.score.toFixed(1)+'</div><div class="jcomment">'+r.comment+'</div></div>';
+    }).join("");
+    $("totalScore").textContent="";$("starsBox").textContent="";$("verdictText").textContent="";
+    $("judgeModal").classList.add("open");
+    var cards=$$("#judgesBox .judge");
+    cards.forEach(function(c,i){setTimeout(function(){c.classList.add("revealed");beep(700+i*180,0.18,"triangle",0.12)},450*(i+1))});
+    setTimeout(function(){
+      $("totalScore").textContent=lastShowTotal.toFixed(1)+" / 30";
+      var stars=lastShowTotal>=26?5:lastShowTotal>=22?4:lastShowTotal>=17?3:lastShowTotal>=12?2:1;
+      $("starsBox").textContent="★★★★★".slice(0,stars)+"☆☆☆☆☆".slice(0,5-stars);
+      $("verdictText").textContent=lastShowTotal>=26?"Dulhan Number 1. Ye look to shaadi me sabko peeche chhod dega.":
+        lastShowTotal>=22?"Bahut badhiya. Thoda sa aur sajao to full marks pakke.":
+        lastShowTotal>=17?"Pyara look hai. Jewellery aur mehndi se aur nikhar aayega.":
+        "Koi baat nahi. Sajawat adhuri hai, kuch cheezein aur add karke phir show karo.";
+      if(lastShowTotal>=22){fanfare();spawnPetals(20)}
+    },450*4);
+  },2700);
+}
+$("modalCloseBtn").addEventListener("click",function(){$("judgeModal").classList.remove("open");popSound()});
+$("judgeModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
+
+/* ---------- photo download and share ---------- */
+var GAME_URL="https://kheladda.pages.dev/games/dulhan-sajao/";
+function makePhotoBlob(cb){
+  var svg=$("stageSvg").cloneNode(true);
+  svg.setAttribute("xmlns","http://www.w3.org/2000/svg");svg.setAttribute("width","900");svg.setAttribute("height","1050");
+  var xml=new XMLSerializer().serializeToString(svg);
+  var img=new Image();
+  var url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}));
+  img.onload=function(){
+    var c=document.createElement("canvas");c.width=900;c.height=1180;
+    var x=c.getContext("2d");
+    x.fillStyle="#4a0e24";x.fillRect(0,0,900,1180);
+    x.drawImage(img,0,0,900,1050);URL.revokeObjectURL(url);
+    x.fillStyle="#f2b63c";x.fillRect(0,1050,900,6);
+    x.textAlign="center";x.fillStyle="#fff8ec";
+    x.font="800 44px 'Baloo 2',sans-serif";
+    x.fillText(($("lookName").value||"Meri Dulhan").trim()||"Meri Dulhan",450,1112);
+    x.font="700 27px Nunito,sans-serif";x.fillStyle="#ffd97a";
+    x.fillText("Dulhan Sajao | KhelAdda | Style Score "+styleScore()+"/100",450,1154);
+    if(c.toBlob)c.toBlob(function(b){cb(b)},"image/png");else cb(null);
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);cb(null)};
+  img.src=url;
+}
+function downloadPhoto(){
+  toast("Photo taiyaar ho rahi hai");
+  makePhotoBlob(function(blob){
+    if(!blob){toast("Photo nahi ban payi. Phir se try karo");return}
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download="dulhan-sajao-look.png";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+    popSound();toast("Photo download ho gayi. Doston ko bhejo");
+  });
+}
+$("photoBtn").addEventListener("click",downloadPhoto);
+$("modalPhotoBtn").addEventListener("click",downloadPhoto);
+function shareText(){
+  var t="Maine KhelAdda par apni dulhan sajayi. "+lookSummaryText();
+  if(lastShowTotal!==null)t+=" Fashion Show me judges ne diye "+lastShowTotal.toFixed(1)+"/30.";
+  t+=" Tum bhi apni dulhan sajao aur muqabla karo: "+GAME_URL;
+  return t;
+}
+function shareLook(){
+  var text=shareText();
+  makePhotoBlob(function(blob){
+    if(blob&&navigator.share&&navigator.canShare){
+      var file=new File([blob],"dulhan-sajao-look.png",{type:"image/png"});
+      if(navigator.canShare({files:[file]})){
+        navigator.share({title:"Dulhan Sajao",text:text,files:[file]}).catch(function(){});
+        return;
+      }
+    }
+    if(navigator.share){navigator.share({title:"Dulhan Sajao",text:text,url:GAME_URL}).catch(function(){});return}
+    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+  });
+}
+$("shareLookBtn").addEventListener("click",function(){
+  window.open("https://wa.me/?text="+encodeURIComponent(shareText()),"_blank");
+});
+$("topShareBtn").addEventListener("click",shareLook);
+$("modalShareBtn").addEventListener("click",function(){
+  window.open("https://wa.me/?text="+encodeURIComponent(shareText()),"_blank");
+});
+
+/* ---------- daily challenge ---------- */
+var CHALLENGES=[
+ {name:"Gulaabi Haldi Queen",desc:"Haldi ki subah ke liye peela aur gulabi wala khilta look banao.",checks:[
+   {label:"Outfit Haldi Peela ya Gulabi ho",test:function(){return ["haldi","gulabi"].indexOf(state.outfitColor)>=0}},
+   {label:"Background Haldi Bagicha ho",test:function(){return state.bg==="haldi"}},
+   {label:"Hairstyle me Gajra Juda ho",test:function(){return state.hairStyle==="gajra"}},
+   {label:"Mehndi lagi ho",test:function(){return state.mehndi!=="none"}}]},
+ {name:"Classic Lal Dulhan",desc:"Paramparik lal dulhan wala shahi look taiyaar karo.",checks:[
+   {label:"Outfit Lal ya Maroon ho",test:function(){return ["lal","maroon"].indexOf(state.outfitColor)>=0}},
+   {label:"Badi Nath Chain Wali lagi ho",test:function(){return state.nath==="big"}},
+   {label:"Full Dulhan Mehndi ho",test:function(){return state.mehndi==="full"}},
+   {label:"Kundan ya Temple Gold haar ho",test:function(){return ["kundan","temple"].indexOf(state.necklace)>=0}}]},
+ {name:"Sangeet Dhamaka",desc:"Sangeet ki raat chamakne wala party look banao.",checks:[
+   {label:"Background Sangeet Stage ho",test:function(){return state.bg==="sangeet"}},
+   {label:"Blush Dulhan Glow par ho",test:function(){return state.blush==="glow"}},
+   {label:"Choodiyan Rang Birangi hon",test:function(){return state.bangles==="rainbow"}},
+   {label:"Lipstick Rani ya Baingani ho",test:function(){return ["rani","baingani"].indexOf(state.lipstick)>=0}}]},
+ {name:"Shahi Mahal Jodi",desc:"Dulhan aur dulha dono ko mahal ke saamne shahi andaaz me khada karo.",checks:[
+   {label:"Stage par Jodi mode ho",test:function(){return state.mode==="jodi"}},
+   {label:"Background Shahi Mahal ho",test:function(){return state.bg==="palace"}},
+   {label:"Dulhe ki pagdi lagi ho, koi bhi style",test:function(){return !!state.pagdiStyle}},
+   {label:"Dulhan ka haar Polki Moti ho",test:function(){return state.necklace==="polki"}}]},
+ {name:"Hari Bhari Mehndi",desc:"Mehndi wale din ke liye hara bhara taaza look.",checks:[
+   {label:"Outfit Mehndi Hara ho",test:function(){return state.outfitColor==="hara"}},
+   {label:"Choodiyan Hari Sunehri hon",test:function(){return state.bangles==="haraSunehra"}},
+   {label:"Mehndi Arabic Bel ya Full ho",test:function(){return ["arabic","full"].indexOf(state.mehndi)>=0}},
+   {label:"Dupatta Sunehra ya Gulabi ho",test:function(){return ["sunehra","gulabi"].indexOf(state.dupattaColor)>=0}}]},
+ {name:"Sunset Saree Wali",desc:"Samundar kinare sunset me saree wali dulhan sajao.",checks:[
+   {label:"Pehnaava Saree ho",test:function(){return state.outfitType==="saree"}},
+   {label:"Background Samundar Sunset ho",test:function(){return state.bg==="sunset"}},
+   {label:"Hairstyle Khule Baal hon",test:function(){return state.hairStyle==="waves"}},
+   {label:"Jhumke Moti Drop hon",test:function(){return state.earrings==="pearl"}}]},
+ {name:"Royal Neeli Raat",desc:"Neeli raat me royal chamak wala alag look banao.",checks:[
+   {label:"Outfit Royal Neela ya Baingani ho",test:function(){return ["neela","baingani"].indexOf(state.outfitColor)>=0}},
+   {label:"Eyeshadow Smoky ya Neela ho",test:function(){return ["smoky","neela"].indexOf(state.eyeshadow)>=0}},
+   {label:"Kinari Chandi wali ho",test:function(){return state.border==="silver"}},
+   {label:"Bindi Sunehri ya Chand wali ho",test:function(){return ["sunehri","chand"].indexOf(state.bindi)>=0}}]}
+];
+var todayChallenge=null;
+function setupChallenge(){
+  var now=new Date();
+  var seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
+  todayChallenge=CHALLENGES[seed%CHALLENGES.length];
+  var days=["Ravivaar","Somvaar","Mangalvaar","Budhvaar","Guruvaar","Shukravaar","Shanivaar"];
+  $("challengeDate").textContent="Aaj "+days[now.getDay()]+", "+now.getDate()+"/"+(now.getMonth()+1)+"/"+now.getFullYear()+" ka challenge hai. Roz naya challenge aata hai.";
+  $("challengeName").textContent=todayChallenge.name;
+  $("challengeDesc").textContent=todayChallenge.desc;
+  renderChallengeChecks();
+}
+function renderChallengeChecks(){
+  if(!todayChallenge)return;
+  $("challengeChecks").innerHTML=todayChallenge.checks.map(function(c){
+    var done=false;try{done=c.test()}catch(e){}
+    return '<li class="'+(done?"done":"")+'"><span class="mark">'+(done?"✓":"○")+'</span>'+c.label+'</li>';
+  }).join("");
+}
+$("challengeBtn").addEventListener("click",function(){
+  var done=todayChallenge.checks.filter(function(c){return c.test()}).length;
+  var total=todayChallenge.checks.length;
+  if(done===total){
+    $("challengeResult").innerHTML="<b>Badhaai ho.</b> Aaj ka challenge pura ho gaya. Tumhe mila <b>"+todayChallenge.name+" Badge</b>. Photo download karke doston ko dikhao.";
+    fanfare();spawnPetals(24);
+  }else{
+    $("challengeResult").innerHTML="<b>"+done+"/"+total+" kaam ho gaye.</b> Upar wali list me jo bacha hai woh sajao, phir check karo.";
+    popSound();
+  }
+});
+
+/* ---------- room contest with PeerJS ---------- */
+var peer=null,myId=null,myName="",roomCode="",isHost=false,connections={},hostConn=null;
+var players={}; /* id -> {name, look, summary, colors} */
+var votingOpen=false,myVote=null,votes={};
+var AVATAR_COLS=["#c2185b","#6a1b9a","#ef6c00","#1d7a4f","#283593","#b71c1c","#00838f","#8d5a2b"];
+function myLookPayload(){
+  return {name:myName,look:JSON.parse(JSON.stringify(state)),lookName:($("lookName").value||"Meri Dulhan").trim(),
+    summary:lookSummaryText(),score:styleScore(),
+    colors:[colOf(OUTFIT_COL,state.outfitColor)[2],colOf(DUPATTA_COL,state.dupattaColor)[2],colOf(LIPSTICK,state.lipstick)[2]]};
+}
+function setRoomStatus(html){$("roomStatus").innerHTML=html}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function renderPlayers(){
+  var ids=Object.keys(players);
+  if(!ids.length){$("playersList").innerHTML="";return}
+  $("playersList").innerHTML="<h3 style='font-family:\"Baloo 2\",cursive;margin:4px 0 0;color:#6d1236'>Room Ke Khiladi ("+ids.length+"/8)</h3>"+ids.map(function(id,i){
+    var p=players[id];
+    var voteBtn="";
+    if(votingOpen){
+      if(id===myId)voteBtn='<span class="hint">Tum</span>';
+      else voteBtn='<button class="vote-btn" data-vote="'+esc(id)+'" '+(myVote?"disabled":"")+'>'+(myVote===id?"Vote Diya ✓":"Vote Do")+'</button>';
+    }
+    var voteCount=votes[id]?'<b style="color:#c2185b">'+votes[id]+' vote</b>':"";
+    return '<div class="player"><div class="avatar" style="background:'+AVATAR_COLS[i%8]+'">'+esc((p.name||"?").charAt(0).toUpperCase())+'</div>'+
+      '<div class="pinfo"><div class="pname">'+esc(p.name)+(id===myId?" (Tum)":"")+'<span class="dots">'+(p.colors||[]).map(function(c){return '<i style="background:'+esc(c)+'"></i>'}).join("")+'</span></div>'+
+      '<div class="plook">'+esc(p.lookName||"")+" · Style "+(p.score||0)+"/100 "+voteCount+'</div></div>'+voteBtn+'</div>';
+  }).join("");
+  $$("#playersList [data-vote]").forEach(function(b){
+    b.addEventListener("click",function(){castVote(b.getAttribute("data-vote"))});
+  });
+}
+function broadcast(msg){
+  Object.keys(connections).forEach(function(id){try{connections[id].send(msg)}catch(e){}});
+}
+function sendToHost(msg){if(hostConn&&hostConn.open)hostConn.send(msg)}
+function syncRoster(){
+  if(isHost){broadcast({type:"roster",players:players,votingOpen:votingOpen,votes:votes});renderPlayers()}
+}
+function roomControlsHtml(){
+  var link=GAME_URL+"?room="+roomCode;
+  var wa="https://wa.me/?text="+encodeURIComponent("Dulhan Sajao Room Fashion Contest me aao. Mera room code hai "+roomCode+". Apni dulhan sajao aur vote se winner bano: "+link);
+  var html='<div class="room-code-big">'+roomCode+'</div>'+
+    '<div class="qr-box"><div id="qrBox"></div><span class="hint">Dost is QR ko scan karke seedha room me aayenge</span></div>'+
+    '<div class="room-row"><a class="btn green" style="flex:1;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="'+wa+'">💬 WhatsApp Par Code Bhejo</a>'+
+    '<button class="btn gold" id="copyCodeBtn" style="flex:1">Code Copy Karo</button></div>'+
+    '<div class="room-row"><button class="btn plum" id="sendLookBtn" style="flex:1">Mera Look Room Me Bhejo</button>';
+  if(isHost)html+='<button class="btn rani" id="startVoteBtn" style="flex:1">Voting Shuru Karo</button>';
+  html+='</div>';
+  if(isHost)html+='<div class="room-row"><button class="btn gold" id="showResultBtn" style="flex:1">Result Aur Podium Dikhao</button></div>';
+  return html;
+}
+function afterRoomJoined(){
+  $("roomExtra").innerHTML=roomControlsHtml();
+  try{
+    if(window.QRCode){$("qrBox").innerHTML="";new QRCode($("qrBox"),{text:GAME_URL+"?room="+roomCode,width:150,height:150,colorDark:"#4a0e24",colorLight:"#ffffff"});}
+  }catch(e){}
+  var copyBtn=$("copyCodeBtn");
+  if(copyBtn)copyBtn.addEventListener("click",function(){
+    var link=GAME_URL+"?room="+roomCode;
+    if(navigator.clipboard)navigator.clipboard.writeText("Room Code: "+roomCode+"  Link: "+link).then(function(){toast("Code aur link copy ho gaya")});
+    else toast("Room Code: "+roomCode);
+  });
+  $("sendLookBtn").addEventListener("click",function(){
+    players[myId]=myLookPayload();
+    if(isHost)syncRoster();else{sendToHost({type:"look",id:myId,payload:players[myId]});renderPlayers()}
+    popSound();toast("Tumhara look room me bhej diya");
+  });
+  var sv=$("startVoteBtn");
+  if(sv)sv.addEventListener("click",function(){
+    if(Object.keys(players).length<2){toast("Voting ke liye kam se kam 2 khiladi chahiye");return}
+    votingOpen=true;votes={};myVote=null;
+    broadcast({type:"startVote"});syncRoster();fanfare();
+    setRoomStatus("<b>Voting shuru.</b> Sab apne pasandeeda look ko vote do. Apne look ko vote nahi de sakte.");
+  });
+  var sr=$("showResultBtn");
+  if(sr)sr.addEventListener("click",function(){
+    votingOpen=false;
+    broadcast({type:"results",votes:votes,players:players});
+    showPodium();syncRoster();
+  });
+  renderPlayers();
+}
+function showPodium(){
+  var ids=Object.keys(players).sort(function(a,b){return (votes[b]||0)-(votes[a]||0)||(players[b].score||0)-(players[a].score||0)});
+  if(!ids.length)return;
+  var order=[ids[1],ids[0],ids[2]].filter(Boolean);
+  var medals={};medals[ids[0]]="🥇";if(ids[1])medals[ids[1]]="🥈";if(ids[2])medals[ids[2]]="🥉";
+  var cls={};cls[ids[0]]="p1";if(ids[1])cls[ids[1]]="p2";if(ids[2])cls[ids[2]]="p3";
+  $("podiumBox").innerHTML='<h3 style="font-family:\'Baloo 2\',cursive;color:#6d1236;margin:14px 0 4px">🏆 Fashion Podium</h3><div class="podium">'+
+    order.map(function(id){
+      return '<div class="pod '+cls[id]+'"><span class="medal">'+medals[id]+'</span>'+esc(players[id].name)+'<br><small>'+(votes[id]||0)+' vote · Style '+(players[id].score||0)+'</small></div>';
+    }).join("")+"</div>"+
+    '<p style="text-align:center"><b>'+esc(players[ids[0]].name)+'</b> jeet gaya aaj ka Dulhan Sajao muqabla. Badhaai ho.</p>';
+  fanfare();spawnPetals(24);
+}
+function castVote(targetId){
+  if(myVote||targetId===myId)return;
+  myVote=targetId;popSound();
+  if(isHost){votes[targetId]=(votes[targetId]||0)+1;syncRoster()}
+  else sendToHost({type:"vote",from:myId,target:targetId});
+  renderPlayers();toast("Vote de diya. Result ka intezaar karo");
+}
+function handleHostMessage(conn,msg){
+  if(!msg||!msg.type)return;
+  if(msg.type==="hello"){
+    if(Object.keys(players).length>=8){conn.send({type:"full"});setTimeout(function(){conn.close()},400);return}
+    players[msg.id]=msg.payload;connections[msg.id]=conn;
+    conn.send({type:"welcome",players:players,votingOpen:votingOpen,votes:votes});
+    syncRoster();
+    setRoomStatus("<b>"+esc(msg.payload.name)+"</b> room me aa gaya. Kul "+Object.keys(players).length+" khiladi hain. Jab sab taiyaar hon to Voting Shuru Karo dabao.");
+    popSound();
+  }
+  if(msg.type==="look"){players[msg.id]=msg.payload;syncRoster();toast(esc(msg.payload.name)+" ne apna look bheja")}
+  if(msg.type==="vote"&&votingOpen){votes[msg.target]=(votes[msg.target]||0)+1;syncRoster()}
+}
+function handleGuestMessage(msg){
+  if(!msg||!msg.type)return;
+  if(msg.type==="welcome"||msg.type==="roster"){
+    players=msg.players||players;votingOpen=!!msg.votingOpen;votes=msg.votes||votes;
+    if(msg.type==="welcome")setRoomStatus("<b>Room join ho gaya.</b> Apni dulhan sajao aur Mera Look Room Me Bhejo dabao. Host voting shuru karega.");
+    renderPlayers();
+  }
+  if(msg.type==="startVote"){votingOpen=true;votes={};myVote=null;fanfare();setRoomStatus("<b>Voting shuru.</b> Apne pasandeeda look ko Vote Do dabao.");renderPlayers()}
+  if(msg.type==="results"){votingOpen=false;votes=msg.votes||votes;players=msg.players||players;renderPlayers();showPodium()}
+  if(msg.type==="full"){setRoomStatus("<b>Room full hai.</b> Is room me 8 khiladi ho chuke hain. Dusra room banao ya naya code maango.")}
+}
+function ensureName(){
+  myName=($("playerName").value||"").trim();
+  if(!myName){myName="Khiladi "+Math.floor(100+Math.random()*900);$("playerName").value=myName}
+  return myName;
+}
+function peerUnavailable(){
+  setRoomStatus("<b>Room service abhi nahi jud payi.</b> Internet check karke phir try karo. Tab tak akele sajao, Fashion Show khelo aur daily challenge pura karo.");
+}
+$("createRoomBtn").addEventListener("click",function(){
+  ensureName();
+  if(typeof Peer==="undefined"){peerUnavailable();return}
+  roomCode="";var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  for(var i=0;i<6;i++)roomCode+=chars[Math.floor(Math.random()*chars.length)];
+  setRoomStatus("Room ban raha hai. Ek pal ruko.");
+  try{peer=new Peer("kheladda-dulhan-"+roomCode.toLowerCase())}catch(e){peerUnavailable();return}
+  peer.on("open",function(id){
+    myId=id;isHost=true;players={};players[myId]=myLookPayload();votingOpen=false;votes={};myVote=null;
+    setRoomStatus("<b>Room taiyaar hai.</b> Code ya QR doston ko bhejo. 2 se 8 dost jud sakte hain. Sab ke look aa jayen to Voting Shuru Karo.");
+    afterRoomJoined();fanfare();
+  });
+  peer.on("connection",function(conn){
+    conn.on("data",function(msg){handleHostMessage(conn,msg)});
+    conn.on("close",function(){
+      Object.keys(connections).forEach(function(id){if(connections[id]===conn){delete connections[id];delete players[id]}});
+      syncRoster();
+    });
+  });
+  peer.on("error",function(err){
+    if(err&&err.type==="unavailable-id"){$("createRoomBtn").click()}
+    else peerUnavailable();
+  });
+});
+$("joinRoomBtn").addEventListener("click",function(){
+  ensureName();
+  var code=($("joinCode").value||"").trim().toUpperCase();
+  if(code.length<4){toast("Sahi room code daalo");return}
+  if(typeof Peer==="undefined"){peerUnavailable();return}
+  roomCode=code;isHost=false;
+  setRoomStatus("Room <b>"+esc(code)+"</b> se jud rahe hain. Ek pal ruko.");
+  try{peer=new Peer()}catch(e){peerUnavailable();return}
+  peer.on("open",function(id){
+    myId=id;
+    hostConn=peer.connect("kheladda-dulhan-"+code.toLowerCase(),{reliable:true});
+    var joined=false;
+    hostConn.on("open",function(){
+      joined=true;players={};players[myId]=myLookPayload();
+      hostConn.send({type:"hello",id:myId,payload:players[myId]});
+      afterRoomJoined();
+    });
+    hostConn.on("data",handleGuestMessage);
+    hostConn.on("close",function(){setRoomStatus("<b>Room se connection toot gaya.</b> Host se naya code lekar phir join karo.")});
+    setTimeout(function(){if(!joined)setRoomStatus("<b>Room nahi mila.</b> Code check karo aur dekho ki dost ne room banaya hai ya nahi. Phir Join Karo dabao.")},9000);
+  });
+  peer.on("error",function(err){
+    if(err&&err.type==="peer-unavailable")setRoomStatus("<b>Room nahi mila.</b> Code galat hai ya host offline hai. Code check karke phir try karo.");
+    else peerUnavailable();
+  });
+});
+
+/* ---------- init ---------- */
+(function init(){
+  var g=$("garland"),html="";
+  for(var i=0;i<44;i++)html+="<span></span>";
+  g.innerHTML=html;
+  renderTabs();renderPanel();setupChallenge();applyState();
+  var params=new URLSearchParams(window.location.search);
+  var room=params.get("room");
+  if(room){$("joinCode").value=room.toUpperCase().slice(0,6);setRoomStatus("Dost ne tumhe room <b>"+esc(room.toUpperCase())+"</b> me bulaya hai. Naam likho, dulhan sajao, phir Join Karo dabao.")}
+})();
+</script>
+</body>
+</html>
