@@ -9,9 +9,9 @@
 <meta property="og:title" content="🌙 Mafia Night, Gaon Mein Kaun?">
 <meta property="og:description" content="Raat ko Mafia, din ko voting! Doctor bachayega, Jasoos pakdega, Bhoot ishara karega. 5-16 dost phone se khelo.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://kheladda.pages.dev/games/mafia-night/banner.png">
+<meta property="og:image" content="https://kheladda.pages.dev/games/mafia-night/banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kheladda.pages.dev/games/mafia-night/banner.png">
+<meta name="twitter:image" content="https://kheladda.pages.dev/games/mafia-night/banner.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230b1230'/%3E%3Cpath d='M68 18a34 34 0 1 0 14 44A27 27 0 0 1 68 18z' fill='%23ffd166'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -1116,6 +1116,16 @@ window.__mafiaTest=selfTest;
   }
   window.KhelAddaVoice={play:playClip};
 })();
+</script>
+<button id="kaShare" style="position:fixed;right:14px;bottom:14px;z-index:99999;background:#25D366;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:900;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer">📲 Share</button>
+<script>
+document.getElementById('kaShare').addEventListener('click',function(){
+ var url=location.href.split('?')[0];
+ var name=document.title.split('|')[0].trim();
+ var text='🎮 '+name+' khelo KhelAdda par!\nNo download, no login. Room code bana kar doston ke saath khelo, kahin se bhi!\n👉 '+url+'\n🇮🇳 Made in India, Play with the World';
+ if(navigator.share){navigator.share({title:name,text:text,url:url}).catch(function(){});}
+ else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+});
 </script>
 </body>
 </html>
