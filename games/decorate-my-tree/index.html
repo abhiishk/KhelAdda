@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Decorate My Tree, Christmas Tree Sajao Game | KhelAdda</title>
+<meta name="description" content="Apna Christmas tree sajao, ornaments lights garland aur star lagao, judges se score lo aur doston ke saath room contest me vote karke podium jeeto. Free online game, bina download.">
+<link rel="canonical" href="https://kheladda.pages.dev/games/decorate-my-tree/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decorate My Tree | KhelAdda">
+<meta property="og:description" content="Christmas tree sajao, judges ko impress karo, doston ke saath contest khelo.">
+<meta property="og:url" content="https://kheladda.pages.dev/games/decorate-my-tree/">
+<meta property="og:image" content="banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Decorate My Tree | KhelAdda">
+<meta name="twitter:description" content="Christmas tree sajao, judges ko impress karo, doston ke saath contest khelo.">
+<meta name="twitter:image" content="banner.jpg">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#07231c;--panel:#0e3a2d;--panel2:#124534;--line:#ffffff22;--text:#fff8e7;--muted:#cfe8d8;--gold:#ffc94d;--red:#e63950;--green:#2fbf71;--bottom:0px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:radial-gradient(900px 500px at 50% -80px,#1d6a4c55,transparent),linear-gradient(180deg,#07231c,#04150f);color:var(--text);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+button,input{font:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:14px 14px 28px}
+.topbar{display:flex;align-items:center;gap:10px;padding:6px 0 12px}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:#ffffff14;color:var(--text);font-size:19px;display:grid;place-items:center;text-decoration:none;flex:0 0 auto}
+.brand{flex:1;min-width:0}
+.brand b{font-family:"Baloo 2",cursive;font-size:22px;line-height:1;display:block}
+.brand span{font-size:12px;color:var(--muted);font-weight:800}
+.screen{display:none}
+.screen.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(145deg,#14543d,#0a2e22);border:1px solid var(--line);border-radius:26px;padding:22px 18px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto -60px -90px auto;width:240px;height:240px;border-radius:50%;background:#ffc94d22}
+.kicker{display:inline-block;background:#e63950;color:#fff;font-weight:900;font-size:12px;padding:6px 12px;border-radius:999px;letter-spacing:.04em}
+h1{font-family:"Baloo 2",cursive;font-size:clamp(36px,8vw,62px);line-height:.98;margin:12px 0 10px}
+h1 .gold{color:var(--gold)}
+.lead{font-size:17px;line-height:1.55;color:#eafff2;max-width:680px;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}
+.card h2{font-family:"Baloo 2",cursive;margin:0 0 10px;font-size:25px}
+.card p{color:var(--muted);line-height:1.55;margin:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.45;color:#eafff2;font-weight:700}
+.num{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#4a2c00;display:grid;place-items:center;font-weight:900}
+.themeCard{background:linear-gradient(135deg,#7a1730,#b32442);border-color:#ffffff33}
+.themeName{font-family:"Baloo 2",cursive;font-size:30px;line-height:1.1}
+.swatches{display:flex;gap:8px;margin:12px 0}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid #ffffff88}
+.modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.mode{border:0;border-radius:24px;padding:20px;text-align:left;color:#fff;min-height:132px}
+.mode b{font-family:"Baloo 2",cursive;font-size:28px;display:block;line-height:1.05}
+.mode span{font-weight:800;opacity:.92;line-height:1.4;display:block;margin-top:7px}
+.modeSolo{background:linear-gradient(135deg,#1d9e62,#0d6b40)}
+.modeRoom{background:linear-gradient(135deg,#e63950,#8f1730)}
+.joinCard{margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1;min-width:150px;min-height:50px;border-radius:15px;border:2px solid var(--line);background:#04150f;color:var(--text);padding:0 14px;font-weight:900;text-transform:uppercase}
+input.name{text-transform:none}
+.btn{border:0;border-radius:15px;padding:12px 18px;font-weight:900;background:var(--gold);color:#4a2c00}
+.btn.red{background:var(--red);color:#fff}
+.btn.green{background:var(--green);color:#04240f}
+.btn.ghost{background:#ffffff16;color:var(--text);border:1px solid var(--line)}
+.btn.wa{background:#25d366;color:#052e16}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:13px;color:var(--muted);font-weight:700;line-height:1.5}
+.gameHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gameHead h2{font-family:"Baloo 2",cursive;margin:0;font-size:30px;flex:1}
+.pill{background:#ffffff16;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:900}
+.pill.timer{background:#e63950;color:#fff}
+.playGrid{display:grid;grid-template-columns:minmax(320px,520px) 1fr;gap:16px;align-items:start}
+.scene{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;touch-action:none;user-select:none;background:#0a2a4a}
+.scene .sky{position:absolute;inset:0;transition:background .4s}
+.scene svg.treeSvg{position:absolute;inset:0;width:100%;height:100%}
+.snowdot{position:absolute;background:#fff;border-radius:50%;opacity:.85;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(560px)}}
+.orn{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;cursor:grab;touch-action:none;filter:drop-shadow(0 3px 4px #0008);z-index:5}
+.orn.selected{outline:3px dashed var(--gold);outline-offset:3px;border-radius:50%}
+.ball{border-radius:50%;border:2px solid #ffffff55;position:relative}
+.ball:after{content:"";position:absolute;left:18%;top:12%;width:32%;height:32%;border-radius:50%;background:#ffffffcc}
+.emojiOrn{line-height:1}
+.starTop{position:absolute;left:50%;top:4.5%;transform:translate(-50%,-50%);font-size:54px;z-index:6;filter:drop-shadow(0 0 14px #ffc94d);pointer-events:none}
+.snowman{position:absolute;right:4%;bottom:5%;font-size:64px;z-index:4;pointer-events:none;filter:drop-shadow(0 6px 6px #0007)}
+.gifts{position:absolute;left:5%;bottom:4%;font-size:38px;z-index:4;pointer-events:none;letter-spacing:2px}
+.lightDot{position:absolute;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;animation:blink 1s infinite alternate}
+@keyframes blink{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px}
+.panel h3{font-family:"Baloo 2",cursive;margin:0 0 10px;font-size:22px}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:9px}
+.pal{min-height:64px;border-radius:16px;border:2px solid var(--line);background:#ffffff10;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;font-size:11px;font-weight:900;touch-action:none}
+.pal.active{border-color:var(--gold);background:#ffc94d2b}
+.pal .ball{width:30px;height:30px}
+.pal .emojiOrn{font-size:30px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.ctl{min-height:52px;border-radius:15px;border:1px solid var(--line);background:#ffffff12;color:var(--text);font-weight:900;padding:8px}
+.ctl small{display:block;color:var(--gold);font-size:12px;margin-top:2px}
+.selBar{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.selBar.show{display:flex}
+.doneBtn{width:100%;margin-top:14px;font-size:19px;padding:16px;border-radius:17px}
+.judges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.judge{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center}
+.judge .face{font-size:46px}
+.judge b{font-family:"Baloo 2",cursive;display:block;font-size:20px}
+.judge .score{font-family:"Baloo 2",cursive;font-size:40px;color:var(--gold);line-height:1}
+.judge p{color:var(--muted);font-weight:700;line-height:1.45;font-size:14px}
+.bigScore{text-align:center;padding:22px}
+.bigScore .total{font-family:"Baloo 2",cursive;font-size:72px;line-height:1;color:var(--gold)}
+.stars{font-size:34px;letter-spacing:4px}
+.resultGrid{display:grid;grid-template-columns:minmax(280px,430px) 1fr;gap:16px;align-items:start}
+.players{display:grid;gap:9px;margin:12px 0}
+.player{display:flex;align-items:center;gap:10px;background:#ffffff10;border:1px solid var(--line);border-radius:15px;padding:11px 13px;font-weight:900}
+.player .dot{width:12px;height:12px;border-radius:50%;background:var(--green)}
+.codeBig{font-family:"Baloo 2",cursive;font-size:52px;letter-spacing:.18em;text-align:center;background:#04150f;border:2px dashed var(--gold);border-radius:18px;padding:12px}
+#qrBox{display:grid;place-items:center;background:#fff;border-radius:16px;padding:12px;width:fit-content;margin:12px auto}
+#qrBox img,#qrBox canvas{max-width:180px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:14px}
+.voteCard{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:12px}
+.voteCard.picked{border-color:var(--gold)}
+.voteCard .scene{aspect-ratio:4/5}
+.voteCard button{width:100%;margin-top:10px}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;margin-top:18px}
+.pod{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center}
+.pod.first{background:linear-gradient(160deg,#8a5a00,#5c3d00);border-color:var(--gold);padding-top:28px}
+.pod .medal{font-size:48px}
+.pod b{font-family:"Baloo 2",cursive;font-size:23px;display:block}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);background:#fff8e7;color:#173b2c;font-weight:900;padding:13px 18px;border-radius:999px;z-index:50;transition:transform .3s,opacity .3s;box-shadow:0 12px 30px #0008;max-width:92vw;text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+.toast.show{transform:translateX(-50%);opacity:1;visibility:visible}
+.dragGhost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%);font-size:40px;filter:drop-shadow(0 6px 8px #0009)}
+footer{margin-top:30px;text-align:center;color:var(--muted);font-weight:700;line-height:1.7;font-size:14px}
+footer a{color:var(--gold)}
+@media(max-width:760px){
+ .grid2,.modeGrid,.playGrid,.resultGrid{grid-template-columns:1fr}
+ .judges{grid-template-columns:1fr}
+ .podium{grid-template-columns:1fr}
+ .scene{max-width:520px;margin:0 auto;width:100%}
+ .hero{padding:20px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="iconbtn" href="../../" aria-label="KhelAdda home">&#8592;</a>
+    <div class="brand"><b>Decorate My Tree</b><span>KhelAdda Christmas Special</span></div>
+    <button class="iconbtn" id="muteBtn" aria-label="Sound on off">🔊</button>
+    <button class="iconbtn" id="shareBtn" aria-label="Game share karo">↗</button>
+  </div>
+
+  <!-- HOME / GUIDE -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <span class="kicker">CHRISTMAS SPECIAL GAME</span>
+      <h1>Apna Tree <span class="gold">Sajao,</span><br>Judges ko Jeeto</h1>
+      <p class="lead">Ye game kya hai? Ye ek mazedaar Christmas sajawat contest hai. Tumhe ek khaali Christmas tree milega. Us par rang birange ornaments, lights, garland aur upar chamakta star lagao. Phir teen judges tumhari sajawat ko score denge. Doston ke saath room bana kar sab apna apna tree sajao aur vote karke winner chuno.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Kaise khelein</h2>
+        <ol class="steps">
+          <li><span class="num">1</span><span>Neeche se Solo ya Room Contest chuno. Room me 2 se 8 dost jud sakte hain.</span></li>
+          <li><span class="num">2</span><span>Palette se ornament uthakar tree par kheecho, ya ornament tap karke tree par tap karo.</span></li>
+          <li><span class="num">3</span><span>Lights, garland, star, snowman aur background bhi badlo. Aaj ke theme se rang milao, zyada score milega.</span></li>
+          <li><span class="num">4</span><span>Ho jaye to Judges ko Dikhao dabao. Solo me score aur share card milega. Room me sab vote karenge aur podium par winner aayega.</span></li>
+        </ol>
+      </div>
+      <div class="card themeCard">
+        <h2>Aaj ka Theme</h2>
+        <div class="themeName" id="themeName">Laal Sunehra Royal</div>
+        <div class="swatches" id="themeSwatches"></div>
+        <p id="themeDesc" style="color:#ffe9ee"></p>
+        <p class="note" style="color:#ffd9e1;margin-top:10px">Theme har din badalta hai. Theme wale rang zyada use karoge to Reindeer Rani zyada number degi.</p>
+      </div>
+    </div>
+
+    <div class="modeGrid">
+      <button class="mode modeSolo" id="soloBtn"><b>🎄 Solo Sajao</b><span>Akela khelo, apni marzi se sajao, judges se score lo aur photo card download karo.</span></button>
+      <button class="mode modeRoom" id="createRoomBtn"><b>👥 Room Contest</b><span>Doston ko room code bhejo, sab 90 second me tree sajayenge, phir voting aur podium.</span></button>
+    </div>
+
+    <div class="card joinCard">
+      <h2>Room me judna hai?</h2>
+      <p style="margin-bottom:12px">Apna naam likho aur dost ka diya hua room code daalo.</p>
+      <div class="row">
+        <input type="text" class="name" id="nameInput" placeholder="Tumhara naam" maxlength="16" autocomplete="name">
+        <input type="text" id="joinCode" placeholder="ROOM CODE" maxlength="6">
+        <button class="btn red" id="joinBtn">Join Karo</button>
+      </div>
+      <p class="note" style="margin-top:10px">Naam solo card par bhi aayega. Room contest ke liye internet chahiye, solo bina room ke bhi chalega.</p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="screen" id="screen-game">
+    <div class="gameHead">
+      <button class="iconbtn" id="backHome" aria-label="Wapas">←</button>
+      <h2 id="gameTitle">Tree Sajao</h2>
+      <span class="pill" id="countPill">0 sajawat</span>
+      <span class="pill timer" id="timerPill" style="display:none">90</span>
+    </div>
+    <p class="note" style="margin:0 0 12px">Ornament ko kheech kar tree par chhodo, ya pehle ornament tap karo phir tree par jahan lagana hai wahan tap karo. Lage hue ornament ko kheech kar jagah badal sakte ho.</p>
+    <div class="playGrid">
+      <div class="scene" id="scene" aria-label="Christmas tree sajane ki jagah"></div>
+      <div>
+        <div class="panel">
+          <h3>Ornaments chuno</h3>
+          <div class="palette" id="palette"></div>
+          <div class="selBar" id="selBar">
+            <button class="btn ghost" id="biggerBtn">Bada karo</button>
+            <button class="btn ghost" id="smallerBtn">Chhota karo</button>
+            <button class="btn red" id="removeBtn">Hatao</button>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:14px">
+          <h3>Poora look badlo</h3>
+          <div class="controls">
+            <button class="ctl" id="bgBtn">Background<small></small></button>
+            <button class="ctl" id="lightsBtn">Lights<small></small></button>
+            <button class="ctl" id="garlandBtn">Garland<small></small></button>
+            <button class="ctl" id="starBtn">Upar ka Star<small></small></button>
+            <button class="ctl" id="snowmanBtn">Snowman<small></small></button>
+            <button class="ctl" id="autoBtn">Jadoo se Sajao<small>Ek tap me sajawat</small></button>
+            <button class="ctl" id="undoBtn">Undo<small>Last wala hatao</small></button>
+            <button class="ctl" id="clearBtn">Saaf Karo<small>Sab hatao</small></button>
+          </div>
+          <button class="btn red doneBtn" id="doneBtn">⭐ Judges ko Dikhao</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="screen-result">
+    <div class="gameHead"><button class="iconbtn" data-home aria-label="Wapas">←</button><h2>Judges ka Faisla</h2></div>
+    <div class="resultGrid">
+      <div class="scene" id="resultScene"></div>
+      <div>
+        <div class="card bigScore">
+          <div class="stars" id="starRow">★★★★★</div>
+          <div class="total"><span id="totalScore">0</span><span style="font-size:28px;color:var(--muted)"> / 30</span></div>
+          <p id="verdict" style="font-size:18px;font-weight:900"></p>
+        </div>
+        <div class="judges" id="judges"></div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn" id="downloadBtn">📸 Photo Card Download</button>
+          <button class="btn wa" id="waBtn">WhatsApp par Bhejo</button>
+          <button class="btn green" id="againBtn">Phir Sajao</button>
+          <button class="btn ghost" data-home>Home</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section class="screen" id="screen-lobby">
+    <div class="gameHead"><button class="iconbtn" data-home aria-label="Wapas">←</button><h2>Room Contest</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Room Code</h2>
+        <div class="codeBig" id="roomCodeBig">------</div>
+        <div id="qrBox" aria-label="Room QR code"></div>
+        <p class="note" style="text-align:center">Dost QR scan karein ya code daal kar join karein. 2 se 8 khiladi.</p>
+        <div class="row" style="justify-content:center;margin-top:12px">
+          <button class="btn wa" id="waInvite">WhatsApp Invite</button>
+          <button class="btn ghost" id="copyInvite">Link Copy</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Khiladi</h2>
+        <div class="players" id="playerList"></div>
+        <p class="note" id="lobbyMsg">Doston ka intezaar ho raha hai.</p>
+        <button class="btn red doneBtn" id="startContestBtn" style="display:none">Contest Shuru Karo, 90 Second</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOTE -->
+  <section class="screen" id="screen-vote">
+    <div class="gameHead"><h2>Vote Karo</h2><span class="pill" id="voteMsg">Sabse sundar tree chuno</span></div>
+    <p class="note">Apne tree ko vote nahi de sakte. Jo sabse zyada pasand aaye use chuno, phir podium par winner dikhega.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- PODIUM -->
+  <section class="screen" id="screen-podium">
+    <div class="gameHead"><button class="iconbtn" data-home aria-label="Wapas">←</button><h2>Podium</h2></div>
+    <div class="card bigScore"><div style="font-size:54px">🏆</div><p id="winnerLine" style="font-size:22px;font-weight:900;margin:6px 0"></p></div>
+    <div class="podium" id="podium"></div>
+    <div class="row" style="margin-top:18px;justify-content:center">
+      <button class="btn wa" id="waResult">WhatsApp par Result Bhejo</button>
+      <button class="btn green" data-home>Phir Khelo</button>
+    </div>
+  </section>
+
+  <footer>
+    Design and developed by GMT World (<a href="https://gmtworld.space" target="_blank" rel="noopener">gmtworld.space</a>), Abhishek Sharma<br>
+    KhelAdda, India ka dost wala gaming adda
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var GAME_URL = "https://kheladda.pages.dev/games/decorate-my-tree/";
+function $(id){return document.getElementById(id);}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function show(id){var s=document.querySelectorAll(".screen");for(var i=0;i<s.length;i++)s[i].classList.remove("active");$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+
+/* Sound */
+var muted=false,audioCtx=null;
+function beep(freq,dur,type){if(muted)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(.14,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);}catch(e){}}
+function pop(){beep(620,.12,"triangle");}
+function jingle(){[659,784,988,1319].forEach(function(f,i){setTimeout(function(){beep(f,.28,"triangle");},i*130);});}
+$("muteBtn").onclick=function(){muted=!muted;this.textContent=muted?"🔇":"🔊";toast(muted?"Sound band":"Sound chalu");};
+
+/* Themes */
+var THEMES=[
+ {name:"Laal Sunehra Royal",desc:"Laal aur sunehre rang ka shahi tree banao. Bell aur bow lagao to aur shaan badhegi.",colors:["red","gold"],sw:["#e63950","#ffc94d","#fff3d6"]},
+ {name:"Barf Wala Safed",desc:"Safed, chaandi aur halke neele rang se barf jaisa thanda aur sundar tree banao.",colors:["white","blue"],sw:["#ffffff","#bfe3ff","#7cc4ff"]},
+ {name:"Rang Birangi Party",desc:"Har rang chalega. Jitne zyada alag rang, utni zyada party wali feeling.",colors:["red","blue","green","purple","pink","gold"],sw:["#e63950","#4da3ff","#2fbf71","#b06ee8"]},
+ {name:"Desi Mithaas",desc:"Gulabi, narangi aur sunehre rang, saath me candy aur gift. Mithaas bhara tree banao.",colors:["pink","gold","red"],sw:["#ff7eb6","#ffb347","#ffc94d"]},
+ {name:"Neeli Raat ke Taare",desc:"Gehra neela, baingani aur chaandi. Raat ke aasmaan jaisa chamakta tree banao.",colors:["blue","purple","white"],sw:["#2b5cff","#8b5cf6","#ffffff"]},
+ {name:"Hara Bhara Jungle",desc:"Hare rang ke saath sunehra aur laal thoda sa. Prakriti wala fresh tree banao.",colors:["green","gold","red"],sw:["#2fbf71","#ffc94d","#e63950"]},
+ {name:"Gulabi Christmas",desc:"Gulabi aur safed rang ka naram, pyaara sa tree banao. Bow zaroor lagana.",colors:["pink","white"],sw:["#ff7eb6","#ffd1e8","#ffffff"]}
+];
+var dayIndex=Math.floor(Date.now()/86400000)%THEMES.length;
+var theme=THEMES[dayIndex];
+$("themeName").textContent=theme.name;
+$("themeDesc").textContent=theme.desc;
+theme.sw.forEach(function(c){var d=document.createElement("span");d.className="sw";d.style.background=c;$("themeSwatches").appendChild(d);});
+
+/* Ornaments */
+var ORNAMENTS=[
+ {id:"red",label:"Laal",color:"red",ball:"#e63950"},
+ {id:"gold",label:"Sunehra",color:"gold",ball:"radial-gradient(circle at 35% 30%,#ffe9a8,#f5a623)"},
+ {id:"blue",label:"Neela",color:"blue",ball:"#4da3ff"},
+ {id:"purple",label:"Baingani",color:"purple",ball:"#9b5de5"},
+ {id:"green",label:"Hara",color:"green",ball:"#2fbf71"},
+ {id:"pink",label:"Gulabi",color:"pink",ball:"#ff7eb6"},
+ {id:"white",label:"Safed",color:"white",ball:"#f4f7ff"},
+ {id:"bell",label:"Ghanti",color:"gold",emoji:"🔔"},
+ {id:"bow",label:"Bow",color:"red",emoji:"🎀"},
+ {id:"candy",label:"Candy",color:"red",emoji:"🍬"},
+ {id:"snow",label:"Barf",color:"white",emoji:"❄️"},
+ {id:"gift",label:"Gift",color:"pink",emoji:"🎁"},
+ {id:"deer",label:"Hiran",color:"gold",emoji:"🦌"},
+ {id:"santa",label:"Santa",color:"red",emoji:"🎅"},
+ {id:"cookie",label:"Cookie",color:"gold",emoji:"🍪"},
+ {id:"starorn",label:"Taara",color:"gold",emoji:"⭐"}
+];
+function ornDef(id){for(var i=0;i<ORNAMENTS.length;i++)if(ORNAMENTS[i].id===id)return ORNAMENTS[i];return ORNAMENTS[0];}
+function ornHTML(id,size){
+ var d=ornDef(id);
+ if(d.ball)return '<span class="ball" style="width:'+size+'px;height:'+size+'px;background:'+d.ball+';display:block"></span>';
+ return '<span class="emojiOrn" style="font-size:'+size+'px">'+d.emoji+'</span>';
+}
+
+var BGS=[
+ {name:"Taaron Wali Raat",css:"linear-gradient(180deg,#081c3a,#123a63 60%,#e8f4ff 60.2%,#ffffff)"},
+ {name:"Barf Gir Rahi Hai",css:"linear-gradient(180deg,#274b73,#7fb2dd 60%,#ffffff 60.2%,#eef7ff)"},
+ {name:"Ghar ki Garmi",css:"linear-gradient(180deg,#5c2e1e,#8a4a2b 60%,#6b3a24 60.2%,#4a2818)"},
+ {name:"Gulabi Shaam",css:"linear-gradient(180deg,#4a1e4f,#a13d6e 60%,#ffe3ef 60.2%,#fff0f6)"}
+];
+var LIGHTS=[{name:"Band"},{name:"Rang Birangi",colors:["#ff4d6d","#ffc94d","#4da3ff","#2fbf71","#b06ee8"]},{name:"Sunehri",colors:["#ffd76a","#ffb347"]},{name:"Safed Chamak",colors:["#ffffff","#cfe8ff"]}];
+var GARLANDS=[{name:"Nahi",color:null},{name:"Sunehri",color:"#ffc94d"},{name:"Laal",color:"#ff5c73"},{name:"Chaandi",color:"#e8eef7"},{name:"Gulabi",color:"#ff9ec7"}];
+var STARS=[{name:"Nahi",emoji:""},{name:"Sunehra Taara",emoji:"⭐"},{name:"Chamakta Taara",emoji:"🌟"},{name:"Laal Taara",emoji:"✴️"}];
+
+var design=null;
+function freshDesign(){return {bg:0,lights:1,garland:1,star:1,snowman:true,ornaments:[]};}
+design=freshDesign();
+var selectedPal=null,selectedPlaced=-1,mode="solo",timerInt=null,timeLeft=0,submitted=false;
+
+function treeSVG(d){
+ var g=GARLANDS[d.garland].color;
+ var garland=g?'<path d="M70 150 Q200 205 330 150" fill="none" stroke="'+g+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14"/><path d="M48 255 Q200 320 352 255" fill="none" stroke="'+g+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14"/><path d="M28 370 Q200 445 372 370" fill="none" stroke="'+g+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14"/>':"";
+ return '<svg class="treeSvg" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">'
+ +'<rect x="182" y="428" width="36" height="46" rx="6" fill="#6b3a24"/>'
+ +'<path d="M200 38 L292 205 L108 205 Z" fill="#166b45"/>'
+ +'<path d="M200 128 L332 330 L68 330 Z" fill="#125c3a"/>'
+ +'<path d="M200 232 L368 452 L32 452 Z" fill="#0d4d30"/>'
+ +'<path d="M200 38 L292 205 L200 205 Z" fill="#1a7a4f" opacity=".65"/>'
+ +'<path d="M200 128 L332 330 L200 330 Z" fill="#177049" opacity=".6"/>'
+ +'<path d="M200 232 L368 452 L200 452 Z" fill="#12603c" opacity=".6"/>'
+ +garland+'</svg>';
+}
+function lightPositions(){
+ var pts=[],rows=[[16,34,66],[30,26,74],[44,20,80],[58,15,85],[72,11,89],[84,14,86]];
+ rows.forEach(function(r,row){
+   var n=5+row;
+   for(var i=0;i<n;i++){var t=n===1?.5:i/(n-1);pts.push({x:r[1]+(r[2]-r[1])*t,y:r[0]+Math.sin(t*Math.PI)*3.2});}
+ });
+ return pts;
+}
+function renderScene(el,d,interactive){
+ el.innerHTML="";
+ var sky=document.createElement("div");sky.className="sky";sky.style.background=BGS[d.bg].css;el.appendChild(sky);
+ for(var i=0;i<26;i++){var s=document.createElement("span");s.className="snowdot";var sz=3+((i*7)%5);s.style.width=sz+"px";s.style.height=sz+"px";s.style.left=((i*37)%100)+"%";s.style.top=(-4-(i%6)*4)+"%";s.style.animationDuration=(5+(i%5))+"s";s.style.animationDelay=(-i*.4)+"s";el.appendChild(s);}
+ var holder=document.createElement("div");holder.innerHTML=treeSVG(d);el.appendChild(holder.firstChild);
+ if(d.star>0){var st=document.createElement("div");st.className="starTop";st.textContent=STARS[d.star].emoji;el.appendChild(st);}
+ if(d.lights>0){
+   var cols=LIGHTS[d.lights].colors;
+   lightPositions().forEach(function(p,idx){var dot=document.createElement("span");dot.className="lightDot";dot.style.left=p.x+"%";dot.style.top=p.y+"%";dot.style.background=cols[idx%cols.length];dot.style.boxShadow="0 0 12px 3px "+cols[idx%cols.length];dot.style.animationDelay=(idx*.09)+"s";el.appendChild(dot);});
+ }
+ if(d.snowman){var sm=document.createElement("div");sm.className="snowman";sm.textContent="⛄";el.appendChild(sm);}
+ var gf=document.createElement("div");gf.className="gifts";gf.textContent="🎁🧦";el.appendChild(gf);
+ d.ornaments.forEach(function(o,idx){
+   var node=document.createElement("div");node.className="orn"+(interactive&&idx===selectedPlaced?" selected":"");
+   node.style.left=o.x+"%";node.style.top=o.y+"%";node.innerHTML=ornHTML(o.t,o.s||36);
+   if(interactive)attachPlacedDrag(node,idx);
+   el.appendChild(node);
+ });
+}
+function refresh(){
+ renderScene($("scene"),design,true);
+ $("countPill").textContent=design.ornaments.length+" sajawat";
+ $("bgBtn").querySelector("small").textContent=BGS[design.bg].name;
+ $("lightsBtn").querySelector("small").textContent=LIGHTS[design.lights].name;
+ $("garlandBtn").querySelector("small").textContent=GARLANDS[design.garland].name;
+ $("starBtn").querySelector("small").textContent=STARS[design.star].name;
+ $("snowmanBtn").querySelector("small").textContent=design.snowman?"Dikh raha hai":"Chhupa hai";
+ $("selBar").className="selBar"+(selectedPlaced>=0?" show":"");
+}
+
+/* Palette */
+ORNAMENTS.forEach(function(o){
+ var b=document.createElement("button");b.className="pal";b.dataset.id=o.id;
+ b.innerHTML=ornHTML(o.id,30)+"<span>"+o.label+"</span>";
+ b.addEventListener("pointerdown",function(e){startPaletteDrag(e,o.id,b);});
+ $("palette").appendChild(b);
+});
+function setSelectedPal(id){
+ selectedPal=id;
+ var pals=document.querySelectorAll(".pal");
+ pals.forEach(function(p){p.classList.toggle("active",p.dataset.id===id);});
+}
+function scenePos(e){
+ var r=$("scene").getBoundingClientRect();
+ return {x:Math.max(3,Math.min(97,(e.clientX-r.left)/r.width*100)),y:Math.max(3,Math.min(97,(e.clientY-r.top)/r.height*100)),inside:e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
+}
+function placeOrnament(id,x,y){
+ if(design.ornaments.length>=60){toast("Bas, tree bhar gaya. Kuch hata kar naya lagao.");return;}
+ design.ornaments.push({t:id,x:Math.round(x*10)/10,y:Math.round(y*10)/10,s:36});
+ selectedPlaced=design.ornaments.length-1;pop();refresh();
+}
+function startPaletteDrag(e,id,btn){
+ e.preventDefault();setSelectedPal(id);selectedPlaced=-1;refresh();
+ var ghost=document.createElement("div");ghost.className="dragGhost";ghost.innerHTML=ornHTML(id,42);document.body.appendChild(ghost);
+ var moved=false;
+ function move(ev){moved=true;ghost.style.left=ev.clientX+"px";ghost.style.top=ev.clientY+"px";}
+ move(e);
+ function up(ev){
+   document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);ghost.remove();
+   var p=scenePos(ev);
+   if(p.inside&&moved)placeOrnament(id,p.x,p.y);
+   else toast(ornDef(id).label+" chuna. Ab tree par tap karo jahan lagana hai.");
+ }
+ document.addEventListener("pointermove",move);document.addEventListener("pointerup",up);
+}
+$("scene").addEventListener("pointerdown",function(e){
+ if(e.target.closest(".orn"))return;
+ if(selectedPal){var p=scenePos(e);placeOrnament(selectedPal,p.x,p.y);}
+ else{selectedPlaced=-1;refresh();}
+});
+function attachPlacedDrag(node,idx){
+ node.addEventListener("pointerdown",function(e){
+   e.preventDefault();e.stopPropagation();selectedPlaced=idx;setSelectedPal(null);refresh();
+   function move(ev){var p=scenePos(ev);design.ornaments[idx].x=Math.round(p.x*10)/10;design.ornaments[idx].y=Math.round(p.y*10)/10;node.style.left=p.x+"%";node.style.top=p.y+"%";}
+   function up(){document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);pop();refresh();}
+   document.addEventListener("pointermove",move);document.addEventListener("pointerup",up);
+ });
+}
+$("biggerBtn").onclick=function(){if(selectedPlaced>=0){design.ornaments[selectedPlaced].s=Math.min(64,(design.ornaments[selectedPlaced].s||36)+8);refresh();}};
+$("smallerBtn").onclick=function(){if(selectedPlaced>=0){design.ornaments[selectedPlaced].s=Math.max(20,(design.ornaments[selectedPlaced].s||36)-8);refresh();}};
+$("removeBtn").onclick=function(){if(selectedPlaced>=0){design.ornaments.splice(selectedPlaced,1);selectedPlaced=-1;refresh();toast("Hata diya");}};
+$("undoBtn").onclick=function(){design.ornaments.pop();selectedPlaced=-1;refresh();};
+$("clearBtn").onclick=function(){design.ornaments=[];selectedPlaced=-1;refresh();toast("Tree saaf ho gaya, phir se sajao");};
+$("bgBtn").onclick=function(){design.bg=(design.bg+1)%BGS.length;pop();refresh();};
+$("lightsBtn").onclick=function(){design.lights=(design.lights+1)%LIGHTS.length;pop();refresh();};
+$("garlandBtn").onclick=function(){design.garland=(design.garland+1)%GARLANDS.length;pop();refresh();};
+$("starBtn").onclick=function(){design.star=(design.star+1)%STARS.length;pop();refresh();};
+$("snowmanBtn").onclick=function(){design.snowman=!design.snowman;pop();refresh();};
+$("autoBtn").onclick=function(){
+ var pool=ORNAMENTS.filter(function(o){return theme.colors.indexOf(o.color)>=0;});
+ if(pool.length<4)pool=ORNAMENTS;
+ design.ornaments=[];
+ var rows=[[24,38,62,4],[38,30,70,6],[52,24,76,7],[66,18,82,8],[79,15,85,8]];
+ rows.forEach(function(r){
+   for(var i=0;i<r[3];i++){
+     var t=r[3]===1?.5:i/(r[3]-1);
+     var jitter=((i*13+r[0])%7)-3;
+     design.ornaments.push({t:pool[(i+r[0])%pool.length].id,x:r[1]+(r[2]-r[1])*t+jitter*.4,y:r[0]+((i%2)?2.5:-2),s:34});
+   }
+ });
+ design.star=1;design.lights=1;design.garland=1;selectedPlaced=-1;jingle();refresh();
+ toast("Jadoo ho gaya. Ab apni pasand se badlo.");
+};
+
+/* Scoring */
+function judgeScores(d){
+ var n=d.ornaments.length;
+ var types={},colors={},left=0,right=0,top=0,bottom=0,themeHits=0;
+ d.ornaments.forEach(function(o){
+   types[o.t]=1;var c=ornDef(o.t).color;colors[c]=1;
+   if(o.x<50)left++;else right++;
+   if(o.y<55)top++;else bottom++;
+   if(theme.colors.indexOf(c)>=0)themeHits++;
+ });
+ var variety=Object.keys(types).length,colorCount=Object.keys(colors).length;
+ var santa=Math.min(10,Math.round((Math.min(n,26)/26*5)+(Math.min(variety,9)/9*3)+(d.star?1:0)+(d.snowman?1:0)));
+ var balance=n?1-Math.abs(left-right)/n:0;
+ var spread=n?1-Math.abs(top-bottom)/n:0;
+ var elf=n?Math.min(10,Math.round(balance*4+spread*3+(d.lights?1.5:0)+(d.garland?1.5:0))):0;
+ var themeRatio=n?themeHits/n:0;
+ var rani=n?Math.min(10,Math.round(themeRatio*7+(colorCount>=3?2:colorCount)+(d.star?1:0))):0;
+ if(n===0){santa=0;elf=0;rani=0;}
+ return [
+  {face:"🎅",name:"Santa Claus",score:santa,line:n<8?"Thodi aur sajawat karo, tree abhi khaali lag raha hai.":variety>=7?"Wah, kitni tarah ki sajawat hai. Dil khush ho gaya.":"Sundar hai, ek do nayi cheezein aur lagao."},
+  {face:"🧝",name:"Elf Chintu",score:elf,line:balance>.75?"Dono taraf barabar sajawat, bilkul perfect balance.":"Ek taraf zyada bhar gaya hai, dusri taraf bhi lagao."},
+  {face:"🦌",name:"Reindeer Rani",score:rani,line:themeRatio>.65?"Aaj ke theme "+theme.name+" ko khoob nibhaya hai.":"Theme ke rang thode aur use karo, number badhenge."}
+ ];
+}
+var lastScores=null,lastTotal=0;
+function showResult(){
+ lastScores=judgeScores(design);
+ lastTotal=lastScores.reduce(function(a,j){return a+j.score;},0);
+ renderScene($("resultScene"),design,false);
+ $("totalScore").textContent=lastTotal;
+ var starCount=Math.max(1,Math.round(lastTotal/30*5));
+ $("starRow").textContent="★★★★★".slice(0,starCount)+"☆☆☆☆☆".slice(0,5-starCount);
+ $("verdict").textContent=lastTotal>=26?"Shandaar. Ye tree kisi bade show me lag sakta hai.":lastTotal>=20?"Bahut sundar. Judges khush hain.":lastTotal>=13?"Achha prayas. Thodi aur sajawat se kamaal hoga.":"Shuruaat achhi hai. Aur sajao, phir dikhao.";
+ $("judges").innerHTML=lastScores.map(function(j){
+   return '<div class="judge"><div class="face">'+j.face+'</div><b>'+j.name+'</b><div class="score">'+j.score+'<span style="font-size:16px;color:var(--muted)">/10</span></div><p>'+j.line+'</p></div>';
+ }).join("");
+ jingle();show("screen-result");
+}
+$("doneBtn").onclick=function(){
+ if(design.ornaments.length<3){toast("Pehle kam se kam 3 sajawat lagao, phir judges ko dikhao.");return;}
+ if(mode==="room"){submitDesign();return;}
+ showResult();
+};
+$("againBtn").onclick=function(){show("screen-game");};
+$("soloBtn").onclick=function(){mode="solo";design=freshDesign();selectedPlaced=-1;setSelectedPal(null);$("gameTitle").textContent="Solo Sajao";$("timerPill").style.display="none";$("doneBtn").textContent="⭐ Judges ko Dikhao";refresh();show("screen-game");toast("Aaj ka theme, "+theme.name);};
+$("backHome").onclick=function(){stopTimer();show("screen-home");};
+document.querySelectorAll("[data-home]").forEach(function(b){b.onclick=function(){stopTimer();show("screen-home");};});
+
+/* Download card */
+function drawCard(){
+ var c=document.createElement("canvas");c.width=1080;c.height=1350;var x=c.getContext("2d");
+ var grad=x.createLinearGradient(0,0,0,1350);grad.addColorStop(0,"#0a2a4a");grad.addColorStop(.62,"#174a7a");grad.addColorStop(.63,"#ffffff");grad.addColorStop(1,"#e8f4ff");
+ x.fillStyle=grad;x.fillRect(0,0,1080,1350);
+ x.fillStyle="#ffffff";for(var i=0;i<90;i++){x.beginPath();x.arc((i*137)%1080,(i*211)%900,3+(i%4),0,7);x.fill();}
+ function tri(cx,top,w,h,col){x.fillStyle=col;x.beginPath();x.moveTo(cx,top);x.lineTo(cx+w/2,top+h);x.lineTo(cx-w/2,top+h);x.closePath();x.fill();}
+ x.fillStyle="#6b3a24";x.fillRect(512,1010,56,80);
+ tri(540,180,430,360,"#166b45");tri(540,360,620,420,"#125c3a");tri(540,560,800,500,"#0d4d30");
+ if(design.star>0){x.font="110px serif";x.textAlign="center";x.fillText(STARS[design.star].emoji,540,205);}
+ if(design.lights>0){var cols=LIGHTS[design.lights].colors;lightPositions().forEach(function(p,idx){x.fillStyle=cols[idx%cols.length];x.beginPath();x.arc(p.x/100*1080,120+p.y/100*980,11,0,7);x.fill();});}
+ design.ornaments.forEach(function(o){
+   var px=o.x/100*1080,py=120+o.y/100*980,d=ornDef(o.t),sz=(o.s||36)*1.7;
+   if(d.ball){x.fillStyle=d.ball.indexOf("gradient")>=0?"#f5a623":d.ball;x.beginPath();x.arc(px,py,sz/2,0,7);x.fill();x.fillStyle="#ffffffcc";x.beginPath();x.arc(px-sz*.16,py-sz*.18,sz*.14,0,7);x.fill();}
+   else{x.font=sz+"px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(d.emoji,px,py);}
+ });
+ if(design.snowman){x.font="130px serif";x.textAlign="center";x.fillText("⛄",930,1030);}
+ x.fillStyle="#07231c";x.fillRect(0,1140,1080,210);
+ x.fillStyle="#ffc94d";x.font="800 58px Nunito, sans-serif";x.textAlign="center";
+ var nm=($("nameInput").value.trim()||"Mera");
+ x.fillText(nm+" ka Christmas Tree",540,1215);
+ x.fillStyle="#ffffff";x.font="800 42px Nunito, sans-serif";
+ x.fillText("Judges Score "+lastTotal+" / 30, Theme "+theme.name,540,1275);
+ x.fillStyle="#cfe8d8";x.font="700 32px Nunito, sans-serif";
+ x.fillText("KhelAdda, Decorate My Tree",540,1322);
+ return c;
+}
+$("downloadBtn").onclick=function(){
+ var c=drawCard();var a=document.createElement("a");a.download="mera-christmas-tree.png";a.href=c.toDataURL("image/png");a.click();
+ toast("Photo card download ho gaya");
+};
+function shareText(){
+ return "Maine KhelAdda par apna Christmas tree sajaya aur judges se "+lastTotal+"/30 score paya. Aaj ka theme hai "+theme.name+". Tum bhi sajao, "+GAME_URL;
+}
+$("waBtn").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(shareText()),"_blank");};
+$("shareBtn").onclick=function(){
+ var txt="Decorate My Tree khelo, Christmas tree sajao aur doston ke saath contest karo. "+GAME_URL;
+ if(navigator.share){navigator.share({title:"Decorate My Tree",text:txt,url:GAME_URL}).catch(function(){});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast("Link copy ho gaya");}
+};
+
+/* Room contest with PeerJS */
+var peer=null,myId=null,myName="",isHost=false,roomCode="",conns={},players=[],submissions={},votes={},myVote=null,contestDesigns=[];
+function makeCode(){var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<5;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s;}
+function peerIdFor(code){return "kheladda-tree-"+code.toLowerCase();}
+function getName(){
+ myName=$("nameInput").value.trim();
+ if(!myName){myName="Khiladi "+Math.floor(10+Math.random()*90);$("nameInput").value=myName;}
+ return myName;
+}
+function broadcast(msg){Object.keys(conns).forEach(function(id){try{conns[id].send(msg);}catch(e){}});}
+function sendToHost(msg){var c=conns["host"];if(c)c.send(msg);}
+function renderPlayers(){
+ $("playerList").innerHTML=players.map(function(p){
+   return '<div class="player"><span class="dot"></span><span>'+escapeHtml(p.name)+(p.id===myId?" (tum)":"")+(p.host?" , Host":"")+'</span></div>';
+ }).join("");
+ $("lobbyMsg").textContent=players.length<2?"Kam se kam 2 khiladi chahiye. Dost ko code bhejo.":players.length+" khiladi taiyaar hain.";
+ if(isHost)$("startContestBtn").style.display=players.length>=2?"block":"none";
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function setupLobbyUI(){
+ $("roomCodeBig").textContent=roomCode;
+ var link=GAME_URL+"?room="+roomCode;
+ $("qrBox").innerHTML="";
+ try{new QRCode($("qrBox"),{text:link,width:180,height:180});}catch(e){$("qrBox").textContent=link;}
+ show("screen-lobby");renderPlayers();
+}
+$("waInvite").onclick=function(){
+ var txt="Mere Decorate My Tree contest me aao. Room code hai "+roomCode+". Yahan join karo, "+GAME_URL+"?room="+roomCode;
+ window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+};
+$("copyInvite").onclick=function(){
+ var link=GAME_URL+"?room="+roomCode;
+ if(navigator.clipboard)navigator.clipboard.writeText(link);
+ toast("Invite link copy ho gaya");
+};
+function cleanupPeer(){try{if(peer)peer.destroy();}catch(e){}peer=null;conns={};players=[];submissions={};votes={};}
+
+$("createRoomBtn").onclick=function(){
+ if(typeof Peer==="undefined"){toast("Room service load nahi hua. Internet check karke phir try karo, ya solo khelo.");return;}
+ getName();cleanupPeer();isHost=true;roomCode=makeCode();
+ peer=new Peer(peerIdFor(roomCode));
+ peer.on("open",function(id){
+   myId=id;players=[{id:id,name:myName,host:true}];setupLobbyUI();toast("Room ban gaya, doston ko code bhejo");
+ });
+ peer.on("connection",function(conn){
+   conn.on("open",function(){conns[conn.peer]=conn;});
+   conn.on("data",function(msg){hostHandle(conn,msg);});
+   conn.on("close",function(){
+     delete conns[conn.peer];
+     players=players.filter(function(p){return p.id!==conn.peer;});
+     broadcast({type:"lobby",players:players});renderPlayers();
+   });
+ });
+ peer.on("error",function(err){
+   if(err.type==="unavailable-id"){$("createRoomBtn").click();}
+   else toast("Room banane me dikkat aayi. Phir try karo.");
+ });
+};
+function hostHandle(conn,msg){
+ if(msg.type==="join"){
+   if(players.length>=8){conn.send({type:"full"});return;}
+   if(!players.some(function(p){return p.id===conn.peer;}))players.push({id:conn.peer,name:msg.name||"Khiladi"});
+   conns[conn.peer]=conn;
+   broadcast({type:"lobby",players:players});renderPlayers();pop();
+ }
+ else if(msg.type==="submit"){
+   submissions[conn.peer]={name:msg.name,design:msg.design};
+   checkAllSubmitted();
+ }
+ else if(msg.type==="vote"){
+   votes[conn.peer]=msg.target;
+   checkAllVoted();
+ }
+}
+$("joinBtn").onclick=function(){
+ var code=$("joinCode").value.trim().toUpperCase();
+ if(code.length<4){toast("Sahi room code daalo");return;}
+ if(typeof Peer==="undefined"){toast("Room service load nahi hua. Internet check karo.");return;}
+ getName();cleanupPeer();isHost=false;roomCode=code;
+ peer=new Peer();
+ peer.on("open",function(id){
+   myId=id;
+   var conn=peer.connect(peerIdFor(code),{reliable:true});
+   conns["host"]=conn;
+   conn.on("open",function(){conn.send({type:"join",name:myName});setupLobbyUI();$("lobbyMsg").textContent="Room me jud gaye. Host ke shuru karne ka intezaar karo.";});
+   conn.on("data",function(msg){guestHandle(msg);});
+   conn.on("error",function(){toast("Room nahi mila. Code check karo.");});
+ });
+ peer.on("error",function(){toast("Judne me dikkat aayi. Code aur internet check karo.");});
+};
+function guestHandle(msg){
+ if(msg.type==="lobby"){players=msg.players;renderPlayers();}
+ else if(msg.type==="full"){toast("Room bhar gaya hai, 8 khiladi ho gaye.");show("screen-home");}
+ else if(msg.type==="start"){startDecorating(msg.seconds);}
+ else if(msg.type==="votePhase"){contestDesigns=msg.designs;showVoting();}
+ else if(msg.type==="podium"){showPodium(msg.results);}
+}
+$("startContestBtn").onclick=function(){
+ if(players.length<2){toast("Kam se kam 2 khiladi chahiye");return;}
+ submissions={};votes={};
+ broadcast({type:"start",seconds:90});
+ startDecorating(90);
+};
+function startDecorating(seconds){
+ mode="room";submitted=false;myVote=null;
+ design=freshDesign();selectedPlaced=-1;setSelectedPal(null);
+ $("gameTitle").textContent="Contest, Tree Sajao";
+ $("doneBtn").textContent="✅ Sajawat Bhej Do";
+ $("timerPill").style.display="inline-block";
+ refresh();show("screen-game");
+ toast("90 second shuru. Jaldi sajao.");
+ startTimer(seconds);
+}
+function startTimer(sec){
+ stopTimer();timeLeft=sec;$("timerPill").textContent=timeLeft+" sec";
+ timerInt=setInterval(function(){
+   timeLeft--;$("timerPill").textContent=Math.max(0,timeLeft)+" sec";
+   if(timeLeft===10)toast("Sirf 10 second bache hain");
+   if(timeLeft<=0){stopTimer();if(!submitted)submitDesign();}
+ },1000);
+}
+function stopTimer(){if(timerInt)clearInterval(timerInt);timerInt=null;}
+function submitDesign(){
+ if(submitted)return;submitted=true;stopTimer();
+ var payload={type:"submit",name:myName,design:JSON.parse(JSON.stringify(design))};
+ if(isHost){submissions[myId]={name:myName,design:payload.design};checkAllSubmitted();}
+ else sendToHost(payload);
+ $("doneBtn").textContent="Bhej diya, doston ka intezaar karo";
+ toast("Sajawat bhej di. Baki doston ka intezaar karo.");
+}
+function checkAllSubmitted(){
+ var got=Object.keys(submissions).length;
+ toast(got+" / "+players.length+" sajawat aa gayi");
+ if(got>=players.length){
+   contestDesigns=players.map(function(p){return {id:p.id,name:p.name,design:submissions[p.id]?submissions[p.id].design:freshDesign()};});
+   broadcast({type:"votePhase",designs:contestDesigns});
+   showVoting();
+ }
+}
+function showVoting(){
+ show("screen-vote");
+ var g=$("gallery");g.innerHTML="";
+ contestDesigns.forEach(function(entry){
+   var card=document.createElement("div");card.className="voteCard";
+   var sc=document.createElement("div");sc.className="scene";card.appendChild(sc);
+   var title=document.createElement("p");title.style.fontWeight="900";title.style.margin="10px 0 0";
+   title.textContent=entry.id===myId?entry.name+" (tumhara tree)":entry.name+" ka tree";
+   card.appendChild(title);
+   var btn=document.createElement("button");btn.className="btn red";
+   btn.textContent=entry.id===myId?"Apne ko vote nahi de sakte":"❤️ Ise Vote Do";
+   btn.disabled=entry.id===myId;
+   btn.onclick=function(){
+     myVote=entry.id;
+     g.querySelectorAll(".voteCard").forEach(function(c){c.classList.remove("picked");});
+     card.classList.add("picked");
+     g.querySelectorAll("button").forEach(function(b){b.disabled=true;});
+     $("voteMsg").textContent="Vote de diya, baki ka intezaar karo";
+     pop();
+     if(isHost){votes[myId]=entry.id;checkAllVoted();}
+     else sendToHost({type:"vote",target:entry.id});
+   };
+   card.appendChild(btn);g.appendChild(card);
+   renderScene(sc,entry.design,false);
+ });
+}
+function checkAllVoted(){
+ if(Object.keys(votes).length<players.length)return;
+ var tally={};
+ contestDesigns.forEach(function(e){tally[e.id]={id:e.id,name:e.name,votes:0,design:e.design};});
+ Object.keys(votes).forEach(function(voter){if(tally[votes[voter]])tally[votes[voter]].votes++;});
+ var results=Object.keys(tally).map(function(k){return tally[k];}).sort(function(a,b){return b.votes-a.votes;});
+ broadcast({type:"podium",results:results});
+ showPodium(results);
+}
+var lastResults=[];
+function showPodium(results){
+ lastResults=results;show("screen-podium");jingle();
+ var winner=results[0];
+ $("winnerLine").textContent=winner?("Winner hai "+winner.name+", "+winner.votes+" vote ke saath"):"Contest khatam";
+ var medals=["🥇","🥈","🥉"];
+ var order=results.slice(0,3);
+ var pod=$("podium");pod.innerHTML="";
+ order.forEach(function(r,i){
+   var d=document.createElement("div");d.className="pod"+(i===0?" first":"");
+   d.innerHTML='<div class="medal">'+medals[i]+'</div><b>'+escapeHtml(r.name)+'</b><p class="note">'+r.votes+' vote</p>';
+   var sc=document.createElement("div");sc.className="scene";sc.style.marginTop="10px";d.appendChild(sc);
+   pod.appendChild(d);renderScene(sc,r.design,false);
+ });
+ if(results.length>3){
+   var rest=document.createElement("div");rest.className="card";rest.style.gridColumn="1/-1";
+   rest.innerHTML="<h2>Baki khiladi</h2>"+results.slice(3).map(function(r,i){return '<div class="player"><span>'+(i+4)+'.</span><span>'+escapeHtml(r.name)+'</span><span style="margin-left:auto">'+r.votes+' vote</span></div>';}).join("");
+   pod.appendChild(rest);
+ }
+}
+$("waResult").onclick=function(){
+ var w=lastResults[0];
+ var txt=w?("Decorate My Tree contest me "+w.name+" winner bana, "+w.votes+" vote ke saath. Tum bhi khelo, "+GAME_URL):("Decorate My Tree khelo, "+GAME_URL);
+ window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+};
+
+/* Deep link room */
+(function(){
+ var params=new URLSearchParams(window.location.search);
+ var room=params.get("room");
+ if(room){$("joinCode").value=room.toUpperCase();toast("Room code mil gaya. Naam likh kar Join Karo dabao.");}
+ refresh();
+})();
+</script>
+</body>
+</html>
