@@ -12,14 +12,14 @@
 <meta property="og:title" content="Draw Karo, Guess Karo, Desi Draw &amp; Guess">
 <meta property="og:description" content="Ek drawing banayega, baaki guess karenge! Desi words, Hinglish voice, QR join, doston aur couples ke liye, bina app aur bina login ke.">
 <meta property="og:url" content="https://kheladda.pages.dev/games/draw-guess-desi/">
-<meta property="og:image" content="https://kheladda.pages.dev/games/draw-guess-desi/banner.jpg">
+<meta property="og:image" content="https://kheladda.pages.dev/games/draw-guess-desi/banner.svg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Draw Karo Guess Karo, cute Indian cartoon faces aur drawing ke saath">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Draw Karo, Guess Karo, Desi Draw &amp; Guess">
 <meta name="twitter:description" content="Room code se doston ke saath drawing-guessing khelo, apne phone par.">
-<meta name="twitter:image" content="https://kheladda.pages.dev/games/draw-guess-desi/banner.jpg">
+<meta name="twitter:image" content="https://kheladda.pages.dev/games/draw-guess-desi/banner.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='88' height='88' rx='22' fill='%23ffb52e'/%3E%3Crect x='20' y='18' width='60' height='52' rx='8' fill='%23fff7e6'/%3E%3Cpath d='M28 58 Q40 30 52 48 T74 34' stroke='%23ff5d8f' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M62 78 L84 56 L92 64 L70 86 L58 90 Z' fill='%232dd4bf'/%3E%3C/svg%3E">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
@@ -2396,6 +2396,16 @@ function qrSVG(text){
   }
   window.KhelAddaVoice={play:playClip};
 })();
+</script>
+<button id="kaShare" style="position:fixed;right:14px;bottom:14px;z-index:99999;background:#25D366;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:900;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer">📲 Share</button>
+<script>
+document.getElementById('kaShare').addEventListener('click',function(){
+ var url=location.href.split('?')[0];
+ var name=document.title.split('|')[0].trim();
+ var text='🎮 '+name+' khelo KhelAdda par!\nNo download, no login. Room code bana kar doston ke saath khelo, kahin se bhi!\n👉 '+url+'\n🇮🇳 Made in India, Play with the World';
+ if(navigator.share){navigator.share({title:name,text:text,url:url}).catch(function(){});}
+ else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+});
 </script>
 </body>
 </html>
