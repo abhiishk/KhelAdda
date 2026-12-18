@@ -378,13 +378,13 @@ function newGame(players,settings){
   var tokenCount=settings.tokenCount||4;
   players.forEach(function(p){p.tokens=[];for(var i=0;i<tokenCount;i++)p.tokens.push(-1);p.kills=0;p.rank=0;p.badla=-1;p.sixes=0;p.botTakeover=false;});
   return {players:players,turn:0,dice:0,lastDice:0,phase:'roll',sixCount:0,tokenCount:tokenCount,
-    leaveOnOne:!!settings.leaveOnOne,online:!!settings.online,roomCode:settings.roomCode||'',
+    leaveOnOne:false,online:!!settings.online,roomCode:settings.roomCode||'',
     hostSeat:0,rankings:[],over:false,busy:false,rolling:false,deadline:0,
     commentary:{id:0,text:'🎙️ Khel shuru! Pehli baari, pehla chhakka kiska hoga?',speak:''},
     sound:{id:0,kind:''},log:[],moves:0,startedAt:Date.now()};
 }
 function globalCell(colorIdx,prog){return (STARTS[colorIdx]+prog)%52;}
-function canLeave(state,dice){return dice===6||(state.leaveOnOne&&dice===1);}
+function canLeave(state,dice){return dice===6;}
 function validMoves(state,seat,dice){
   var p=state.players[seat],out=[];
   if(p.rank)return out;
@@ -772,7 +772,7 @@ function render(){
   if(G.over)hint='Jashn manao! Result card doston ko bhejo 🎉';
   else if(G.phase==='move'&&isMyTurn())hint='✨ Chamakti hui goti chuno, '+G.dice+' kadam chalegi';
   else if(G.phase==='move')hint=cur.name+' soch raha hai kaun si goti chalaye… 🤔';
-  else if(canRoll)hint=G.leaveOnOne?'1 ya 6 aaya toh goti bahar niklegi!':'Chhakka (6) chahiye goti bahar nikaalne ke liye!';
+  else if(canRoll)hint='Chhakka (6) chahiye goti bahar nikaalne ke liye!';
   else if(cur.isBot||cur.botTakeover)hint='🤖 Computer chaal soch raha hai…';
   else hint=cur.name+' ke dice ka intezaar karo…';
   $('hint').textContent=hint;
@@ -1013,13 +1013,11 @@ function avatarFieldHTML(id,sel){
 }
 function modeFieldHTML(id){
   return '<label class="fl">GAME MODE</label><div class="seg" id="'+id+'">'+
-   '<button type="button" data-v="quick" class="sel">⚡ Quick<small>2 goti • 10 minute</small></button>'+
-   '<button type="button" data-v="classic">👑 Classic<small>4 goti • poora khel</small></button></div>'+
-   '<div class="switch-row"><div class="t">1 ya 6 par goti bahar<small>Band karne par sirf chhakka (6) chalega</small></div>'+
-   '<button type="button" class="switch on" id="'+id+'Leave" aria-label="1 ya 6 par goti bahar"></button></div>';
+   '<button type="button" data-v="quick">⚡ Quick<small>2 goti • 10 minute</small></button>'+
+   '<button type="button" data-v="classic" class="sel">👑 Classic<small>4 goti • poora khel</small></button></div>';
 }
 function wireSetup(nameId,avatarId,modeId){
-  var st={avatar:'🦁',mode:'quick',leaveOnOne:true};
+  var st={avatar:'🦁',mode:'classic',leaveOnOne:false};
   document.querySelectorAll('[data-chip]').forEach(function(ch){
     ch.addEventListener('click',function(){$(ch.dataset.target).value=ch.dataset.chip.replace(/\s+[^A-Za-z ]+$/,'');ensureAudio();playSound('pop');});
   });
@@ -1038,7 +1036,7 @@ function wireSetup(nameId,avatarId,modeId){
         if(st.mode==='classic'&&sw.classList.contains('on')){/* keep user choice */}
       });
     });
-    $(modeId+'Leave').addEventListener('click',function(){
+    var _lv=$(modeId+'Leave'); if(_lv)_lv.addEventListener('click',function(){
       this.classList.toggle('on');st.leaveOnOne=this.classList.contains('on');
     });
   }
@@ -1633,7 +1631,7 @@ function runSelfTests(){
   check('classic: 5 par goti bahar nahi',validMoves(g,0,5).length===0);
   check('classic: 6 par goti bahar',validMoves(g,0,6).length===4);
   g=mkGame(2,2,true);
-  check('quick: 1 par goti bahar',validMoves(g,0,1).length===2);
+  check('quick: 1 par goti bahar nahi, sirf 6',validMoves(g,0,1).length===0&&validMoves(g,0,6).length===2);
   /* capture */
   g=mkGame(2,4,false);
   g.players[0].tokens=[9,56,56,56];
