@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Operation Jugaad | Nadi Paar Chai Cart Bridge Game | KhelAdda</title>
+<meta name="description" content="Operation Jugaad khelo. Plank, rassi, drum aur anchor kheench kar nadi par bridge banao, budget sambhalo aur chai cart ko paar karwao. Solo ya 2 se 10 doston ke room me khelo.">
+<link rel="canonical" href="https://kheladda.pages.dev/games/operation-jugaad/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Operation Jugaad | KhelAdda">
+<meta property="og:description" content="Plank, rassi, drum aur anchor se bridge banao. Chai cart paar hoga ya nadi me jayega? Doston ke saath room bana kar khelo.">
+<meta property="og:url" content="https://kheladda.pages.dev/games/operation-jugaad/">
+<meta property="og:image" content="https://kheladda.pages.dev/games/operation-jugaad/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Operation Jugaad | KhelAdda">
+<meta name="twitter:description" content="Budget me bridge banao aur chai cart ko tez nadi ke paar le jao.">
+<meta name="twitter:image" content="https://kheladda.pages.dev/games/operation-jugaad/banner.jpg">
+<link rel="icon" href="data:,">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --ink:#fff7e8; --muted:#f3d9b8; --panel:#2b1a12; --panel2:#3a2417;
+  --orange:#ff8a2a; --yellow:#ffc93c; --teal:#19c2b8; --red:#ff4d4d; --green:#53d769;
+  --line:rgba(255,201,60,.35); --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(900px 420px at 85% -80px, rgba(255,138,42,.35), transparent 60%),
+    radial-gradient(700px 380px at 0% 30%, rgba(25,194,184,.18), transparent 60%),
+    linear-gradient(180deg,#1d110b,#140b07 60%,#0e0705);
+  color:var(--ink); min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+a{color:var(--yellow)}
+.wrap{max-width:980px;margin:0 auto;padding:10px 12px 28px}
+.topbar{display:flex;align-items:center;gap:8px;padding:6px 0 10px}
+.homebtn{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;
+  background:linear-gradient(180deg,#ff9d3c,#f06a12);color:#fff;border:2px solid #ffd9a8;
+  border-radius:999px;padding:7px 14px;min-height:40px;box-shadow:0 4px 0 #8a3c05;
+}
+.homebtn:active{transform:translateY(2px);box-shadow:0 2px 0 #8a3c05}
+.topbar .spacer{flex:1}
+.iconbtn{
+  border:2px solid var(--line);background:var(--panel2);color:var(--ink);
+  border-radius:999px;padding:7px 14px;font-weight:800;min-height:40px;
+}
+.iconbtn:active{transform:scale(.96)}
+h1{margin:2px 0 2px;font-size:clamp(30px,7vw,52px);line-height:1.02;letter-spacing:.5px;
+  text-shadow:0 3px 0 #7a2d05,0 6px 18px rgba(0,0,0,.5)}
+h1 .hl{color:var(--yellow)}
+.tagline{margin:0 0 12px;color:var(--muted);font-size:clamp(14px,3.6vw,17px);max-width:640px}
+.mission{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-bottom:10px;
+}
+.lvlbtn{
+  flex:1 1 100px;border:2px solid var(--line);background:var(--panel);color:var(--ink);
+  border-radius:14px;padding:8px 10px;text-align:left;font-weight:800;line-height:1.25;
+}
+.lvlbtn small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.lvlbtn.active{background:linear-gradient(180deg,#ff9d3c,#e85d0c);border-color:#ffe1b0;color:#fff}
+.lvlbtn.active small{color:#ffe9cf}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{
+  flex:1 1 140px;background:var(--panel);border:2px solid var(--line);border-radius:14px;
+  padding:8px 12px;font-size:13px;color:var(--muted);
+}
+.chip b{display:block;font-size:20px;color:var(--ink);line-height:1.15}
+.chip .bar{height:8px;border-radius:99px;background:#140b07;margin-top:6px;overflow:hidden}
+.chip .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .35s}
+.chip.warn b{color:var(--red)}
+.chip.warn .bar i{background:linear-gradient(90deg,var(--orange),var(--red))}
+.stage{
+  position:relative;border-radius:20px;overflow:hidden;border:3px solid #6b3a17;
+  box-shadow:0 18px 40px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,220,170,.25);
+  background:#87c7e8; touch-action:none; user-select:none;-webkit-user-select:none;
+}
+.stage svg{display:block;width:100%;height:auto}
+.slot{cursor:pointer}
+.slot .ghost{opacity:.28;transition:opacity .2s}
+.slot.compat .ghost{opacity:.95}
+.slot.compat .snapring{stroke:var(--yellow);stroke-width:3;stroke-dasharray:6 5;fill:rgba(255,201,60,.18)}
+.slot .snapring{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.55);stroke-width:1.6;stroke-dasharray:4 5}
+.slot.filled .snapring{display:none}
+.slot.hintflash .snapring{stroke:var(--green);stroke-width:4;fill:rgba(83,215,105,.25)}
+.jointdot{stroke:#2b1a12;stroke-width:2}
+.jointbad{animation:jointpulse .55s infinite alternate}
+@keyframes jointpulse{from{r:9}to{r:15}}
+.wave{animation:waveMove linear infinite}
+@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+.cloud{animation:cloudMove 46s linear infinite}
+@keyframes cloudMove{from{transform:translateX(-40px)}to{transform:translateX(60px)}}
+.steam{animation:steamUp 1.6s ease-in-out infinite;opacity:.85}
+@keyframes steamUp{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-14px);opacity:0}}
+.msg{
+  margin:10px 0 0;background:var(--panel);border:2px solid var(--line);border-radius:14px;
+  padding:10px 14px;font-size:15px;line-height:1.45;min-height:48px;
+}
+.msg b{color:var(--yellow)}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tool{
+  flex:1 1 130px;border:3px solid var(--line);background:linear-gradient(180deg,#4a2c18,#33200f);
+  color:var(--ink);border-radius:16px;padding:10px 8px;text-align:center;font-weight:800;
+  touch-action:none;user-select:none;-webkit-user-select:none;position:relative;
+}
+.tool .ic{font-size:30px;display:block;line-height:1.1}
+.tool small{display:block;color:var(--muted);font-weight:700;font-size:12px;margin-top:2px}
+.tool .cost{color:var(--yellow)}
+.tool.selected{border-color:var(--yellow);background:linear-gradient(180deg,#7a4416,#54300f);box-shadow:0 0 0 3px rgba(255,201,60,.35)}
+.tool.cant{opacity:.45}
+.dragghost{
+  position:fixed;z-index:60;pointer-events:none;font-size:44px;transform:translate(-50%,-70%);
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));display:none;
+}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bigbtn{
+  flex:2 1 200px;border:none;border-radius:16px;padding:14px 16px;font-size:19px;font-weight:900;
+  background:linear-gradient(180deg,#37e08b,#159a52);color:#fff;box-shadow:0 5px 0 #0b5c30;
+}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #0b5c30}
+.bigbtn:disabled{opacity:.5}
+.actbtn{
+  flex:1 1 110px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);
+  border-radius:16px;padding:12px 10px;font-weight:800;
+}
+.actbtn:disabled{opacity:.45}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;color:var(--muted);font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid #2b1a12}
+.panel{
+  margin-top:16px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;
+}
+.panel h2{margin:0 0 6px;font-size:21px}
+.panel p{color:var(--muted);line-height:1.55;margin:6px 0}
+.panel ol{color:var(--muted);line-height:1.65;margin:6px 0;padding-left:22px}
+.roomrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.roomrow input{
+  flex:1 1 150px;min-height:44px;border-radius:12px;border:2px solid var(--line);
+  background:#140b07;color:var(--ink);padding:10px 12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+}
+.roombtn{
+  border:none;border-radius:12px;padding:11px 16px;font-weight:900;color:#fff;min-height:44px;
+  background:linear-gradient(180deg,#ff9d3c,#e85d0c);box-shadow:0 4px 0 #8a3c05;
+}
+.roombtn.alt{background:linear-gradient(180deg,#22d3c5,#0e8f86);box-shadow:0 4px 0 #075f59}
+.roombtn.wa{background:linear-gradient(180deg,#3be07a,#1da851);box-shadow:0 4px 0 #0f6b32;text-decoration:none;display:inline-flex;align-items:center}
+.players{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.players span{background:#140b07;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+#qrbox{margin-top:12px;display:none;background:#fff;padding:12px;border-radius:14px;width:fit-content}
+#qrbox small{display:block;color:#333;font-weight:800;text-align:center;margin-top:6px}
+.result{
+  display:none;margin-top:14px;border-radius:18px;padding:18px;text-align:center;
+  background:linear-gradient(180deg,#4a2c10,#2b1a0c);border:3px solid var(--yellow);
+  box-shadow:0 14px 34px rgba(0,0,0,.5);
+}
+.result.show{display:block;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.result .stars{font-size:44px;letter-spacing:6px;line-height:1.1}
+.result h2{margin:4px 0;font-size:26px}
+.result p{color:var(--muted);margin:6px 0 12px;line-height:1.55}
+.result .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+footer a{font-weight:800;text-decoration:none}
+.confetti{position:fixed;top:-14px;z-index:70;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
+@media (prefers-reduced-motion:reduce){
+  .wave,.cloud,.steam,.jointbad{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="homebtn" href="../../" aria-label="KhelAdda home par wapas jao">&#127968; KhelAdda</a>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="shareBtn" type="button">&#128228; Share</button>
+    <button class="iconbtn" id="muteBtn" type="button" aria-label="Awaaz band ya chalu karo">&#128266;</button>
+  </div>
+
+  <h1>Operation <span class="hl">Jugaad</span></h1>
+  <p class="tagline">Nadi tez hai, budget kam hai aur chai cart ko paar jana hai. Plank, rassi, drum aur anchor kheench kar bridge banao, phir balance test karo.</p>
+
+  <div class="mission" id="lvlRow" role="tablist" aria-label="Mission chuno"></div>
+
+  <div class="hud">
+    <div class="chip" id="budgetChip">Budget bacha<b id="budgetVal">&#8377;430</b><div class="bar"><i id="budgetBar" style="width:100%"></i></div></div>
+    <div class="chip">Nadi ka bahaav<b id="currentVal">Halka</b></div>
+    <div class="chip">Bridge ki taakat<b id="strengthVal">0%</b><div class="bar"><i id="strengthBar" style="width:0%"></i></div></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <svg id="scene" viewBox="0 0 800 450" role="img" aria-label="Nadi par jugaad bridge banane ka khel">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd98a"/><stop offset=".55" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff8a5c"/>
+        </linearGradient>
+        <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#22b8c9"/><stop offset="1" stop-color="#0b6e8c"/>
+        </linearGradient>
+        <linearGradient id="bank" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7ec850"/><stop offset="1" stop-color="#4a8f2f"/>
+        </linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#9a5f2a"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="800" height="450" fill="url(#sky)"/>
+      <circle cx="688" cy="70" r="38" fill="#fff3b0"/>
+      <circle cx="688" cy="70" r="52" fill="#fff3b0" opacity=".3"/>
+      <g class="cloud" fill="#ffffff" opacity=".85">
+        <ellipse cx="180" cy="58" rx="52" ry="17"/><ellipse cx="216" cy="46" rx="36" ry="15"/>
+        <ellipse cx="500" cy="40" rx="44" ry="14"/><ellipse cx="532" cy="30" rx="28" ry="12"/>
+      </g>
+      <path d="M0 210 Q140 130 300 190 T800 175 V450 H0 Z" fill="#5d9c46" opacity=".55"/>
+      <path d="M0 240 Q220 175 430 225 T800 215 V450 H0 Z" fill="#4a8f3a" opacity=".6"/>
+
+      <!-- workshop -->
+      <g>
+        <rect x="18" y="168" width="118" height="86" rx="6" fill="#8a5a33"/>
+        <rect x="18" y="168" width="118" height="86" rx="6" fill="none" stroke="#5d3a1c" stroke-width="3"/>
+        <path d="M6 172 L77 122 L148 172 Z" fill="#c0392b"/>
+        <path d="M6 172 L77 122 L148 172" fill="none" stroke="#8e2a20" stroke-width="5"/>
+        <rect x="58" y="204" width="38" height="50" rx="4" fill="#4a2c14"/>
+        <rect x="28" y="182" width="26" height="22" rx="3" fill="#ffe9a8" stroke="#5d3a1c" stroke-width="2"/>
+        <rect x="102" y="182" width="26" height="22" rx="3" fill="#ffe9a8" stroke="#5d3a1c" stroke-width="2"/>
+        <rect x="30" y="140" width="94" height="24" rx="6" fill="#2b1a12"/>
+        <text x="77" y="157" text-anchor="middle" font-size="14" font-weight="900" fill="#ffc93c">JUGAAD</text>
+        <circle cx="152" cy="238" r="17" fill="#2471a3" stroke="#15425e" stroke-width="3"/>
+        <rect x="136" y="230" width="32" height="5" fill="#15425e"/>
+        <rect x="8" y="240" width="52" height="9" rx="3" fill="url(#wood)" transform="rotate(-8 34 244)"/>
+      </g>
+
+      <!-- right bank tree and stall -->
+      <g>
+        <rect x="742" y="196" width="13" height="62" fill="#6b3a17"/>
+        <circle cx="748" cy="172" r="42" fill="#3e8f34"/>
+        <circle cx="716" cy="192" r="28" fill="#4da641"/>
+        <circle cx="778" cy="194" r="26" fill="#357d2c"/>
+        <rect x="648" y="214" width="62" height="40" rx="5" fill="#a9713d"/>
+        <path d="M640 216 L679 190 L718 216 Z" fill="#e67e22"/>
+        <text x="679" y="238" text-anchor="middle" font-size="13" font-weight="900" fill="#fff7e8">CHAI</text>
+      </g>
+
+      <!-- river -->
+      <rect x="150" y="300" width="500" height="150" fill="url(#river)"/>
+      <g id="waves"></g>
+      <g id="currentArrows"></g>
+
+      <!-- banks -->
+      <path d="M0 252 H170 L196 450 H0 Z" fill="url(#bank)"/>
+      <path d="M630 252 H800 V450 H604 Z" fill="url(#bank)"/>
+      <path d="M150 300 L196 450 H150 Z" fill="#c9a35f"/>
+      <path d="M650 300 L604 450 H650 Z" fill="#c9a35f"/>
+      <rect x="0" y="252" width="170" height="10" fill="#8a6a3a"/>
+      <rect x="630" y="252" width="170" height="10" fill="#8a6a3a"/>
+
+      <!-- anchor poles -->
+      <g stroke="#5d3a1c" stroke-width="7" stroke-linecap="round">
+        <line x1="168" y1="252" x2="168" y2="168"/>
+        <line x1="632" y1="252" x2="632" y2="168"/>
+      </g>
+      <circle cx="168" cy="166" r="8" fill="#ffc93c" stroke="#8a5a00" stroke-width="2"/>
+      <circle cx="632" cy="166" r="8" fill="#ffc93c" stroke="#8a5a00" stroke-width="2"/>
+
+      <g id="ropeLayer"></g>
+      <g id="supportLayer"></g>
+      <g id="deckLayer"></g>
+      <g id="jointLayer"></g>
+      <g id="fxLayer"></g>
+
+      <!-- chai cart -->
+      <g id="cart">
+        <g id="cartBody">
+          <rect x="-46" y="-58" width="92" height="40" rx="8" fill="#e67e22" stroke="#9a4d0d" stroke-width="3"/>
+          <rect x="-46" y="-58" width="92" height="13" rx="6" fill="#c0392b"/>
+          <text x="0" y="-28" text-anchor="middle" font-size="15" font-weight="900" fill="#ffffff">CHAI</text>
+          <path d="M-40 -58 L-30 -84 H30 L40 -58" fill="none" stroke="#7a3c05" stroke-width="5"/>
+          <rect x="-34" y="-92" width="68" height="10" rx="5" fill="#f39c12"/>
+          <ellipse cx="16" cy="-66" rx="13" ry="10" fill="#dfe6ea" stroke="#8a9aa3" stroke-width="2"/>
+          <path d="M28 -70 q12 -3 10 6" fill="none" stroke="#8a9aa3" stroke-width="3"/>
+          <path class="steam" d="M12 -80 q-4 -8 2 -13 q6 -5 2 -12" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="-34" cy="-70" r="9" fill="#f2c48d"/>
+          <path d="M-43 -74 a9 9 0 0 1 18 0 Z" fill="#2471a3"/>
+          <rect x="-40" y="-62" width="13" height="16" rx="4" fill="#2471a3"/>
+          <circle class="wheel" cx="-28" cy="-12" r="13" fill="#2b1a12"/>
+          <circle class="wheel" cx="28" cy="-12" r="13" fill="#2b1a12"/>
+          <g stroke="#ffc93c" stroke-width="3">
+            <line class="spoke" x1="-28" y1="-24" x2="-28" y2="0"/>
+            <line class="spoke" x1="-40" y1="-12" x2="-16" y2="-12"/>
+            <line class="spoke" x1="28" y1="-24" x2="28" y2="0"/>
+            <line class="spoke" x1="16" y1="-12" x2="40" y2="-12"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="msg" id="msg" aria-live="polite"></div>
+
+  <div class="tray" id="tray" aria-label="Samaan ki tray"></div>
+
+  <div class="actions">
+    <button class="bigbtn" id="testBtn" type="button">&#128663; Balance Test Karo</button>
+    <button class="actbtn" id="rewindBtn" type="button" disabled>&#9194; Rewind</button>
+    <button class="actbtn" id="hintBtn" type="button">&#128161; Hint</button>
+    <button class="actbtn" id="clearBtn" type="button">&#128465; Saaf Karo</button>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:#53d769"></i>Joint mazboot</span>
+    <span><i style="background:#ffc93c"></i>Joint kamzor</span>
+    <span><i style="background:#ff4d4d"></i>Joint khatre me</span>
+    <span>Lage hue samaan par tap karo, paisa wapas mil jayega.</span>
+  </div>
+
+  <div class="result" id="result" aria-live="polite"></div>
+
+  <section class="panel">
+    <h2>Doston ke saath khelo, 2 se 10 khiladi</h2>
+    <p>Ek dost room banaye, code ya QR baaki doston ko bheje. Sab ek hi bridge par saath me samaan lagayenge. Bina room ke solo bhi khel sakte ho.</p>
+    <div class="roomrow">
+      <button class="roombtn" id="createRoomBtn" type="button">Room Banao</button>
+      <input id="roomCodeInput" maxlength="6" placeholder="CODE" aria-label="Room code likho">
+      <button class="roombtn alt" id="joinRoomBtn" type="button">Room Join Karo</button>
+    </div>
+    <div class="roomrow" id="inviteRow" style="display:none">
+      <a class="roombtn wa" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp par bulao</a>
+      <button class="roombtn alt" id="copyCodeBtn" type="button">Code Copy Karo</button>
+    </div>
+    <p id="roomStatus">Abhi solo khel rahe ho.</p>
+    <div class="players" id="players"></div>
+    <div id="qrbox"><div id="qrcode"></div><small>QR scan karke room join karo</small></div>
+  </section>
+
+  <section class="panel">
+    <h2>Kaise khelein</h2>
+    <ol>
+      <li>Neeche tray se plank, rassi, drum ya anchor uthao aur chamakte hue snap point par kheench kar chhodo. Tap karke bhi laga sakte ho.</li>
+      <li>Pehle 5 plank se raasta banao. Phir har joint ko drum, rassi ya anchor se mazboot karo.</li>
+      <li>Joint ka rang dekho. Hara matlab mazboot, peela kamzor, laal matlab cart wahi girega.</li>
+      <li>Budget ke andar raho. Kam kharcha, zyada star. Phir Balance Test dabao aur chai cart paar karwao.</li>
+      <li>Cart gir jaye to ghabrao mat. Rewind dabao, laal joint theek karo aur dobara test karo.</li>
+    </ol>
+    <p><b>Samaan ki taakat:</b> Drum 35, Rassi 25, Anchor 20. Drum mehenga hai par sabse mazboot. Rassi aur anchor ka sahi jugaad sasta padta hai.</p>
+  </section>
+
+  <footer>
+    Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World</a> (gmtworld.space), Abhishek Sharma<br>
+    KhelAdda, India ka Dost Wala Gaming Adda
+  </footer>
+</div>
+<div class="dragghost" id="dragGhost"></div>
+
+<script>
+(function(){
+"use strict";
+var CANONICAL = "https://kheladda.pages.dev/games/operation-jugaad/";
+var COST = { plank:40, rope:25, drum:60, anchor:30 };
+var POWER = { drum:35, rope:25, anchor:20 };
+var ICON = { plank:"\uD83E\uDEB5", rope:"\uD83E\uDEA2", drum:"\uD83D\uDEE2\uFE0F", anchor:"\u2693" };
+var NAME = { plank:"Plank", rope:"Rassi", drum:"Drum", anchor:"Anchor" };
+var LEVELS = [
+  { name:"Mission 1", title:"Halki Nadi", current:"Halka bahaav", speed:14, budget:430, par:360,
+    needs:[0,20,30,30,20,0],
+    intro:"<b>Mission 1, Halki Nadi.</b> Budget <b>\u20B9430</b> hai. 5 plank lagao, phir joints mazboot karo. Rassi aur anchor ka jugaad drum se sasta padega." },
+  { name:"Mission 2", title:"Tez Bahaav", current:"Tez bahaav", speed:7, budget:500, par:430,
+    needs:[0,30,45,45,30,0],
+    intro:"<b>Mission 2, Tez Bahaav.</b> Budget <b>\u20B9500</b> hai. Beech wale joints par zyada zor padega, unhe khaas mazboot karo." },
+  { name:"Mission 3", title:"Toofani Current", current:"Toofani current", speed:3.5, budget:575, par:540,
+    needs:[0,40,55,55,40,0],
+    intro:"<b>Mission 3, Toofani Current.</b> Budget sirf <b>\u20B9575</b> hai aur bahaav sabse tez. Har rupya soch kar lagao, ek bhi galat samaan mehenga padega." }
+];
+var JOINT_X = [170,262,354,446,538,630];
+var DECK_Y = 252;
+
+var state = {
+  level:0,
+  placed:{ plank:[false,false,false,false,false], drum:[false,false,false,false],
+           rope:[false,false,false,false], anchor:[false,false] },
+  history:[], testing:false, cartX:96, cartY:DECK_Y, cartRot:0, won:false, attempts:0
+};
+var selectedTool = "plank";
+var muted = false;
+var audioCtx = null;
+
+function $(id){ return document.getElementById(id); }
+function level(){ return LEVELS[state.level]; }
+function spent(){
+  var s=0,k,i;
+  for(k in state.placed){ for(i=0;i<state.placed[k].length;i++){ if(state.placed[k][i]) s+=COST[k]; } }
+  return s;
+}
+function remaining(){ return level().budget - spent(); }
+function jointSupport(){
+  var sup=[0,0,0,0,0,0],i;
+  for(i=0;i<4;i++){
+    if(state.placed.drum[i]) sup[i+1]+=POWER.drum;
+    if(state.placed.rope[i]) sup[i+1]+=POWER.rope;
+  }
+  if(state.placed.anchor[0]) sup[2]+=POWER.anchor;
+  if(state.placed.anchor[1]) sup[3]+=POWER.anchor;
+  return sup;
+}
+function deckCount(){ return state.placed.plank.filter(Boolean).length; }
+function strengthPct(){
+  var sup=jointSupport(), need=level().needs, got=0,total=0,i;
+  for(i=0;i<6;i++){ total+=need[i]; got+=Math.min(sup[i],need[i]); }
+  var deckPart = deckCount()/5*50;
+  var jointPart = total? (got/total*50):50;
+  return Math.round(deckPart+jointPart);
+}
+function weakestJoint(){
+  var sup=jointSupport(), need=level().needs, worst=-1, worstGap=0,i;
+  for(i=1;i<5;i++){ var gap=need[i]-sup[i]; if(gap>worstGap){ worstGap=gap; worst=i; } }
+  return { joint:worst, gap:worstGap };
+}
+function setMsg(html){ $("msg").innerHTML = html; }
+
+/* ---------- sound ---------- */
+function beep(freq,dur,type,vol,when){
+  if(muted) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    var t = audioCtx.currentTime + (when||0);
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type||"sine"; o.frequency.setValueAtTime(freq,t);
+    g.gain.setValueAtTime(vol||.12,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t+dur+.02);
+  }catch(e){}
+}
+function sndPlace(){ beep(140,.16,"triangle",.2); beep(90,.2,"sine",.18,.03); }
+function sndRemove(){ beep(320,.12,"sine",.1); }
+function sndSplash(){
+  if(muted) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    var len = audioCtx.sampleRate*.5, buf = audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+    var d = buf.getChannelData(0), i;
+    for(i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+    var src=audioCtx.createBufferSource(); src.buffer=buf;
+    var f=audioCtx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=900;
+    var g=audioCtx.createGain(); g.gain.value=.35;
+    src.connect(f); f.connect(g); g.connect(audioCtx.destination); src.start();
+  }catch(e){}
+  beep(220,.5,"sine",.12); beep(150,.7,"sine",.12,.15);
+}
+function sndWin(){ [523,659,784,1046].forEach(function(f,i){ beep(f,.32,"triangle",.16,i*.13); }); }
+function sndCreak(){ beep(85,.35,"sawtooth",.07); beep(65,.4,"sawtooth",.06,.18); }
+
+/* ---------- scene drawing ---------- */
+var NS = "http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){
+  var n=document.createElementNS(NS,tag),k;
+  for(k in attrs) n.setAttribute(k,attrs[k]);
+  if(parent) parent.appendChild(n);
+  return n;
+}
+function drawWaves(){
+  var g=$("waves"); g.innerHTML="";
+  var rows=[322,356,392,424], r,i;
+  for(r=0;r<rows.length;r++){
+    var path=el("path",{fill:"none",stroke:"rgba(255,255,255,.55)","stroke-width":3,"stroke-linecap":"round","class":"wave"},g);
+    var d="M130 "+rows[r];
+    for(i=0;i<14;i++) d+=" q30 -12 60 0";
+    path.setAttribute("d",d);
+    path.style.animationDuration = (level().speed*(1+r*.25))+"s";
+  }
+  var a=$("currentArrows"); a.innerHTML="";
+  for(i=0;i<4;i++){
+    var x=230+i*110, y=340+(i%2)*46;
+    el("path",{d:"M"+x+" "+y+" h44 m-12 -9 l13 9 l-13 9",fill:"none",
+      stroke:"rgba(255,255,255,.75)","stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"},a);
+  }
+}
+function slotCenter(type,idx){
+  if(type==="plank") return {x:(JOINT_X[idx]+JOINT_X[idx+1])/2, y:DECK_Y};
+  if(type==="drum") return {x:JOINT_X[idx+1], y:322};
+  if(type==="rope") return {x:JOINT_X[idx+1], y:DECK_Y-6};
+  return {x:JOINT_X[idx+2], y:408};
+}
+function drawBridge(){
+  var ropeL=$("ropeLayer"), supL=$("supportLayer"), deckL=$("deckLayer"), jointL=$("jointLayer");
+  ropeL.innerHTML=""; supL.innerHTML=""; deckL.innerHTML=""; jointL.innerHTML="";
+  var i,g;
+
+  /* ropes first, behind deck */
+  for(i=0;i<4;i++){
+    g=el("g",{"class":"slot"+(state.placed.rope[i]?" filled":""),"data-type":"rope","data-idx":i},ropeL);
+    var jx=JOINT_X[i+1];
+    var poleX = i<2 ? 168 : 632;
+    if(state.placed.rope[i]){
+      el("line",{x1:poleX,y1:168,x2:jx,y2:DECK_Y-4,stroke:"#8a5a2b","stroke-width":5,"stroke-linecap":"round"},g);
+      el("line",{x1:poleX,y1:168,x2:jx,y2:DECK_Y-4,stroke:"#d9a45c","stroke-width":2,"stroke-dasharray":"7 6","stroke-linecap":"round"},g);
+      el("circle",{cx:jx,cy:DECK_Y-4,r:7,fill:"#5d3a1c"},g);
+    }else{
+      el("line",{x1:poleX,y1:168,x2:jx,y2:DECK_Y-4,stroke:"#ffffff","stroke-width":2.5,"stroke-dasharray":"5 7","class":"ghost"},g);
+    }
+    el("circle",{cx:jx,cy:DECK_Y-22,r:17,"class":"snapring"},g);
+    var rt=el("text",{x:jx,y:DECK_Y-16,"text-anchor":"middle","font-size":17,"class":"ghost"},g);
+    rt.textContent="\uD83E\uDEA2";
+  }
+
+  /* drums */
+  for(i=0;i<4;i++){
+    g=el("g",{"class":"slot"+(state.placed.drum[i]?" filled":""),"data-type":"drum","data-idx":i},supL);
+    var dx=JOINT_X[i+1];
+    if(state.placed.drum[i]){
+      el("line",{x1:dx,y1:DECK_Y+6,x2:dx,y2:296,stroke:"#5d3a1c","stroke-width":6},g);
+      el("rect",{x:dx-24,y:296,width:48,height:56,rx:9,fill:"#2471a3",stroke:"#15425e","stroke-width":3},g);
+      el("rect",{x:dx-24,y:310,width:48,height:7,fill:"#15425e"},g);
+      el("rect",{x:dx-24,y:334,width:48,height:7,fill:"#15425e"},g);
+      el("rect",{x:dx-24,y:296,width:48,height:10,rx:5,fill:"#e67e22"},g);
+    }else{
+      el("rect",{x:dx-24,y:296,width:48,height:56,rx:9,fill:"rgba(36,113,163,.35)",stroke:"#ffffff","stroke-width":2,"stroke-dasharray":"5 5","class":"ghost"},g);
+    }
+    el("circle",{cx:dx,cy:324,r:30,"class":"snapring"},g);
+  }
+
+  /* anchors */
+  for(i=0;i<2;i++){
+    g=el("g",{"class":"slot"+(state.placed.anchor[i]?" filled":""),"data-type":"anchor","data-idx":i},supL);
+    var ax=JOINT_X[i+2];
+    if(state.placed.anchor[i]){
+      el("line",{x1:ax,y1:DECK_Y+8,x2:ax,y2:392,stroke:"#3d4a52","stroke-width":3.5,"stroke-dasharray":"6 5"},g);
+      var at=el("text",{x:ax,y:424,"text-anchor":"middle","font-size":38},g);
+      at.textContent="\u2693";
+    }else{
+      var ag=el("text",{x:ax,y:424,"text-anchor":"middle","font-size":34,"class":"ghost"},g);
+      ag.textContent="\u2693";
+    }
+    el("circle",{cx:ax,cy:408,r:27,"class":"snapring"},g);
+  }
+
+  /* deck planks */
+  for(i=0;i<5;i++){
+    g=el("g",{"class":"slot"+(state.placed.plank[i]?" filled":""),"data-type":"plank","data-idx":i},deckL);
+    var x1=JOINT_X[i], x2=JOINT_X[i+1];
+    if(state.placed.plank[i]){
+      el("rect",{x:x1+2,y:DECK_Y-7,width:x2-x1-4,height:15,rx:4,fill:"url(#wood)",stroke:"#6b3f16","stroke-width":2.5},g);
+      el("line",{x1:x1+10,y1:DECK_Y-2,x2:x2-10,y2:DECK_Y-2,stroke:"rgba(90,50,15,.55)","stroke-width":2},g);
+      el("line",{x1:x1+10,y1:DECK_Y+3,x2:x2-10,y2:DECK_Y+3,stroke:"rgba(90,50,15,.4)","stroke-width":2},g);
+      el("circle",{cx:x1+12,cy:DECK_Y,r:2.6,fill:"#4a2c10"},g);
+      el("circle",{cx:x2-12,cy:DECK_Y,r:2.6,fill:"#4a2c10"},g);
+    }else{
+      el("rect",{x:x1+2,y:DECK_Y-7,width:x2-x1-4,height:15,rx:4,fill:"rgba(201,138,75,.3)",stroke:"#ffffff","stroke-width":2,"stroke-dasharray":"6 5","class":"ghost"},g);
+    }
+    el("rect",{x:x1+2,y:DECK_Y-16,width:x2-x1-4,height:32,rx:8,"class":"snapring"},g);
+  }
+
+  /* joint dots with strength */
+  var sup=jointSupport(), need=level().needs;
+  for(i=1;i<5;i++){
+    var ok = sup[i]>=need[i];
+    var close = !ok && sup[i]>=need[i]*.6;
+    var col = ok ? "#53d769" : (close ? "#ffc93c" : "#ff4d4d");
+    var c=el("circle",{cx:JOINT_X[i],cy:DECK_Y,r:9,fill:col,"class":"jointdot","data-joint":i},jointL);
+    if(state.badJoint===i) c.setAttribute("class","jointdot jointbad");
+    var t=el("text",{x:JOINT_X[i],y:DECK_Y-18,"text-anchor":"middle","font-size":13,"font-weight":900,
+      fill:"#ffffff",stroke:"rgba(43,26,18,.85)","stroke-width":3,"paint-order":"stroke"},jointL);
+    t.textContent = sup[i]+"/"+need[i];
+  }
+  bindSlots();
+}
+function drawCart(){
+  var cart=$("cart");
+  cart.setAttribute("transform","translate("+state.cartX+" "+state.cartY+") rotate("+state.cartRot+")");
+}
+function splash(x,y){
+  var fx=$("fxLayer"); fx.innerHTML="";
+  for(var i=0;i<26;i++){
+    var c=el("circle",{cx:x,cy:y,r:3+Math.random()*6,fill:"rgba(255,255,255,.9)"},fx);
+    var ang=Math.random()*Math.PI, dist=30+Math.random()*90;
+    var dx=Math.cos(ang)*dist, dy=-Math.abs(Math.sin(ang))*dist*.9;
+    c.animate([
+      {transform:"translate(0,0)",opacity:1},
+      {transform:"translate("+dx+"px,"+(dy+70)+"px)",opacity:0}
+    ],{duration:750+Math.random()*350,easing:"ease-out"});
+  }
+  setTimeout(function(){ fx.innerHTML=""; },1200);
+}
+
+/* ---------- HUD and tray ---------- */
+function renderLevels(){
+  var row=$("lvlRow"); row.innerHTML="";
+  LEVELS.forEach(function(lv,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="lvlbtn"+(i===state.level?" active":"");
+    b.setAttribute("role","tab");
+    b.innerHTML=lv.name+"<small>"+lv.title+" | Budget \u20B9"+lv.budget+"</small>";
+    b.addEventListener("click",function(){ requestAction({kind:"level",level:i}); });
+    row.appendChild(b);
+  });
+}
+function renderTray(){
+  var tray=$("tray"); tray.innerHTML="";
+  ["plank","rope","drum","anchor"].forEach(function(type){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="tool"+(selectedTool===type?" selected":"")+(remaining()<COST[type]?" cant":"");
+    b.setAttribute("data-tool",type);
+    var powerTxt = type==="plank" ? "Raasta banata hai" : "Taakat +"+POWER[type];
+    b.innerHTML='<span class="ic">'+ICON[type]+'</span>'+NAME[type]+
+      '<small>'+powerTxt+' | <span class="cost">\u20B9'+COST[type]+'</span></small>';
+    tray.appendChild(b);
+    attachDrag(b,type);
+  });
+}
+function renderHUD(){
+  $("budgetVal").textContent="\u20B9"+remaining();
+  $("budgetBar").style.width=Math.max(0,remaining()/level().budget*100)+"%";
+  $("budgetChip").className="chip"+(remaining()<60?" warn":"");
+  $("currentVal").textContent=level().current;
+  var s=strengthPct();
+  $("strengthVal").textContent=s+"%";
+  $("strengthBar").style.width=s+"%";
+  $("rewindBtn").disabled = state.history.length===0 && !state.crashed;
+  $("testBtn").disabled = state.testing;
+}
+function renderAll(){
+  renderLevels(); drawWaves(); drawBridge(); drawCart(); renderTray(); renderHUD();
+  highlightCompat();
+}
+
+/* ---------- placing ---------- */
+function canPlace(type,idx){
+  return !state.placed[type][idx] && remaining()>=COST[type] && !state.testing;
+}
+function applyPlace(type,idx,quiet){
+  if(state.placed[type][idx]) return false;
+  if(remaining()<COST[type]){
+    if(!quiet) setMsg("<b>Budget khatam!</b> "+NAME[type]+" ke liye \u20B9"+COST[type]+" chahiye, bacha hai \u20B9"+remaining()+". Kuch samaan wapas uthao ya sasta jugaad socho.");
+    beep(180,.2,"square",.08);
+    return false;
+  }
+  state.placed[type][idx]=true;
+  state.history.push({type:type,idx:idx});
+  state.won=false; $("result").className="result";
+  if(!quiet){
+    sndPlace();
+    var left=remaining();
+    if(type==="plank" && deckCount()===5) setMsg("<b>Raasta taiyaar!</b> Ab joints mazboot karo. Har joint ke upar taakat likhi hai, use zaroorat ke barabar ya zyada karo.");
+    else setMsg("<b>"+NAME[type]+" lag gaya.</b> Budget me \u20B9"+left+" bacha. Bridge ki taakat ab "+strengthPct()+"% hai.");
+  }
+  renderAll();
+  return true;
+}
+function applyRemove(type,idx,quiet){
+  if(!state.placed[type][idx]) return false;
+  state.placed[type][idx]=false;
+  state.history.push({type:type,idx:idx,removed:true});
+  state.won=false; $("result").className="result";
+  if(!quiet){ sndRemove(); setMsg("<b>"+NAME[type]+" wapas utha liya.</b> \u20B9"+COST[type]+" budget me wapas aa gaya."); }
+  renderAll();
+  return true;
+}
+function slotTap(type,idx){
+  if(state.testing) return;
+  if(state.placed[type][idx]){ requestAction({kind:"remove",type:type,idx:idx}); return; }
+  if(selectedTool!==type){
+    selectedTool=type; renderTray(); highlightCompat();
+    setMsg("<b>"+NAME[type]+" chuna hai.</b> Ab chamakte hue snap point par tap karo ya tray se kheench kar lao.");
+    return;
+  }
+  requestAction({kind:"place",type:type,idx:idx});
+}
+function bindSlots(){
+  var slots=document.querySelectorAll(".slot");
+  slots.forEach(function(s){
+    s.addEventListener("click",function(){
+      slotTap(s.getAttribute("data-type"),parseInt(s.getAttribute("data-idx"),10));
+    });
+  });
+}
+function highlightCompat(){
+  document.querySelectorAll(".slot").forEach(function(s){
+    var type=s.getAttribute("data-type"), idx=parseInt(s.getAttribute("data-idx"),10);
+    s.classList.toggle("compat", type===selectedTool && !state.placed[type][idx]);
+  });
+}
+
+/* drag from tray */
+function attachDrag(btn,type){
+  btn.addEventListener("pointerdown",function(ev){
+    if(state.testing) return;
+    selectedTool=type; renderTray(); highlightCompat();
+    var ghost=$("dragGhost");
+    var startX=ev.clientX, startY=ev.clientY, moved=false;
+    ghost.textContent=ICON[type];
+    function move(e){
+      if(Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)>12) moved=true;
+      if(moved){
+        ghost.style.display="block";
+        ghost.style.left=e.clientX+"px"; ghost.style.top=e.clientY+"px";
+      }
+    }
+    function up(e){
+      document.removeEventListener("pointermove",move);
+      document.removeEventListener("pointerup",up);
+      ghost.style.display="none";
+      if(!moved) return;
+      var svg=$("scene"), rect=svg.getBoundingClientRect();
+      var sx=(e.clientX-rect.left)/rect.width*800;
+      var sy=(e.clientY-rect.top)/rect.height*450;
+      var best=-1,bestD=1e9,i;
+      for(i=0;i<state.placed[type].length;i++){
+        if(state.placed[type][i]) continue;
+        var c=slotCenter(type,i);
+        var d=Math.hypot(c.x-sx,c.y-sy);
+        if(d<bestD){ bestD=d; best=i; }
+      }
+      if(best>=0 && bestD<95){
+        requestAction({kind:"place",type:type,idx:best});
+      }else{
+        setMsg("<b>Snap point ke paas chhodo.</b> "+NAME[type]+" ko chamakti hui jagah par kheench kar chhodo, woh khud chipak jayega.");
+      }
+    }
+    document.addEventListener("pointermove",move);
+    document.addEventListener("pointerup",up);
+  });
+}
+
+/* ---------- balance test ---------- */
+function findFailure(){
+  var i;
+  for(i=0;i<5;i++){ if(!state.placed.plank[i]) return {kind:"gap",idx:i,x:(JOINT_X[i]+JOINT_X[i+1])/2}; }
+  var sup=jointSupport(), need=level().needs;
+  for(i=1;i<5;i++){ if(sup[i]<need[i]) return {kind:"joint",idx:i,x:JOINT_X[i],gap:need[i]-sup[i]}; }
+  return null;
+}
+function runTest(){
+  if(state.testing) return;
+  state.testing=true; state.crashed=false; state.badJoint=-1;
+  state.attempts++;
+  $("result").className="result";
+  renderAll();
+  setMsg("<b>Balance test shuru!</b> Chai cart dheere dheere bridge par badh raha hai. Joints par nazar rakho.");
+  beep(196,.4,"triangle",.1);
+  var fail=findFailure();
+  var startX=96, endX=706;
+  var failX = fail ? fail.x : endX+40;
+  var t0=null, dur=3400;
+  function step(ts){
+    if(!t0) t0=ts;
+    var p=Math.min(1,(ts-t0)/dur);
+    var x=startX+(Math.min(failX,endX)-startX)*p;
+    state.cartX=x;
+    state.cartY=DECK_Y + Math.sin(p*40)*1.4;
+    state.cartRot=Math.sin(p*40)*1.1;
+    drawCart();
+    if(p<1){ requestAnimationFrame(step); return; }
+    if(fail){ crash(fail); } else { win(); }
+  }
+  requestAnimationFrame(step);
+}
+function crash(fail){
+  sndCreak();
+  state.badJoint = fail.kind==="joint" ? fail.idx : -1;
+  drawBridge();
+  var dir = fail.kind==="joint" && fail.idx>=3 ? 1 : -1;
+  var t0=null;
+  function fall(ts){
+    if(!t0) t0=ts;
+    var p=Math.min(1,(ts-t0)/850);
+    state.cartY=DECK_Y + p*p*105;
+    state.cartRot=dir*p*38;
+    state.cartX+=dir*p*1.6;
+    drawCart();
+    if(p<1){ requestAnimationFrame(fall); return; }
+    splash(state.cartX,352);
+    sndSplash();
+    state.testing=false; state.crashed=true;
+    renderAll();
+    if(fail.kind==="gap"){
+      setMsg("<b>Cart nadi me gaya!</b> Raaste me ek plank kam tha. <b>Rewind</b> dabao, khaali jagah par plank lagao aur dobara test karo.");
+    }else{
+      setMsg("<b>Joint number "+fail.idx+" toot gaya!</b> Wahan taakat "+fail.gap+" kam thi, laal chamakta joint dekho. <b>Rewind</b> dabao, wahan drum, rassi ya anchor lagao.");
+    }
+  }
+  setTimeout(function(){ requestAnimationFrame(fall); },420);
+}
+function win(){
+  state.testing=false; state.won=true; state.crashed=false;
+  state.cartY=DECK_Y; state.cartRot=0; drawCart();
+  sndWin(); confetti();
+  var s=spent(), par=level().par;
+  var stars = s<=par+20 ? 3 : (s<=par+65 ? 2 : 1);
+  var badge = stars===3 ? "Jugaad Master" : (stars===2 ? "Bridge Baazigar" : "Chai Bachao Champion");
+  var starTxt = "\u2605".repeat(stars)+"\u2606".repeat(3-stars);
+  var nextBtn = state.level<2
+    ? '<button class="roombtn" id="nextBtn" type="button">Agla Mission Khelo</button>'
+    : '<button class="roombtn" id="nextBtn" type="button">Mission 1 Se Dobara</button>';
+  $("result").innerHTML =
+    '<div class="stars" style="color:#ffc93c">'+starTxt+'</div>'+
+    "<h2>Chai cart paar ho gaya!</h2>"+
+    "<p><b>"+badge+"</b> ka khitaab mila. Kul kharcha \u20B9"+s+", budget se \u20B9"+remaining()+" bacha. "+
+    (stars===3?"Itne kam kharche me itna mazboot bridge, asli jugaad yahi hai.":
+     stars===2?"Bahut badhiya. Thoda aur sasta jugaad socho to 3 star pakke.":
+     "Bridge ban gaya, par kharcha zyada hua. Rassi aur anchor se kharcha kam karo.")+"</p>"+
+    '<div class="row">'+nextBtn+
+    '<button class="roombtn alt" id="replayBtn" type="button">Dobara Khelo</button>'+
+    '<button class="roombtn alt" id="shareScoreBtn" type="button">Score Share Karo</button></div>';
+  $("result").className="result show";
+  setMsg("<b>Shabaash!</b> Chai garam garam dusre kinare pahunch gayi. "+stars+" star mile.");
+  $("nextBtn").addEventListener("click",function(){
+    requestAction({kind:"level",level:(state.level+1)%3});
+  });
+  $("replayBtn").addEventListener("click",function(){
+    requestAction({kind:"clear"});
+  });
+  $("shareScoreBtn").addEventListener("click",function(){
+    shareText("Maine Operation Jugaad ke "+level().title+" mission me chai cart paar karwa diya, "+stars+" star ke saath. Tum budget me bridge bana sakte ho? "+CANONICAL);
+  });
+  renderAll();
+}
+function confetti(){
+  var colors=["#ffc93c","#ff8a2a","#19c2b8","#53d769","#ff4d6d"];
+  for(var i=0;i<60;i++){
+    var d=document.createElement("div");
+    d.className="confetti";
+    d.style.left=Math.random()*100+"vw";
+    d.style.width=(6+Math.random()*7)+"px";
+    d.style.height=(9+Math.random()*9)+"px";
+    d.style.background=colors[i%colors.length];
+    d.style.animationDuration=(1.8+Math.random()*1.6)+"s";
+    document.body.appendChild(d);
+    (function(node){ setTimeout(function(){ node.remove(); },3800); })(d);
+  }
+}
+
+/* ---------- actions, solo and room share these ---------- */
+function applyAction(a,quiet){
+  if(a.kind==="place") applyPlace(a.type,a.idx,quiet);
+  else if(a.kind==="remove") applyRemove(a.type,a.idx,quiet);
+  else if(a.kind==="clear"){
+    state.placed={plank:[false,false,false,false,false],drum:[false,false,false,false],
+      rope:[false,false,false,false],anchor:[false,false]};
+    state.history=[]; state.won=false; state.crashed=false; state.badJoint=-1;
+    state.cartX=96; state.cartY=DECK_Y; state.cartRot=0;
+    $("result").className="result";
+    if(!quiet) setMsg(level().intro);
+    renderAll();
+  }
+  else if(a.kind==="level"){
+    state.level=a.level; state.attempts=0;
+    applyAction({kind:"clear"},true);
+    if(!quiet) setMsg(level().intro);
+    renderAll();
+  }
+  else if(a.kind==="test"){ runTest(); }
+  else if(a.kind==="rewind"){
+    state.crashed=false; state.badJoint=-1;
+    state.cartX=96; state.cartY=DECK_Y; state.cartRot=0;
+    $("result").className="result";
+    if(state.history.length && !a.keepLast){
+      var last=state.history.pop();
+      state.placed[last.type][last.idx]=!!last.removed;
+      if(!quiet) setMsg("<b>Rewind ho gaya.</b> Aakhri samaan wapas ho gaya aur cart kinare par hai. Joint theek karke dobara test karo.");
+    }else if(!quiet){
+      setMsg("<b>Cart kinare par wapas aa gaya.</b> Laal joint ko mazboot karo, phir dobara Balance Test dabao.");
+    }
+    sndRemove(); renderAll();
+  }
+}
+$("testBtn").addEventListener("click",function(){ requestAction({kind:"test"}); });
+$("clearBtn").addEventListener("click",function(){ requestAction({kind:"clear"}); });
+$("rewindBtn").addEventListener("click",function(){
+  requestAction({kind:"rewind",keepLast:!!state.crashed});
+});
+$("hintBtn").addEventListener("click",function(){
+  var i;
+  for(i=0;i<5;i++){
+    if(!state.placed.plank[i]){
+      selectedTool="plank"; renderTray(); highlightCompat(); flashSlot("plank",i);
+      setMsg("<b>Hint:</b> Pehle raasta poora karo. Chamakti jagah par <b>plank</b> lagao, \u20B940 lagega.");
+      return;
+    }
+  }
+  var w=weakestJoint();
+  if(w.joint<0){
+    setMsg("<b>Hint:</b> Bridge taiyaar lag raha hai. Balance Test dabao, chai cart paar hona chahiye.");
+    return;
+  }
+  var j=w.joint, options=[];
+  if(!state.placed.rope[j-1] && POWER.rope>=w.gap) options.push({type:"rope",idx:j-1});
+  if((j===2||j===3) && !state.placed.anchor[j-2] && POWER.anchor>=w.gap) options.push({type:"anchor",idx:j-2});
+  if(!state.placed.drum[j-1]) options.push({type:"drum",idx:j-1});
+  if(!state.placed.rope[j-1]) options.push({type:"rope",idx:j-1});
+  if((j===2||j===3) && !state.placed.anchor[j-2]) options.push({type:"anchor",idx:j-2});
+  options.sort(function(a,b){ return COST[a.type]-COST[b.type]; });
+  var pick=options[0];
+  if(!pick){ setMsg("<b>Hint:</b> Joint "+j+" par jagah bhar gayi hai par taakat kam hai. Kuch samaan badal kar dekho."); return; }
+  selectedTool=pick.type; renderTray(); highlightCompat(); flashSlot(pick.type,pick.idx);
+  setMsg("<b>Hint:</b> Joint "+j+" ko "+w.gap+" taakat aur chahiye. Wahan <b>"+NAME[pick.type]+"</b> lagao, \u20B9"+COST[pick.type]+" lagega."+
+    (remaining()<COST[pick.type] ? " Budget kam hai, pehle kahin se samaan wapas uthao." : ""));
+});
+function flashSlot(type,idx){
+  var s=document.querySelector('.slot[data-type="'+type+'"][data-idx="'+idx+'"]');
+  if(!s) return;
+  s.classList.add("hintflash");
+  setTimeout(function(){ s.classList.remove("hintflash"); },2200);
+}
+
+/* ---------- share and mute ---------- */
+function shareText(text){
+  if(navigator.share){
+    navigator.share({title:"Operation Jugaad | KhelAdda",text:text,url:CANONICAL}).catch(function(){});
+  }else if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(function(){
+      setMsg("<b>Link copy ho gaya.</b> Doston ko bhej do aur room me saath khelo.");
+    }).catch(function(){});
+  }
+}
+$("shareBtn").addEventListener("click",function(){
+  shareText("Operation Jugaad khelo. Plank, rassi, drum aur anchor se nadi par bridge banao aur chai cart paar karwao. "+CANONICAL);
+});
+$("muteBtn").addEventListener("click",function(){
+  muted=!muted;
+  $("muteBtn").innerHTML = muted ? "\uD83D\uDD07" : "\uD83D\uDD0A";
+  if(!muted) beep(660,.15,"triangle",.12);
+});
+
+/* ---------- PeerJS room, 2 to 10 players ---------- */
+var peer=null, isHost=false, roomCode="", conns=[], hostConn=null, myName="";
+var playerNames={};
+function makeCode(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789", c="", i;
+  for(i=0;i<6;i++) c+=chars[Math.floor(Math.random()*chars.length)];
+  return c;
+}
+function roomStatus(t){ $("roomStatus").innerHTML=t; }
+function renderPlayers(){
+  var box=$("players"); box.innerHTML="";
+  Object.keys(playerNames).forEach(function(k){
+    var s=document.createElement("span");
+    s.textContent=playerNames[k];
+    box.appendChild(s);
+  });
+}
+function snapshot(){
+  return {level:state.level,placed:JSON.parse(JSON.stringify(state.placed))};
+}
+function loadSnapshot(snap){
+  state.level=snap.level;
+  state.placed=snap.placed;
+  state.history=[]; state.crashed=false; state.badJoint=-1;
+  state.cartX=96; state.cartY=DECK_Y; state.cartRot=0;
+  $("result").className="result";
+  renderAll();
+}
+function broadcast(data){
+  conns.forEach(function(c){ if(c.open) c.send(data); });
+}
+function requestAction(a){
+  if(hostConn && hostConn.open && !isHost){
+    hostConn.send({type:"action",action:a});
+    return;
+  }
+  applyAction(a);
+  if(isHost) broadcast({type:"state",snap:snapshot(),action:a});
+}
+function showInvite(code){
+  $("inviteRow").style.display="flex";
+  var link=CANONICAL+"?room="+code;
+  $("waBtn").href="https://wa.me/?text="+encodeURIComponent(
+    "Operation Jugaad me mere room me aao. Code hai "+code+". Bridge saath me banate hain. "+link);
+  var qr=$("qrcode"); qr.innerHTML="";
+  $("qrbox").style.display="block";
+  if(window.QRCode){
+    new QRCode(qr,{text:link,width:150,height:150});
+  }else{
+    qr.textContent=link;
+  }
+}
+$("copyCodeBtn").addEventListener("click",function(){
+  if(navigator.clipboard) navigator.clipboard.writeText(roomCode);
+  roomStatus("<b>Code copy ho gaya:</b> "+roomCode+". Doston ko bhej do.");
+});
+$("createRoomBtn").addEventListener("click",function(){
+  if(!window.Peer){ roomStatus("Room seva abhi load nahi hui. Internet check karke dobara koshish karo, solo khel sakte ho."); return; }
+  roomCode=makeCode();
+  myName="Host (tum)";
+  peer=new Peer("kheladda-jugaad-"+roomCode);
+  roomStatus("Room ban raha hai...");
+  peer.on("open",function(){
+    isHost=true;
+    playerNames={me:myName};
+    renderPlayers(); showInvite(roomCode);
+    roomStatus("<b>Room taiyaar hai. Code: "+roomCode+"</b> Ye code, QR ya WhatsApp link doston ko bhejo. 10 khiladi tak jud sakte hain.");
+    setMsg("<b>Room ban gaya.</b> Doston ke judne tak bridge banana shuru kar sakte ho, sabko wahi dikhega.");
+  });
+  peer.on("connection",function(conn){
+    if(conns.length>=9){
+      conn.on("open",function(){ conn.send({type:"full"}); setTimeout(function(){ conn.close(); },400); });
+      return;
+    }
+    conns.push(conn);
+    conn.on("open",function(){
+      playerNames[conn.peer]="Khiladi "+(conns.length+1);
+      renderPlayers();
+      conn.send({type:"welcome",snap:snapshot(),players:playerNames});
+      broadcast({type:"players",players:playerNames});
+      roomStatus("<b>"+Object.keys(playerNames).length+" khiladi room me hain.</b> Code: "+roomCode);
+      beep(880,.18,"triangle",.12);
+    });
+    conn.on("data",function(data){
+      if(data.type==="action"){
+        applyAction(data.action);
+        broadcast({type:"state",snap:snapshot(),action:data.action});
+      }
+    });
+    conn.on("close",function(){
+      conns=conns.filter(function(c){ return c!==conn; });
+      delete playerNames[conn.peer];
+      renderPlayers();
+      broadcast({type:"players",players:playerNames});
+    });
+  });
+  peer.on("error",function(){
+    roomStatus("Room banane me dikkat aayi. Dobara koshish karo, tab tak solo khelo.");
+  });
+});
+$("joinRoomBtn").addEventListener("click",function(){
+  var code=$("roomCodeInput").value.trim().toUpperCase();
+  if(code.length!==6){ roomStatus("<b>6 akshar ka code likho.</b> Host se sahi code maango."); return; }
+  if(!window.Peer){ roomStatus("Room seva abhi load nahi hui. Internet check karke dobara koshish karo."); return; }
+  roomCode=code;
+  peer=new Peer();
+  roomStatus("Room "+code+" se jud rahe hain...");
+  peer.on("open",function(){
+    hostConn=peer.connect("kheladda-jugaad-"+code,{reliable:true});
+    hostConn.on("open",function(){
+      roomStatus("<b>Room se jud gaye.</b> Host ke bridge par tum bhi samaan laga sakte ho.");
+    });
+    hostConn.on("data",function(data){
+      if(data.type==="welcome"){
+        loadSnapshot(data.snap);
+        playerNames=data.players; renderPlayers();
+        setMsg("<b>Room me swagat hai.</b> Sab milkar ek hi bridge bana rahe hain. Tray se samaan lagao.");
+      }else if(data.type==="state"){
+        if(data.action && data.action.kind==="test"){ runTest(); }
+        else loadSnapshot(data.snap);
+      }else if(data.type==="players"){
+        playerNames=data.players; renderPlayers();
+      }else if(data.type==="full"){
+        roomStatus("<b>Room bhar gaya hai.</b> Is room me 10 khiladi poore ho gaye hain.");
+      }
+    });
+    hostConn.on("error",function(){
+      roomStatus("Room se jud nahi paye. Code check karo aur host ko room chalu rakhne ko kaho.");
+    });
+  });
+  peer.on("error",function(){
+    roomStatus("Room se jud nahi paye. Code check karo, host ka room chalu hona chahiye.");
+  });
+});
+
+/* ---------- self test, har level ka hal verify karo ---------- */
+function verifySolvable(){
+  var report=[];
+  LEVELS.forEach(function(lv,li){
+    var best=1e9, d,r,a,i;
+    for(d=0;d<16;d++) for(r=0;r<16;r++) for(a=0;a<4;a++){
+      var sup=[0,0,0,0,0,0], cost=5*COST.plank;
+      for(i=0;i<4;i++){
+        if(d>>i&1){ sup[i+1]+=POWER.drum; cost+=COST.drum; }
+        if(r>>i&1){ sup[i+1]+=POWER.rope; cost+=COST.rope; }
+      }
+      if(a&1){ sup[2]+=POWER.anchor; cost+=COST.anchor; }
+      if(a&2){ sup[3]+=POWER.anchor; cost+=COST.anchor; }
+      var ok=true;
+      for(i=0;i<6;i++) if(sup[i]<lv.needs[i]) ok=false;
+      if(ok && cost<best) best=cost;
+    }
+    report.push({level:li+1,cheapest:best,budget:lv.budget,solvable:best<=lv.budget});
+  });
+  return report;
+}
+window.__jugaadSelfTest = verifySolvable;
+var check = verifySolvable();
+document.body.setAttribute("data-jugaad-solvable",
+  check.every(function(c){ return c.solvable; }) ? "yes" : "no");
+if(window.console) console.log("Operation Jugaad self test", check);
+
+/* ---------- start ---------- */
+var params=new URLSearchParams(location.search);
+var roomParam=params.get("room");
+if(roomParam) $("roomCodeInput").value=roomParam.toUpperCase().slice(0,6);
+renderAll();
+setMsg(level().intro + (roomParam ? " <b>Room code bhara hua hai, Join dabao.</b>" : ""));
+})();
+</script>
+</body>
+</html>
