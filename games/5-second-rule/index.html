@@ -10,7 +10,7 @@
 <meta property="og:description" content="Category aayegi, bomb tick karega, 5 second mein 3 naam zor se bolo! Galat hue toh category agle ko, aur point bhi chori ho sakta hai.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kheladda.pages.dev/games/5-second-rule/">
-<meta property="og:image" content="https://kheladda.pages.dev/games/5-second-rule/banner.png">
+<meta property="og:image" content="https://kheladda.pages.dev/games/5-second-rule/banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='58' r='38' fill='%23222'/%3E%3Crect x='40' y='12' width='20' height='14' rx='4' fill='%23f5a623'/%3E%3Ctext x='50' y='76' font-size='44' font-weight='bold' text-anchor='middle' fill='%23ffd23f' font-family='Arial'%3E5%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1178,6 +1178,16 @@ document.addEventListener("DOMContentLoaded",init);
   }
   window.KhelAddaVoice={play:playClip};
 })();
+</script>
+<button id="kaShare" style="position:fixed;right:14px;bottom:14px;z-index:99999;background:#25D366;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:900;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer">📲 Share</button>
+<script>
+document.getElementById('kaShare').addEventListener('click',function(){
+ var url=location.href.split('?')[0];
+ var name=document.title.split('|')[0].trim();
+ var text='🎮 '+name+' khelo KhelAdda par!\nNo download, no login. Room code bana kar doston ke saath khelo, kahin se bhi!\n👉 '+url+'\n🇮🇳 Made in India, Play with the World';
+ if(navigator.share){navigator.share({title:name,text:text,url:url}).catch(function(){});}
+ else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+});
 </script>
 </body>
 </html>
