@@ -501,8 +501,8 @@ c.classList.toggle("sel",NAMES[i].split(" ")[0]===v)})}
 nameInput.addEventListener("input",markNameChips);markNameChips();
 function playerName(){return nameInput.value.trim()||"Champion"}
 
-var LEVELS=[{n:1,label:"Chotu 🐢"},{n:2,label:"Dheere 🐰"},{n:3,label:"Tez 🦌"},{n:4,label:"Super 🚀"},{n:5,label:"Toofan 🌪️"}];
-var startLevel=parseInt(store("sgp_level")||"1",10);if(!(startLevel>=1&&startLevel<=5))startLevel=1;
+var LEVELS=[{n:1,label:"Chotu 🐢"},{n:2,label:"Dheere 🐰"},{n:3,label:"Tez 🦌"},{n:4,label:"Super 🚀"},{n:5,label:"Toofan 🌪️"},{n:6,label:"Bijli ⚡"},{n:7,label:"Aandhi 🌬️"},{n:8,label:"Rocket 🚀"},{n:9,label:"Barf Baarish ❄️"},{n:10,label:"Mahatoofan 🌪️"},{n:11,label:"Super Santa 🎅"},{n:12,label:"Champion 🏆"},{n:13,label:"Legend ⭐"},{n:14,label:"Impossible 🔥"},{n:15,label:"Santa Boss 👑"}];
+var startLevel=parseInt(store("sgp_level")||"1",10);if(!(startLevel>=1&&startLevel<=15))startLevel=1;
 LEVELS.forEach(function(L){var b=document.createElement("button");b.className="lvl"+(L.n===startLevel?" sel":"");
 b.innerHTML='<span class="n">'+L.n+"</span>"+L.label;
 b.onclick=function(){startLevel=L.n;store("sgp_level",String(L.n));sfx("click");
@@ -550,15 +550,15 @@ var COMBO_TITLES={3:"🔥 Garam Ho Gaya!",5:"🔥🔥 Aag Lag Gayi!",8:"🌪️ 
 for(var si=0;si<70;si++)G.snow.push({x:Math.random(),y:Math.random(),r:rand(1,3.2),s:rand(.02,.07),ph:rand(0,6.28)});
 
 function basketY(){return H-64}
-function fallSpeed(){return (105+G.level*38)*Math.min(1.25,H/560+0.35)}
-function spawnGap(){return Math.max(0.42,1.05-G.level*0.13)}
+function fallSpeed(){return (105+G.level*46)*Math.min(1.35,H/560+0.35)}
+function spawnGap(){return Math.max(0.24,1.05-G.level*0.06)}
 
 function spawnItem(forceType,forceX){
   var type=forceType;
   if(!type){
     if(G.stormT>0){type=srand()<0.85?"gift":"golden"}
     else{
-      var r=srand(),bad=0.10+G.level*0.022;
+      var r=srand(),bad=Math.min(0.34,0.10+G.level*0.018);
       if(r<bad)type=srand()<0.45?"bomb":"coal";
       else if(r<bad+0.055)type="golden";
       else if(r<bad+0.105)type="star";
@@ -742,7 +742,7 @@ function loop(ts){
   var dt=Math.min(0.05,(ts-G.lastTs)/1000||0.016);G.lastTs=ts;
   if(!G.paused&&!G.counting){
     G.elapsed+=dt;G.time-=dt;G.santaT+=dt;G.levelT+=dt;
-    if(G.levelT>=16&&G.level<5){G.level++;G.levelT=0;levelUp()}
+    if(G.levelT>=12&&G.level<15){G.level++;G.levelT=0;levelUp()}
     if(!G.stormDone&&G.elapsed>=G.stormAt){
       G.stormDone=true;G.stormT=5;G.spawnT=0;sfx("level");
       var sb=$("levelBanner");sb.textContent="❄️ Barf ka Toofan! ❄️";sb.classList.add("show");
@@ -1093,5 +1093,5 @@ document.getElementById('kaShare').addEventListener('click',function(){
  else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
 });
 </script>
-</body>
+<a href="../../" id="kheladdaHome" style="position:fixed;top:10px;left:10px;z-index:99999;background:linear-gradient(135deg,#b91c1c,#166534);color:#fff;text-decoration:none;font-weight:900;font-family:system-ui,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);border:2px solid #fbbf24;font-size:15px">🏠 KhelAdda</a></body>
 </html>
