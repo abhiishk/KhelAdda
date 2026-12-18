@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2471d3"/><stop offset="1" stop-color="#2fd67a"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<circle cx="1020" cy="150" r="180" fill="#ffffff" opacity="0.16"/><circle cx="1120" cy="520" r="220" fill="#000000" opacity="0.14"/><circle cx="120" cy="560" r="130" fill="#ffffff" opacity="0.12"/>
+<g fill="#ffd166"><circle cx="40" cy="42" r="17"/><circle cx="110" cy="42" r="17"/><circle cx="180" cy="42" r="17"/><circle cx="250" cy="42" r="17"/><circle cx="320" cy="42" r="17"/><circle cx="390" cy="42" r="17"/><circle cx="460" cy="42" r="17"/><circle cx="530" cy="42" r="17"/><circle cx="600" cy="42" r="17"/><circle cx="670" cy="42" r="17"/><circle cx="740" cy="42" r="17"/><circle cx="810" cy="42" r="17"/><circle cx="880" cy="42" r="17"/><circle cx="950" cy="42" r="17"/><circle cx="1020" cy="42" r="17"/><circle cx="1090" cy="42" r="17"/><circle cx="1160" cy="42" r="17"/></g>
+<text x="1010" y="330" font-size="190" text-anchor="middle">🎲</text>
+<text x="70" y="250" font-family="Arial, sans-serif" font-size="88" font-weight="900" fill="#ffffff">Ludo</text>
+<text x="74" y="378" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fff6dc">Goti kaato, commentary suno!</text>
+<rect x="70" y="520" width="340" height="66" rx="33" fill="#2a0a2e"/><text x="240" y="564" font-family="Arial, sans-serif" font-size="38" font-weight="900" fill="#ffd166" text-anchor="middle">KhelAdda</text>
+</svg>
