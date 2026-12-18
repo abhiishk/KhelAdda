@@ -241,7 +241,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
   var days=Math.max(0,Math.ceil(((now<xmas?xmas:ny)-now)/86400000));
   banner.innerHTML=(now<xmas?'🎄 Merry Christmas! Santa ke games khelo, doston ke saath room banao! 🎅':'🎉 Happy New Year! Naye saal ke games khelo, doston ke saath room banao! ✨')+'<small>'+(now<xmas?'Christmas me sirf '+days+' din baki! Scroll karo, Santa tumhare saath chalega!':'New Year ka jashn chal raha hai! Scroll karo, Santa tumhare saath chalega!')+' KhelAdda, Made in India, Play with the World</small>';
   document.body.insertBefore(banner,document.body.firstChild);
-  for(var i=0;i<90;i++){var s=document.createElement('div');s.className='snowflake';s.textContent=['❄','✦','•'][i%3];s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*20)+'px';s.style.animationDuration=(6+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.opacity=.5+Math.random()*.5;document.body.appendChild(s);}
+  for(var i=0;i<28;i++){var s=document.createElement('div');s.className='snowflake';s.textContent=['❄','✦','•'][i%3];s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*10)+'px';s.style.animationDuration=(6+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.opacity=.35+Math.random()*.35;document.body.appendChild(s);}
   var santa=document.createElement('div'); santa.id='santaSleigh'; santa.innerHTML='<span>🦌🛷🎅</span>'; document.body.appendChild(santa);
   function moveSanta(){var max=document.documentElement.scrollHeight-innerHeight;var p=max>0?scrollY/max:0;var x=p*(innerWidth-190);var y=70+p*(innerHeight-220);santa.style.transform='translate('+x+'px,'+y+'px)';}
   addEventListener('scroll',moveSanta,{passive:true}); addEventListener('resize',moveSanta); moveSanta();
@@ -249,7 +249,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
   var treeR=document.createElement('div');treeR.className='xmas-tree';treeR.style.right='4px';treeR.textContent='🎄';document.body.appendChild(treeR);
   ['🔔','⭐','🎁','🔔'].forEach(function(e,i){var o=document.createElement('div');o.className='xmas-ornament';o.textContent=e;o.style.left=(12+i*24)+'vw';o.style.animationDelay=(i*.3)+'s';document.body.appendChild(o);});
   var last=0;
-  addEventListener('pointermove',function(ev){var t=Date.now();if(t-last<45)return;last=t;var c=document.createElement('div');c.className='cursor-snow';c.textContent=['❄','✨','⭐'][Math.floor(Math.random()*3)];c.style.left=ev.clientX+'px';c.style.top=ev.clientY+'px';c.style.fontSize=(12+Math.random()*14)+'px';document.body.appendChild(c);setTimeout(function(){c.remove();},950);},{passive:true});
+  addEventListener('pointermove',function(ev){var t=Date.now();if(t-last<90)return;last=t;var c=document.createElement('div');c.className='cursor-snow';c.textContent=['❄','✨','⭐'][Math.floor(Math.random()*3)];c.style.left=ev.clientX+'px';c.style.top=ev.clientY+'px';c.style.fontSize=(12+Math.random()*14)+'px';document.body.appendChild(c);setTimeout(function(){c.remove();},950);},{passive:true});
   addEventListener('pointerdown',function(ev){for(var i=0;i<14;i++){var c=document.createElement('div');c.className='cursor-snow';c.textContent=['🎁','⭐','❄','✨'][i%4];c.style.left=(ev.clientX-40+Math.random()*80)+'px';c.style.top=(ev.clientY-20+Math.random()*40)+'px';c.style.fontSize='20px';document.body.appendChild(c);(function(el){setTimeout(function(){el.remove();},950);})(c);}},{passive:true});
  });
 })();
@@ -279,11 +279,11 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
     <span class="floaty" style="right:10%;bottom:22px;animation-delay:.3s" aria-hidden="true">🎈</span>
     <span class="kicker">🇮🇳 MADE IN INDIA • PLAY WITH THE WORLD 🌍</span>
     <h1>India's Best <span class="hl1">Gaming</span> <span class="hl2">Platform</span>, Play with the <span class="hl3">World!</span></h1>
-    <p class="sub">23 free games. No download. No login.<br>Doston ke saath abhi khelo, ghar baithe, kahin se bhi!</p>
+    <p class="sub">Room banao, code bhejo, duniya bhar ke dost ek saath khelo.<br>23 free games, no download, no login. Bas link kholo aur khel shuru!</p>
     <a class="cta" href="#games">▶ Khelna Shuru Karo</a>
     <button class="voicechip" id="voiceBtn" aria-pressed="false">🎙️ Voice greeting suno (OFF)</button>
     <div class="stats">
-      <div class="stat"><b>22</b><span>Free Games</span></div>
+      <div class="stat"><b>23</b><span>Free Games</span></div>
       <div class="stat"><b>1–100</b><span>Players ek saath</span></div>
       <div class="stat"><b>₹0</b><span>Free Forever</span></div>
       <div class="stat"><b>0</b><span>Download / Login</span></div>
