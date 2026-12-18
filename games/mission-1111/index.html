@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mission 11:11, Taaron Wali Date | KhelAdda</title>
+<meta name="description" content="Mission 11:11 KhelAdda ka couple game hai. Star map kholo, 500 fictional credits me virtual date plan karo, ek ko khane ke daam dikhenge, dusre ko safar aur jagah ke. Room code se do phone par khelo, ya akele computer saathi ke saath.">
+<link rel="canonical" href="https://kheladda.pages.dev/games/mission-1111/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mission 11:11, Taaron Wali Date | KhelAdda">
+<meta property="og:description" content="500 credits, ek virtual date, aur taaron me chhupa ek raaz. Room banao, code bhejo, saath khelo. No download, no login.">
+<meta property="og:url" content="https://kheladda.pages.dev/games/mission-1111/">
+<meta property="og:image" content="banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mission 11:11, Taaron Wali Date | KhelAdda">
+<meta name="twitter:description" content="500 credits, ek virtual date, aur taaron me chhupa ek raaz.">
+<meta name="twitter:image" content="banner.jpg">
+<meta name="theme-color" content="#0b1026">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --night:#0b1026; --night2:#141b3d; --card:#1a2247; --card2:#212b57;
+  --gold:#ffd166; --gold2:#f4a950; --pink:#ff8fab; --mint:#8be9c9;
+  --ink:#f4f1e6; --soft:#c9cdea; --dim:#8f97c4; --line:rgba(255,209,102,.22);
+  --good:#7be495; --bad:#ff7b7b; --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(120% 70% at 50% -10%,#2a3570 0%,var(--night2) 45%,var(--night) 100%);
+  min-height:100dvh;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:14px 16px 40px}
+h1,h2,h3{font-family:'Baloo 2',cursive;margin:0;line-height:1.15}
+button{font-family:inherit;cursor:pointer}
+.topbar{display:flex;align-items:center;gap:8px;padding:2px 0 10px}
+.homebtn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);
+  border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;
+  font-size:13px;padding:8px 12px;border-radius:999px;min-height:36px}
+.topbar .sp{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.08);color:var(--ink);font-size:17px;display:grid;place-items:center}
+.hero{text-align:center;padding:8px 0 4px}
+.clock{font-family:'Baloo 2',cursive;font-size:15px;letter-spacing:3px;color:var(--gold);
+  border:1px solid var(--line);display:inline-block;padding:4px 14px;border-radius:999px;
+  background:rgba(255,209,102,.08)}
+.hero h1{font-size:clamp(38px,10vw,54px);font-weight:800;margin-top:10px;
+  background:linear-gradient(180deg,#fff6dd,var(--gold) 60%,var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--soft);margin:8px auto 0;max-width:420px;font-size:15.5px;line-height:1.55}
+.moonline{font-size:20px;letter-spacing:10px;color:var(--gold);opacity:.85;margin-top:6px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;margin-top:16px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card h2{font-size:21px;color:#fff3d6}
+.card .sub{color:var(--soft);font-size:14px;margin-top:5px;line-height:1.5}
+label.f{display:block;font-weight:800;font-size:13px;color:var(--gold);margin:14px 0 6px;letter-spacing:.4px}
+input[type=text],input[type=date],textarea{width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);
+  color:var(--ink);border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{resize:vertical;min-height:76px}
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:15px 16px;font-size:16.5px;
+  font-weight:800;font-family:'Baloo 2',cursive;letter-spacing:.3px;margin-top:12px;min-height:52px;
+  transition:transform .12s ease,filter .12s ease}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:linear-gradient(180deg,#ffe29a,var(--gold) 55%,var(--gold2));color:#3a2403;
+  box-shadow:0 8px 20px rgba(244,169,80,.35)}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line)}
+.btn.pink{background:linear-gradient(180deg,#ffb3c6,var(--pink));color:#4a0e22}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btnrow{display:flex;gap:10px}.btnrow .btn{flex:1}
+.modes{display:grid;gap:10px;margin-top:14px}
+.mode{display:flex;gap:12px;align-items:center;text-align:left;width:100%;
+  background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:16px;
+  padding:14px;color:var(--ink);min-height:64px}
+.mode .ic{font-size:26px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(255,209,102,.12);flex:none}
+.mode b{font-family:'Baloo 2',cursive;font-size:17px;display:block;color:#fff3d6}
+.mode span{font-size:13px;color:var(--soft);line-height:1.4;display:block;margin-top:2px}
+.mode.sel{border-color:var(--gold);background:rgba(255,209,102,.1)}
+.joinrow{display:flex;gap:10px;margin-top:10px}
+.joinrow input{flex:1;text-transform:uppercase;letter-spacing:3px;font-weight:800;text-align:center}
+.joinrow .btn{width:auto;margin-top:0;padding:0 20px}
+.codebig{font-family:'Baloo 2',cursive;font-size:42px;letter-spacing:8px;text-align:center;
+  color:var(--gold);margin:10px 0 2px}
+#qr{display:flex;justify-content:center;margin:14px 0}
+#qr img,#qr canvas{background:#fff;padding:8px;border-radius:12px}
+.waiting{text-align:center;color:var(--soft);font-size:14.5px}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.screen{display:none}
+.screen.on{display:block;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.moods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.mood{background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:16px;
+  padding:16px 6px 12px;color:var(--ink);text-align:center;min-height:104px}
+.mood .ic{font-size:30px;display:block}
+.mood b{font-family:'Baloo 2',cursive;font-size:16px;display:block;margin-top:6px;color:#fff3d6}
+.mood span{font-size:11.5px;color:var(--soft);display:block;margin-top:3px;line-height:1.35}
+.mood.sel{border-color:var(--gold);background:rgba(255,209,102,.13)}
+.statusline{margin-top:14px;background:rgba(0,0,0,.25);border:1px dashed var(--line);
+  border-radius:12px;padding:11px 14px;font-size:14px;color:var(--soft);line-height:1.5;text-align:center}
+.statusline b{color:var(--gold)}
+.budgetbar{position:sticky;top:8px;z-index:5;background:linear-gradient(180deg,#232d5e,#1a2247);
+  border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:16px;
+  box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.budgetbar .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.budgetbar .amt{font-family:'Baloo 2',cursive;font-size:24px;color:var(--gold)}
+.budgetbar .lbl{font-size:12.5px;color:var(--soft);font-weight:700}
+.meter{height:10px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--gold));
+  transition:width .35s ease}
+.meter.over i{background:linear-gradient(90deg,var(--gold2),var(--bad))}
+.cat{margin-top:20px}
+.cat h3{font-size:18px;color:#fff3d6;display:flex;align-items:center;gap:8px}
+.cat .hint{font-size:13px;color:var(--dim);margin-top:3px;line-height:1.45}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.item{background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:16px;
+  padding:13px 12px;color:var(--ink);text-align:left;min-height:86px;position:relative}
+.item .ic{font-size:24px;display:block}
+.item b{font-size:14.5px;display:block;margin-top:5px;line-height:1.3;color:#fff8e6}
+.item .price{font-size:13px;color:var(--gold);font-weight:800;margin-top:3px;display:block}
+.item .hidden-price{font-size:12px;color:var(--dim);margin-top:3px;display:block}
+.item.sel{border-color:var(--gold);background:rgba(255,209,102,.13)}
+.item.sel::after{content:'✓';position:absolute;top:8px;right:10px;width:22px;height:22px;
+  border-radius:50%;background:var(--gold);color:#3a2403;font-weight:900;font-size:13px;
+  display:grid;place-items:center}
+.item:disabled{opacity:.55;cursor:not-allowed}
+.planlist{margin:12px 0 0;padding:0;list-style:none}
+.planlist li{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;
+  border-bottom:1px dashed rgba(255,255,255,.12);font-size:14.5px}
+.planlist li:last-child{border-bottom:none}
+.planlist .who{color:var(--dim);font-size:12px;display:block}
+.agreewrap{display:flex;gap:10px;margin-top:14px}
+.agreechip{flex:1;text-align:center;border:1px solid var(--line);border-radius:12px;
+  padding:10px 6px;font-size:13px;color:var(--soft);background:rgba(0,0,0,.2)}
+.agreechip.yes{border-color:var(--good);color:var(--good);font-weight:800}
+.scenebox{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin-top:16px;
+  background:#101736}
+.scenebox svg{display:block;width:100%;height:auto}
+#constel{width:100%;height:300px;display:block;touch-action:manipulation;border-radius:var(--radius);
+  border:1px solid var(--line);background:radial-gradient(90% 90% at 50% 40%,#1d2653,#0d1230);margin-top:14px}
+.rainwrap{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);
+  margin-top:16px;background:linear-gradient(180deg,#131c42,#0d1230);padding:20px 16px;text-align:center}
+.rainwrap .big{font-size:44px}
+.raindrop{position:absolute;top:-14px;width:2px;height:13px;border-radius:2px;
+  background:linear-gradient(180deg,transparent,#9fd8ff);opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(340px)}}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;
+  background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:16px;
+  padding:14px;color:var(--ink);min-height:64px}
+.opt .ic{font-size:26px;flex:none}
+.opt b{font-family:'Baloo 2',cursive;font-size:16px;display:block;color:#fff3d6}
+.opt span{font-size:13px;color:var(--soft);display:block;margin-top:2px;line-height:1.4}
+.opt .cost{margin-left:auto;font-weight:900;color:var(--gold);white-space:nowrap;font-size:15px}
+.opt.sel{border-color:var(--gold);background:rgba(255,209,102,.12)}
+.opt:disabled{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.chip{border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);
+  border-radius:999px;padding:11px 16px;font-size:14px;font-weight:700;min-height:44px}
+.chip.sel{border-color:var(--pink);background:rgba(255,143,171,.16);color:#ffd9e3}
+.favcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.favcard{background:rgba(255,143,171,.09);border:1px solid rgba(255,143,171,.35);
+  border-radius:16px;padding:14px;text-align:center}
+.favcard .who{font-size:12px;color:var(--pink);font-weight:800;letter-spacing:.5px}
+.favcard .what{font-family:'Baloo 2',cursive;font-size:16.5px;margin-top:6px;color:#fff0f4;line-height:1.35}
+.capsulebox{text-align:center;padding:8px 0 2px}
+.capsulebox .big{font-size:52px}
+.unlockrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
+.unlockrow .chip{text-align:center;padding:11px 4px;font-size:13.5px}
+.summary{margin-top:14px;background:rgba(0,0,0,.25);border:1px dashed var(--line);
+  border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.65;color:var(--soft)}
+.summary b{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%) translateY(20px);background:#fff3d6;color:#3a2403;font-weight:800;
+  padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;
+  transition:.3s ease;z-index:50;max-width:90vw;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(6,9,26,.94);display:none;
+  place-items:center;padding:22px}
+.overlay.on{display:grid}
+.overlay .box{max-width:400px;width:100%;text-align:center;background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:22px;padding:28px 22px}
+.overlay .big{font-size:52px}
+.overlay h2{font-size:24px;color:#fff3d6;margin-top:8px}
+.overlay p{color:var(--soft);line-height:1.55;font-size:14.5px}
+footer{text-align:center;color:var(--dim);font-size:12.5px;line-height:1.7;margin-top:34px;
+  padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+footer a{color:var(--gold);text-decoration:none;font-weight:700}
+.howto{margin-top:10px;font-size:14px;color:var(--soft);line-height:1.65;padding-left:20px}
+.howto li{margin-bottom:7px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="topbar">
+    <a class="homebtn" href="../../" aria-label="KhelAdda homepage par wapas">⌂ KhelAdda</a>
+    <div class="sp"></div>
+    <button class="iconbtn" id="shareBtn" aria-label="Game share karo" title="Share karo">↗</button>
+    <button class="iconbtn" id="muteBtn" aria-label="Awaaz band ya chalu karo" title="Awaaz">♪</button>
+  </div>
+
+  <section class="screen on" id="scr-home">
+    <div class="hero">
+      <span class="clock">11 : 11</span>
+      <h1>Mission 11:11</h1>
+      <div class="moonline" aria-hidden="true">✦ ☾ ✦</div>
+      <p>Star map khul gaya hai. Aaj ki mission hai ek virtual date, sirf <b style="color:var(--gold)">500 fictional credits</b> me. Ek ko khane ke daam dikhenge, dusre ko safar aur jagah ke. Baat karke plan pakka karo, phir taaron me apna constellation banao.</p>
+    </div>
+
+    <div class="card" id="capsuleHome" style="display:none"></div>
+
+    <div class="card">
+      <h2>Kaise kheloge?</h2>
+      <p class="sub">5 se 10 minute ki mission hai, kisi bhi samay khel sakte ho. No download, no login.</p>
+      <label class="f" for="nameInput">Tumhara naam</label>
+      <input type="text" id="nameInput" maxlength="16" placeholder="Jaise Aarav ya Meera" autocomplete="off">
+      <div class="modes" role="radiogroup" aria-label="Khelne ka tareeka">
+        <button class="mode" data-mode="room" role="radio" aria-checked="false">
+          <span class="ic">✦</span>
+          <span><b>Do phone, ek room</b><span>Room banao, code ya QR bhejo. Saathi kahin se bhi jud jayega.</span></span>
+        </button>
+        <button class="mode" data-mode="phone" role="radio" aria-checked="false">
+          <span class="ic">☾</span>
+          <span><b>Ek hi phone, baari baari</b><span>Saath baithe ho to phone ek dusre ko do, daam chhupe rahenge.</span></span>
+        </button>
+        <button class="mode" data-mode="solo" role="radio" aria-checked="false">
+          <span class="ic">★</span>
+          <span><b>Akele, computer saathi ke saath</b><span>Saathi ek computer hai, saaf taur par. Woh safar aur jagah chunta hai.</span></span>
+        </button>
+      </div>
+      <div id="roomActions" style="display:none">
+        <button class="btn gold" id="createRoomBtn">Room banao, code pao</button>
+        <label class="f" for="joinInput">Ya saathi ka code daalo</label>
+        <div class="joinrow">
+          <input type="text" id="joinInput" maxlength="6" placeholder="CODE" autocomplete="off">
+          <button class="btn pink" id="joinRoomBtn">Judo</button>
+        </div>
+      </div>
+      <button class="btn gold" id="startLocalBtn" style="display:none">Mission shuru karo</button>
+      <div class="statusline" id="homeStatus" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <h2>Mission me kya hoga</h2>
+      <ol class="howto">
+        <li>Dono apna mood chuno, playful, cosy ya curious. Jo sabse naram mood dono ko manzoor hoga, wahi chalega.</li>
+        <li>500 credits me date plan karo. Khane ke daam ek ko, safar aur jagah ke daam dusre ko dikhenge.</li>
+        <li>Plan pakka hote hi scene khulega. Taaron ko jod kar apna constellation banao.</li>
+        <li>Phir baarish aayegi aur train ka time badal jayega. Bache hue credits se raasta nikalo.</li>
+        <li>Ant me ek pasandeeda detail aur ek time capsule, jo tumhare chune din par khulega.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-lobby">
+    <div class="card" style="text-align:center">
+      <h2>Room taiyaar hai</h2>
+      <p class="sub">Ye code apne saathi ko bhejo. Woh Mission 11:11 khol kar code daalega, ya QR scan karega.</p>
+      <div class="codebig" id="roomCodeBig">------</div>
+      <div id="qr" aria-label="Room join karne ka QR code"></div>
+      <div class="btnrow">
+        <button class="btn pink" id="waBtn">WhatsApp par bhejo</button>
+        <button class="btn ghost" id="copyLinkBtn">Link copy karo</button>
+      </div>
+      <p class="waiting pulse" id="lobbyWait" style="margin-top:16px">Saathi ke judne ka intezaar hai...</p>
+      <button class="btn ghost" id="cancelRoomBtn">Room band karo</button>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-mood">
+    <div class="card">
+      <h2 id="moodTitle">Aaj ka mood kya hai?</h2>
+      <p class="sub">Dono apna mood chuno. Jo sabse naram mood dono ko manzoor hoga, mission usi rang me hogi. Pasand na aaye to doosri activity bina kisi penalty ke mil jayegi.</p>
+      <div class="moods" id="moodGrid">
+        <button class="mood" data-mood="cosy"><span class="ic">☕</span><b>Cosy</b><span>Garam chai, dheemi baatein, aaram wala pal</span></button>
+        <button class="mood" data-mood="curious"><span class="ic">✦</span><b>Curious</b><span>Nayi jagah, nayi khoj, thoda sa raaz</span></button>
+        <button class="mood" data-mood="playful"><span class="ic">★</span><b>Playful</b><span>Masti, hasi aur shararat bhara plan</span></button>
+      </div>
+      <div class="statusline" id="moodStatus">Apna mood chuno, phir saathi ka intezaar karo.</div>
+      <button class="btn ghost" id="otherActivityBtn" style="display:none">Doosri activity do, bina penalty</button>
+      <button class="btn gold" id="moodNextBtn" style="display:none">Mission shuru karo</button>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-plan">
+    <div class="budgetbar">
+      <div class="row">
+        <span class="lbl" id="budgetLbl">Virtual date ka budget</span>
+        <span class="amt" id="budgetAmt">0 / 500</span>
+      </div>
+      <div class="meter" id="budgetMeter"><i style="width:0%"></i></div>
+      <div class="lbl" id="budgetNote" style="margin-top:7px">500 fictional credits bache hain.</div>
+    </div>
+
+    <div class="card">
+      <h2 id="planTitle">Date ka plan banao</h2>
+      <p class="sub" id="planSub"></p>
+      <div id="planCats"></div>
+      <h3 style="margin-top:22px;color:#fff3d6;font-size:17px">Ab tak ka plan</h3>
+      <ul class="planlist" id="planList"></ul>
+      <div class="statusline" id="planStatus"></div>
+      <div class="agreewrap">
+        <div class="agreechip" id="agreeA">Pehla khiladi</div>
+        <div class="agreechip" id="agreeB">Dusra khiladi</div>
+      </div>
+      <button class="btn gold" id="agreeBtn" disabled>Plan pakka, mujhe manzoor hai</button>
+      <button class="btn ghost" id="swapTurnBtn" style="display:none">Phone saathi ko do</button>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-reveal">
+    <div class="card">
+      <h2 id="revealTitle">Scene khul gaya</h2>
+      <p class="sub" id="revealSub"></p>
+      <div class="scenebox" id="sceneBox" role="img" aria-label="Tumhari virtual date ka scene"></div>
+      <div class="summary" id="revealSummary"></div>
+    </div>
+    <div class="card">
+      <h2>Apna constellation banao</h2>
+      <p class="sub">Chamakte taaron ko ek ek karke chhuo. Har taara agle se judega aur aasmaan me tumhari date ki nishani ban jayegi.</p>
+      <canvas id="constel" aria-label="Taaron ko jodne wala canvas"></canvas>
+      <div class="statusline" id="constelStatus">Pehla taara chhuo, 0 / 7 jude hain.</div>
+      <button class="btn gold" id="revealNextBtn" style="display:none">Aage badho, kuch hone wala hai</button>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-rain">
+    <div class="rainwrap" id="rainWrap">
+      <div class="big" aria-hidden="true">☔</div>
+      <h2 style="color:#fff3d6;font-size:23px;margin-top:6px">Baarish aa gayi!</h2>
+      <p style="color:var(--soft);line-height:1.55;font-size:14.5px;margin:8px auto 0;max-width:400px">
+        Achanak baarish shuru ho gayi aur train ka time bhi badal gaya hai. Ghabrana nahi hai.
+        Bache hue credits se dono mil kar ek raasta chuno. Dono ka chunav ek hona chahiye.</p>
+    </div>
+    <div class="card">
+      <h2>Ab kya karein?</h2>
+      <p class="sub" id="rainSub"></p>
+      <div class="opts" id="rainOpts"></div>
+      <div class="statusline" id="rainStatus">Apna raasta chuno.</div>
+      <button class="btn ghost" id="rainSwapBtn" style="display:none">Phone saathi ko do</button>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-fav">
+    <div class="card">
+      <h2>Ek pasandeeda detail</h2>
+      <p class="sub">Is date ki sabse pyaari baat kaun si thi? Ek chuno, apni likho, ya aaram se skip kar do. Koi sawal zabardasti nahi hai.</p>
+      <div class="chips" id="favChips"></div>
+      <label class="f" for="favInput">Ya apne shabdon me likho</label>
+      <input type="text" id="favInput" maxlength="60" placeholder="Jaise, tumne meri chai me cheeni kam daali">
+      <div class="btnrow">
+        <button class="btn ghost" id="favSkipBtn">Skip karo</button>
+        <button class="btn pink" id="favSendBtn">Ye meri detail hai</button>
+      </div>
+      <div class="statusline" id="favStatus" style="display:none"></div>
+      <div class="favcards" id="favCards" style="display:none"></div>
+      <button class="btn gold" id="favNextBtn" style="display:none">Time capsule ki taraf</button>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-capsule">
+    <div class="card">
+      <div class="capsulebox">
+        <div class="big" aria-hidden="true">✉</div>
+        <h2 style="font-size:23px">Time capsule</h2>
+        <p class="sub">Aaj ke pal ke liye ek chhota sa sandesh band karke rakho. Capsule tumhare chune din par khulega. Ye sirf isi phone me rehta hai, aur kabhi bhi delete kar sakte ho.</p>
+      </div>
+      <label class="f" for="capsuleText">Capsule me kya rakhein?</label>
+      <textarea id="capsuleText" maxlength="240" placeholder="Jaise, aaj 11:11 par humne taaron me dil banaya tha."></textarea>
+      <label class="f">Kab khule?</label>
+      <div class="unlockrow" id="unlockRow">
+        <button class="chip" data-days="7">7 din baad</button>
+        <button class="chip" data-days="30">1 mahina baad</button>
+        <button class="chip" data-days="111">111 din baad</button>
+      </div>
+      <label class="f" for="capsuleDate">Ya apni tareekh chuno</label>
+      <input type="date" id="capsuleDate">
+      <button class="btn gold" id="capsuleSaveBtn">Capsule band karke rakho</button>
+      <button class="btn ghost" id="capsuleSkipBtn">Abhi nahi, mission khatm karo</button>
+      <div class="statusline" id="capsuleStatus" style="display:none"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-end">
+    <div class="card" style="text-align:center">
+      <div style="font-size:54px" aria-hidden="true">✦ ☾ ✦</div>
+      <h2 style="font-size:26px">Mission 11:11 poori hui</h2>
+      <p class="sub" id="endSub"></p>
+      <div class="summary" id="endSummary" style="text-align:left"></div>
+      <div class="favcards" id="endFav" style="display:none"></div>
+      <button class="btn gold" id="againBtn">Ek aur mission khelo</button>
+      <div class="btnrow">
+        <button class="btn pink" id="endShareBtn">Doston ko bhejo</button>
+        <a class="btn ghost" href="../../" style="text-decoration:none;text-align:center">KhelAdda home</a>
+      </div>
+      <p class="sub" style="margin-top:14px">Koi missed day penalty nahi hai. Jab mann kare, 11:11 par phir milna.</p>
+    </div>
+  </section>
+
+  <footer>
+    Mission 11:11, KhelAdda ka ek couple game.<br>
+    Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma.
+  </footer>
+</div>
+
+<div class="overlay" id="handoff">
+  <div class="box">
+    <div class="big" aria-hidden="true">☾</div>
+    <h2 id="handoffTitle">Phone saathi ko do</h2>
+    <p id="handoffText"></p>
+    <button class="btn gold" id="handoffBtn">Main taiyaar hoon</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* Mission 11:11, KhelAdda. Ek file, koi login nahi.
+   Modes: room (PeerJS, 2 phone), phone (ek phone baari baari), solo (computer saathi). */
+var $ = function(id){ return document.getElementById(id); };
+var BUDGET = 500;
+
+var MOODS = {
+  cosy:    { rank:0, label:'Cosy',    title:'Chai aur Taare',      line:'Dheemi baatein, garam chai aur aaram wala pal.' },
+  curious: { rank:1, label:'Curious', title:'Sheher ki Khoj',      line:'Nayi jagah, nayi khoj aur thoda sa raaz.' },
+  playful: { rank:2, label:'Playful', title:'Masti Mission',       line:'Hasi, shararat aur rang biranga plan.' }
+};
+var ACTIVITIES = {
+  cosy:    ['Chai aur Taare','Khidki Wali Shaam','Purani Dhun, Nayi Baat'],
+  curious: ['Sheher ki Khoj','Chhupa Hua Kona','Naksha Bina Manzil'],
+  playful: ['Masti Mission','Ulta Seedha Plan','Hasi Wala Challenge']
+};
+var CONSTEL_NAMES = {
+  cosy:'Chai Wala Taara Samooh', curious:'Khoj Wala Taara Samooh', playful:'Masti Wala Taara Samooh'
+};
+
+var FOOD = [
+  {id:'chai',    ic:'☕', name:'Chai aur bun maska',        price:60},
+  {id:'momos',   ic:'🥟', name:'Momos ki plate, do chutney', price:120},
+  {id:'biryani', ic:'🍛', name:'Biryani, do logo ke liye',  price:260},
+  {id:'maggi',   ic:'🍜', name:'Pahado wali Maggi',         price:80},
+  {id:'chaat',   ic:'🍽', name:'Chaat thali, teekhi meethi',price:140},
+  {id:'coffee',  ic:'🧋', name:'Cold coffee, do glass',     price:160},
+  {id:'jamun',   ic:'🍮', name:'Gulab jamun, garam garam',  price:70},
+  {id:'ice',     ic:'🍦', name:'Kulfi faluda',              price:90}
+];
+var TRANSPORT = [
+  {id:'walk',  ic:'🚶', name:'Paidal walk, haath me haath', price:0},
+  {id:'bus',   ic:'🚌', name:'Bus ki khidki wali seat',     price:40},
+  {id:'metro', ic:'🚇', name:'Metro, dono ka safar',        price:80},
+  {id:'cycle', ic:'🚲', name:'Cycle kiraye par, do ghante', price:100},
+  {id:'auto',  ic:'🛺', name:'Auto rickshaw, meter se',     price:110},
+  {id:'cab',   ic:'🚕', name:'Chhoti si cab, aaram se',     price:180}
+];
+var VENUE = [
+  {id:'jheel',  ic:'🌊', name:'Jheel kinare wali bench',   price:0},
+  {id:'park',   ic:'🌳', name:'Park ka picnic kona',       price:50},
+  {id:'book',   ic:'📚', name:'Book cafe ka kona',         price:100},
+  {id:'roof',   ic:'🌆', name:'Rooftop cafe ki entry',     price:150},
+  {id:'planet', ic:'🔭', name:'Planetarium ka show',       price:160},
+  {id:'haveli', ic:'🏛', name:'Purani haveli ki sair',     price:200}
+];
+var RAIN_OPTS = [
+  {id:'rukna', ic:'☕', name:'Cafe me ruko, baarish thamne do', desc:'Chai ka refill muft hai. Baatein aur lambi ho jayengi.', cost:0},
+  {id:'chhata',ic:'☔', name:'Ek bada chhata khareedo',         desc:'Ek chhata, do log, thoda sa bheegna bhi chalega.',       cost:60},
+  {id:'auto',  ic:'🛺', name:'Auto le lo, seedha ghar tak',     desc:'Train ka intezaar khatm. Baarish me auto ki sair alag hi hai.', cost:120}
+];
+var FAV_CHIPS = ['Tumhari hasi','Chai ka pehla ghoont','Taaron wali chhat','Train ki khidki',
+  'Baarish ki khushboo','Tumhara haath thaamna','Woh chhoti si baat','Aasmaan ka rang'];
+var AI_NAME = 'Taara (computer saathi)';
+
+function itemById(list,id){ for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i]; return null; }
+
+/* ---------- State ---------- */
+var S = null;
+function freshState(){
+  return {
+    mode:null,            // room | phone | solo
+    me:0,                 // 0 = khana wala, 1 = safar aur jagah wala
+    names:['Khiladi 1','Khiladi 2'],
+    mood:[null,null], activityIdx:0, finalMood:null,
+    food:[], transport:null, venue:null,
+    agree:[false,false],
+    constel:0, rain:[null,null], fav:[undefined,undefined],
+    turn:0                // ek phone mode me kiski baari hai
+  };
+}
+S = freshState();
+
+/* ---------- Awaaz ---------- */
+var audioCtx=null, muted=false;
+function beep(freq,dur,type,vol){
+  if(muted) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type||'sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.08,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+(dur||0.25));
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+(dur||0.25));
+  }catch(e){}
+}
+function chime(){ beep(880,.3,'sine',.07); setTimeout(function(){beep(1174,.35,'sine',.07);},120); }
+function popSnd(){ beep(620,.12,'triangle',.06); }
+$('muteBtn').addEventListener('click',function(){
+  muted=!muted; this.textContent = muted?'✕':'♪';
+  toast(muted?'Awaaz band ho gayi.':'Awaaz chalu ho gayi.');
+});
+
+/* ---------- Chhoti madad ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');},2600);
+}
+function show(id){
+  var all=document.querySelectorAll('.screen');
+  for(var i=0;i<all.length;i++) all[i].classList.remove('on');
+  $(id).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function myName(){ var v=$('nameInput').value.trim(); return v||'Khiladi'; }
+function shareGame(){
+  var url='https://kheladda.pages.dev/games/mission-1111/';
+  var text='Mission 11:11 khelo mere saath. 500 credits me virtual date plan karte hain, taaron me constellation banate hain.';
+  if(navigator.share){ navigator.share({title:'Mission 11:11, KhelAdda',text:text,url:url}).catch(function(){}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text+' '+url).then(function(){toast('Link copy ho gaya.');}); }
+  else toast(url);
+}
+$('shareBtn').addEventListener('click',shareGame);
+$('endShareBtn').addEventListener('click',shareGame);
+
+/* ---------- Taaron wala background ---------- */
+(function(){
+  var c=$('stars'),x=c.getContext('2d'),stars=[];
+  function size(){ c.width=innerWidth; c.height=innerHeight; stars=[];
+    for(var i=0;i<130;i++) stars.push({x:Math.random()*c.width,y:Math.random()*c.height,
+      r:Math.random()*1.4+0.3,p:Math.random()*Math.PI*2}); }
+  size(); addEventListener('resize',size);
+  (function draw(t){
+    x.clearRect(0,0,c.width,c.height);
+    for(var i=0;i<stars.length;i++){ var s=stars[i];
+      x.globalAlpha=0.35+0.55*Math.abs(Math.sin(t/1400+s.p));
+      x.fillStyle='#ffe9b8'; x.beginPath(); x.arc(s.x,s.y,s.r,0,7); x.fill(); }
+    x.globalAlpha=1; requestAnimationFrame(draw);
+  })(0);
+})();
+
+/* ---------- Mode chunna ---------- */
+var chosenMode=null;
+document.querySelectorAll('.mode').forEach(function(b){
+  b.addEventListener('click',function(){
+    chosenMode=b.getAttribute('data-mode'); popSnd();
+    document.querySelectorAll('.mode').forEach(function(x){
+      x.classList.toggle('sel',x===b);
+      x.setAttribute('aria-checked',x===b?'true':'false');
+    });
+    $('roomActions').style.display = chosenMode==='room'?'block':'none';
+    $('startLocalBtn').style.display = chosenMode==='room'?'none':'block';
+    $('startLocalBtn').textContent = chosenMode==='solo'
+      ? 'Computer saathi ke saath shuru karo' : 'Ek phone par shuru karo';
+  });
+});
+function homeStatus(msg){ var el=$('homeStatus'); el.style.display='block'; el.innerHTML=msg; }
+
+$('startLocalBtn').addEventListener('click',function(){
+  S=freshState(); S.mode=chosenMode; S.me=0; S.turn=0;
+  S.names[0]=myName();
+  S.names[1]= chosenMode==='solo' ? AI_NAME : 'Saathi';
+  if(chosenMode==='phone'){
+    handoff('Pehle '+esc(S.names[0])+' khelega',
+      'Tum khane ke daam dekhoge. Saathi ka naam baad me poochhenge, pehle mood chuno.',
+      function(){ startMood(); });
+  } else startMood();
+});
+
+/* ---------- Handoff overlay (ek phone) ---------- */
+var handoffCb=null;
+function handoff(title,text,cb){
+  $('handoffTitle').innerHTML=title; $('handoffText').innerHTML=text;
+  handoffCb=cb; $('handoff').classList.add('on');
+}
+$('handoffBtn').addEventListener('click',function(){
+  $('handoff').classList.remove('on'); popSnd();
+  if(handoffCb){ var cb=handoffCb; handoffCb=null; cb(); }
+});
+
+/* ---------- Room (PeerJS) ---------- */
+var peer=null, conn=null, roomCode=null;
+var PEER_PREFIX='kheladda-m1111-';
+function makeCode(){
+  var chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789', out='';
+  for(var i=0;i<6;i++) out+=chars[Math.floor(Math.random()*chars.length)];
+  return out;
+}
+function joinUrl(code){ return 'https://kheladda.pages.dev/games/mission-1111/?room='+code; }
+function send(msg){ if(conn && conn.open){ try{ conn.send(msg); }catch(e){} } }
+
+$('createRoomBtn').addEventListener('click',function(){
+  if(typeof Peer==='undefined'){ homeStatus('Room wali seva abhi load nahi hui. Internet check karke page dobara kholo, ya ek phone wala mode khelo.'); return; }
+  S=freshState(); S.mode='room'; S.me=0; S.names[0]=myName();
+  roomCode=makeCode();
+  homeStatus('Room ban raha hai...');
+  peer=new Peer(PEER_PREFIX+roomCode);
+  peer.on('open',function(){
+    $('roomCodeBig').textContent=roomCode;
+    $('qr').innerHTML='';
+    if(typeof QRCode!=='undefined') new QRCode($('qr'),{text:joinUrl(roomCode),width:168,height:168});
+    show('scr-lobby');
+  });
+  peer.on('connection',function(c){ conn=c; wireConn(true); });
+  peer.on('error',function(err){
+    if(err && err.type==='unavailable-id'){ toast('Code takra gaya, dobara koshish karo.'); }
+    else homeStatus('Room nahi ban paya. Internet check karo aur dobara koshish karo.');
+  });
+});
+$('joinRoomBtn').addEventListener('click',function(){
+  var code=$('joinInput').value.trim().toUpperCase();
+  if(code.length!==6){ homeStatus('Code 6 akshar ka hota hai. Saathi se sahi code maango.'); return; }
+  if(typeof Peer==='undefined'){ homeStatus('Room wali seva abhi load nahi hui. Internet check karke page dobara kholo.'); return; }
+  S=freshState(); S.mode='room'; S.me=1; S.names[1]=myName(); roomCode=code;
+  homeStatus('Room <b>'+esc(code)+'</b> se jud rahe hain...');
+  peer=new Peer();
+  peer.on('open',function(){ conn=peer.connect(PEER_PREFIX+code,{reliable:true}); wireConn(false); });
+  peer.on('error',function(err){
+    if(err && err.type==='peer-unavailable') homeStatus('Ye code wala room nahi mila. Code check karo, saathi ne room khula rakha hai ya nahi, ye bhi dekho.');
+    else homeStatus('Jud nahi paye. Internet check karke dobara koshish karo.');
+  });
+});
+function wireConn(isHost){
+  conn.on('open',function(){
+    send({t:'hello',name:S.names[S.me]});
+    if(!isHost) $('lobbyWait').textContent='Jud gaye hain, mission shuru ho rahi hai...';
+  });
+  conn.on('data',onRemote);
+  conn.on('close',function(){ toast('Saathi ka connection band ho gaya.'); });
+  conn.on('error',function(){ toast('Connection me dikkat aayi.'); });
+}
+$('waBtn').addEventListener('click',function(){
+  var text='Mission 11:11 khelo mere saath. Room code hai '+roomCode+'. Yahan se seedha judo: '+joinUrl(roomCode);
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+});
+$('copyLinkBtn').addEventListener('click',function(){
+  var url=joinUrl(roomCode);
+  if(navigator.clipboard) navigator.clipboard.writeText(url).then(function(){toast('Join link copy ho gaya.');});
+  else toast(url);
+});
+$('cancelRoomBtn').addEventListener('click',function(){
+  if(conn) try{conn.close();}catch(e){}
+  if(peer) try{peer.destroy();}catch(e){}
+  conn=null; peer=null; show('scr-home');
+});
+
+function onRemote(m){
+  if(!m || !m.t) return;
+  if(m.t==='hello'){
+    S.names[1-S.me]=m.name||'Saathi';
+    chime(); toast(S.names[1-S.me]+' jud gaya hai.');
+    startMood();
+  }
+  else if(m.t==='mood'){ S.mood[1-S.me]=m.mood; renderMood(); }
+  else if(m.t==='activity'){ S.activityIdx=m.idx; renderMood(); }
+  else if(m.t==='go-plan'){ startPlan(); }
+  else if(m.t==='pick'){ applyPick(m.cat,m.id,m.on,true); }
+  else if(m.t==='agree'){ S.agree[1-S.me]=true; renderPlan(); checkBothAgree(); }
+  else if(m.t==='constel'){ S.constel=Math.max(S.constel,m.n); drawConstel(); renderConstelStatus(); }
+  else if(m.t==='rain'){ S.rain[1-S.me]=m.choice; renderRain(); checkRain(); }
+  else if(m.t==='fav'){ S.fav[1-S.me]=m.text; renderFav(); }
+  else if(m.t==='again'){ resetMission(); }
+}
+
+/* ---------- Mood ---------- */
+function viewer(){ return S.mode==='phone' ? S.turn : S.me; }
+function startMood(){
+  show('scr-mood');
+  document.querySelectorAll('#moodGrid .mood').forEach(function(b){ b.classList.remove('sel'); });
+  $('moodNextBtn').style.display='none'; $('otherActivityBtn').style.display='none';
+  renderMood();
+}
+document.querySelectorAll('#moodGrid .mood').forEach(function(b){
+  b.addEventListener('click',function(){
+    var mood=b.getAttribute('data-mood'), v=viewer();
+    if(S.mood[v] && S.mode!=='phone' && S.mood[0] && S.mood[1]) return;
+    S.mood[v]=mood; popSnd();
+    if(S.mode==='room') send({t:'mood',mood:mood});
+    if(S.mode==='solo' && !S.mood[1]){
+      setTimeout(function(){
+        S.mood[1]= mood==='playful' ? 'curious' : mood;
+        renderMood();
+      },700);
+    }
+    if(S.mode==='phone' && v===0 && !S.mood[1]){
+      renderMood();
+      setTimeout(function(){
+        S.turn=1;
+        handoff('Ab saathi ki baari',
+          'Phone saathi ko do. Woh apna mood chunege, tumhara mood unhe nahi dikhega.',
+          function(){
+            document.querySelectorAll('#moodGrid .mood').forEach(function(x){x.classList.remove('sel');});
+            renderMood();
+          });
+      },450);
+      return;
+    }
+    renderMood();
+  });
+});
+function finalMoodCalc(){
+  if(!S.mood[0]||!S.mood[1]) return null;
+  return MOODS[S.mood[0]].rank<=MOODS[S.mood[1]].rank ? S.mood[0] : S.mood[1];
+}
+function renderMood(){
+  var v=viewer();
+  document.querySelectorAll('#moodGrid .mood').forEach(function(b){
+    b.classList.toggle('sel', b.getAttribute('data-mood')===S.mood[v]);
+  });
+  var fm=finalMoodCalc(); S.finalMood=fm;
+  var st=$('moodStatus');
+  if(fm){
+    var act=ACTIVITIES[fm][S.activityIdx%ACTIVITIES[fm].length];
+    st.innerHTML='Dono ka mood mil gaya. Sabse naram manzoor mood hai <b>'+MOODS[fm].label+'</b>.<br>'+
+      'Aaj ki activity: <b>'+esc(act)+'</b>. '+MOODS[fm].line;
+    $('moodNextBtn').style.display='block';
+    $('otherActivityBtn').style.display='block';
+    chime();
+  } else if(S.mood[v]){
+    st.innerHTML=S.mode==='solo'
+      ? 'Tumne <b>'+MOODS[S.mood[v]].label+'</b> chuna. Computer saathi soch raha hai...'
+      : 'Tumne <b>'+MOODS[S.mood[v]].label+'</b> chuna. Saathi ke mood ka intezaar hai.';
+  } else {
+    st.textContent = S.mode==='phone'
+      ? (v===0? S.names[0]+', apna mood chuno.' : 'Saathi, apna mood chuno. Pehla mood chhupa hai.')
+      : 'Apna mood chuno, phir saathi ka intezaar karo.';
+  }
+}
+$('otherActivityBtn').addEventListener('click',function(){
+  S.activityIdx++; popSnd();
+  if(S.mode==='room') send({t:'activity',idx:S.activityIdx});
+  renderMood();
+});
+$('moodNextBtn').addEventListener('click',function(){
+  if(S.mode==='room') send({t:'go-plan'});
+  startPlan();
+});
+
+/* ---------- Plan (500 credits) ---------- */
+function planTotal(){
+  var t=0;
+  S.food.forEach(function(id){ t+=itemById(FOOD,id).price; });
+  if(S.transport) t+=itemById(TRANSPORT,S.transport).price;
+  if(S.venue) t+=itemById(VENUE,S.venue).price;
+  return t;
+}
+function planComplete(){ return S.food.length>=1 && !!S.transport && !!S.venue; }
+
+function startPlan(){
+  if(S.mode==='phone'){
+    S.turn=0;
+    handoff(esc(S.names[0])+', tumhari baari',
+      'Tumhe sirf khane ke daam dikhenge. 1 se 3 cheezein chuno, phir phone saathi ko do. Kul budget 500 credits hai.',
+      function(){ show('scr-plan'); renderPlan(); });
+  } else {
+    show('scr-plan'); renderPlan();
+    if(S.mode==='solo') setTimeout(aiPickPlan,800);
+  }
+}
+function catBlock(title,hint,list,cat,owner){
+  var v=viewer(), mine = (v===owner);
+  var html='<div class="cat"><h3>'+title+'</h3><div class="hint">'+hint+'</div><div class="items">';
+  list.forEach(function(it){
+    var sel = cat==='food' ? S.food.indexOf(it.id)>=0
+            : cat==='transport' ? S.transport===it.id : S.venue===it.id;
+    html+='<button class="item'+(sel?' sel':'')+'" data-cat="'+cat+'" data-id="'+it.id+'" '+(mine?'':'disabled')+'>'+
+      '<span class="ic" aria-hidden="true">'+it.ic+'</span><b>'+esc(it.name)+'</b>'+
+      (mine ? '<span class="price">'+it.price+' credits</span>'
+            : '<span class="hidden-price">daam saathi ko dikhta hai</span>')+
+      '</button>';
+  });
+  return html+'</div></div>';
+}
+function renderPlan(){
+  var v=viewer(), total=planTotal(), left=BUDGET-total;
+  $('budgetAmt').textContent=total+' / '+BUDGET;
+  var meter=$('budgetMeter');
+  meter.querySelector('i').style.width=Math.min(100,total/BUDGET*100)+'%';
+  meter.classList.toggle('over',total>BUDGET);
+  $('budgetNote').innerHTML = total>BUDGET
+    ? '<span style="color:var(--bad);font-weight:800">'+(total-BUDGET)+' credits zyada ho gaye. Kuch kam karo.</span>'
+    : left+' fictional credits bache hain.';
+  var act=ACTIVITIES[S.finalMood][S.activityIdx%ACTIVITIES[S.finalMood].length];
+  $('planTitle').textContent=act+': date ka plan';
+  $('planSub').innerHTML = S.mode==='solo'
+    ? 'Tum khana chunte ho, daam sirf tumhe dikhta hai. <b>'+esc(AI_NAME)+'</b> safar aur jagah chunta hai.'
+    : (v===0 ? esc(S.names[0])+', tumhe khane ke daam dikh rahe hain. Safar aur jagah ke daam saathi ke paas hain.'
+             : esc(S.names[1])+', tumhe safar aur jagah ke daam dikh rahe hain. Khane ke daam saathi ke paas hain.');
+  $('planCats').innerHTML =
+    catBlock('Khana peena','Khana wala 1 se 3 cheezein chunta hai.',FOOD,'food',0)+
+    catBlock('Safar','Safar wala ek raasta chunta hai.',TRANSPORT,'transport',1)+
+    catBlock('Jagah','Safar wala hi jagah bhi chunta hai.',VENUE,'venue',1);
+  document.querySelectorAll('#planCats .item').forEach(function(b){
+    b.addEventListener('click',function(){
+      applyPick(b.getAttribute('data-cat'),b.getAttribute('data-id'),null,false);
+    });
+  });
+  var rows='';
+  S.food.forEach(function(id){ var it=itemById(FOOD,id);
+    rows+='<li><span>'+it.ic+' '+esc(it.name)+'<span class="who">'+esc(S.names[0])+' ne chuna</span></span><span>'+(v===0?it.price+' cr':'daam chhupa')+'</span></li>'; });
+  if(S.transport){ var tr=itemById(TRANSPORT,S.transport);
+    rows+='<li><span>'+tr.ic+' '+esc(tr.name)+'<span class="who">'+esc(S.names[1])+' ne chuna</span></span><span>'+(v===1?tr.price+' cr':'daam chhupa')+'</span></li>'; }
+  if(S.venue){ var ve=itemById(VENUE,S.venue);
+    rows+='<li><span>'+ve.ic+' '+esc(ve.name)+'<span class="who">'+esc(S.names[1])+' ne chuna</span></span><span>'+(v===1?ve.price+' cr':'daam chhupa')+'</span></li>'; }
+  $('planList').innerHTML = rows || '<li><span>Abhi kuch nahi chuna.</span><span></span></li>';
+  var st=$('planStatus');
+  if(!planComplete()){
+    var miss=[];
+    if(S.food.length<1) miss.push('khana');
+    if(!S.transport) miss.push('safar');
+    if(!S.venue) miss.push('jagah');
+    st.innerHTML='Abhi <b>'+miss.join(', ')+'</b> chunna baki hai.';
+  } else if(total>BUDGET){
+    st.innerHTML='Plan taiyaar hai par budget se <b>'+(total-BUDGET)+' credits</b> upar hai. Baat karke kuch badlo.';
+  } else {
+    st.innerHTML='Plan budget ke andar hai, <b>'+left+' credits</b> bache hain. Dono ko manzoor ho to plan pakka karo.';
+  }
+  $('agreeA').textContent=S.names[0]+(S.agree[0]?' : manzoor ✓':' : soch raha hai');
+  $('agreeB').textContent=S.names[1]+(S.agree[1]?' : manzoor ✓':' : soch raha hai');
+  $('agreeA').classList.toggle('yes',S.agree[0]);
+  $('agreeB').classList.toggle('yes',S.agree[1]);
+  var canAgree = planComplete() && total<=BUDGET && !S.agree[v];
+  $('agreeBtn').disabled=!canAgree;
+  $('agreeBtn').textContent = S.agree[v] ? 'Tumne manzoor kar liya hai' : 'Plan pakka, mujhe manzoor hai';
+  $('swapTurnBtn').style.display = S.mode==='phone' ? 'block' : 'none';
+  $('swapTurnBtn').textContent = 'Phone '+(S.turn===0?'saathi':'pehle khiladi')+' ko do';
+}
+function applyPick(cat,id,on,remote){
+  var changed=false;
+  if(cat==='food'){
+    var i=S.food.indexOf(id);
+    if(remote){ if(on && i<0){S.food.push(id);changed=true;} if(!on && i>=0){S.food.splice(i,1);changed=true;} }
+    else{
+      if(i>=0){ S.food.splice(i,1); changed=true; on=false; }
+      else if(S.food.length>=3){ toast('Khane me zyada se zyada 3 cheezein.'); return; }
+      else { S.food.push(id); changed=true; on=true; }
+    }
+  } else {
+    var cur = cat==='transport'?S.transport:S.venue;
+    var next = remote ? (on?id:null) : (cur===id?null:id);
+    if(next!==cur){ changed=true; on=!!next;
+      if(cat==='transport') S.transport=next; else S.venue=next; }
+  }
+  if(!changed) return;
+  S.agree=[false,false];
+  popSnd();
+  if(!remote && S.mode==='room') send({t:'pick',cat:cat,id:id,on:on});
+  renderPlan();
+  if(S.mode==='solo' && cat==='food') setTimeout(aiPickPlan,650);
+}
+function aiPickPlan(){
+  if(S.mode!=='solo') return;
+  var foodCost=0; S.food.forEach(function(id){foodCost+=itemById(FOOD,id).price;});
+  var room=BUDGET-foodCost;
+  var combos=[];
+  TRANSPORT.forEach(function(tr){ VENUE.forEach(function(ve){
+    combos.push({tr:tr,ve:ve,cost:tr.price+ve.price});
+  });});
+  combos.sort(function(a,b){ return b.cost-a.cost; });
+  var pick=null;
+  for(var i=0;i<combos.length;i++){
+    if(combos[i].cost<=room-40){ pick=combos[i]; break; }
+  }
+  if(!pick) pick=combos[combos.length-1];
+  var changed = S.transport!==pick.tr.id || S.venue!==pick.ve.id;
+  S.transport=pick.tr.id; S.venue=pick.ve.id;
+  if(changed){ S.agree=[false,false]; renderPlan(); }
+  if(planComplete() && planTotal()<=BUDGET && !S.agree[1]){
+    setTimeout(function(){ S.agree[1]=true; renderPlan(); checkBothAgree(); },600);
+  }
+}
+$('agreeBtn').addEventListener('click',function(){
+  var v=viewer();
+  S.agree[v]=true; chime();
+  if(S.mode==='room') send({t:'agree'});
+  renderPlan();
+  if(S.mode==='solo') aiPickPlan();
+  if(S.mode==='phone' && !(S.agree[0]&&S.agree[1])){
+    toast('Manzoor ho gaya. Ab phone saathi ko do.');
+  }
+  checkBothAgree();
+});
+$('swapTurnBtn').addEventListener('click',function(){
+  S.turn=1-S.turn;
+  var who=S.turn===0?S.names[0]:'Saathi';
+  handoff(esc(who)+', tumhari baari',
+    S.turn===1 ? 'Tumhe safar aur jagah ke daam dikhenge. Khane ke daam chhupe rahenge.'
+               : 'Tumhe khane ke daam dikhenge. Safar aur jagah ke daam chhupe rahenge.',
+    function(){ renderPlan(); });
+});
+var revealStarted=false;
+function checkBothAgree(){
+  if(S.agree[0]&&S.agree[1]&&planComplete()&&planTotal()<=BUDGET&&!revealStarted){
+    revealStarted=true;
+    setTimeout(startReveal,700);
+  }
+}
+
+/* ---------- Scene reveal ---------- */
+function sceneSVG(){
+  var ve=itemById(VENUE,S.venue), tr=itemById(TRANSPORT,S.transport);
+  var ground='#1c2a1e', accent='#ffd166';
+  var shapes={
+    jheel:'<ellipse cx="260" cy="215" rx="210" ry="34" fill="#1d3a5f"/><path d="M60 212 q40 -8 80 0 t80 0 t80 0 t80 0" stroke="#7fc4e8" fill="none" stroke-width="3" stroke-linecap="round"/><rect x="215" y="168" width="90" height="10" rx="4" fill="#8a5a33"/><rect x="228" y="178" width="8" height="22" fill="#6e4525"/><rect x="284" y="178" width="8" height="22" fill="#6e4525"/>',
+    park:'<circle cx="105" cy="130" r="46" fill="#24513a"/><circle cx="415" cy="122" r="54" fill="#2a5c42"/><rect x="100" y="160" width="10" height="52" fill="#5d3d22"/><rect x="410" y="158" width="10" height="54" fill="#5d3d22"/><rect x="205" y="192" width="110" height="26" rx="6" fill="#b84a5e"/><path d="M205 205 h110 M232 192 v26 M260 192 v26 M288 192 v26" stroke="#e8a0ae" stroke-width="3"/>',
+    book:'<rect x="150" y="96" width="220" height="116" rx="8" fill="#3a2a4d"/><rect x="168" y="116" width="26" height="76" fill="#c9574f"/><rect x="200" y="108" width="22" height="84" fill="#e0a458"/><rect x="228" y="120" width="24" height="72" fill="#5e8c61"/><rect x="258" y="110" width="22" height="82" fill="#4f7fa8"/><rect x="286" y="118" width="26" height="74" fill="#a85e8c"/><rect x="318" y="112" width="22" height="80" fill="#d8c26a"/><circle cx="405" cy="120" r="16" fill="#ffd166" opacity=".9"/>',
+    roof:'<rect x="60" y="150" width="70" height="62" fill="#232c55"/><rect x="400" y="138" width="64" height="74" fill="#232c55"/><path d="M40 128 Q260 84 480 128" stroke="#ffd166" fill="none" stroke-width="2.5"/><circle cx="110" cy="116" r="6" fill="#ff8fab"/><circle cx="190" cy="104" r="6" fill="#ffd166"/><circle cx="270" cy="100" r="6" fill="#8be9c9"/><circle cx="350" cy="104" r="6" fill="#ff8fab"/><circle cx="425" cy="116" r="6" fill="#ffd166"/><rect x="222" y="180" width="76" height="10" rx="4" fill="#8a5a33"/>',
+    planet:'<path d="M150 212 a110 96 0 0 1 220 0 Z" fill="#2c3a6e"/><circle cx="260" cy="150" r="30" fill="#ffd166"/><ellipse cx="260" cy="152" rx="58" ry="14" fill="none" stroke="#ff8fab" stroke-width="4" transform="rotate(-14 260 152)"/><rect x="238" y="196" width="44" height="16" fill="#1a2247"/>',
+    haveli:'<rect x="160" y="110" width="200" height="102" fill="#6e4525"/><path d="M150 112 L260 66 L370 112 Z" fill="#8a5a33"/><path d="M205 212 v-44 a18 18 0 0 1 36 0 v44 Z" fill="#ffd166" opacity=".85"/><path d="M282 212 v-44 a18 18 0 0 1 36 0 v44 Z" fill="#ffd166" opacity=".85"/><circle cx="260" cy="98" r="13" fill="#ff8fab"/>'
+  };
+  var foodIcons=S.food.map(function(id,i){
+    var it=itemById(FOOD,id);
+    return '<text x="'+(196+i*56)+'" y="252" font-size="30" text-anchor="middle">'+it.ic+'</text>';
+  }).join('');
+  return '<svg viewBox="0 0 520 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(ve.name)+' par date ka scene">'+
+    '<rect width="520" height="270" fill="#101736"/>'+
+    '<circle cx="452" cy="46" r="24" fill="#ffe9b8"/><circle cx="442" cy="40" r="20" fill="#101736"/>'+
+    '<g fill="#ffe9b8"><circle cx="60" cy="40" r="2.4"/><circle cx="140" cy="66" r="1.8"/><circle cx="230" cy="34" r="2.2"/><circle cx="330" cy="58" r="1.8"/><circle cx="400" cy="90" r="2"/><circle cx="90" cy="100" r="1.6"/></g>'+
+    '<rect y="210" width="520" height="60" fill="'+ground+'"/>'+
+    (shapes[S.venue]||shapes.jheel)+
+    '<circle cx="238" cy="196" r="11" fill="#f2c79b"/><path d="M238 207 v20" stroke="#4f7fa8" stroke-width="9" stroke-linecap="round"/>'+
+    '<circle cx="284" cy="196" r="11" fill="#d99e73"/><path d="M284 207 v20" stroke="#c9577f" stroke-width="9" stroke-linecap="round"/>'+
+    '<path d="M246 214 q15 8 30 0" stroke="#f2c79b" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+    foodIcons+
+    '<text x="36" y="252" font-size="30">'+tr.ic+'</text>'+
+    '<text x="260" y="30" font-size="17" fill="'+accent+'" text-anchor="middle" font-family="Baloo 2, cursive" font-weight="700">'+esc(ve.name)+'</text>'+
+    '</svg>';
+}
+function startReveal(){
+  show('scr-reveal'); chime();
+  var total=planTotal();
+  $('revealTitle').textContent='Scene khul gaya, daam bhi khul gaye';
+  $('revealSub').textContent='Jo daam ek dusre se chhupe the, ab saamne hain. Dekho, plan kitne me bana.';
+  $('sceneBox').innerHTML=sceneSVG();
+  var lines=S.food.map(function(id){var it=itemById(FOOD,id);
+    return it.ic+' '+esc(it.name)+' : <b>'+it.price+' credits</b>';});
+  var tr=itemById(TRANSPORT,S.transport), ve=itemById(VENUE,S.venue);
+  lines.push(tr.ic+' '+esc(tr.name)+' : <b>'+tr.price+' credits</b>');
+  lines.push(ve.ic+' '+esc(ve.name)+' : <b>'+ve.price+' credits</b>');
+  lines.push('Kul kharcha <b>'+total+' / '+BUDGET+'</b> credits. Bache hue <b>'+(BUDGET-total)+'</b> credits sambhal kar rakho, aage kaam aayenge.');
+  $('revealSummary').innerHTML=lines.join('<br>');
+  S.constel=0; drawConstel(); renderConstelStatus();
+  $('revealNextBtn').style.display='none';
+}
+
+/* ---------- Constellation ---------- */
+var CONSTEL_PTS=[[0.50,0.82],[0.30,0.62],[0.22,0.38],[0.36,0.20],[0.50,0.34],[0.64,0.20],[0.78,0.38],[0.70,0.62]];
+function drawConstel(){
+  var c=$('constel'), dpr=window.devicePixelRatio||1;
+  var w=c.clientWidth||320, h=300;
+  if(c.width!==w*dpr){ c.width=w*dpr; c.height=h*dpr; }
+  var x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0);
+  x.clearRect(0,0,w,h);
+  var pts=CONSTEL_PTS.map(function(p){ return [p[0]*w,p[1]*h]; });
+  var n=S.constel;
+  if(n>1){
+    x.strokeStyle='rgba(255,209,102,.9)'; x.lineWidth=2.5; x.lineJoin='round';
+    x.beginPath(); x.moveTo(pts[0][0],pts[0][1]);
+    for(var i=1;i<n;i++) x.lineTo(pts[i][0],pts[i][1]);
+    if(n>=pts.length) x.lineTo(pts[0][0],pts[0][1]);
+    x.stroke();
+  }
+  pts.forEach(function(p,i){
+    var done=i<n, next=i===n;
+    if(next){ x.fillStyle='rgba(255,209,102,.22)';
+      x.beginPath(); x.arc(p[0],p[1],20+4*Math.sin(Date.now()/300),0,7); x.fill(); }
+    x.fillStyle=done?'#ffd166':next?'#fff3d6':'rgba(220,226,255,.55)';
+    x.beginPath(); x.arc(p[0],p[1],done?6:next?6.5:4,0,7); x.fill();
+    if(done||next){ x.strokeStyle='rgba(255,233,184,.8)'; x.lineWidth=1.4;
+      x.beginPath();
+      x.moveTo(p[0]-11,p[1]); x.lineTo(p[0]+11,p[1]);
+      x.moveTo(p[0],p[1]-11); x.lineTo(p[0],p[1]+11); x.stroke(); }
+  });
+  if(n<pts.length) requestAnimationFrame(function(){ if($('scr-reveal').classList.contains('on')) drawConstel(); });
+}
+function renderConstelStatus(){
+  var total=CONSTEL_PTS.length;
+  if(S.constel>=total){
+    $('constelStatus').innerHTML='Constellation ban gaya: <b>'+CONSTEL_NAMES[S.finalMood]+'</b>. Ye nishani aaj ki date ki hai.';
+    $('revealNextBtn').style.display='block'; chime();
+  } else {
+    $('constelStatus').textContent='Chamakte taare ko chhuo. '+S.constel+' / '+total+' taare jude hain.';
+  }
+}
+$('constel').addEventListener('pointerdown',function(e){
+  if(S.constel>=CONSTEL_PTS.length) return;
+  var r=this.getBoundingClientRect();
+  var px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+  var next=CONSTEL_PTS[S.constel];
+  var dx=(px-next[0])*r.width, dy=(py-next[1])*r.height;
+  if(Math.sqrt(dx*dx+dy*dy)<=52){
+    S.constel++; beep(700+S.constel*70,.25,'sine',.07);
+    if(S.mode==='room') send({t:'constel',n:S.constel});
+    drawConstel(); renderConstelStatus();
+  } else {
+    toast('Chamakte hue taare ko chhuo.');
+  }
+});
+$('revealNextBtn').addEventListener('click',startRain);
+
+/* ---------- Baarish challenge ---------- */
+var rainDone=false;
+function rainLeft(){ return BUDGET-planTotal(); }
+function startRain(){
+  show('scr-rain'); rainDone=false;
+  S.rain=[null,null];
+  var wrap=$('rainWrap');
+  wrap.querySelectorAll('.raindrop').forEach(function(d){d.remove();});
+  for(var i=0;i<36;i++){
+    var d=document.createElement('span'); d.className='raindrop';
+    d.style.left=(Math.random()*98)+'%';
+    d.style.animationDuration=(0.55+Math.random()*0.6)+'s';
+    d.style.animationDelay=(Math.random()*0.8)+'s';
+    wrap.appendChild(d);
+  }
+  if(S.mode==='phone'){ S.turn=0; }
+  renderRain();
+}
+function renderRain(){
+  var left=rainLeft(), v=viewer();
+  $('rainSub').innerHTML='Bache hue credits: <b style="color:var(--gold)">'+left+'</b>. '+
+    (S.mode==='phone' ? (v===0?esc(S.names[0])+', pehle tum chuno.':'Saathi, ab tum chuno. Pehla chunav chhupa hai.')
+     : S.mode==='solo' ? 'Tum chuno, computer saathi tumhari baat manega agar credits bache hon.'
+     : 'Dono apne phone par ek hi raasta chuno.');
+  $('rainOpts').innerHTML=RAIN_OPTS.map(function(o){
+    var afford=o.cost<=left;
+    return '<button class="opt'+(S.rain[v]===o.id?' sel':'')+'" data-id="'+o.id+'" '+(afford?'':'disabled')+'>'+
+      '<span class="ic" aria-hidden="true">'+o.ic+'</span>'+
+      '<span><b>'+esc(o.name)+'</b><span>'+esc(o.desc)+(afford?'':' Credits kam pad rahe hain.')+'</span></span>'+
+      '<span class="cost">'+(o.cost===0?'muft':o.cost+' cr')+'</span></button>';
+  }).join('');
+  document.querySelectorAll('#rainOpts .opt').forEach(function(b){
+    b.addEventListener('click',function(){ pickRain(b.getAttribute('data-id')); });
+  });
+  var st=$('rainStatus');
+  if(S.rain[0]&&S.rain[1]&&S.rain[0]!==S.rain[1]){
+    st.innerHTML='Dono ne alag alag raasta chuna. Baat karo aur ek par aao, koi penalty nahi hai.';
+  } else if(S.rain[v]){
+    st.innerHTML=S.mode==='phone' ? 'Chun liya. Ab phone saathi ko do.'
+      : 'Tumne chun liya. Saathi ke chunav ka intezaar hai.';
+  } else st.textContent='Apna raasta chuno.';
+  $('rainSwapBtn').style.display=S.mode==='phone'?'block':'none';
+}
+function pickRain(id){
+  var v=viewer();
+  S.rain[v]=id; popSnd();
+  if(S.mode==='room') send({t:'rain',choice:id});
+  renderRain();
+  if(S.mode==='solo'){
+    setTimeout(function(){ S.rain[1]=id; renderRain(); checkRain(); },800);
+  }
+  if(S.mode==='phone' && v===0 && !S.rain[1]){
+    setTimeout(function(){
+      S.turn=1;
+      handoff('Ab saathi ki baari','Phone saathi ko do. Woh bhi baarish ka raasta chunege, tumhara chunav chhupa rahega.',
+        function(){ renderRain(); });
+    },450);
+  }
+  checkRain();
+}
+$('rainSwapBtn').addEventListener('click',function(){
+  S.turn=1-S.turn;
+  handoff('Phone do','Dusra khiladi apna chunav badal sakta hai.',function(){ renderRain(); });
+});
+function checkRain(){
+  if(rainDone) return;
+  if(S.rain[0]&&S.rain[1]&&S.rain[0]===S.rain[1]){
+    rainDone=true; chime();
+    var o=RAIN_OPTS.filter(function(x){return x.id===S.rain[0];})[0];
+    $('rainStatus').innerHTML='Dono ek raaste par aa gaye: <b>'+esc(o.name)+'</b>. Baarish bhi date ka hissa ban gayi.';
+    setTimeout(startFav,1300);
+  }
+}
+
+/* ---------- Pasandeeda detail ---------- */
+var favChosen=null;
+function startFav(){
+  show('scr-fav'); favChosen=null;
+  S.fav=[undefined,undefined];
+  if(S.mode==='phone') S.turn=0;
+  $('favInput').value='';
+  $('favCards').style.display='none'; $('favNextBtn').style.display='none';
+  $('favStatus').style.display='none';
+  renderFavChips(); renderFav();
+}
+function renderFavChips(){
+  $('favChips').innerHTML=FAV_CHIPS.map(function(f){
+    return '<button class="chip'+(favChosen===f?' sel':'')+'" data-f="'+esc(f)+'">'+esc(f)+'</button>';
+  }).join('');
+  document.querySelectorAll('#favChips .chip').forEach(function(b){
+    b.addEventListener('click',function(){
+      favChosen=b.getAttribute('data-f'); $('favInput').value=''; popSnd(); renderFavChips();
+    });
+  });
+}
+function submitFav(text){
+  var v=viewer();
+  S.fav[v]=text; popSnd();
+  if(S.mode==='room') send({t:'fav',text:text});
+  favChosen=null; $('favInput').value=''; renderFavChips();
+  if(S.mode==='solo' && S.fav[1]===undefined){
+    setTimeout(function(){
+      S.fav[1]=FAV_CHIPS[Math.floor(Math.random()*FAV_CHIPS.length)];
+      renderFav();
+    },800);
+  }
+  if(S.mode==='phone' && v===0 && S.fav[1]===undefined){
+    renderFav();
+    setTimeout(function(){
+      S.turn=1;
+      handoff('Ab saathi ki baari','Phone saathi ko do. Woh apni pasandeeda detail chunege ya skip karenge.',
+        function(){ renderFav(); });
+    },450);
+    return;
+  }
+  renderFav();
+}
+$('favSendBtn').addEventListener('click',function(){
+  var text=$('favInput').value.trim()||favChosen;
+  if(!text){ toast('Ek detail chuno, apni likho, ya skip kar do.'); return; }
+  submitFav(text);
+});
+$('favSkipBtn').addEventListener('click',function(){ submitFav(null); });
+function renderFav(){
+  var done=S.fav[0]!==undefined&&S.fav[1]!==undefined;
+  var st=$('favStatus');
+  if(done){
+    st.style.display='none';
+    $('favCards').style.display='grid';
+    $('favCards').innerHTML=[0,1].map(function(i){
+      return '<div class="favcard"><div class="who">'+esc(S.names[i])+'</div>'+
+        '<div class="what">'+(S.fav[i]?esc(S.fav[i]):'Skip kiya, koi baat nahi')+'</div></div>';
+    }).join('');
+    $('favNextBtn').style.display='block'; chime();
+  } else if(S.fav[viewer()]!==undefined){
+    st.style.display='block';
+    st.textContent=S.mode==='solo'?'Computer saathi apni detail soch raha hai...':'Tumhari detail mil gayi. Saathi ka intezaar hai.';
+  } else {
+    st.style.display='block';
+    st.textContent=S.mode==='phone'
+      ? (viewer()===0?S.names[0]+', tumhari baari hai.':'Saathi, tumhari baari hai.')
+      : 'Apni pasandeeda detail chuno, ya aaram se skip karo.';
+  }
+}
+$('favNextBtn').addEventListener('click',function(){
+  show('scr-capsule');
+  $('capsuleStatus').style.display='none';
+});
+
+/* ---------- Time capsule ---------- */
+var CAP_KEY='mission1111_capsule', capsuleDays=null, capsuleSaved=false;
+document.querySelectorAll('#unlockRow .chip').forEach(function(b){
+  b.addEventListener('click',function(){
+    capsuleDays=parseInt(b.getAttribute('data-days'),10);
+    $('capsuleDate').value='';
+    document.querySelectorAll('#unlockRow .chip').forEach(function(x){
+      x.classList.toggle('sel',x===b);
+    });
+    popSnd();
+  });
+});
+$('capsuleDate').addEventListener('change',function(){
+  capsuleDays=null;
+  document.querySelectorAll('#unlockRow .chip').forEach(function(x){x.classList.remove('sel');});
+});
+function fmtDate(ts){
+  return new Date(ts).toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
+}
+$('capsuleSaveBtn').addEventListener('click',function(){
+  var text=$('capsuleText').value.trim();
+  var st=$('capsuleStatus'); st.style.display='block';
+  if(!text){ st.textContent='Pehle capsule me kuch likho, ya skip kar do.'; return; }
+  var unlock=null;
+  if($('capsuleDate').value){
+    unlock=new Date($('capsuleDate').value+'T11:11:00').getTime();
+    if(unlock<=Date.now()){ st.textContent='Khulne ki tareekh aaj se aage ki chuno.'; return; }
+  } else if(capsuleDays){
+    unlock=Date.now()+capsuleDays*24*60*60*1000;
+  } else { st.textContent='Capsule kab khule, ye chuno.'; return; }
+  try{
+    localStorage.setItem(CAP_KEY,JSON.stringify({text:text,unlock:unlock,created:Date.now(),
+      names:S.names,activity:ACTIVITIES[S.finalMood][S.activityIdx%ACTIVITIES[S.finalMood].length]}));
+    capsuleSaved=true; chime();
+    st.innerHTML='Capsule band ho gaya. Ye <b>'+fmtDate(unlock)+'</b> ko isi phone par khulega. Homepage par kabhi bhi delete kar sakte ho.';
+    setTimeout(startEnd,1400);
+  }catch(e){
+    st.textContent='Is phone me capsule surakshit nahi ho paya. Mission phir bhi poori kar sakte ho.';
+  }
+});
+$('capsuleSkipBtn').addEventListener('click',startEnd);
+function renderCapsuleHome(){
+  var box=$('capsuleHome'), raw=null;
+  try{ raw=localStorage.getItem(CAP_KEY); }catch(e){}
+  if(!raw){ box.style.display='none'; return; }
+  var cap; try{ cap=JSON.parse(raw); }catch(e){ box.style.display='none'; return; }
+  box.style.display='block';
+  if(Date.now()>=cap.unlock){
+    box.innerHTML='<h2>✉ Time capsule khul gaya</h2>'+
+      '<p class="sub">'+esc(cap.activity||'Mission 11:11')+' ke din band kiya gaya tha.</p>'+
+      '<div class="summary" style="margin-top:10px">'+esc(cap.text)+'</div>'+
+      '<button class="btn ghost" id="capDeleteBtn">Capsule delete karo</button>';
+  } else {
+    box.innerHTML='<h2>✉ Ek time capsule band hai</h2>'+
+      '<p class="sub">Ye <b style="color:var(--gold)">'+fmtDate(cap.unlock)+'</b> ko khulega. Tab tak ye isi phone me surakshit hai.</p>'+
+      '<button class="btn ghost" id="capDeleteBtn">Capsule delete karo</button>';
+  }
+  $('capDeleteBtn').addEventListener('click',function(){
+    try{ localStorage.removeItem(CAP_KEY); }catch(e){}
+    toast('Capsule delete ho gaya.');
+    renderCapsuleHome();
+  });
+}
+
+/* ---------- Ant ---------- */
+function startEnd(){
+  show('scr-end'); chime();
+  var total=planTotal();
+  var rain=RAIN_OPTS.filter(function(x){return x.id===S.rain[0];})[0];
+  var spent=total+(rain?rain.cost:0);
+  var act=ACTIVITIES[S.finalMood][S.activityIdx%ACTIVITIES[S.finalMood].length];
+  $('endSub').textContent=S.names[0]+' aur '+S.names[1]+' ne '+act+' poori ki. Mood tha '+MOODS[S.finalMood].label+'.';
+  var ve=itemById(VENUE,S.venue), tr=itemById(TRANSPORT,S.transport);
+  $('endSummary').innerHTML=
+    'Jagah: <b>'+esc(ve.name)+'</b><br>'+
+    'Safar: <b>'+esc(tr.name)+'</b><br>'+
+    'Khana: <b>'+S.food.map(function(id){return esc(itemById(FOOD,id).name);}).join(', ')+'</b><br>'+
+    (rain?'Baarish wala raasta: <b>'+esc(rain.name)+'</b><br>':'')+
+    'Kul kharcha: <b>'+spent+' / '+BUDGET+' credits</b><br>'+
+    'Constellation: <b>'+CONSTEL_NAMES[S.finalMood]+'</b>'+
+    (capsuleSaved?'<br>Time capsule band karke rakh diya gaya hai.':'');
+  if(S.fav[0]||S.fav[1]){
+    $('endFav').style.display='grid';
+    $('endFav').innerHTML=[0,1].map(function(i){
+      return '<div class="favcard"><div class="who">'+esc(S.names[i])+'</div>'+
+        '<div class="what">'+(S.fav[i]?esc(S.fav[i]):'Skip kiya')+'</div></div>';
+    }).join('');
+  } else $('endFav').style.display='none';
+}
+function resetMission(){
+  var mode=S.mode, me=S.me, names=S.names;
+  S=freshState(); S.mode=mode; S.me=me; S.names=names; S.turn=0;
+  revealStarted=false; rainDone=false; capsuleSaved=false;
+  startMood();
+}
+$('againBtn').addEventListener('click',function(){
+  if(S.mode==='room') send({t:'again'});
+  resetMission();
+});
+
+/* ---------- Shuruaat ---------- */
+renderCapsuleHome();
+(function(){
+  var m=location.search.match(/[?&]room=([A-Za-z0-9]{6})/);
+  if(m){
+    document.querySelector('.mode[data-mode="room"]').click();
+    $('joinInput').value=m[1].toUpperCase();
+    homeStatus('Saathi ne room <b>'+esc(m[1].toUpperCase())+'</b> bheja hai. Apna naam likho aur <b>Judo</b> dabao.');
+    $('nameInput').focus();
+  }
+})();
+</script>
+</body>
+</html>
