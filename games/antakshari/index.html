@@ -9,7 +9,7 @@
 <meta property="og:description" content="Team Sheru vs Team Gabbar! Akshar se gaana shuru karo, voice host, special rounds aur hint bank ke saath.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kheladda.pages.dev/games/antakshari/">
-<meta property="og:image" content="https://kheladda.pages.dev/games/antakshari/banner.png">
+<meta property="og:image" content="https://kheladda.pages.dev/games/antakshari/banner.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%237b1e5a'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffb703' font-family='sans-serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
 <title>Play Antakshari Online Free | KhelAdda</title>
@@ -1017,6 +1017,16 @@ window.__antakshari={BANK:BANK,BANK_COUNT:BANK_COUNT,getState:function(){return 
   }
   window.KhelAddaVoice={play:playClip};
 })();
+</script>
+<button id="kaShare" style="position:fixed;right:14px;bottom:14px;z-index:99999;background:#25D366;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:900;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer">📲 Share</button>
+<script>
+document.getElementById('kaShare').addEventListener('click',function(){
+ var url=location.href.split('?')[0];
+ var name=document.title.split('|')[0].trim();
+ var text='🎮 '+name+' khelo KhelAdda par!\nNo download, no login. Room code bana kar doston ke saath khelo, kahin se bhi!\n👉 '+url+'\n🇮🇳 Made in India, Play with the World';
+ if(navigator.share){navigator.share({title:name,text:text,url:url}).catch(function(){});}
+ else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+});
 </script>
 </body>
 </html>

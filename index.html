@@ -127,7 +127,7 @@ h2.sec{font-family:'Baloo 2',cursive;font-size:clamp(27px,5.5vw,38px);margin:0 0
 .badges{display:flex;gap:6px;flex-wrap:wrap}
 .badge{font-size:11.5px;font-weight:900;background:rgba(255,246,232,.12);border:1px solid var(--cardline);padding:4px 9px;border-radius:999px}
 .modes{font-size:12px;font-weight:800;color:#c9a8c2}
-.khelo{margin-top:6px;text-align:center;background:linear-gradient(135deg,#ffb020,#ff4d8d);color:#fff;text-decoration:none;font-family:'Baloo 2',cursive;font-weight:800;font-size:17px;padding:12px;border-radius:16px;min-height:48px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(255,77,141,.35)}
+.sharebtn{margin-top:8px;background:#25D366;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer;font-size:14px}.khelo{margin-top:6px;text-align:center;background:linear-gradient(135deg,#ffb020,#ff4d8d);color:#fff;text-decoration:none;font-family:'Baloo 2',cursive;font-weight:800;font-size:17px;padding:12px;border-radius:16px;min-height:48px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(255,77,141,.35)}
 .khelo:active{transform:scale(.98)}
 .noresult{display:none;text-align:center;padding:34px 16px;color:var(--muted);font-weight:800;font-size:16px}
 .noresult.show{display:block}
@@ -429,6 +429,7 @@ grid.innerHTML=GAMES.map(function(g){
  +'<div class="badges"><span class="badge">'+g.players+'</span><span class="badge">'+g.time+'</span></div>'
  +'<div class="modes">'+g.modes+'</div>'
  +'<a class="khelo gamelink" href="games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'">Khelo ▶</a>'
+ +'<button class="sharebtn" data-share="'+g.slug+'" data-name="'+g.name+'" data-hook="'+g.hook+'">📲 Share Karo</button>'
  +'</div></article>';
 }).join('');
 
@@ -641,6 +642,16 @@ window.addEventListener('load',function(){confetti(34);});
   }
   window.KhelAddaVoice={play:playClip};
 })();
+</script>
+<script>
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-share]'); if(!b) return;
+ var slug=b.getAttribute('data-share'), name=b.getAttribute('data-name'), hook=b.getAttribute('data-hook');
+ var url='https://kheladda.pages.dev/games/'+slug+'/';
+ var text='🎮 '+name+' khelo KhelAdda par!\n'+hook+'\nNo download, no login. Room code bana kar doston ke saath khelo, kahin se bhi!\n👉 '+url+'\n🇮🇳 Made in India, Play with the World';
+ if(navigator.share){ navigator.share({title:name+' | KhelAdda',text:text,url:url}).catch(function(){}); }
+ else { window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); }
+});
 </script>
 </body>
 </html>

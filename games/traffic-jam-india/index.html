@@ -1685,5 +1685,15 @@ window.TrafficJam = {
   }
 };
 </script>
+<button id="kaShare" style="position:fixed;right:14px;bottom:14px;z-index:99999;background:#25D366;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:900;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer">📲 Share</button>
+<script>
+document.getElementById('kaShare').addEventListener('click',function(){
+ var url=location.href.split('?')[0];
+ var name=document.title.split('|')[0].trim();
+ var text='🎮 '+name+' khelo KhelAdda par!\nNo download, no login. Room code bana kar doston ke saath khelo, kahin se bhi!\n👉 '+url+'\n🇮🇳 Made in India, Play with the World';
+ if(navigator.share){navigator.share({title:name,text:text,url:url}).catch(function(){});}
+ else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+});
+</script>
 </body>
 </html>
