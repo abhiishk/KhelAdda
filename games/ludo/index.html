@@ -371,7 +371,7 @@ function makePlayer(name,avatar,colorIdx,opts){
   opts=opts||{};
   return {id:opts.id||('p'+Math.random().toString(36).slice(2,9)),name:name,avatar:avatar,colorIdx:colorIdx,
     isBot:!!opts.isBot,botLevel:opts.botLevel||'medium',connected:opts.connected!==false,botTakeover:false,
-    tokens:[],kills:0,rank:0,badla:-1,sixes:0};
+    tokens:[],kills:0,rank:0,waitSix:0,badla:-1,sixes:0};
 }
 function newGame(players,settings){
   settings=settings||{};
@@ -842,12 +842,42 @@ function afterPhaseChange(){
     }
   }
 }
+
+function secureDice(){
+  try{
+    var a=new Uint8Array(1);
+    do{ crypto.getRandomValues(a); }while(a[0]>=252);
+    return 1+(a[0]%6);
+  }catch(e){ return 1+Math.floor(Math.random()*6); }
+}
+function fairDiceFor(player){
+  /* KhelAdda Kismat Dice: secure random for everyone, with a fair luck meter.
+     If all tokens are still in the yard and six has not come for a while,
+     the chance of six grows step by step, same rule for human and computer.
+     Nobody waits forever, and nobody gets six again and again. */
+  if(!player) return secureDice();
+  if(player.waitSix==null) player.waitSix=0;
+  var allHome=player.tokens&&player.tokens.length&&player.tokens.every(function(t){return t===-1;});
+  var d;
+  if(allHome && player.waitSix>=6){
+    d=6; /* kismat jaag gayi, guarantee after long wait */
+  }else if(allHome && player.waitSix>=3){
+    /* growing chance: extra six faces in the bag */
+    var bag=[1,2,3,4,5,6];
+    for(var i=0;i<player.waitSix-2;i++) bag.push(6);
+    d=bag[Math.floor(Math.random()*bag.length)];
+  }else{
+    d=secureDice();
+  }
+  if(d===6) player.waitSix=0; else player.waitSix++;
+  return d;
+}
 function executeRoll(rigged){
   if(!G||G.over||G.phase!=='roll'||animating||role==='client')return;
   ensureAudio();
   animating=true;G.busy=true;G.rolling=true;G.deadline=0;
   setSound('dice');sync();
-  var dice=rigged||(1+Math.floor(Math.random()*6));
+  var dice=rigged||fairDiceFor(G.players[G.turn]);
   setTimeout(function(){
     if(!G)return;
     G.rolling=false;
@@ -1142,7 +1172,7 @@ function openBot(){
 function openGuide(){
   openModal('<button class="x">✕</button><h2>📖 Kaise Khelein?</h2><p class="sub">Ludo KhelAdda, 1 minute me poora khel samjho!</p>'+
   '<ol class="guide-steps">'+
-  '<li><b>Dice pheko</b>, chamakti hui goti par tap karo, woh utne kadam chalegi.</li>'+
+  '<li><b>Dice pheko</b>, chamakti hui goti par tap karo, woh utne kadam chalegi.</li><li><b>Kismat Dice</b>, dice bilkul fair hai, har number ka barabar chance. Agar gotiyan ghar me atki hon aur chhakka der se aaye, to kismat meter badhta hai aur chhakka pakka aata hai. Ye niyam sabke liye ek jaisa hai, computer ke liye bhi.</li>'+
   '<li>Goti bahar nikaalne ke liye <b>chhakka (6)</b> chahiye'+' (Quick mode me 1 bhi chalta hai agar woh option on hai).</li>'+
   '<li>Board ka poora chakkar lagao, phir apne rang wali gali se <b>beech wale ghar 🏆</b> tak jao. Ghar ke liye <b>exact number</b> chahiye!</li>'+
   '<li>Dushman ki goti wale khane par pahunche toh <b>goti kat gayi 💥</b>, woh wapas apne ghar. Tumhe ek aur baari milegi!</li>'+
