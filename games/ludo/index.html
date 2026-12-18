@@ -191,7 +191,7 @@ label.fl{display:block;font-weight:900;font-size:13.5px;margin:14px 0 7px;color:
 .timerbar{height:9px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:8px 0 2px}
 .timerbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mehndi),var(--marigold),var(--gulabi));border-radius:99px;transition:width .25s linear}
 .dice-zone{display:flex;align-items:center;gap:16px;justify-content:center;margin:12px 0 4px}
-.dice{width:86px;height:86px;min-height:86px;background:#fff;border:3.5px solid #5d3a1a;border-radius:19px;position:relative;
+.dice{width:86px;height:86px;min-height:86px;background:linear-gradient(145deg,#fff8ec,#ffe9c9);border-radius:22px;box-shadow:0 10px 24px rgba(93,58,0,.35),inset 0 2px 0 #fff,inset 0 -6px 12px rgba(180,120,0,.25);border:3.5px solid #5d3a1a;border-radius:19px;position:relative;
   box-shadow:0 10px 22px rgba(90,45,5,.32),inset 0 -7px 0 rgba(0,0,0,.08);flex:none}
 .dice .pip{position:absolute;width:17px;height:17px;border-radius:50%;background:#33241a;transform:translate(-50%,-50%)}
 .dice.rolling{animation:shake .11s linear infinite}
@@ -377,7 +377,7 @@ function newGame(players,settings){
   settings=settings||{};
   var tokenCount=settings.tokenCount||4;
   players.forEach(function(p){p.tokens=[];for(var i=0;i<tokenCount;i++)p.tokens.push(-1);p.kills=0;p.rank=0;p.badla=-1;p.sixes=0;p.botTakeover=false;});
-  return {players:players,turn:0,dice:0,lastDice:6,phase:'roll',sixCount:0,tokenCount:tokenCount,
+  return {players:players,turn:0,dice:0,lastDice:0,phase:'roll',sixCount:0,tokenCount:tokenCount,
     leaveOnOne:!!settings.leaveOnOne,online:!!settings.online,roomCode:settings.roomCode||'',
     hostSeat:0,rankings:[],over:false,busy:false,rolling:false,deadline:0,
     commentary:{id:0,text:'🎙️ Khel shuru! Pehli baari, pehla chhakka kiska hoga?',speak:''},
@@ -669,6 +669,11 @@ var PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[28,28]
 function renderDice(val,rolling,canRoll,fire){
   var d=$('diceBtn');
   d.className='dice'+(rolling?' rolling':'')+(canRoll?' can-roll':'')+(fire?' fire':'');
+  if(!(val>=1&&val<=6)&&!rolling){
+    d.innerHTML='<span style="display:flex;align-items:center;justify-content:center;height:100%;font-size:44px;line-height:1">🎲</span>';
+    if(diceCycleInt){clearInterval(diceCycleInt);diceCycleInt=null;}
+    return;
+  }
   var v=val>=1&&val<=6?val:6;
   d.innerHTML=PIPS[v].map(function(p){
     var col=(v===1)?'#e53935':'#33241a';
@@ -759,7 +764,7 @@ function render(){
     $('turnBanner').innerHTML=safeAvatar(cur.avatar)+' <span style="color:'+COLORS[cur.colorIdx].hex+'">'+esc(cur.name)+'</span> ki baari'+(G.sixCount>=2?' 🔥':'');
   }
   var canRoll=isMyTurn()&&G.phase==='roll'&&!animating&&!G.busy;
-  renderDice(G.lastDice||G.dice||6,G.rolling,canRoll,G.sixCount>=2);
+  renderDice(G.lastDice||G.dice||0,G.rolling,canRoll,G.sixCount>=2);
   var rb=$('rollBtn');
   rb.disabled=!canRoll;
   rb.textContent=G.rolling?'🎲 Ghum raha hai…':(canRoll?'🎲 Dice Pheko!':(G.over?'🏆 Khel Khatam':safeAvatar(cur.avatar)+' '+cur.name+' ki baari'));
@@ -1515,7 +1520,7 @@ function tryResume(){
 /* ================= WIRING ================= */
 function init(){
   buildBoard();
-  renderDice(6,false,false,false);
+  renderDice(0,false,false,false);
   var reactions=['😂','🔥','👏','😱','⚔️','🎉','🙏','💪'];
   $('reactions').innerHTML=reactions.map(function(e){return '<button type="button" data-react="'+e+'" aria-label="Reaction '+e+'">'+e+'</button>';}).join('');
   $('reactions').querySelectorAll('[data-react]').forEach(function(b){
@@ -1709,12 +1714,9 @@ document.addEventListener('DOMContentLoaded',init);
         for(var i=0;i<RULES.length;i++){
           if(RULES[i][0].test(text) && text.length<90){ if(playClip(RULES[i][1])) return; }
         }
-        origCancel();
-        var v=indianVoice(); if(v)u.voice=v;
-        u.lang=(v&&v.lang)?v.lang:'en-IN';
-        u.rate=1.02; u.pitch=1.08; u.volume=1;
+        return; /* studio voice only, no robot voice */
       }catch(e){}
-      origSpeak(u);
+      return;
     };
     if(speechSynthesis.getVoices)speechSynthesis.getVoices();
     if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',function(){});
