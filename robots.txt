@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kheladda.pages.dev/sitemap.xml
