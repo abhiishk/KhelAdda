@@ -422,7 +422,7 @@ var GAMES=[
 var grid=document.getElementById('grid');
 grid.innerHTML=GAMES.map(function(g){
  return '<article class="game" data-cats="'+g.cats.join(' ')+'" data-search="'+(g.name+' '+g.hook).toLowerCase()+'">'
- +'<div class="art"><img loading="lazy" src="games/'+g.slug+'/banner.svg'" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="emo">'+g.emo+'</span>'
+ +'<div class="art"><img loading="lazy" src="games/'+g.slug+'/banner.svg" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="emo">'+g.emo+'</span>'
  +(g.live?'<span class="live">● LIVE</span>':'')
  +(g.daily?'<span class="daily">🔥 ROZ KA</span>':'')
  +'</div><div class="gbody"><h3>'+g.name+'</h3><p class="hook">'+g.hook+'</p>'
