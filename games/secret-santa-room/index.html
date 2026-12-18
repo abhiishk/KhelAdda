@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Secret Santa Room, Doston Ke Saath Gift Exchange | KhelAdda</title>
+<meta name="description" content="Room banao, code bhejo, duniya bhar ke dost Secret Santa khelo. Har kisi ko sirf apna match dikhega. Wishlist, budget, guess game aur grand reveal ke saath. Free, no download, no login.">
+<link rel="canonical" href="https://kheladda.pages.dev/games/secret-santa-room/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Secret Santa Room | KhelAdda">
+<meta property="og:description" content="Room banao, code bhejo, doston ke saath Secret Santa khelo. Match sirf tumhe dikhega, kisi aur ko nahi.">
+<meta property="og:url" content="https://kheladda.pages.dev/games/secret-santa-room/">
+<meta property="og:image" content="https://kheladda.pages.dev/games/secret-santa-room/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Secret Santa Room | KhelAdda">
+<meta name="twitter:description" content="Doston ke saath online Secret Santa. Room code, wishlist, private match aur guess game.">
+<meta name="twitter:image" content="https://kheladda.pages.dev/games/secret-santa-room/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --night:#06231a; --pine:#0b3524; --pine2:#11452f; --cream:#fff8ec; --paper:#fffdf7;
+  --ink:#17301f; --muted:#5d7263; --red:#c1272d; --red2:#e03a3f; --gold:#f2b63c; --gold2:#ffd97a;
+  --line:#e7dcc4; --good:#178a4c; --shadow:0 18px 44px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--cream);
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgba(242,182,60,.20), transparent 60%),
+    radial-gradient(800px 600px at -10% 18%, rgba(193,39,45,.22), transparent 55%),
+    linear-gradient(180deg,#04170f 0%,var(--night) 34%,#08301f 72%,#04170f 100%);
+  min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.75}
+.wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:0 16px 34px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;min-height:44px}
+a{color:inherit}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 0;
+  background:linear-gradient(180deg,rgba(4,23,15,.92),rgba(4,23,15,.72) 75%,transparent)}
+.pillbtn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:900;font-size:14px;
+  background:rgba(255,248,236,.10);border:1.5px solid rgba(255,248,236,.28);color:var(--cream);
+  padding:9px 14px;border-radius:999px;min-height:40px;backdrop-filter:blur(6px)}
+.pillbtn:active{transform:scale(.97)}
+.pillbtn svg{width:16px;height:16px;flex:none}
+.topbar .spacer{flex:1}
+.iconbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,248,236,.10);
+  border:1.5px solid rgba(255,248,236,.28);color:var(--cream)}
+.iconbtn svg{width:19px;height:19px}
+/* lights */
+.lights{display:flex;justify-content:space-between;padding:2px 6px 0;pointer-events:none}
+.lights i{width:11px;height:11px;border-radius:50%;position:relative;animation:tw 1.6s ease-in-out infinite alternate}
+.lights i:before{content:"";position:absolute;left:50%;top:-9px;width:2px;height:9px;background:rgba(255,248,236,.35);transform:translateX(-50%)}
+.lights i:nth-child(4n+1){background:#ff5a5f;box-shadow:0 0 14px #ff5a5f}
+.lights i:nth-child(4n+2){background:var(--gold2);box-shadow:0 0 14px var(--gold);animation-delay:.35s}
+.lights i:nth-child(4n+3){background:#4ade80;box-shadow:0 0 14px #4ade80;animation-delay:.7s}
+.lights i:nth-child(4n+4){background:#7dd3fc;box-shadow:0 0 14px #7dd3fc;animation-delay:1.05s}
+@keyframes tw{from{opacity:.45;transform:scale(.82)}to{opacity:1;transform:scale(1.12)}}
+/* hero */
+.hero{text-align:center;padding:20px 4px 6px}
+.hero-art{width:min(300px,72vw);margin:0 auto;display:block;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
+h1{font-family:"Baloo 2",cursive;font-size:clamp(38px,10vw,58px);line-height:1.02;margin:10px 0 6px;font-weight:800}
+h1 .red{color:#ff6b6f} h1 .gold{color:var(--gold2)}
+.tagline{font-size:clamp(15px,4.2vw,18px);font-weight:700;color:#dcefe0;max-width:520px;margin:0 auto;line-height:1.5}
+.privacy-note{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(23,138,76,.20);
+  border:1.5px solid rgba(74,222,128,.45);color:#bbf7d0;font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:999px}
+.privacy-note svg{width:15px;height:15px;flex:none}
+/* cards and forms */
+.card{background:var(--paper);color:var(--ink);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-top:18px;border:1px solid rgba(255,255,255,.6)}
+.card h2{font-family:"Baloo 2",cursive;font-size:26px;margin:0 0 4px;line-height:1.15}
+.card .sub{color:var(--muted);font-weight:700;margin:0 0 14px;line-height:1.5;font-size:14.5px}
+label.f{display:block;font-weight:900;font-size:13.5px;margin:14px 0 6px;color:var(--pine)}
+input[type=text],input[type=date],select,textarea{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:14px;
+  background:#fff;color:var(--ink);font-weight:700;outline:none;min-height:48px}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input.code-in{text-transform:uppercase;letter-spacing:4px;font-size:22px;text-align:center;font-family:"Baloo 2",cursive}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:460px){.grid2{grid-template-columns:1fr}}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px 18px;border-radius:16px;
+  font-family:"Baloo 2",cursive;font-size:18px;font-weight:700;color:#fff;background:linear-gradient(180deg,var(--red2),var(--red));
+  box-shadow:0 8px 0 #7e161b,0 16px 28px rgba(193,39,45,.35);margin-top:16px;transition:transform .08s}
+.btn:active{transform:translateY(5px);box-shadow:0 3px 0 #7e161b}
+.btn.green{background:linear-gradient(180deg,#1fa35c,#137a41);box-shadow:0 8px 0 #0b4d28,0 16px 28px rgba(23,138,76,.32)}
+.btn.green:active{box-shadow:0 3px 0 #0b4d28}
+.btn.gold{background:linear-gradient(180deg,#ffc95e,#eda51f);color:#4a2c00;box-shadow:0 8px 0 #a96f05,0 16px 28px rgba(242,182,60,.32)}
+.btn.gold:active{box-shadow:0 3px 0 #a96f05}
+.btn.ghost{background:#fff;color:var(--pine);border:2px solid var(--line);box-shadow:none;font-size:16px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.small{padding:11px 14px;font-size:15.5px;margin-top:10px}
+.mode-grid{display:grid;gap:12px;margin-top:18px}
+.mode{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--paper);color:var(--ink);
+  border-radius:20px;padding:16px;box-shadow:var(--shadow);border:2px solid transparent;transition:transform .1s,border-color .1s}
+.mode:active{transform:scale(.985)}
+.mode:hover{border-color:var(--gold)}
+.mode .art{width:58px;height:58px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:30px}
+.mode h3{font-family:"Baloo 2",cursive;margin:0;font-size:20px;line-height:1.15}
+.mode p{margin:3px 0 0;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.45}
+.mode .chev{margin-left:auto;font-size:22px;color:#c8b98f;font-weight:900;flex:none}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+@media(max-width:560px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:rgba(255,248,236,.08);border:1.5px solid rgba(255,248,236,.16);border-radius:18px;padding:14px 12px;text-align:center}
+.step .n{width:30px;height:30px;margin:0 auto 8px;border-radius:50%;background:var(--gold);color:#4a2c00;
+  font-family:"Baloo 2",cursive;font-weight:800;display:grid;place-items:center}
+.step p{margin:0;font-size:13px;font-weight:700;color:#dcefe0;line-height:1.45}
+.avatars{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.avatars button{width:48px;height:48px;border-radius:14px;font-size:25px;background:#fff;border:2.5px solid var(--line);display:grid;place-items:center}
+.avatars button.sel{border-color:var(--red);background:#fff1f1;transform:scale(1.08)}
+/* lobby */
+.code-big{font-family:"Baloo 2",cursive;font-size:clamp(40px,12vw,56px);letter-spacing:8px;text-align:center;color:var(--red);
+  background:#fff4e0;border:2.5px dashed var(--gold);border-radius:18px;padding:10px 6px 4px;margin:8px 0 4px}
+.qr-box{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 4px}
+.qr-box .qr{background:#fff;padding:12px;border-radius:16px;border:2px solid var(--line);line-height:0}
+.qr-box p{margin:0;color:var(--muted);font-weight:800;font-size:13px}
+.invite-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.invite-row .btn{margin-top:12px}
+.player-list{display:grid;gap:9px;margin-top:12px}
+.player{display:flex;align-items:center;gap:11px;background:#fff;border:2px solid #f0e6cf;border-radius:15px;padding:10px 13px}
+.player .av{width:40px;height:40px;border-radius:12px;background:#eef7ee;display:grid;place-items:center;font-size:21px;flex:none}
+.player .nm{font-weight:900}
+.player .tag{margin-left:auto;font-size:11.5px;font-weight:900;padding:4px 9px;border-radius:999px;background:#eef7ee;color:var(--good);white-space:nowrap}
+.player .tag.host{background:#fff1f1;color:var(--red)}
+.player .tag.bot{background:#eef2ff;color:#4353c9}
+.player .tag.wait{background:#fff7e0;color:#9a6b00}
+.count-line{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--pine);margin-top:6px}
+.waiting{text-align:center;color:var(--muted);font-weight:800;padding:14px 8px 4px;line-height:1.55}
+.waiting .dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin:0 2px;animation:tw 1s infinite alternate}
+.excl-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.excl-row .btn{margin-top:0;width:auto;padding:12px 16px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#fff1f1;border:1.5px solid #f3c2c2;color:#8c1d22;font-weight:800;font-size:13px;padding:7px 8px 7px 12px;border-radius:999px;display:inline-flex;gap:7px;align-items:center}
+.chip button{background:var(--red);color:#fff;width:22px;height:22px;min-height:22px;border-radius:50%;font-size:13px;line-height:1;padding:0}
+/* match reveal */
+.gift-stage{text-align:center;padding:8px 0 2px}
+.giftbox{width:min(210px,58vw);margin:0 auto;cursor:pointer;transition:transform .15s;background:none;padding:0}
+.giftbox:active{transform:scale(.96)}
+.giftbox svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
+.shake{animation:shake 2.6s ease-in-out infinite}
+@keyframes shake{0%,72%,100%{transform:rotate(0)}78%{transform:rotate(-2.5deg)}84%{transform:rotate(2.5deg) translateY(-4px)}90%{transform:rotate(-1.5deg)}96%{transform:rotate(1deg)}}
+.match-card{text-align:center;background:linear-gradient(180deg,#fff8ec,#ffefc9);border:2.5px solid var(--gold);
+  border-radius:22px;padding:22px 16px;margin-top:6px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.match-card .for{font-weight:900;color:#9a6b00;letter-spacing:1.5px;font-size:12.5px;text-transform:uppercase}
+.match-card .who{font-family:"Baloo 2",cursive;font-size:clamp(32px,9vw,44px);line-height:1.1;color:var(--red);margin:4px 0}
+.match-card .av-big{font-size:52px;line-height:1}
+.wish-box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:13px 15px;text-align:left;margin-top:14px}
+.wish-box h4{margin:0 0 4px;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.wish-box p{margin:0;font-weight:800;line-height:1.55}
+.info-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.info-tile{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.info-tile h4{margin:0;font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.info-tile p{margin:3px 0 0;font-family:"Baloo 2",cursive;font-size:19px;color:var(--pine)}
+.ideas{display:grid;gap:9px;margin-top:12px}
+.idea{display:flex;gap:11px;align-items:center;background:#fff;border:2px solid #f0e6cf;border-radius:15px;padding:11px 13px;font-weight:800;text-align:left}
+.idea span{font-size:23px}
+.note-box{background:var(--pine);color:var(--cream);border-radius:16px;padding:15px;margin-top:12px;text-align:left}
+.note-box p{margin:0;font-weight:700;line-height:1.6;font-style:italic}
+.note-box .row{display:flex;gap:9px;margin-top:11px}
+.note-box .row button{flex:1;padding:10px;border-radius:11px;font-weight:900;background:rgba(255,248,236,.14);color:var(--cream);border:1.5px solid rgba(255,248,236,.3)}
+/* guess */
+.guess-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:420px){.guess-grid{grid-template-columns:1fr}}
+.guess-opt{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--line);border-radius:15px;
+  padding:12px;font-weight:900;color:var(--ink);text-align:left;font-size:16px}
+.guess-opt .av{font-size:24px}
+.guess-opt.sel{border-color:var(--red);background:#fff1f1}
+.result-banner{text-align:center;border-radius:20px;padding:20px 14px;margin-top:6px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.result-banner.win{background:linear-gradient(180deg,#e7f9ee,#c9f2d8);border:2.5px solid #4ade80}
+.result-banner.lose{background:linear-gradient(180deg,#fff4e0,#ffe6bd);border:2.5px solid var(--gold)}
+.result-banner .big{font-family:"Baloo 2",cursive;font-size:30px;line-height:1.15;color:var(--pine)}
+.result-banner p{margin:6px 0 0;font-weight:800;color:var(--muted);line-height:1.55}
+.pair-row{display:flex;align-items:center;gap:9px;background:#fff;border:2px solid #f0e6cf;border-radius:15px;padding:11px 13px;font-weight:900;margin-top:9px}
+.pair-row .arrow{color:var(--red);font-size:19px}
+.pair-row .pts{margin-left:auto;font-size:12.5px;background:#eef7ee;color:var(--good);padding:4px 10px;border-radius:999px;white-space:nowrap}
+/* local rows */
+.local-row{display:grid;grid-template-columns:1fr 1.2fr auto;gap:8px;margin-top:9px;align-items:center}
+.local-row button{width:42px;height:48px;border-radius:12px;background:#fff1f1;color:var(--red);font-size:19px;font-weight:900;border:2px solid #f3c2c2}
+@media(max-width:480px){.local-row{grid-template-columns:1fr auto}.local-row .wish{grid-column:1/3}}
+.pass-screen{text-align:center;padding:16px 6px}
+.pass-screen .av-big{font-size:64px}
+.pass-screen h2{font-size:30px}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(90px);
+  background:#10281b;color:var(--cream);font-weight:800;padding:13px 20px;border-radius:999px;z-index:60;box-shadow:var(--shadow);
+  transition:transform .3s;max-width:92vw;text-align:center;font-size:14.5px;border:1.5px solid rgba(255,248,236,.25)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+footer{text-align:center;margin-top:30px;color:#b9d6c0;font-weight:700;font-size:13.5px;line-height:1.7}
+footer a{color:var(--gold2);font-weight:900;text-decoration:none}
+.howto{margin-top:18px;background:rgba(255,248,236,.07);border:1.5px solid rgba(255,248,236,.15);border-radius:20px;padding:18px}
+.howto h2{font-family:"Baloo 2",cursive;margin:0 0 8px;font-size:22px}
+.howto li{margin:7px 0;font-weight:700;color:#dcefe0;line-height:1.55}
+.howto ul{margin:0;padding-left:20px}
+@media (prefers-reduced-motion: reduce){
+  .lights i,.shake,.waiting .dots i{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="topbar">
+    <a class="pillbtn" href="../../" aria-label="KhelAdda home par wapas jao">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>
+      KhelAdda
+    </a>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="muteBtn" aria-label="Awaaz band ya chalu karo"></button>
+    <button class="iconbtn" id="shareBtn" aria-label="Game share karo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.5" r="3"/><circle cx="18" cy="18.5" r="3"/><path d="m8.6 10.6 6.8-3.9M8.6 13.4l6.8 3.9"/></svg>
+    </button>
+  </div>
+
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <header class="hero">
+    <svg class="hero-art" viewBox="0 0 320 190" role="img" aria-label="Santa apni sleigh me tohfon ke saath ud raha hai">
+      <circle cx="272" cy="38" r="24" fill="#ffe9a8"/><circle cx="263" cy="32" r="20" fill="#0a2e1e" opacity=".18"/>
+      <g fill="#fff8ec"><circle cx="30" cy="26" r="2.4"/><circle cx="84" cy="14" r="1.8"/><circle cx="150" cy="30" r="2.2"/><circle cx="205" cy="16" r="1.7"/><circle cx="52" cy="58" r="1.6"/><circle cx="238" cy="66" r="1.8"/></g>
+      <path d="M8 168 Q80 148 160 162 T318 158 V190 H8 Z" fill="#eaf6ee"/>
+      <g><path d="M26 166 l13-34 13 34Z" fill="#14532d"/><path d="M31 146 l8-22 8 22Z" fill="#1b6b3a"/><rect x="37" y="164" width="5" height="8" fill="#7c4a21"/>
+      <path d="M282 168 l11-28 11 28Z" fill="#14532d"/><path d="M286 151 l7-18 7 18Z" fill="#1b6b3a"/><rect x="291" y="166" width="5" height="7" fill="#7c4a21"/></g>
+      <path d="M96 118 q60 26 128 4" stroke="#f2b63c" stroke-width="3" fill="none" stroke-dasharray="1 9" stroke-linecap="round"/>
+      <g>
+        <ellipse cx="238" cy="86" rx="21" ry="13" fill="#a9713f"/>
+        <circle cx="260" cy="74" r="10" fill="#b97f47"/>
+        <path d="M256 66 l-6-14 M252 58 l-8-3 M262 65 l3-15 M264 57 l8-5" stroke="#7c4a21" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+        <circle cx="269" cy="76" r="4" fill="#e03a3f"/><circle cx="262" cy="71" r="2" fill="#17301f"/>
+        <path d="M226 96 l-8 14 M246 97 l2 15" stroke="#8a5a2e" stroke-width="5" stroke-linecap="round"/>
+        <rect x="246" y="79" width="9" height="7" rx="3" fill="#c1272d"/>
+      </g>
+      <g>
+        <path d="M96 104 h76 l-9 20 H112Z" fill="#c1272d"/>
+        <path d="M100 132 q40 14 84 0" stroke="#f2b63c" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M112 124 v8 M158 124 v8" stroke="#f2b63c" stroke-width="4" stroke-linecap="round"/>
+        <rect x="104" y="82" width="26" height="24" rx="3" fill="#178a4c"/><rect x="114" y="82" width="6" height="24" fill="#ffd97a"/>
+        <rect x="128" y="74" width="24" height="32" rx="3" fill="#f2b63c"/><rect x="137" y="74" width="6" height="32" fill="#c1272d"/>
+        <circle cx="168" cy="80" r="15" fill="#f6c79b"/>
+        <path d="M154 86 q14 22 28 0 q-3 20-14 22 q-11-2-14-22Z" fill="#fff"/>
+        <path d="M152 74 q16-20 34-8 l4 8 q-20-6-38 6Z" fill="#c1272d"/>
+        <circle cx="190" cy="68" r="6" fill="#fff"/><circle cx="163" cy="79" r="2" fill="#17301f"/><circle cx="174" cy="79" r="2" fill="#17301f"/>
+        <circle cx="168" cy="85" r="3" fill="#e88f7a"/>
+        <path d="M150 104 q-14 2-18-12" stroke="#c1272d" stroke-width="9" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <h1>Secret <span class="red">Santa</span> <span class="gold">Room</span></h1>
+    <p class="tagline">Room banao, code bhejo, duniya bhar ke dost ek saath Secret Santa khelo. Kisko gift dena hai, ye sirf tumhe pata chalega.</p>
+    <div class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+      Tumhara match sirf tumhare phone par dikhega
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section id="screen-home">
+    <div class="mode-grid">
+      <button class="mode" data-go="host">
+        <span class="art" style="background:#fff1f1">🎅</span>
+        <span><h3>Room Banao</h3><p>Host bano, 6 akshar ka code milega. 3 se 30 dost kahin se bhi jud sakte hain.</p></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" data-go="join">
+        <span class="art" style="background:#eef7ee">🎁</span>
+        <span><h3>Room Join Karo</h3><p>Dost ne code bheja hai? Yahan code daalo, apni wishlist likho, bas ho gaya.</p></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" data-go="local">
+        <span class="art" style="background:#fff7e0">📱</span>
+        <span><h3>Ek Phone Par Khelo</h3><p>Sab saath baithe ho? Phone ek ek karke ghumao, har koi apna match chupke se dekhega.</p></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" data-go="solo">
+        <span class="art" style="background:#eef2ff">🤖</span>
+        <span><h3>Solo Demo, Bots Ke Saath</h3><p>Abhi akele ho? Computer doston ke saath try karo. Bots saaf labelled honge.</p></span>
+        <span class="chev">›</span>
+      </button>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="n">1</div><p>Room banao, code WhatsApp par bhejo</p></div>
+      <div class="step"><div class="n">2</div><p>Har dost naam aur wishlist likhe</p></div>
+      <div class="step"><div class="n">3</div><p>Host draw kare, match sirf tumhe dikhe</p></div>
+      <div class="step"><div class="n">4</div><p>Guess karo tumhara Santa kaun hai</p></div>
+    </div>
+
+    <div class="howto">
+      <h2>Kaise khelna hai</h2>
+      <ul>
+        <li>Host room banata hai, budget aur reveal wala din chunta hai.</li>
+        <li>Dost code ya QR se judte hain aur apni wishlist likhte hain.</li>
+        <li>Draw ke baad har kisi ko sirf usi ka match aur uski wishlist dikhti hai. Koi apne aap ko gift nahi dega, ye pakka hai.</li>
+        <li>Host chahe to kuch jodiyon ko rok sakta hai, jaise pati patni ek dusre ko gift na dein.</li>
+        <li>Phir guess game, tumhara Santa kaun hai? Sahi guess par point milega.</li>
+        <li>Reveal wale din host grand reveal dabaye, tab sabke pairs sabko dikhenge.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOST FORM -->
+  <section id="screen-host" class="hidden">
+    <div class="card">
+      <h2>🎅 Apna Room Banao</h2>
+      <p class="sub">Tum host ho. Code bante hi doston ko bhej dena, wo kahin se bhi jud jayenge.</p>
+      <label class="f" for="hostName">Tumhara naam</label>
+      <input type="text" id="hostName" maxlength="24" placeholder="Jaise, Abhishek" autocomplete="name">
+      <label class="f">Apna avatar chuno</label>
+      <div class="avatars" id="hostAvatars"></div>
+      <label class="f" for="hostWish">Tumhari wishlist</label>
+      <textarea id="hostWish" maxlength="180" placeholder="Jaise, mujhe ek achhi kitab ya garam moje chahiye. Chocolate bhi chalegi."></textarea>
+      <div class="grid2">
+        <div>
+          <label class="f" for="hostBudget">Gift ka budget</label>
+          <select id="hostBudget">
+            <option value="299">₹299 tak</option>
+            <option value="499" selected>₹499 tak</option>
+            <option value="999">₹999 tak</option>
+            <option value="1999">₹1,999 tak</option>
+            <option value="0">Koi limit nahi</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="hostReveal">Reveal wala din</label>
+          <input type="date" id="hostReveal">
+        </div>
+      </div>
+      <button class="btn" id="createRoomBtn">Room Banao, Code Lao</button>
+      <button class="btn ghost small" data-back>← Wapas</button>
+    </div>
+  </section>
+
+  <!-- JOIN FORM -->
+  <section id="screen-join" class="hidden">
+    <div class="card">
+      <h2>🎁 Room Join Karo</h2>
+      <p class="sub">Dost ka bheja code daalo. Naam aur wishlist likho, tumhara Santa wahi padhega.</p>
+      <label class="f" for="joinCode">Room code</label>
+      <input type="text" id="joinCode" class="code-in" maxlength="6" placeholder="ABC123" autocomplete="off">
+      <label class="f" for="joinName">Tumhara naam</label>
+      <input type="text" id="joinName" maxlength="24" placeholder="Jaise, Priya" autocomplete="name">
+      <label class="f">Apna avatar chuno</label>
+      <div class="avatars" id="joinAvatars"></div>
+      <label class="f" for="joinWish">Tumhari wishlist</label>
+      <textarea id="joinWish" maxlength="180" placeholder="Jaise, mujhe plant pasand hai, ya ek mast mug. Surprise bhi chalega."></textarea>
+      <label class="f" for="joinBudget">Tumhara budget comfort</label>
+      <select id="joinBudget">
+        <option value="299">₹299 tak aaram se</option>
+        <option value="499" selected>₹499 tak aaram se</option>
+        <option value="999">₹999 tak aaram se</option>
+        <option value="1999">₹1,999 tak aaram se</option>
+        <option value="0">Koi limit nahi</option>
+      </select>
+      <button class="btn green" id="joinRoomBtn">Room Me Ghuso</button>
+      <button class="btn ghost small" data-back>← Wapas</button>
+    </div>
+  </section>
+
+  <!-- LOCAL FORM -->
+  <section id="screen-local" class="hidden">
+    <div class="card">
+      <h2>📱 Ek Phone Par Khelo</h2>
+      <p class="sub">Sabke naam aur wishlist likho. Phir phone ek ek karke ghumega, har koi sirf apna match dekhega. 3 se 12 log.</p>
+      <div id="localRows"></div>
+      <button class="btn ghost small" id="addLocalBtn">+ Ek Aur Dost Jodo</button>
+      <div class="grid2">
+        <div>
+          <label class="f" for="localBudget">Gift ka budget</label>
+          <select id="localBudget">
+            <option value="299">₹299 tak</option>
+            <option value="499" selected>₹499 tak</option>
+            <option value="999">₹999 tak</option>
+            <option value="1999">₹1,999 tak</option>
+            <option value="0">Koi limit nahi</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="localReveal">Reveal wala din</label>
+          <input type="date" id="localReveal">
+        </div>
+      </div>
+      <button class="btn gold" id="startLocalBtn">Draw Karo, Phone Ghumao</button>
+      <button class="btn ghost small" data-back>← Wapas</button>
+    </div>
+  </section>
+
+  <!-- SOLO FORM -->
+  <section id="screen-solo" class="hidden">
+    <div class="card">
+      <h2>🤖 Solo Demo</h2>
+      <p class="sub">Ye sirf try karne ke liye hai. 5 computer dost judenge, sab par BOT likha hoga. Asli maza doston ke room me hai.</p>
+      <label class="f" for="soloName">Tumhara naam</label>
+      <input type="text" id="soloName" maxlength="24" placeholder="Jaise, Rahul" autocomplete="name">
+      <label class="f">Apna avatar chuno</label>
+      <div class="avatars" id="soloAvatars"></div>
+      <label class="f" for="soloWish">Tumhari wishlist</label>
+      <textarea id="soloWish" maxlength="180" placeholder="Jaise, mujhe ek diary aur pen set chahiye."></textarea>
+      <button class="btn green" id="startSoloBtn">Bots Ke Saath Draw Karo</button>
+      <button class="btn ghost small" data-back>← Wapas</button>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="screen-lobby" class="hidden">
+    <div class="card" id="inviteCard">
+      <h2 style="text-align:center">Room Taiyaar Hai</h2>
+      <p class="sub" style="text-align:center;margin-bottom:0">Ye code doston ko bhejo. Jo bhi code daalega, room me aa jayega.</p>
+      <div class="code-big" id="roomCodeBig">------</div>
+      <div class="qr-box">
+        <div class="qr" id="qrBox"></div>
+        <p>QR scan karke seedha join karo</p>
+      </div>
+      <div class="invite-row">
+        <button class="btn green small" id="whatsBtn">WhatsApp Par Bhejo</button>
+        <button class="btn gold small" id="copyInviteBtn">Link Copy Karo</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="count-line"><span>Room me kaun kaun hai</span><span id="playerCount">1 / 30</span></div>
+      <p class="sub" id="lobbyInfo" style="margin-top:6px"></p>
+      <div class="player-list" id="playerList"></div>
+      <div id="hostTools" class="hidden">
+        <label class="f">Kisi jodi ko rokna hai?</label>
+        <p class="sub" style="margin-bottom:8px">Jaise pati patni ya bhai behen ek dusre ko gift na dein. Dono taraf se rok lagegi.</p>
+        <div class="excl-row">
+          <select id="exclA" aria-label="Pehla dost"></select>
+          <select id="exclB" aria-label="Dusra dost"></select>
+          <button class="btn small" id="addExclBtn" style="margin-top:0">Roko</button>
+        </div>
+        <div class="chiprow" id="exclChips"></div>
+        <button class="btn" id="drawBtn">🎲 Draw Karo, Sabko Match Bhejo</button>
+        <p class="sub" style="text-align:center;margin-top:10px" id="drawHint">Kam se kam 3 log chahiye. Draw ke baad naye log nahi jud payenge.</p>
+      </div>
+      <div class="waiting" id="guestWaiting">
+        <div class="dots"><i></i><i></i><i></i></div>
+        Host ke draw karne ka intezaar karo.<br>Match bante hi sirf tumhe dikhega.
+      </div>
+      <button class="btn ghost small" id="leaveBtn">Room Chhodo</button>
+    </div>
+  </section>
+
+  <!-- PASS SCREEN (local) -->
+  <section id="screen-pass" class="hidden">
+    <div class="card pass-screen">
+      <div class="av-big" id="passAv">🎅</div>
+      <h2 id="passTitle">Phone do</h2>
+      <p class="sub" id="passSub">Baaki sab aankhein band kar lo.</p>
+      <button class="btn" id="passReadyBtn">Main Taiyaar Hoon, Dikhao</button>
+    </div>
+  </section>
+
+  <!-- MATCH -->
+  <section id="screen-match" class="hidden">
+    <div class="card">
+      <div class="gift-stage" id="giftStage">
+        <h2>Tumhara Match Taiyaar Hai</h2>
+        <p class="sub">Gift par tap karo. Aas paas koi dekh to nahi raha?</p>
+        <button class="giftbox shake" id="giftBox" aria-label="Gift kholo, apna match dekho">
+          <svg viewBox="0 0 200 180">
+            <rect x="35" y="70" width="130" height="95" rx="10" fill="#c1272d"/>
+            <rect x="25" y="48" width="150" height="34" rx="9" fill="#e03a3f"/>
+            <rect x="90" y="48" width="20" height="117" fill="#ffd97a"/>
+            <path d="M100 48 C70 14 38 34 52 52 C62 64 88 56 100 48Z" fill="#f2b63c"/>
+            <path d="M100 48 C130 14 162 34 148 52 C138 64 112 56 100 48Z" fill="#f2b63c"/>
+            <circle cx="100" cy="48" r="10" fill="#eda51f"/>
+            <g fill="#fff8ec" opacity=".85"><circle cx="58" cy="105" r="4"/><circle cx="140" cy="120" r="4"/><circle cx="66" cy="142" r="3.4"/><circle cx="138" cy="92" r="3"/></g>
+          </svg>
+        </button>
+        <p class="sub" style="margin-top:8px">Tap karo, gift khulega</p>
+      </div>
+
+      <div id="matchReveal" class="hidden">
+        <div class="match-card">
+          <div class="av-big" id="matchAv">🎁</div>
+          <div class="for">Tumhe gift dena hai</div>
+          <div class="who" id="matchName">Dost</div>
+          <div class="wish-box">
+            <h4>Unki wishlist</h4>
+            <p id="matchWish">Surprise chalega.</p>
+          </div>
+          <div class="info-row">
+            <div class="info-tile"><h4>Budget</h4><p id="matchBudget">₹499 tak</p></div>
+            <div class="info-tile"><h4>Reveal wala din</h4><p id="matchRevealDay">25 Dec</p></div>
+          </div>
+        </div>
+
+        <label class="f">Budget me gift ideas</label>
+        <div class="ideas" id="ideaList"></div>
+        <button class="btn ghost small" id="moreIdeasBtn">Aur Ideas Dikhao</button>
+
+        <label class="f">Gift ke saath chhupa note</label>
+        <div class="note-box">
+          <p id="noteText"></p>
+          <div class="row">
+            <button id="newNoteBtn">Naya Note</button>
+            <button id="copyNoteBtn">Note Copy Karo</button>
+          </div>
+        </div>
+
+        <button class="btn green" id="toGuessBtn">Ab Guess Game Khelo →</button>
+        <button class="btn ghost small hidden" id="hideMatchBtn">Chhupao, Agle Ko Phone Do</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUESS -->
+  <section id="screen-guess" class="hidden">
+    <div class="card">
+      <h2>🕵️ Guess Karo</h2>
+      <p class="sub" id="guessSub">Tumhara Secret Santa kaun ho sakta hai? Sahi guess par 10 point milenge.</p>
+      <div class="guess-grid" id="guessGrid"></div>
+      <button class="btn" id="submitGuessBtn" disabled>Yehi Hai Mera Santa</button>
+      <div class="waiting hidden" id="guessWaiting">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span id="guessWaitingText">Baaki doston ke guess ka intezaar hai.</span>
+      </div>
+      <div id="hostGuessTools" class="hidden">
+        <button class="btn gold small" id="forceGuessBtn">Sabka Result Abhi Dikhao</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" class="hidden">
+    <div class="card">
+      <div class="result-banner" id="resultBanner">
+        <div class="big" id="resultTitle">Result</div>
+        <p id="resultText"></p>
+      </div>
+      <label class="f">Sabke guess ka score</label>
+      <div id="scoreList"></div>
+      <div id="hostRevealTools" class="hidden">
+        <button class="btn" id="grandRevealBtn">🎉 Grand Reveal, Sabke Pairs Dikhao</button>
+        <p class="sub" style="text-align:center;margin-top:10px">Ye reveal wale din dabana. Uske baad koi secret nahi rahega.</p>
+      </div>
+      <div id="guestRevealWait" class="waiting hidden">Host grand reveal dabayega, tab sabke pairs dikhenge.</div>
+      <button class="btn ghost small" id="playAgainBtn">Naya Game Shuru Karo</button>
+    </div>
+  </section>
+
+  <!-- GRAND REVEAL -->
+  <section id="screen-reveal" class="hidden">
+    <div class="card">
+      <h2 style="text-align:center">🎉 Grand Reveal</h2>
+      <p class="sub" style="text-align:center">Secret khul gaya. Kisne kisko gift diya, ye raha poora hisaab.</p>
+      <div id="pairList"></div>
+      <button class="btn green" id="shareResultBtn">Result Doston Ko Bhejo</button>
+      <button class="btn ghost small" id="againBtn2">Naya Game Shuru Karo</button>
+    </div>
+  </section>
+
+  <footer>
+    Secret Santa Room, KhelAdda ka Christmas game<br>
+    Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="confetti hidden" id="confetti"></div>
+
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var AVATARS = ["🎅","🤶","🦌","⛄","🎄","⭐","🔔","🎁","🧦","🕯️"];
+var GAME_URL = "https://kheladda.pages.dev/games/secret-santa-room/";
+
+/* ---------- sound ---------- */
+var muted = false, audioCtx = null;
+function beep(freq, t, dur, vol){
+  if(muted) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    var start = audioCtx.currentTime + t;
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(vol || 0.14, start + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(start); o.stop(start + dur + 0.05);
+  }catch(e){}
+}
+function jingle(){ [1318,1568,2093,1568,2637].forEach(function(f,i){ beep(f, i*0.11, 0.5, 0.11); }); }
+function pop(){ beep(880, 0, 0.16, 0.1); beep(1320, 0.07, 0.22, 0.1); }
+function renderMute(){
+  $("muteBtn").innerHTML = muted
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6M21 9l-5 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+}
+$("muteBtn").addEventListener("click", function(){ muted = !muted; renderMute(); if(!muted) pop(); toast(muted ? "Awaaz band" : "Awaaz chalu"); });
+renderMute();
+
+/* ---------- toast, confetti, snow ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+function confetti(){
+  var box = $("confetti"); box.innerHTML = ""; box.classList.remove("hidden");
+  var colors = ["#e03a3f","#f2b63c","#4ade80","#7dd3fc","#fff8ec"];
+  for(var i=0;i<70;i++){
+    var s = document.createElement("i");
+    s.style.left = Math.random()*100 + "vw";
+    s.style.background = colors[i % colors.length];
+    s.style.animationDuration = (2.2 + Math.random()*1.8) + "s";
+    s.style.animationDelay = (Math.random()*0.5) + "s";
+    box.appendChild(s);
+  }
+  setTimeout(function(){ box.classList.add("hidden"); box.innerHTML = ""; }, 4800);
+}
+(function snow(){
+  var cv = $("snow"), ctx = cv.getContext("2d"), flakes = [];
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+  size(); addEventListener("resize", size);
+  var N = Math.min(70, Math.floor(innerWidth / 14));
+  for(var i=0;i<N;i++) flakes.push({x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:1+Math.random()*2.4, s:.35+Math.random()*.8, d:Math.random()*Math.PI*2});
+  function tick(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.fillStyle = "rgba(255,248,236,.9)";
+    flakes.forEach(function(f){
+      f.y += f.s; f.d += .008; f.x += Math.sin(f.d)*.4;
+      if(f.y > cv.height + 6){ f.y = -6; f.x = Math.random()*cv.width; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
+    });
+    if(!reduced) requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ---------- screens ---------- */
+var SCREENS = ["home","host","join","local","solo","lobby","pass","match","guess","result","reveal"];
+function show(name){
+  SCREENS.forEach(function(s){ $("screen-"+s).classList.toggle("hidden", s !== name); });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.querySelectorAll("[data-go]").forEach(function(b){
+  b.addEventListener("click", function(){ pop(); show(b.getAttribute("data-go")); });
+});
+document.querySelectorAll("[data-back]").forEach(function(b){
+  b.addEventListener("click", function(){ show("home"); });
+});
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function budgetText(v){ v = Number(v); return v > 0 ? "₹" + v.toLocaleString("en-IN") + " tak" : "Koi limit nahi"; }
+function revealText(iso){
+  if(!iso) return "25 Dec";
+  var d = new Date(iso + "T00:00:00");
+  if(isNaN(d)) return "25 Dec";
+  var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var days = Math.ceil((d - new Date(new Date().toDateString())) / 86400000);
+  var base = d.getDate() + " " + months[d.getMonth()];
+  if(days === 0) return base + ", aaj hai";
+  if(days === 1) return base + ", kal hai";
+  if(days > 1) return base + ", " + days + " din baki";
+  return base;
+}
+function defaultReveal(){
+  var now = new Date(), y = now.getFullYear();
+  var xmas = new Date(y, 11, 25);
+  if(now > new Date(y, 11, 26)) xmas = new Date(y+1, 11, 25);
+  return xmas.toISOString().slice(0,10);
+}
+$("hostReveal").value = defaultReveal();
+$("localReveal").value = defaultReveal();
+
+function avatarPicker(elId, startIdx){
+  var el = $(elId), sel = startIdx || 0;
+  el.innerHTML = AVATARS.map(function(a,i){
+    return '<button type="button" data-i="'+i+'" class="'+(i===sel?"sel":"")+'" aria-label="Avatar chuno">'+a+'</button>';
+  }).join("");
+  el.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      sel = Number(b.getAttribute("data-i"));
+      el.querySelectorAll("button").forEach(function(x){ x.classList.toggle("sel", x === b); });
+      pop();
+    });
+  });
+  return function(){ return AVATARS[sel]; };
+}
+var hostAvatar = avatarPicker("hostAvatars", 0);
+var joinAvatar = avatarPicker("joinAvatars", 1);
+var soloAvatar = avatarPicker("soloAvatars", 5);
+
+/* ---------- draw engine, derangement with exclusions ---------- */
+function shuffled(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+/* players: [{id}], exclusions: Set of "idA|idB" both directions stored.
+   Returns map giverId -> receiverId, or null if impossible.
+   Nobody ever gets themselves. */
+function drawMatches(players, exclusions){
+  var ids = players.map(function(p){ return p.id; });
+  var order = shuffled(ids);
+  var used = {}, result = {};
+  function candidates(giver){
+    return shuffled(ids).filter(function(r){
+      return r !== giver && !used[r] && !(exclusions && exclusions.has(giver+"|"+r));
+    });
+  }
+  function solve(idx){
+    if(idx === order.length) return true;
+    var giver = order[idx];
+    var cands = candidates(giver);
+    for(var k=0;k<cands.length;k++){
+      var r = cands[k];
+      used[r] = true; result[giver] = r;
+      if(solve(idx+1)) return true;
+      delete used[r]; delete result[giver];
+    }
+    return false;
+  }
+  return solve(0) ? result : null;
+}
+/* self test: 300 draws, sizes 3 to 30, with exclusions. No self match ever. */
+(function selfTest(){
+  for(var t=0;t<300;t++){
+    var n = 3 + Math.floor(Math.random()*28);
+    var ps = []; for(var i=0;i<n;i++) ps.push({id:"p"+i});
+    var ex = new Set();
+    if(n > 4){ ex.add("p0|p1"); ex.add("p1|p0"); }
+    var m = drawMatches(ps, ex);
+    if(!m) { console.warn("Secret Santa self test: draw impossible at n=" + n); return; }
+    var seen = {};
+    for(var g in m){
+      if(m[g] === g){ console.error("Secret Santa self test FAILED: self match"); return; }
+      if(seen[m[g]]){ console.error("Secret Santa self test FAILED: duplicate receiver"); return; }
+      if(ex.has(g+"|"+m[g])){ console.error("Secret Santa self test FAILED: exclusion broken"); return; }
+      seen[m[g]] = true;
+    }
+    if(Object.keys(seen).length !== n){ console.error("Secret Santa self test FAILED: someone left out"); return; }
+  }
+  console.log("Secret Santa draw self test passed: 300 draws, no self match, exclusions respected.");
+})();
+
+/* ---------- gift ideas and notes ---------- */
+var IDEAS = [
+  {e:"📚", t:"Ek achhi kitab, andar haath se note likh kar", max:499},
+  {e:"🧦", t:"Garam moje aur chocolate ka chhota pack", max:299},
+  {e:"☕", t:"Naam wala mug, saath me chai ya coffee", max:499},
+  {e:"🪴", t:"Chhota sa plant, desk par rakhne wala", max:499},
+  {e:"🕯️", t:"Khushboo wali candle aur greeting card", max:499},
+  {e:"🎧", t:"Phone stand ya cable organiser", max:999},
+  {e:"🧣", t:"Garam muffler ya topi, sardi ke liye perfect", max:999},
+  {e:"🍫", t:"Chocolate hamper, haath se sajaya hua", max:999},
+  {e:"🎲", t:"Chhota board game ya card game, doston ke saath khelne wala", max:999},
+  {e:"🖼️", t:"Photo frame me tum dono ki yaad wali photo", max:499},
+  {e:"🧴", t:"Hand cream aur lip balm ka winter care pack", max:499},
+  {e:"🎒", t:"Roz kaam aane wala pouch ya wallet", max:1999},
+  {e:"⌚", t:"Simple si ghadi ya bracelet", max:1999},
+  {e:"🎁", t:"Haath se banaya gift, sabse zyada dil ko chhoota hai", max:0},
+  {e:"🍪", t:"Ghar ki bani cookies, sundar dabbe me", max:299},
+  {e:"✒️", t:"Diary aur achha pen set", max:499}
+];
+function pickIdeas(budget){
+  var pool = IDEAS.filter(function(i){ return !budget || i.max === 0 || i.max <= budget; });
+  return shuffled(pool).slice(0,3);
+}
+var NOTES = [
+  "Tumhara Secret Santa bahut door se aaya hai, par dil se bilkul paas hai. Merry Christmas.",
+  "Ye gift chhota hai, par isme meri saari shubhkamnayein band hain. Guess karo main kaun hoon.",
+  "Santa ne kaha tha tum is saal bahut achhe rahe ho. Ye usi ka inaam hai.",
+  "Naam nahi bataunga, par itna pakka hai, tum mere pasandeeda doston me se ek ho.",
+  "Barf gir rahi hai, ghanti baj rahi hai, aur ye gift sirf tumhare liye hai.",
+  "Reveal wale din pata chalega main kaun hoon. Tab tak muskurate raho."
+];
+function renderIdeas(budget){
+  $("ideaList").innerHTML = pickIdeas(budget).map(function(i){
+    return '<div class="idea"><span>'+i.e+'</span>'+esc(i.t)+'</div>';
+  }).join("");
+}
+function newNote(){ $("noteText").textContent = NOTES[Math.floor(Math.random()*NOTES.length)]; }
+$("moreIdeasBtn").addEventListener("click", function(){ pop(); renderIdeas(state.budget); });
+$("newNoteBtn").addEventListener("click", function(){ pop(); newNote(); });
+$("copyNoteBtn").addEventListener("click", function(){ copyText($("noteText").textContent, "Note copy ho gaya"); });
+
+function copyText(text, okMsg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, function(){ toast("Copy nahi hua, haath se likh lo"); });
+  } else toast("Copy nahi hua, haath se likh lo");
+}
+
+/* ---------- game state ---------- */
+var state = {
+  mode: null,            /* host, guest, solo, local */
+  code: "", peer: null, conn: null, conns: {},
+  myId: "", players: [], /* host holds full records incl wishlist. guests hold public records only */
+  budget: 499, reveal: defaultReveal(),
+  exclusions: new Set(), matches: null,   /* matches only ever on host, solo, local */
+  myMatch: null, myGuess: "", guesses: {}, phase: "lobby",
+  localIdx: 0, localStage: "match"
+};
+function publicPlayers(){
+  return state.players.map(function(p){
+    return { id:p.id, name:p.name, avatar:p.avatar, isHost:!!p.isHost, isBot:!!p.isBot,
+             hasGuessed: !!state.guesses[p.id] };
+  });
+}
+function me(){ return state.players.filter(function(p){ return p.id === state.myId; })[0]; }
+function byId(id){ return state.players.filter(function(p){ return p.id === id; })[0]; }
+function uid(){ return "p" + Math.random().toString(36).slice(2,9); }
+function makeCode(){
+  var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", c = "";
+  for(var i=0;i<6;i++) c += chars[Math.floor(Math.random()*chars.length)];
+  return c;
+}
+function peerIdFor(code){ return "kheladda-ssr-v1-" + code; }
+function inviteLink(){ return GAME_URL + "?room=" + state.code; }
+function inviteText(){
+  return "Secret Santa Room me aao. Mera room code hai " + state.code +
+    ". Naam aur wishlist likho, match sirf tumhe dikhega. Yahan join karo: " + inviteLink();
+}
+
+/* ---------- lobby rendering ---------- */
+function renderLobby(){
+  $("roomCodeBig").textContent = state.code || "------";
+  $("playerCount").textContent = state.players.length + " / 30";
+  $("lobbyInfo").textContent = "Budget " + budgetText(state.budget) + ". Reveal wala din " + revealText(state.reveal) + ".";
+  $("playerList").innerHTML = state.players.map(function(p){
+    var tag = p.isHost ? '<span class="tag host">HOST</span>'
+      : p.isBot ? '<span class="tag bot">BOT</span>'
+      : p.id === state.myId ? '<span class="tag">TUM</span>'
+      : '<span class="tag">AA GAYA</span>';
+    return '<div class="player"><span class="av">'+esc(p.avatar)+'</span><span class="nm">'+esc(p.name)+'</span>'+tag+'</div>';
+  }).join("");
+  var isHost = state.mode === "host";
+  $("hostTools").classList.toggle("hidden", !isHost);
+  $("guestWaiting").classList.toggle("hidden", isHost);
+  $("inviteCard").classList.toggle("hidden", state.mode === "guest" && false);
+  if(isHost){
+    var opts = state.players.map(function(p){ return '<option value="'+p.id+'">'+esc(p.avatar+" "+p.name)+'</option>'; }).join("");
+    var a = $("exclA").value, b = $("exclB").value;
+    $("exclA").innerHTML = opts; $("exclB").innerHTML = opts;
+    if(a) $("exclA").value = a;
+    if(b) $("exclB").value = b; else if(state.players[1]) $("exclB").value = state.players[1].id;
+    renderExclChips();
+    var n = state.players.length;
+    $("drawBtn").disabled = n < 3;
+    $("drawHint").textContent = n < 3
+      ? "Abhi " + n + " log hain. Kam se kam 3 chahiye, doston ko code bhejo."
+      : n + " log taiyaar hain. Draw dabate hi har kisi ko sirf uska match jayega.";
+  }
+}
+function renderExclChips(){
+  var pairs = [], seen = {};
+  state.exclusions.forEach(function(key){
+    var parts = key.split("|"), rev = parts[1]+"|"+parts[0];
+    if(seen[rev]) return; seen[key] = true; pairs.push(parts);
+  });
+  $("exclChips").innerHTML = pairs.map(function(pr){
+    var a = byId(pr[0]), b = byId(pr[1]);
+    if(!a || !b) return "";
+    return '<span class="chip">'+esc(a.name)+' ✕ '+esc(b.name)+
+      '<button data-excl="'+pr[0]+'|'+pr[1]+'" aria-label="Rok hatao">×</button></span>';
+  }).join("");
+  $("exclChips").querySelectorAll("button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var parts = btn.getAttribute("data-excl").split("|");
+      state.exclusions.delete(parts[0]+"|"+parts[1]);
+      state.exclusions.delete(parts[1]+"|"+parts[0]);
+      renderExclChips(); pop();
+    });
+  });
+}
+$("addExclBtn").addEventListener("click", function(){
+  var a = $("exclA").value, b = $("exclB").value;
+  if(!a || !b || a === b){ toast("Do alag dost chuno"); return; }
+  state.exclusions.add(a+"|"+b); state.exclusions.add(b+"|"+a);
+  renderExclChips(); pop(); toast("Jodi rok di gayi");
+});
+function renderQR(){
+  var box = $("qrBox"); box.innerHTML = "";
+  try{
+    if(window.QRCode) new QRCode(box, { text: inviteLink(), width: 168, height: 168, correctLevel: QRCode.CorrectLevel.M });
+    else box.innerHTML = '<div style="padding:20px;font-weight:900;color:#17301f">'+esc(state.code)+'</div>';
+  }catch(e){ box.innerHTML = '<div style="padding:20px;font-weight:900;color:#17301f">'+esc(state.code)+'</div>'; }
+}
+$("whatsBtn").addEventListener("click", function(){
+  window.open("https://wa.me/?text=" + encodeURIComponent(inviteText()), "_blank");
+});
+$("copyInviteBtn").addEventListener("click", function(){ copyText(inviteText(), "Invite copy ho gaya, doston ko bhejo"); });
+
+/* ---------- match screen ---------- */
+function openMatch(matchPlayer){
+  state.myMatch = matchPlayer;
+  $("giftStage").classList.remove("hidden");
+  $("matchReveal").classList.add("hidden");
+  $("giftBox").classList.add("shake");
+  $("matchAv").textContent = matchPlayer.avatar || "🎁";
+  $("matchName").textContent = matchPlayer.name;
+  $("matchWish").textContent = matchPlayer.wishlist && matchPlayer.wishlist.trim()
+    ? matchPlayer.wishlist : "Wishlist nahi likhi. Surprise gift chalega, dil se chuno.";
+  $("matchBudget").textContent = budgetText(state.budget);
+  $("matchRevealDay").textContent = revealText(state.reveal);
+  renderIdeas(state.budget); newNote();
+  var local = state.mode === "local";
+  $("toGuessBtn").classList.toggle("hidden", local);
+  $("hideMatchBtn").classList.toggle("hidden", !local);
+  show("match");
+}
+$("giftBox").addEventListener("click", function(){
+  $("giftStage").classList.add("hidden");
+  $("matchReveal").classList.remove("hidden");
+  jingle(); confetti();
+});
+$("toGuessBtn").addEventListener("click", function(){ pop(); openGuess(state.myId); });
+
+/* ---------- guess screen ---------- */
+var guessForId = "";
+function openGuess(forId){
+  guessForId = forId;
+  state.myGuess = "";
+  var who = byId(forId);
+  $("guessSub").textContent = (state.mode === "local" ? who.name + ", " : "") +
+    "tumhara Secret Santa kaun ho sakta hai? Sahi guess par 10 point milenge.";
+  $("guessGrid").innerHTML = state.players.filter(function(p){ return p.id !== forId; }).map(function(p){
+    return '<button class="guess-opt" data-id="'+p.id+'"><span class="av">'+esc(p.avatar)+'</span>'+esc(p.name)+
+      (p.isBot ? ' <span style="font-size:11px;color:#4353c9">BOT</span>' : '')+'</button>';
+  }).join("");
+  $("guessGrid").querySelectorAll(".guess-opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.myGuess = b.getAttribute("data-id");
+      $("guessGrid").querySelectorAll(".guess-opt").forEach(function(x){ x.classList.toggle("sel", x === b); });
+      $("submitGuessBtn").disabled = false; pop();
+    });
+  });
+  $("submitGuessBtn").disabled = true;
+  $("submitGuessBtn").classList.remove("hidden");
+  $("guessWaiting").classList.add("hidden");
+  $("hostGuessTools").classList.toggle("hidden", state.mode !== "host");
+  show("guess");
+}
+$("submitGuessBtn").addEventListener("click", function(){
+  if(!state.myGuess) return;
+  jingle();
+  if(state.mode === "guest"){
+    sendToHost({ type:"guess", guessId: state.myGuess });
+    $("submitGuessBtn").classList.add("hidden");
+    $("guessWaiting").classList.remove("hidden");
+    $("guessWaitingText").textContent = "Guess bhej diya. Baaki doston ka intezaar hai.";
+  } else if(state.mode === "host"){
+    state.guesses[state.myId] = state.myGuess;
+    afterGuessCollected();
+  } else if(state.mode === "solo"){
+    state.guesses[state.myId] = state.myGuess;
+    state.players.forEach(function(p){
+      if(p.isBot){
+        var others = state.players.filter(function(x){ return x.id !== p.id; });
+        state.guesses[p.id] = others[Math.floor(Math.random()*others.length)].id;
+      }
+    });
+    finishGuesses();
+  } else if(state.mode === "local"){
+    state.guesses[guessForId] = state.myGuess;
+    state.localIdx++;
+    localNext();
+  }
+});
+function afterGuessCollected(){
+  broadcastLobby();
+  var done = Object.keys(state.guesses).length, total = state.players.length;
+  $("submitGuessBtn").classList.add("hidden");
+  $("guessWaiting").classList.remove("hidden");
+  $("guessWaitingText").textContent = done + " / " + total + " guess aa gaye hain.";
+  if(done >= total) finishGuesses();
+}
+$("forceGuessBtn").addEventListener("click", function(){ finishGuesses(); });
+
+/* host, solo, local compute results. Guests only receive their own result. */
+function finishGuesses(){
+  var santaOf = {};
+  Object.keys(state.matches).forEach(function(giver){ santaOf[state.matches[giver]] = giver; });
+  var scores = state.players.map(function(p){
+    var correct = state.guesses[p.id] && state.guesses[p.id] === santaOf[p.id];
+    return { id:p.id, name:p.name, avatar:p.avatar, isBot:!!p.isBot, guessed: !!state.guesses[p.id], correct: !!correct, points: correct ? 10 : 0 };
+  });
+  state.scores = scores;
+  if(state.mode === "host"){
+    state.players.forEach(function(p){
+      if(p.id === state.myId) return;
+      sendTo(p.id, { type:"guessResult",
+        correct: scores.filter(function(s){ return s.id === p.id; })[0].correct,
+        guessed: !!state.guesses[p.id],
+        santaName: byId(santaOf[p.id]) ? byId(santaOf[p.id]).name : "",
+        santaAvatar: byId(santaOf[p.id]) ? byId(santaOf[p.id]).avatar : "🎅",
+        scores: scores });
+    });
+    var mine = scores.filter(function(s){ return s.id === state.myId; })[0];
+    showResult(mine.correct, !!state.guesses[state.myId], byId(santaOf[state.myId]), scores);
+  } else {
+    var myScore = scores.filter(function(s){ return s.id === state.myId; })[0];
+    if(state.mode === "local"){
+      showResult(null, true, null, scores);
+    } else {
+      showResult(myScore.correct, true, byId(santaOf[state.myId]), scores);
+    }
+  }
+}
+function showResult(correct, guessed, santa, scores){
+  var banner = $("resultBanner");
+  if(correct === null){
+    banner.className = "result-banner win";
+    $("resultTitle").textContent = "Guess Game Khatam";
+    $("resultText").textContent = "Jisne sahi guess kiya use 10 point mile. Ab grand reveal ka waqt hai.";
+  } else if(correct){
+    banner.className = "result-banner win";
+    $("resultTitle").textContent = "🎉 Sahi Guess, 10 Point";
+    $("resultText").textContent = "Tumne pakad liya. Tumhara Secret Santa " + santa.name + " " + santa.avatar + " hi tha.";
+  } else {
+    banner.className = "result-banner lose";
+    $("resultTitle").textContent = guessed ? "Arre, Galat Guess" : "Guess Nahi Kiya";
+    $("resultText").textContent = "Tumhara Secret Santa asal me " + santa.name + " " + santa.avatar + " tha. Agli baar pakad lena.";
+  }
+  $("scoreList").innerHTML = scores.slice().sort(function(a,b){ return b.points - a.points; }).map(function(s){
+    return '<div class="pair-row"><span>'+esc(s.avatar)+'</span>'+esc(s.name)+
+      (s.isBot ? ' <span style="font-size:11px;color:#4353c9">BOT</span>' : '')+
+      '<span class="pts">'+(s.guessed ? (s.correct ? "Sahi guess, 10 point" : "Galat guess, 0 point") : "Guess nahi kiya")+'</span></div>';
+  }).join("");
+  var canReveal = state.mode !== "guest";
+  $("hostRevealTools").classList.toggle("hidden", !canReveal);
+  $("guestRevealWait").classList.toggle("hidden", canReveal);
+  show("result");
+  if(correct) confetti();
+}
+$("grandRevealBtn").addEventListener("click", function(){
+  var pairs = Object.keys(state.matches).map(function(giver){
+    var g = byId(giver), r = byId(state.matches[giver]);
+    return { giver:g.name, giverAv:g.avatar, receiver:r.name, receiverAv:r.avatar };
+  });
+  if(state.mode === "host") broadcast({ type:"reveal", pairs:pairs });
+  showReveal(pairs);
+});
+function showReveal(pairs){
+  state.pairs = pairs;
+  $("pairList").innerHTML = pairs.map(function(p){
+    return '<div class="pair-row"><span>'+esc(p.giverAv)+'</span>'+esc(p.giver)+
+      '<span class="arrow">🎁→</span><span>'+esc(p.receiverAv)+'</span>'+esc(p.receiver)+'</div>';
+  }).join("");
+  show("reveal"); jingle(); confetti();
+}
+$("shareResultBtn").addEventListener("click", function(){
+  var lines = (state.pairs || []).map(function(p){ return p.giver + " ne " + p.receiver + " ko gift diya"; }).join("\n");
+  shareText("Secret Santa Grand Reveal\n" + lines + "\n\nApna room banao: " + GAME_URL);
+});
+function resetGame(){
+  try{ if(state.peer) state.peer.destroy(); }catch(e){}
+  state = { mode:null, code:"", peer:null, conn:null, conns:{}, myId:"", players:[],
+    budget:499, reveal:defaultReveal(), exclusions:new Set(), matches:null,
+    myMatch:null, myGuess:"", guesses:{}, phase:"lobby", localIdx:0, localStage:"match" };
+  show("home");
+}
+$("playAgainBtn").addEventListener("click", resetGame);
+$("againBtn2").addEventListener("click", resetGame);
+$("leaveBtn").addEventListener("click", resetGame);
+
+/* ---------- share ---------- */
+function shareText(text){
+  if(navigator.share){ navigator.share({ title:"Secret Santa Room", text:text }).catch(function(){}); }
+  else copyText(text, "Share wala sandesh copy ho gaya");
+}
+$("shareBtn").addEventListener("click", function(){
+  shareText("Secret Santa Room khelo. Room banao, code bhejo, doston ke saath gift exchange karo. Match sirf tumhe dikhega. " + GAME_URL);
+});
+
+/* ---------- PeerJS room ---------- */
+function sendTo(playerId, msg){
+  var c = state.conns[playerId];
+  if(c && c.open) c.send(msg);
+}
+function broadcast(msg){
+  Object.keys(state.conns).forEach(function(id){ sendTo(id, msg); });
+}
+function broadcastLobby(){
+  broadcast({ type:"lobby", players: publicPlayers(), budget: state.budget, reveal: state.reveal, phase: state.phase });
+}
+function sendToHost(msg){ if(state.conn && state.conn.open) state.conn.send(msg); }
+
+$("createRoomBtn").addEventListener("click", function(){
+  var name = $("hostName").value.trim();
+  if(!name){ toast("Pehle apna naam likho"); $("hostName").focus(); return; }
+  if(typeof Peer === "undefined"){ toast("Online room abhi nahi ban pa raha. Ek phone wala mode try karo."); return; }
+  state.mode = "host";
+  state.budget = Number($("hostBudget").value);
+  state.reveal = $("hostReveal").value || defaultReveal();
+  state.myId = uid();
+  state.players = [{ id: state.myId, name:name, avatar: hostAvatar(), wishlist: $("hostWish").value.trim(), isHost:true }];
+  state.code = makeCode();
+  $("createRoomBtn").disabled = true;
+  $("createRoomBtn").textContent = "Room ban raha hai...";
+  startHostPeer(0);
+});
+function startHostPeer(attempt){
+  var peer = new Peer(peerIdFor(state.code));
+  state.peer = peer;
+  peer.on("open", function(){
+    $("createRoomBtn").disabled = false;
+    $("createRoomBtn").textContent = "Room Banao, Code Lao";
+    renderLobby(); renderQR(); show("lobby"); jingle();
+    toast("Room ban gaya, code doston ko bhejo");
+  });
+  peer.on("connection", function(conn){
+    conn.on("data", function(msg){ hostOnMessage(conn, msg); });
+    conn.on("close", function(){
+      var pid = conn._playerId;
+      if(pid && state.phase === "lobby"){
+        state.players = state.players.filter(function(p){ return p.id !== pid; });
+        delete state.conns[pid];
+        state.exclusions.forEach(function(k){ if(k.indexOf(pid) > -1) state.exclusions.delete(k); });
+        renderLobby(); broadcastLobby();
+      }
+    });
+  });
+  peer.on("error", function(err){
+    if(err && err.type === "unavailable-id" && attempt < 4){
+      state.code = makeCode();
+      try{ peer.destroy(); }catch(e){}
+      startHostPeer(attempt + 1);
+    } else {
+      $("createRoomBtn").disabled = false;
+      $("createRoomBtn").textContent = "Room Banao, Code Lao";
+      toast("Room nahi ban paya. Internet check karke phir try karo.");
+    }
+  });
+}
+function hostOnMessage(conn, msg){
+  if(!msg || !msg.type) return;
+  if(msg.type === "join"){
+    if(state.phase !== "lobby"){
+      conn.send({ type:"error", message:"Draw ho chuka hai, is room me ab nahi jud sakte. Host se naya room banwao." });
+      return;
+    }
+    if(state.players.length >= 30){
+      conn.send({ type:"error", message:"Room full ho gaya hai, 30 log aa chuke hain." });
+      return;
+    }
+    var name = String(msg.name || "").trim().slice(0,24) || "Dost";
+    var dupe = state.players.some(function(p){ return p.name.toLowerCase() === name.toLowerCase(); });
+    if(dupe) name = name + " " + (state.players.length + 1);
+    var player = { id: uid(), name:name, avatar: AVATARS.indexOf(msg.avatar) > -1 ? msg.avatar : "🎁",
+                   wishlist: String(msg.wishlist || "").slice(0,180), budget: msg.budget };
+    state.players.push(player);
+    conn._playerId = player.id;
+    state.conns[player.id] = conn;
+    /* welcome carries public info only. No wishlists, no matches. */
+    conn.send({ type:"welcome", myId: player.id, code: state.code,
+                players: publicPlayers(), budget: state.budget, reveal: state.reveal });
+    renderLobby(); broadcastLobby(); pop();
+    toast(name + " room me aa gaya");
+  }
+  if(msg.type === "guess" && conn._playerId){
+    state.guesses[conn._playerId] = msg.guessId;
+    var done = Object.keys(state.guesses).length;
+    if(done >= state.players.length && state.phase === "guess") finishGuesses();
+    else broadcastLobby();
+    if(state.phase === "guess" && !$("screen-guess").classList.contains("hidden")) afterGuessCollected();
+  }
+}
+$("drawBtn").addEventListener("click", function(){
+  if(state.players.length < 3){ toast("Kam se kam 3 log chahiye"); return; }
+  var matches = drawMatches(state.players, state.exclusions);
+  if(!matches){
+    toast("In rok wali jodiyon ke saath draw nahi ban raha. Ek rok hata kar try karo.");
+    return;
+  }
+  state.matches = matches;
+  state.phase = "guess";
+  /* privacy: each guest receives only their own match and that wishlist */
+  state.players.forEach(function(p){
+    if(p.id === state.myId) return;
+    var r = byId(matches[p.id]);
+    sendTo(p.id, { type:"match", matchName:r.name, matchAvatar:r.avatar,
+                   matchWishlist:r.wishlist || "", budget:state.budget, reveal:state.reveal,
+                   players: publicPlayers() });
+  });
+  broadcastLobby();
+  openMatch(byId(matches[state.myId]));
+  toast("Draw ho gaya. Har kisi ko sirf uska match gaya hai.");
+});
+
+$("joinRoomBtn").addEventListener("click", function(){
+  var code = $("joinCode").value.trim().toUpperCase();
+  var name = $("joinName").value.trim();
+  if(code.length !== 6){ toast("6 akshar ka room code daalo"); $("joinCode").focus(); return; }
+  if(!name){ toast("Apna naam likho"); $("joinName").focus(); return; }
+  if(typeof Peer === "undefined"){ toast("Online room abhi nahi jud pa raha. Ek phone wala mode try karo."); return; }
+  state.mode = "guest"; state.code = code;
+  $("joinRoomBtn").disabled = true;
+  $("joinRoomBtn").textContent = "Room dhundh raha hoon...";
+  var peer = new Peer();
+  state.peer = peer;
+  var joinTimer = setTimeout(function(){
+    $("joinRoomBtn").disabled = false;
+    $("joinRoomBtn").textContent = "Room Me Ghuso";
+    toast("Room nahi mila. Code check karo, host ka room khula hona chahiye.");
+  }, 14000);
+  peer.on("open", function(){
+    var conn = peer.connect(peerIdFor(code), { reliable:true });
+    state.conn = conn;
+    conn.on("open", function(){
+      conn.send({ type:"join", name:name, avatar: joinAvatar(),
+                  wishlist: $("joinWish").value.trim(), budget: Number($("joinBudget").value) });
+    });
+    conn.on("data", function(msg){ guestOnMessage(msg, joinTimer); });
+    conn.on("close", function(){
+      if(state.phase === "lobby") toast("Host se connection toot gaya. Phir se join karo.");
+    });
+  });
+  peer.on("error", function(){
+    clearTimeout(joinTimer);
+    $("joinRoomBtn").disabled = false;
+    $("joinRoomBtn").textContent = "Room Me Ghuso";
+    toast("Room nahi mila. Code check karo, host ka room khula hona chahiye.");
+  });
+});
+function guestOnMessage(msg, joinTimer){
+  if(!msg || !msg.type) return;
+  if(msg.type === "error"){
+    clearTimeout(joinTimer);
+    $("joinRoomBtn").disabled = false;
+    $("joinRoomBtn").textContent = "Room Me Ghuso";
+    toast(msg.message);
+  }
+  if(msg.type === "welcome"){
+    clearTimeout(joinTimer);
+    $("joinRoomBtn").disabled = false;
+    $("joinRoomBtn").textContent = "Room Me Ghuso";
+    state.myId = msg.myId; state.code = msg.code;
+    state.players = msg.players; state.budget = msg.budget; state.reveal = msg.reveal;
+    renderLobby(); renderQR(); show("lobby"); jingle();
+    toast("Room me aa gaye. Host ke draw ka intezaar karo.");
+  }
+  if(msg.type === "lobby"){
+    state.players = msg.players; state.budget = msg.budget; state.reveal = msg.reveal;
+    if(state.phase === "lobby") renderLobby();
+  }
+  if(msg.type === "match"){
+    state.phase = "guess";
+    if(msg.players) state.players = msg.players;
+    state.budget = msg.budget; state.reveal = msg.reveal;
+    openMatch({ name: msg.matchName, avatar: msg.matchAvatar, wishlist: msg.matchWishlist });
+    toast("Tumhara match aa gaya. Sirf tumhe dikh raha hai.");
+  }
+  if(msg.type === "guessResult"){
+    showResult(msg.correct, msg.guessed,
+      { name: msg.santaName, avatar: msg.santaAvatar }, msg.scores);
+  }
+  if(msg.type === "reveal"){ showReveal(msg.pairs); }
+}
+
+/* ---------- solo demo with labelled bots ---------- */
+var BOTS = [
+  { name:"Santa Bot", avatar:"🎅", wishlist:"Mujhe garam moje aur adrak wali chai ka pack chahiye." },
+  { name:"Reindeer Bot", avatar:"🦌", wishlist:"Mujhe ek chhota plant ya desk lamp pasand hai." },
+  { name:"Snowman Bot", avatar:"⛄", wishlist:"Chocolate aur ek achhi kitab, bas yehi chahiye." },
+  { name:"Tree Bot", avatar:"🎄", wishlist:"Khushboo wali candle aur greeting card chalega." },
+  { name:"Bell Bot", avatar:"🔔", wishlist:"Mujhe diary aur pen set chahiye, likhna pasand hai." }
+];
+$("startSoloBtn").addEventListener("click", function(){
+  var name = $("soloName").value.trim() || "Tum";
+  state.mode = "solo"; state.budget = 499; state.reveal = defaultReveal();
+  state.myId = uid();
+  state.players = [{ id: state.myId, name:name, avatar: soloAvatar(), wishlist: $("soloWish").value.trim() }]
+    .concat(BOTS.map(function(b){ return { id: uid(), name:b.name, avatar:b.avatar, wishlist:b.wishlist, isBot:true }; }));
+  state.matches = drawMatches(state.players, new Set());
+  state.phase = "guess"; state.guesses = {};
+  openMatch(byId(state.matches[state.myId]));
+  toast("Demo draw ho gaya. Bots par BOT likha hai.");
+});
+
+/* ---------- ek phone par, pass and play ---------- */
+function localRow(name, wish){
+  var div = document.createElement("div");
+  div.className = "local-row";
+  div.innerHTML = '<input type="text" class="lname" maxlength="24" placeholder="Naam" value="'+esc(name||"")+'">' +
+    '<input type="text" class="wish" maxlength="180" placeholder="Wishlist, jaise kitab ya chocolate" value="'+esc(wish||"")+'">' +
+    '<button type="button" aria-label="Ye dost hatao">×</button>';
+  div.querySelector("button").addEventListener("click", function(){
+    if($("localRows").children.length <= 3){ toast("Kam se kam 3 log chahiye"); return; }
+    div.remove();
+  });
+  $("localRows").appendChild(div);
+}
+localRow("", ""); localRow("", ""); localRow("", ""); localRow("", "");
+$("addLocalBtn").addEventListener("click", function(){
+  if($("localRows").children.length >= 12){ toast("Ek phone par zyada se zyada 12 log"); return; }
+  localRow("", ""); pop();
+});
+$("startLocalBtn").addEventListener("click", function(){
+  var rows = Array.prototype.slice.call($("localRows").children);
+  var players = [], names = {};
+  for(var i=0;i<rows.length;i++){
+    var name = rows[i].querySelector(".lname").value.trim();
+    var wish = rows[i].querySelector(".wish").value.trim();
+    if(!name) continue;
+    if(names[name.toLowerCase()]){ toast("Do logon ka naam ek jaisa hai, thoda alag likho"); return; }
+    names[name.toLowerCase()] = true;
+    players.push({ id: uid(), name:name, avatar: AVATARS[players.length % AVATARS.length], wishlist:wish });
+  }
+  if(players.length < 3){ toast("Kam se kam 3 logon ke naam likho"); return; }
+  state.mode = "local";
+  state.budget = Number($("localBudget").value);
+  state.reveal = $("localReveal").value || defaultReveal();
+  state.players = players; state.myId = players[0].id;
+  state.matches = drawMatches(players, new Set());
+  state.guesses = {}; state.localIdx = 0; state.localStage = "match"; state.phase = "guess";
+  localNext();
+});
+function localNext(){
+  if(state.localIdx >= state.players.length){
+    if(state.localStage === "match"){
+      state.localStage = "guess"; state.localIdx = 0;
+      toast("Sabne match dekh liya. Ab guess ki baari hai.");
+      localNext(); return;
+    }
+    finishGuesses(); return;
+  }
+  var p = state.players[state.localIdx];
+  $("passAv").textContent = p.avatar;
+  $("passTitle").textContent = "Phone " + p.name + " ko do";
+  $("passSub").textContent = state.localStage === "match"
+    ? "Baaki sab aankhein band kar lo. " + p.name + " sirf apna match dekhega."
+    : p.name + " ab guess karega ki uska Santa kaun hai. Baaki sab door dekho.";
+  show("pass");
+}
+$("passReadyBtn").addEventListener("click", function(){
+  pop();
+  var p = state.players[state.localIdx];
+  if(state.localStage === "match") openMatch(byId(state.matches[p.id]));
+  else openGuess(p.id);
+});
+$("hideMatchBtn").addEventListener("click", function(){
+  state.localIdx++;
+  localNext();
+});
+
+/* ---------- invite link se aaya code ---------- */
+(function(){
+  var params = new URLSearchParams(location.search);
+  var room = (params.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0,6);
+  if(room){
+    $("joinCode").value = room;
+    show("join");
+    toast("Room code bhar diya hai. Naam aur wishlist likh kar join karo.");
+  }
+})();
+</script>
+</body>
+</html>
