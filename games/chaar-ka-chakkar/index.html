@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Chaar Ka Chakkar: Roz ka Hinglish Puzzle | KhelAdda</title>
+<meta name="description" content="Roz ek naya Hinglish puzzle. 16 shabd, 4 chhupe groups, 4 jaan. Sahi chaar chuno, doston ko WhatsApp par challenge bhejo. KhelAdda par muft khelo, bina login.">
+<link rel="canonical" href="https://kheladda.pages.dev/games/chaar-ka-chakkar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chaar Ka Chakkar: Roz ka Hinglish Puzzle">
+<meta property="og:description" content="16 shabd. 4 groups. 4 jaan. Aaj ka puzzle tumse solve hoga?">
+<meta property="og:url" content="https://kheladda.pages.dev/games/chaar-ka-chakkar/">
+<meta property="og:image" content="https://kheladda.pages.dev/games/chaar-ka-chakkar/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chaar Ka Chakkar: Roz ka Hinglish Puzzle">
+<meta name="twitter:description" content="16 shabd. 4 groups. 4 jaan. Aaj ka puzzle tumse solve hoga?">
+<meta name="twitter:image" content="https://kheladda.pages.dev/games/chaar-ka-chakkar/banner.jpg">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0a0e27; --panel:#141a3d; --panel2:#1b2250; --ink:#f4f6ff; --muted:#aab4e8;
+  --yellow:#f5c542; --green:#4ecb71; --blue:#5aa0ff; --purple:#b478ff;
+  --orange:#ff8c00; --line:#2a3370; --tile:#232b63; --tile-sel:#ffd100;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(900px 500px at 50% -120px,#26307a 0%,var(--bg) 60%);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));min-height:100dvh}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:560px;margin:0 auto;padding:10px 14px 28px}
+.marigold{display:flex;justify-content:space-between;padding:2px 2px 8px}
+.marigold i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#ffe600 0 32%,#ff8c00 36% 100%);flex:none}
+.topbar{display:flex;align-items:center;gap:6px}
+.home{color:var(--ink);text-decoration:none;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:10px 12px;font-weight:700;font-size:13px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.iconbtn{margin-left:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:10px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.iconbtn + .iconbtn{margin-left:0}
+h1{margin:14px 0 2px;font-size:clamp(30px,9vw,44px);line-height:1.05;letter-spacing:.5px;text-align:center}
+h1 .hl{color:var(--yellow)}
+.sub{text-align:center;color:var(--muted);margin:6px 0 4px;font-size:15px}
+.pno{text-align:center;font-weight:800;color:#8ef0b3;margin:2px 0 12px;font-size:15px}
+.lives{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 4px;font-weight:700}
+.lives .dot{width:18px;height:18px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 10px #ff4d6d88;display:inline-block}
+.lives .dot.off{background:#39406e;box-shadow:none}
+.msg{min-height:28px;text-align:center;font-weight:800;font-size:17px;margin:6px 0;color:#ffe27a}
+.solved{display:grid;gap:8px;margin-bottom:8px}
+.solved:empty{display:none}
+.group{border-radius:14px;padding:10px 12px;color:#10142e;text-align:center;animation:pop .35s ease}
+.group b{display:block;font-size:16px;text-transform:uppercase;letter-spacing:.4px}
+.group span{font-size:15px;font-weight:600}
+.group.yellow{background:var(--yellow)} .group.green{background:var(--green)}
+.group.blue{background:var(--blue)} .group.purple{background:var(--purple)}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:var(--tile);color:var(--ink);border:2px solid transparent;border-radius:14px;
+  min-height:74px;padding:6px 3px;font-weight:800;font-size:clamp(13px,4vw,17px);line-height:1.15;
+  word-break:break-word;transition:transform .12s ease,background .12s ease,color .12s ease}
+.tile:active{transform:scale(.96)}
+.tile.sel{background:var(--tile-sel);color:#141414;transform:scale(.97)}
+.tile.long{font-size:clamp(11px,3.4vw,14px)}
+.tile.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.controls{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.controls button{flex:1;white-space:nowrap;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);font-weight:800;padding:12px 8px;font-size:15px;min-width:100px}
+.controls button.primary{background:linear-gradient(180deg,#ffb300,#ff8c00);color:#1a1200;border:none;flex:1.4}
+.controls button:disabled{opacity:.38;cursor:not-allowed}
+.hintrow{text-align:center;margin-top:12px}
+.hintrow button{background:none;border:none;color:var(--muted);text-decoration:underline;font-weight:700;padding:10px 14px}
+.hints{display:grid;gap:8px;margin-top:6px}
+.hints:empty{display:none}
+.hintbtn{border-radius:12px;border:1px dashed var(--line);background:var(--panel);color:var(--ink);
+  padding:12px;font-weight:700;text-align:left}
+.hintbtn b{text-transform:uppercase}
+.result{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 16px;text-align:center}
+.result h2{margin:0 0 6px;font-size:26px}
+.result p{color:var(--muted);margin:6px 0}
+.sharegrid{display:grid;gap:10px;margin-top:14px}
+.wa{display:block;background:#25d366;color:#062b16;text-decoration:none;font-weight:900;font-size:17px;
+  border-radius:999px;padding:15px 12px;min-height:52px}
+.copybtn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+  font-weight:800;padding:14px 12px;font-size:16px}
+.count{font-variant-numeric:tabular-nums;font-weight:900;color:#8ef0b3;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.more{margin-top:22px}
+.more h2{font-size:18px;margin:0 0 10px}
+.moregrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.more a{background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink);
+  text-decoration:none;font-weight:800;padding:14px 12px;min-height:52px;display:flex;align-items:center}
+.more a small{display:block;color:var(--muted);font-weight:600;font-size:12px;margin-top:2px}
+footer{margin-top:26px;border-top:4px solid #00a046;padding-top:14px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+footer a{color:#8ef0b3;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(4,6,20,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;max-width:440px;width:100%;
+  padding:22px 20px;max-height:88dvh;overflow:auto}
+.card h2{margin:0 0 10px;font-size:24px}
+.card p,.card li{color:#d6dbff;line-height:1.55;font-size:15px}
+.card ul{padding-left:20px;margin:8px 0}
+.legend{display:grid;gap:6px;margin:12px 0}
+.legend div{border-radius:10px;color:#10142e;font-weight:800;padding:8px 12px;font-size:14px}
+.closebtn{width:100%;background:linear-gradient(180deg,#ffb300,#ff8c00);color:#1a1200;border:none;
+  border-radius:999px;font-weight:900;font-size:16px;padding:14px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="marigold" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="topbar">
+    <a class="home" href="../../">&#8592; KhelAdda Home</a>
+    <button class="iconbtn" id="statsBtn" type="button">Mera Score</button>
+    <button class="iconbtn" id="helpBtn" type="button">Kaise Khelein?</button>
+  </div>
+
+  <h1>CHAAR KA <span class="hl">CHAKKAR</span></h1>
+  <p class="sub">16 shabd chhupe hain 4 groups me. Sahi chaar chuno.</p>
+  <p class="pno" id="puzzleNo">Aaj ka puzzle</p>
+
+  <div class="lives" id="lives" aria-label="Bachi hui jaan"></div>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+  <div class="solved" id="solved"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="controls" id="controls">
+    <button type="button" id="shuffleBtn">Shuffle</button>
+    <button type="button" id="clearBtn">Deselect All</button>
+    <button type="button" id="submitBtn" class="primary" disabled>Submit (0/4)</button>
+  </div>
+
+  <div class="hintrow" id="hintRow">
+    <button type="button" id="hintToggle">Hint chahiye? Yahan dabao</button>
+    <div class="hints" id="hints"></div>
+  </div>
+
+  <section class="result" id="result" hidden>
+    <h2 id="resultTitle"></h2>
+    <p id="resultText"></p>
+    <div class="sharegrid">
+      <a class="wa" id="waShare" href="#" target="_blank" rel="noopener">WhatsApp pe share karo</a>
+      <button class="copybtn" type="button" id="copyBtn">Result Copy Karo</button>
+    </div>
+    <p>Agla puzzle aayega <span class="count" id="countdown">--:--:--</span> me</p>
+  </section>
+
+  <div class="stats" id="statsRow" aria-label="Tumhara score"></div>
+
+  <section class="more">
+    <h2>Aur games khelo, doston ke saath</h2>
+    <div class="moregrid">
+      <a href="../saanp-adda/" data-track-game="saanp-adda"><span>Saanp Adda<small>2 se 12 dost, ek maidan</small></span></a>
+      <a href="../hand-cricket-adda/" data-track-game="hand-cricket-adda"><span>Hand Cricket Adda<small>Odd Even wala khel</small></span></a>
+      <a href="../name-place-animal-thing/" data-track-game="name-place-animal-thing"><span>Name Place Animal Thing<small>School wala classic</small></span></a>
+      <a href="../../"><span>Saare Games<small>KhelAdda home</small></span></a>
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="../../">KhelAdda</a> par roz naya puzzle. Room banao, dost bulao, bina download aur bina login khelo.</p>
+    <p>Design and development by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World</a>, Abhishek Sharma.</p>
+  </footer>
+</div>
+
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="card">
+    <h2 id="helpTitle">Kaise khelte hain?</h2>
+    <p>Grid me 16 shabd hain. Ye 4 groups me bante hain, har group me 4 shabd.</p>
+    <ul>
+      <li>4 shabd chuno jo ek group ke lagte hain, phir <b>Submit</b> dabao.</li>
+      <li>Sahi group upar lock ho jayega. Galat chuna to 1 jaan jayegi.</li>
+      <li>Kul 4 jaan hain. 3 shabd sahi hue to hum bolenge, <b>Ek door!</b></li>
+      <li>Roz ek hi puzzle sabke liye, raat 12 baje IST par naya aata hai.</li>
+      <li>Khatm karke result WhatsApp par bhejo. Jawab share me nahi dikhte.</li>
+    </ul>
+    <div class="legend">
+      <div style="background:var(--yellow)">Peela group, sabse aasan</div>
+      <div style="background:var(--green)">Hara group, thoda sochna padega</div>
+      <div style="background:var(--blue)">Neela group, mushkil</div>
+      <div style="background:var(--purple)">Baingani group, sabse chaalu</div>
+    </div>
+    <p>Kuch shabd do groups me fit lag sakte hain. Wahi is khel ka chakkar hai.</p>
+    <button class="closebtn" type="button" id="helpClose">Samajh gaya, khelo!</button>
+  </div>
+</div>
+
+<div class="modal" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+  <div class="card">
+    <h2 id="statsTitle">Mera Score</h2>
+    <div class="stats" id="statsModalRow"></div>
+    <p id="statsNote"></p>
+    <button class="closebtn" type="button" id="statsClose">Band karo</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* Chaar Ka Chakkar, KhelAdda daily puzzle.
+   Tracking hooks: every important event is pushed to window.dataLayer and
+   sent to gtag when the main site loads Google Analytics. Events carry the
+   game name, puzzle number, result and time spent, so the site owner can see
+   which game is played most and where people spend the most time.
+   Owner setup on the main KhelAdda site: load GA4 (gtag) on every page and
+   add the same track() calls to every game (game_view, game_won or game_lost,
+   time_spent, other_game_click). In GA4, sort games by kheladda_game_view
+   count for most played, by kheladda_time_spent seconds for time spent, and
+   check the last 7 days for trending games. Put the top games first on the
+   homepage and in Aaj Ka Dhamaka, and refresh that order every week. */
+var GAME_ID = "chaar-ka-chakkar";
+var START_IST = "2026-12-19";
+var LEVELS = ["yellow","green","blue","purple"];
+var LEVEL_EMOJI = {yellow:"\uD83D\uDFE8", green:"\uD83D\uDFE9", blue:"\uD83D\uDFE6", purple:"\uD83D\uDFEA"};
+var LEVEL_NAME = {yellow:"Peela", green:"Hara", blue:"Neela", purple:"Baingani"};
+
+/* 30 original Hinglish puzzles. Order in each puzzle: yellow, green, blue, purple.
+   Format: [category name, "word1,word2,word3,word4"] */
+var PUZZLES = [
+[["Chai ke types","Masala,Adrak,Kadak,Cutting"],["India ke cricket captain","Dhoni,Kohli,Ganguly,Rohit"],["Shaadi ke functions","Baraat,Mehendi,Sangeet,Vidaai"],["Shah Rukh Khan ki films","Darr,Baazigar,Swades,Don"]],
+[["Subah ka nashta","Poha,Upma,Idli,Dosa"],["Metro sheher","Delhi,Mumbai,Chennai,Kolkata"],["IPL teams ke short naam","CSK,MI,RCB,KKR"],["Purane gaano ke singer","Kishore,Rafi,Lata,Asha"]],
+[["Barish ke saath mazaa","Pakode,Chai,Bhutta,Maggi"],["Pahad wale sheher","Shimla,Manali,Nainital,Mussoorie"],["Train me milta hai","Ticket,Berth,Platform,TT"],["Naam ke aage Kumar","Akshay,Anil,Manoj,Dilip"]],
+[["Gully cricket","Bat,Ball,Stumps,Wicket"],["School bag me","Copy,Pencil,Eraser,Scale"],["Mithaas ki dukaan","Jalebi,Laddu,Barfi,Rasgulla"],["Aamir Khan ki films","Lagaan,Dangal,Sarfarosh,Ghajini"]],
+[["Auto wale shabd","Meter,Sawari,Stand,Bhada"],["Sabzi mandi","Aloo,Pyaaz,Tamatar,Mirchi"],["Rang","Laal,Hara,Neela,Peela"],["Naam ke aage Singh","Yuvraj,Harbhajan,Manmohan,Bhagat"]],
+[["Shaadi ke kapde","Sherwani,Lehenga,Saree,Pagdi"],["Baraat me hota hai","Dhol,Ghoda,Band,Dance"],["Mithai ki dukaan","Motichoor,Kalakand,Peda,Soan Papdi"],["Salman Khan ki films","Dabangg,Bajrangi,Sultan,Wanted"]],
+[["Phone ke apps","WhatsApp,Instagram,YouTube,Maps"],["Chai ki dukaan par","Kettle,Kulhad,Biscuit,Bun Maska"],["Cricket ke shots","Cover Drive,Pull,Sweep,Helicopter"],["Raj se shuru naam","Rajkummar,Rajinikanth,Rajpal,Rajesh"]],
+[["Ghar ke hisse","Rasoi,Baithak,Aangan,Chhat"],["Tyohar","Diwali,Holi,Eid,Christmas"],["Meethe phal","Aam,Kela,Angoor,Ananas"],["Naam ke aage Khan","Salman,Aamir,Shah Rukh,Saif"]],
+[["Subah ki sair","Park,Juta,Paani,Suraj"],["Office bag me","Laptop,Charger,Diary,Pen"],["Cricket team ke role","Captain,Wicketkeeper,Bowler,Batsman"],["Delhi ki mashhoor jagah","India Gate,Qutub Minar,Lotus Temple,Akshardham"]],
+[["Pani puri ke naam","Golgappa,Puchka,Pani Puri,Gupchup"],["Rajdhani sheher","Jaipur,Lucknow,Patna,Bhopal"],["Bharat ki nadiyaan","Ganga,Yamuna,Godavari,Narmada"],["Dil wali films","Dilwale,Dil Se,Dil To Pagal Hai,Dil Dhadakne Do"]],
+[["Bazaar ke bhaav","Sasta,Mehenga,Discount,Udhaar"],["Gaadi ke hisse","Tyre,Brake,Horn,Mirror"],["Cricket ke format","Test,ODI,T20,Ranji"],["Naam ke aage Kapoor","Raj,Rishi,Ranbir,Kareena"]],
+[["Mausam","Garmi,Sardi,Barish,Basant"],["Kapde","Kurta,Pajama,Jacket,Topi"],["Desi khel","Kabaddi,Kho Kho,Kushti,Gilli Danda"],["Ek wali films","Ek Villain,Ek Tha Tiger,Ek Chatur Naar,Ek Paheli Leela"]],
+[["Dhaba menu","Dal Tadka,Butter Chicken,Naan,Lassi"],["Highway par","Dhaba,Petrol Pump,Toll,Truck"],["Truck ke peeche likha","Horn OK Please,Jai Ho,Buri Nazar,Use Dipper"],["Punjabi gaano ke shabd","Balle,Shava,Chak De,Mundiya"]],
+[["School ke subject","Ganit,Vigyan,Itihaas,Bhoogol"],["Exam me hota hai","Paper,Number,Result,Rank"],["Bachpan ke khel","Chhupam Chhupai,Pakdam Pakdai,Langdi,Kancha"],["Film ke naam me number","3 Idiots,Dhoom 2,Race 3,Housefull 4"]],
+[["Rasoi ke bartan","Kadhai,Tawa,Belan,Chakla"],["Masale","Haldi,Jeera,Dhaniya,Garam Masala"],["Sabziyaan","Bhindi,Baingan,Lauki,Tori"],["Roti ke types","Tandoori,Missi,Makki,Bajra"]],
+[["Commentary ke shabd","Chauka,Chhakka,Appeal,Out"],["Cricket stadium me","Pitch,Boundary,Pavilion,Floodlight"],["IPL team ke sheher","Mumbai,Chennai,Bengaluru,Hyderabad"],["Khiladiyon ke upnaam","Mahi,Cheeku,Hitman,Gabbar"]],
+[["Samundar kinare","Ret,Lehar,Naav,Machhli"],["Yatra ki taiyaari","Ticket,Bag,Hotel,Camera"],["Pahad par chahiye","Barf,Thand,Jacket,Maggi"],["Goa me milta hai","Beach,Casino,Feni,Scooty"]],
+[["Paise ke shabd","Note,Sikka,Khata,Byaj"],["Bank me hota hai","Account,Loan,ATM,Passbook"],["Online payment","UPI,QR Code,Cashback,Wallet"],["Pay wale apps","GPay,Paytm,PhonePe,BHIM"]],
+[["Cinema hall me","Popcorn,Interval,Screen,Ticket"],["Film banane wale","Director,Cameraman,Editor,Producer"],["Award show","Filmfare,Oscar,National Award,IIFA"],["Film ke mashhoor villain","Gabbar,Mogambo,Shakaal,Kancha"]],
+[["Ghar ki safai","Jhadu,Poncha,Dustbin,Phenyl"],["Bijli ke saaman","Bulb,Fan,Switch,Wire"],["Paani ke saaman","Nal,Balti,Mug,Tanki"],["Wala lagao, kaam banao","Chai,Doodh,Sabzi,Akhbaar"]],
+[["Rishton ke naam","Mama,Chacha,Bua,Mausi"],["Shaadi ke rishte","Saas,Bahu,Jija,Saali"],["Dost ko bulana","Bhai,Yaar,Dost,Bhidu"],["Naam ke aage Ji","Pandit,Master,Sharma,Verma"]],
+[["Train yatra","Chai,Samose,Window Seat,Station"],["Bus yatra","Conductor,Stop,Seat,Bheed"],["Flight yatra","Boarding,Pilot,Runway,Luggage"],["Auto yatra","Meter,Sawari,Traffic,Shortcut"]],
+[["Rang birange","Gulabi,Kesariya,Baingani,Firozi"],["Phool","Genda,Gulab,Kamal,Surajmukhi"],["Ped","Neem,Peepal,Bargad,Aam"],["Bagh wali jagah","Lal Bagh,Jallianwala Bagh,Company Bagh,Nishat Bagh"]],
+[["Khel ke naam","Cricket,Football,Hockey,Badminton"],["Olympic khel","Kushti,Teerandazi,Weightlifting,Boxing"],["Ghar baithe khel","Ludo,Carrom,Taash,Shatranj"],["Ball ke aage lagta hai","Foot,Basket,Volley,Base"]],
+[["Gaane ke saaz","Tabla,Harmonium,Dholak,Bansuri"],["Sur ke shabd","Sa,Re,Ga,Ma"],["Aaj ke singer","Arijit,Shreya,Sonu,Udit"],["Purane zamane ke singer","Kishore,Rafi,Mukesh,Hemant"]],
+[["Rajya","Rajasthan,Bengal,Maharashtra,UP"],["Nadi kinare sheher","Varanasi,Patna,Kolkata,Guwahati"],["Sheher ke upnaam","Pink City,City of Joy,Maximum City,Nawabon ka Sheher"],["Nagar wale sheher","Gandhinagar,Itanagar,Ahmednagar,Sri Ganganagar"]],
+[["Mobile ke hisse","Screen,Battery,Camera,Speaker"],["Internet ke shabd","WiFi,Data,Signal,Download"],["Social media par","Like,Comment,Share,Follow"],["Tube ke aage lagta hai","You,Test,Inner,Picture"]],
+[["Mughlai khana","Biryani,Kebab,Haleem,Nihari"],["South ka khana","Dosa,Sambar,Rasam,Uttapam"],["Punjab ka khana","Sarson Saag,Makki Roti,Chole,Kulcha"],["Chole ke saath","Bhature,Kulche,Samosa,Tikki"]],
+[["Barish ke shabd","Badal,Bijli,Garaj,Boondein"],["Thand ke shabd","Kohra,Sweater,Aag,Soup"],["Garmi ke shabd","Loo,Paseena,Kulfi,Pankha"],["Cream ke aage lagta hai","Ice,Cold,Shaving,Face"]],
+[["KhelAdda ke games","Saanp Adda,Hand Cricket,Roz Ka Shabd,Pyaar Ka Panga"],["Room me khelne wale","Undercover,Mafia,Dumb Charades,Antakshari"],["Daily puzzle ke shabd","Streak,Hint,Share,Score"],["Chaar ke baad aata hai","Chakkar,Dham,Bhai,Din"]]
+];
+
+/* ---------- IST date helpers ---------- */
+function istNow(){ return new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60000); }
+function istDateKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function daysBetween(a,b){ return Math.round((Date.parse(b+"T00:00:00Z") - Date.parse(a+"T00:00:00Z"))/86400000); }
+var TODAY = istDateKey(istNow());
+var DAY_INDEX = Math.max(0, daysBetween(START_IST, TODAY));
+var PUZZLE_NO = DAY_INDEX + 1;
+var PUZZLE = PUZZLES[DAY_INDEX % PUZZLES.length].map(function(g,i){
+  return { name:g[0], level:LEVELS[i], words:g[1].split(",") };
+});
+var WORD_LEVEL = {};
+PUZZLE.forEach(function(g){ g.words.forEach(function(w){ WORD_LEVEL[w]=g.level; }); });
+
+/* ---------- Tracking ---------- */
+var startedAt = Date.now(), timeSent = false;
+function track(event, params){
+  var payload = { event:"kheladda_"+event, game_id:GAME_ID, puzzle_no:PUZZLE_NO };
+  if(params) for(var k in params) payload[k]=params[k];
+  try{
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
+    if(typeof window.gtag === "function") window.gtag("event", payload.event, payload);
+    document.dispatchEvent(new CustomEvent("kheladda:track",{detail:payload}));
+  }catch(e){}
+}
+function sendTimeSpent(reason){
+  if(timeSent) return; timeSent = true;
+  track("time_spent",{ seconds:Math.round((Date.now()-startedAt)/1000), reason:reason,
+    finished:state.finished, won:state.won, guesses:state.guesses.length });
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden") sendTimeSpent("hidden");
+});
+window.addEventListener("pagehide",function(){ sendTimeSpent("pagehide"); });
+
+/* ---------- Storage, safe when blocked ---------- */
+var store = {
+  get:function(key,fallback){
+    try{ var v = window.localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch(e){ return fallback; }
+  },
+  set:function(key,value){
+    try{ window.localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+  }
+};
+var PROGRESS_KEY = "chakkar_progress_"+TODAY;
+var STATS_KEY = "chakkar_stats";
+var SEEN_KEY = "chakkar_seen_help";
+
+/* Deterministic shuffle so everyone sees the same starting board today. */
+function seededShuffle(list, seed){
+  var a = list.slice(), s = seed * 9301 + 49297;
+  function rnd(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function allWords(){ var out=[]; PUZZLE.forEach(function(g){ out=out.concat(g.words); }); return out; }
+
+var saved = store.get(PROGRESS_KEY, null);
+var state = saved && saved.puzzleNo === PUZZLE_NO ? saved : {
+  puzzleNo:PUZZLE_NO,
+  order:seededShuffle(allWords(), PUZZLE_NO),
+  solvedLevels:[], lives:4, guesses:[], finished:false, won:false, counted:false
+};
+var selected = [];
+var stats = store.get(STATS_KEY, { played:0, wins:0, streak:0, best:0, lastWinDay:null, lastPlayedDay:null });
+
+var $ = function(id){ return document.getElementById(id); };
+var gridEl=$("grid"), solvedEl=$("solved"), msgEl=$("msg"), livesEl=$("lives");
+
+function saveProgress(){ store.set(PROGRESS_KEY, state); }
+function remainingWords(){
+  var solved = {};
+  PUZZLE.forEach(function(g){ if(state.solvedLevels.indexOf(g.level)>-1) g.words.forEach(function(w){ solved[w]=1; }); });
+  return state.order.filter(function(w){ return !solved[w]; });
+}
+function setMsg(text){ msgEl.textContent = text || ""; }
+
+function render(){
+  $("puzzleNo").textContent = "Chaar Ka Chakkar #"+PUZZLE_NO+"  |  Aaj ka puzzle, sabke liye ek hi";
+  livesEl.innerHTML = "<span>Jaan:</span>" + [0,1,2,3].map(function(i){
+    return '<span class="dot'+(i<state.lives?"":" off")+'"></span>';
+  }).join("") + "<span>"+state.lives+"/4</span>";
+
+  solvedEl.innerHTML = PUZZLE.filter(function(g){ return state.solvedLevels.indexOf(g.level)>-1; })
+    .map(function(g){
+      return '<div class="group '+g.level+'"><b>'+g.name+'</b><span>'+g.words.join(", ")+'</span></div>';
+    }).join("");
+
+  gridEl.innerHTML = "";
+  remainingWords().forEach(function(word){
+    var b = document.createElement("button");
+    b.type="button";
+    b.className = "tile" + (selected.indexOf(word)>-1 ? " sel":"") + (word.length>11 ? " long":"");
+    b.textContent = word;
+    b.setAttribute("aria-pressed", selected.indexOf(word)>-1 ? "true":"false");
+    b.disabled = state.finished;
+    b.addEventListener("click", function(){ toggle(word); });
+    gridEl.appendChild(b);
+  });
+
+  var submit = $("submitBtn");
+  submit.textContent = "Submit ("+selected.length+"/4)";
+  submit.disabled = selected.length!==4 || state.finished;
+  $("clearBtn").disabled = !selected.length || state.finished;
+  $("shuffleBtn").disabled = state.finished || remainingWords().length<2;
+  $("controls").style.display = state.finished ? "none" : "flex";
+  $("hintRow").style.display = state.finished ? "none" : "block";
+  renderStats($("statsRow"));
+  if(state.finished) showResult();
+}
+function renderStats(el){
+  var pct = stats.played ? Math.round(stats.wins*100/stats.played) : 0;
+  el.innerHTML =
+    '<div class="stat"><b>'+stats.played+'</b><span>Khele</span></div>'+
+    '<div class="stat"><b>'+pct+'%</b><span>Jeet</span></div>'+
+    '<div class="stat"><b>'+stats.streak+'</b><span>Streak</span></div>'+
+    '<div class="stat"><b>'+stats.best+'</b><span>Best Streak</span></div>';
+}
+function toggle(word){
+  if(state.finished) return;
+  var i = selected.indexOf(word);
+  if(i>-1) selected.splice(i,1);
+  else if(selected.length<4) selected.push(word);
+  else { setMsg("4 shabd ho gaye. Submit dabao ya ek hatao."); return; }
+  setMsg("");
+  render();
+}
+function sameGuess(a,b){
+  if(a.length!==b.length) return false;
+  var s = b.slice().sort();
+  return a.slice().sort().every(function(w,i){ return w===s[i]; });
+}
+function submit(){
+  if(selected.length!==4 || state.finished) return;
+  if(state.guesses.some(function(g){ return sameGuess(g, selected); })){
+    setMsg("Ye chaar pehle try kar chuke ho. Kuch naya socho.");
+    return;
+  }
+  var guess = selected.slice();
+  state.guesses.push(guess);
+  var counts = {};
+  guess.forEach(function(w){ counts[WORD_LEVEL[w]] = (counts[WORD_LEVEL[w]]||0)+1; });
+  var hitLevel = null, best = 0;
+  Object.keys(counts).forEach(function(l){ if(counts[l]>best){ best=counts[l]; hitLevel=l; } });
+
+  if(best===4){
+    state.solvedLevels.push(hitLevel);
+    selected = [];
+    var group = PUZZLE.filter(function(g){ return g.level===hitLevel; })[0];
+    setMsg("Sahi pakde! "+group.name);
+    track("guess_correct",{ level:hitLevel, lives_left:state.lives });
+    if(state.solvedLevels.length===4) finish(true);
+  } else {
+    state.lives -= 1;
+    track("guess_wrong",{ one_away:best===3, lives_left:state.lives });
+    livesEl.innerHTML = "<span>Jaan:</span>" + [0,1,2,3].map(function(i){
+      return '<span class="dot'+(i<state.lives?"":" off")+'"></span>';
+    }).join("") + "<span>"+state.lives+"/4</span>";
+    var tiles = gridEl.querySelectorAll(".tile.sel");
+    tiles.forEach(function(t){ t.classList.add("shake"); });
+    if(state.lives<=0){
+      selected = [];
+      finish(false);
+    } else {
+      setMsg(best===3 ? "Ek door! 3 shabd sahi group ke hain." : "Galat chaar. "+state.lives+" jaan bachi.");
+      setTimeout(render, 480);
+      saveProgress();
+      return;
+    }
+  }
+  saveProgress();
+  render();
+}
+function finish(won){
+  state.finished = true;
+  state.won = won;
+  if(!won) state.solvedLevels = LEVELS.slice();
+  if(!state.counted){
+    state.counted = true;
+    stats.played += 1;
+    stats.lastPlayedDay = TODAY;
+    if(won){
+      stats.wins += 1;
+      var yesterday = istDateKey(new Date(istNow().getTime()-86400000));
+      stats.streak = (stats.lastWinDay===yesterday) ? stats.streak+1 : 1;
+      stats.lastWinDay = TODAY;
+      if(stats.streak>stats.best) stats.best = stats.streak;
+    } else {
+      stats.streak = 0;
+    }
+    store.set(STATS_KEY, stats);
+  }
+  track(won ? "game_won" : "game_lost",{ lives_left:state.lives, guesses:state.guesses.length,
+    seconds:Math.round((Date.now()-startedAt)/1000) });
+  saveProgress();
+}
+function shareText(){
+  var rows = state.guesses.map(function(g){
+    return g.map(function(w){ return LEVEL_EMOJI[WORD_LEVEL[w]]; }).join("");
+  });
+  var head = state.won
+    ? "Chaar Ka Chakkar #"+PUZZLE_NO+" - "+state.lives+"/4 lives bache \uD83C\uDFAC"
+    : "Chaar Ka Chakkar #"+PUZZLE_NO+" - aaj nahi hua, kal phir \uD83C\uDFAC";
+  return head+"\n"+rows.join("\n")+"\nTum bhi khelo: https://kheladda.pages.dev/games/chaar-ka-chakkar/";
+}
+function showResult(){
+  var box = $("result");
+  box.hidden = false;
+  $("resultTitle").textContent = state.won
+    ? (state.lives===4 ? "Wah! Bina jaan khoye jeet gaye" : "Jeet gaye, badhai ho!")
+    : "Aaj ka chakkar bhaari pada";
+  $("resultText").textContent = state.won
+    ? "Tumne #"+PUZZLE_NO+" solve kiya, "+state.lives+"/4 jaan bachi. Doston ko bhejo, dekho kaun kam jaan me karta hai."
+    : "Saare groups upar dikh rahe hain. Kal naya puzzle aayega, streak phir se shuru karna.";
+  $("waShare").href = "https://wa.me/?text=" + encodeURIComponent(shareText());
+  tickCountdown();
+}
+function tickCountdown(){
+  var now = istNow();
+  var next = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1, 0,0,0);
+  var diff = Math.max(0, next - now);
+  var h = Math.floor(diff/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
+  $("countdown").textContent =
+    String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+setInterval(function(){ if(state.finished) tickCountdown(); }, 1000);
+
+/* Hints: category themes, one colour at a time, no words revealed. */
+var hintsShown = {};
+$("hintToggle").addEventListener("click", function(){
+  var box = $("hints");
+  if(box.innerHTML){ box.innerHTML=""; return; }
+  box.innerHTML = "";
+  PUZZLE.forEach(function(g){
+    if(state.solvedLevels.indexOf(g.level)>-1) return;
+    var b = document.createElement("button");
+    b.type="button"; b.className="hintbtn";
+    b.innerHTML = "<b>"+LEVEL_NAME[g.level]+" group</b> ka hint dekho";
+    b.addEventListener("click", function(){
+      hintsShown[g.level]=1;
+      b.innerHTML = "<b>"+LEVEL_NAME[g.level]+" group:</b> "+g.name;
+      track("hint_used",{ level:g.level });
+    });
+    box.appendChild(b);
+  });
+  if(!box.children.length) box.innerHTML = '<p style="color:var(--muted)">Saare groups mil gaye.</p>';
+});
+
+$("submitBtn").addEventListener("click", submit);
+$("clearBtn").addEventListener("click", function(){ selected=[]; setMsg(""); render(); });
+$("shuffleBtn").addEventListener("click", function(){
+  var rem = remainingWords();
+  for(var i=rem.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=rem[i]; rem[i]=rem[j]; rem[j]=t; }
+  var solvedWords = allWords().filter(function(w){ return rem.indexOf(w)===-1; });
+  state.order = rem.concat(solvedWords);
+  saveProgress(); render();
+  track("shuffle",{});
+});
+$("waShare").addEventListener("click", function(){ track("share_whatsapp",{ won:state.won }); });
+$("copyBtn").addEventListener("click", function(){
+  var text = shareText(), btn = this;
+  function done(){ btn.textContent = "Copy ho gaya!"; setTimeout(function(){ btn.textContent="Result Copy Karo"; },2200); }
+  track("share_copy",{ won:state.won });
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ btn.textContent="Copy nahi hua, screenshot lo"; }
+    document.body.removeChild(ta);
+  }
+});
+
+/* Modals */
+function openModal(id){ $(id).classList.add("open"); }
+function closeModal(id){ $(id).classList.remove("open"); }
+$("helpBtn").addEventListener("click", function(){ openModal("helpModal"); });
+$("helpClose").addEventListener("click", function(){
+  closeModal("helpModal"); store.set(SEEN_KEY, true);
+});
+$("statsBtn").addEventListener("click", function(){
+  renderStats($("statsModalRow"));
+  $("statsNote").textContent = stats.played
+    ? "Roz khelo, streak badhao. Naya puzzle raat 12 baje IST par aata hai."
+    : "Pehla puzzle khatm karo, tumhara score yahan dikhega.";
+  openModal("statsModal");
+});
+$("statsClose").addEventListener("click", function(){ closeModal("statsModal"); });
+document.querySelectorAll(".modal").forEach(function(m){
+  m.addEventListener("click", function(e){ if(e.target===m) m.classList.remove("open"); });
+});
+
+document.querySelectorAll("[data-track-game]").forEach(function(a){
+  a.addEventListener("click", function(){
+    track("other_game_click",{ target_game:a.getAttribute("data-track-game") });
+  });
+});
+render();
+track("game_view",{ resumed:!!saved, finished:state.finished });
+if(!store.get(SEEN_KEY,false) && !state.finished && !state.guesses.length) openModal("helpModal");
+</script>
+</body>
+</html>
