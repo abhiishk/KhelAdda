@@ -307,6 +307,33 @@ var THEMES=[
 var state={coins:600,veh:0,garageIdx:0,owned:{sher:true,dilli:true,cycle:true,auto:true},
  paint:0,wheel:0,sticker:1,spoiler:true,horn:0,up:{engine:0,brake:0,nitro:0},
  level:1,unlocked:1,stars:{},muted:false,cam:0};
+var SAVE_KEY="tarzan-city-racer-3d-save-v1";
+function saveState(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({
+ coins:state.coins,veh:state.veh,owned:state.owned,paint:state.paint,wheel:state.wheel,
+ sticker:state.sticker,spoiler:state.spoiler,horn:state.horn,up:state.up,
+ level:state.level,unlocked:state.unlocked,stars:state.stars,muted:state.muted}));}catch(e){}}
+function loadState(){try{var raw=localStorage.getItem(SAVE_KEY);if(!raw)return;
+ var d=JSON.parse(raw);if(!d||typeof d!=="object")return;
+ function num(v,lo,hi,def){v=+v;return isFinite(v)?Math.max(lo,Math.min(hi,Math.floor(v))):def;}
+ state.coins=num(d.coins,0,999999,state.coins);
+ state.veh=num(d.veh,0,VEHICLES.length-1,0);state.garageIdx=state.veh;
+ if(d.owned&&typeof d.owned==="object")VEHICLES.forEach(function(v){
+   if(d.owned[v.id])state.owned[v.id]=true;});
+ if(!state.owned[VEHICLES[state.veh].id])state.veh=0;
+ state.paint=num(d.paint,0,PAINTS.length-1,0);
+ state.wheel=num(d.wheel,0,WHEELS.length-1,0);
+ state.sticker=num(d.sticker,0,STICKERS.length-1,1);
+ state.spoiler=d.spoiler!==false;
+ state.horn=num(d.horn,0,HORNS.length-1,0);
+ if(d.up&&typeof d.up==="object")["engine","brake","nitro"].forEach(function(k){
+   state.up[k]=num(d.up[k],0,5,0);});
+ state.level=num(d.level,1,50,1);
+ state.unlocked=num(d.unlocked,1,50,1);
+ if(state.level>state.unlocked)state.level=state.unlocked;
+ if(d.stars&&typeof d.stars==="object")for(var n=1;n<=50;n++){
+   var st=num(d.stars[n],0,3,0);if(st)state.stars[n]=st;}
+ state.muted=!!d.muted;}catch(e){}}
+loadState();
 function veh(){return VEHICLES[state.veh];}
 function levelCfg(n){var t=THEMES[(n-1)%10];var tier=Math.floor((n-1)/10);
  return {n:n,theme:t,goal:700+n*130,time:55+Math.floor(n*1.6),over:Math.min(4+Math.floor(n/2),26),
@@ -392,7 +419,7 @@ var rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xcfe6ff,size:
 rain.visible=false;scene.add(rain);
 
 /* ---------- Tarzan and vehicles ---------- */
-function makeTarzan(scale){
+function makeTarzan(scale,seated){
  var g=new THREE.Group();var skin=mat(0xb5723f,.65),leaf=mat(0x2e8b47,.8),hairM=mat(0x1c130c,.9);
  var torso=cyl(.30,.38,.78,leaf,0,.42,0,10);g.add(torso);
  var chest=box(.52,.3,.2,skin,0,.62,-.22);g.add(chest);
@@ -401,11 +428,20 @@ function makeTarzan(scale){
  hair.position.set(0,1.18,.05);hair.rotation.x=.35;g.add(hair);
  var mane=box(.42,.95,.16,hairM,0,.72,.30);mane.rotation.x=.14;g.add(mane);
  [-1,1].forEach(function(s){var eye=box(.055,.07,.03,0x14100c,s*.11,1.14,-.285);eye.castShadow=false;g.add(eye);
-   var arm=cyl(.10,.12,.78,skin,s*.46,.52,-.28,8);arm.rotation.x=-1.05;arm.rotation.z=s*.35;g.add(arm);
-   var leg=cyl(.13,.15,.72,skin,s*.24,-.18,-.34,8);leg.rotation.x=-1.25;g.add(leg);});
+   var arm=cyl(.10,.12,.78,skin,s*.46,.52,-.28,8);arm.rotation.x=seated?-.85:-1.05;arm.rotation.z=s*.35;g.add(arm);
+   if(!seated){var leg=cyl(.13,.15,.72,skin,s*.24,-.18,-.34,8);leg.rotation.x=-1.25;g.add(leg);}});
  var smile=box(.16,.035,.03,0x5b2d16,0,.98,-.29);smile.castShadow=false;g.add(smile);
  var band=cyl(.315,.315,.13,mat(0xf2762e,.7),0,1.30,0,14);g.add(band);
- g.scale.setScalar(scale||1);return g;}
+ g.name="tarzanDriver";g.scale.setScalar(scale||1);return g;}
+function makeTrafficPerson(shirt){
+ var g=new THREE.Group();var skin=mat(0xc98a5a,.65),top=mat(shirt,.8),pants=mat(0x2b3a55,.85);
+ g.add(cyl(.27,.34,.72,top,0,.40,0,10));
+ var head=new THREE.Mesh(new THREE.SphereGeometry(.27,14,11),skin);head.position.y=1.05;head.castShadow=true;g.add(head);
+ var cap=cyl(.29,.30,.14,mat(0x1d6fb8,.7),0,1.24,0,14);g.add(cap);
+ g.add(box(.34,.05,.3,mat(0x1d6fb8,.7),0,1.18,-.34));
+ [-1,1].forEach(function(s){var arm=cyl(.09,.10,.66,top,s*.42,.48,-.24,8);arm.rotation.x=-1.0;arm.rotation.z=s*.3;g.add(arm);
+   var leg=cyl(.11,.12,.66,pants,s*.20,-.14,-.30,8);leg.rotation.x=-1.2;g.add(leg);});
+ return g;}
 var WHEEL_COLORS=[0x15171c,0xd9a441,0x39ff88,0xe63946];
 function wheel(r,w,style){
  var g=new THREE.Group();
@@ -444,22 +480,22 @@ function buildVehicle(v,paint,wheelStyle,sticker,spoiler,withTarzan){
    var low=v.id==="sher";
    var base=box(1.95,low?.42:.55,v.len,body,0,low?.42:.5,0);g.add(base);
    var nose=box(1.8,low?.3:.42,1.1,body,0,low?.36:.46,-v.len/2+.35);nose.rotation.x=low?.18:.1;g.add(nose);
-   var cab=box(1.55,.5,1.9,dark,0,low?.78:.92,.25);g.add(cab);
+   var cab=box(1.55,.36,1.9,glass,0,low?.72:.88,.25);g.add(cab);
    var shield=box(1.45,.62,.07,glass,0,low?.92:1.05,-.72);shield.rotation.x=-.5;g.add(shield);
    [-1,1].forEach(function(s){g.add(box(.34,.12,1.7,dark,s*1.02,.3,.9));
      if(low){var door=box(.07,.55,1.5,body,s*1.0,.72,-.15);door.rotation.z=s*.28;g.add(door);}});
    g.add(box(1.7,.16,.5,dark,0,.32,v.len/2-.1));
    lights(low?.48:.58,-v.len/2-.02,.68);addSticker(low?.66:.8,-1.15);addSpoiler(low?1.02:1.12,v.len/2-.25,.78);
    wheels=addWheels(g,[-.95,.95],[-v.len/2+.75,v.len/2-.75],.40,.34,wheelStyle);
-   if(withTarzan){var t=makeTarzan(.95);t.position.set(-.34,.72,.28);g.add(t);}
+   if(withTarzan){var t=makeTarzan(.9,true);t.position.set(-.34,.40,.34);g.add(t);}
  }else if(v.id==="raja"){
-   g.add(box(2.05,.85,v.len,body,0,.82,0));g.add(box(1.9,.8,2.6,body,0,1.6,.25));
+   g.add(box(2.05,.85,v.len,body,0,.82,0));g.add(box(1.9,.8,2.6,glass,0,1.6,.25));g.add(box(1.95,.12,2.65,body,0,2.04,.25));
    var sh=box(1.75,.75,.07,glass,0,1.62,-1.06);sh.rotation.x=-.28;g.add(sh);
    [-1,1].forEach(function(s){g.add(box(.06,.6,2.2,glass,s*.96,1.66,.25));});
    g.add(box(2.1,.3,.3,dark,0,.45,-v.len/2));g.add(box(2.1,.3,.3,dark,0,.45,v.len/2));
    lights(.92,-v.len/2-.02,.75);addSticker(2.03,.25);addSpoiler(2.15,v.len/2-.3,.8);
    wheels=addWheels(g,[-1,1],[-1.55,1.55],.5,.4,wheelStyle);
-   if(withTarzan){var t2=makeTarzan(.95);t2.position.set(-.42,1.28,-.15);g.add(t2);}
+   if(withTarzan){var t2=makeTarzan(.9,true);t2.position.set(-.42,1.18,-.12);g.add(t2);}
  }else if(v.id==="bike"){
    var tank=new THREE.Mesh(new THREE.SphereGeometry(.34,14,10),body);tank.scale.set(.85,.75,1.7);
    tank.position.set(0,.78,-.15);tank.castShadow=true;g.add(tank);
@@ -495,7 +531,7 @@ function buildVehicle(v,paint,wheelStyle,sticker,spoiler,withTarzan){
    g.add(box(1.2,.34,.08,mat(0x177245,.6),0,.55,-1.3));
    wheels=addWheels(g,[-.72,.72],[.95],.34,.24,wheelStyle);
    var fw=wheel(.32,.16,wheelStyle);fw.position.set(0,.32,-1.08);g.add(fw);wheels.push(fw);
-   if(withTarzan){var t5=makeTarzan(.95);t5.position.set(0,.82,-.28);g.add(t5);}
+   if(withTarzan){var t5=makeTarzan(.9,true);t5.position.set(0,.72,-.25);g.add(t5);}
  }else if(v.id==="truck"||v.id==="monster"){
    var mon=v.id==="monster",wr=mon?.95:.55,baseY=mon?1.25:.75;
    g.add(box(2.2,.5,v.len,dark,0,baseY,0));
@@ -507,7 +543,7 @@ function buildVehicle(v,paint,wheelStyle,sticker,spoiler,withTarzan){
      cs.position.set(0,baseY+1.5,3.02);g.add(cs);}
    lights(baseY+.55,-v.len/2+.06,.82);addSpoiler(baseY+1.75,-v.len/2+1.75,.85);
    wheels=addWheels(g,[-1.12,1.12],[-v.len/2+.95,v.len/2-1.05],wr,mon?.62:.42,wheelStyle);
-   if(withTarzan){var t6=makeTarzan(.95);t6.position.set(-.45,baseY+.95,-v.len/2+1.0);g.add(t6);}
+   if(withTarzan){var t6=makeTarzan(.9,true);t6.position.set(-.45,baseY+.78,-v.len/2+1.05);g.add(t6);}
  }
  g.userData.wheels=wheels;return g;}
 
@@ -518,7 +554,7 @@ function buildTraffic(kind,rng){
  if(kind==="car"){var v=buildVehicle(VEHICLES[rng()<.5?1:2],c,0,0,false,false);g.add(v);w=2;len=4.4;}
  else if(kind==="auto"){g.add(buildVehicle(VEHICLES[5],0xffc61a,0,0,false,false));w=1.5;len=2.7;}
  else if(kind==="bike"){g.add(buildVehicle(VEHICLES[3],c,0,0,false,false));
-   var rider=makeTarzan(.92);rider.position.set(0,.82,.28);rider.rotation.x=.2;g.add(rider);w=.8;len=2.2;}
+   var rider=makeTrafficPerson(0x1d6fb8);rider.position.set(0,.82,.28);rider.rotation.x=.2;g.add(rider);w=.8;len=2.2;}
  else if(kind==="bus"){w=2.4;len=8;g.add(box(2.4,2.5,8,mat(c,.6),0,1.75,0));
    g.add(box(2.42,.85,7.6,winMat,0,2.35,0));g.add(box(2.42,.5,8.02,mat(0xffffff,.6),0,.85,0));
    var bs=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1),new THREE.MeshBasicMaterial({map:signTex("CITY BUS","#1d6fb8")}));
@@ -536,7 +572,7 @@ function buildTraffic(kind,rng){
    for(var i=0;i<14;i++){var s=new THREE.Mesh(new THREE.SphereGeometry(.19,9,7),mat(veg[i%4],.7));
      s.position.set(-.6+(i%4)*.4,1.35,-.6+Math.floor(i/4)*.45);s.castShadow=true;g.add(s);}
    addWheels(g,[-.85,.85],[.55],.55,.1,0);
-   var man=makeTarzan(.9);man.position.set(0,.75,-1.25);g.add(man);}
+   var man=makeTrafficPerson(0xe8e3d5);man.scale.setScalar(.92);man.position.set(0,.72,-1.35);g.add(man);}
  g.userData.w=w;g.userData.len=len;g.userData.kind=kind;return g;}
 var LANES=[-6,-3,0,3,6];
 var traffic=[],coinMeshes=[];
@@ -546,9 +582,13 @@ for(var ci=0;ci<26;ci++){var cm=new THREE.Mesh(coinGeo,coinMat);cm.rotation.x=Ma
 
 /* player */
 var player=null;
-function rebuildPlayer(){if(player)scene.remove(player);
- player=buildVehicle(veh(),PAINTS[state.paint],state.wheel,state.sticker,state.spoiler,true);
- player.position.set(race.x,0,0);scene.add(player);}
+function removePlayer(){for(var i=scene.children.length-1;i>=0;i--){
+  if(scene.children[i].name==="playerVehicle")scene.remove(scene.children[i]);}
+ player=null;}
+function setPlayer(g,x){removePlayer();player=g;player.name="playerVehicle";
+ player.position.set(x||0,0,0);scene.add(player);}
+function rebuildPlayer(){
+ setPlayer(buildVehicle(veh(),PAINTS[state.paint],state.wheel,state.sticker,state.spoiler,true),race.x);}
 
 /* ---------- Audio ---------- */
 var AC=null,engineOsc=null,engineGain=null;
@@ -644,6 +684,7 @@ function endRace(won,reason){
   "<div><small>COIN MILE</small>🪙 "+earned+"</div>";
  $("btnNext").style.display=(race.mode==="level"&&won&&race.cfg.n<50)?"block":"none";
  if(race.room)roomFinish();
+ saveState();
  showScreen("scrResult");}
 function updateHUD(){
  $("hudTime").textContent=Math.max(0,Math.ceil(race.time));
@@ -653,7 +694,7 @@ function updateHUD(){
  $("hudOver").textContent=race.over;$("hudCoin").textContent=race.coins;
  $("hudSpeed").textContent=Math.round(race.speed*3.6);
  $("nitroFill").style.width=(race.nitro*100)+"%";}
-function updateCoins(){$("coinPill").textContent="🪙 "+state.coins;}
+function updateCoins(){$("coinPill").textContent="🪙 "+state.coins;saveState();}
 
 var clock=new THREE.Clock();var menuAngle=0;
 function step(dt){
@@ -745,7 +786,7 @@ function buildLevels(){var g=$("levelGrid");g.innerHTML="";
   b.innerHTML="Level "+n+(locked?" 🔒":"")+"<small>"+cfg.theme.name+"<br>"+cfg.goal+" m, "+cfg.time+" sec</small><span class='stars'>"+
     (st?"★★★".slice(0,st)+"☆☆☆".slice(0,3-st):"")+"</span>";
   (function(nn,lk){b.onclick=function(){if(lk){toast("Pehle pichhla level jeeto, phir ye khulega.");return;}
-    state.level=nn;startRace("level",nn);};})(n,locked);
+    state.level=nn;saveState();startRace("level",nn);};})(n,locked);
   g.appendChild(b);}}
 function statBar(label,val,max){return "<div class='stat'><span>"+label+"</span><div class='bar'><i style='width:"+
  Math.min(100,val/max*100)+"%'></i></div></div>";}
@@ -757,9 +798,7 @@ function refreshGarage(){
    statBar("Handling",v.handle,1.7)+statBar("Brake",v.brake,36);
  $("btnSelectVeh").textContent=owned?"Ye Gaadi Chalao":"🪙 "+v.price+" me Kharido";
  /* preview in 3D */
- if(player)scene.remove(player);
- player=buildVehicle(v,PAINTS[state.paint],state.wheel,state.sticker,state.spoiler,true);
- player.position.set(0,0,0);scene.add(player);race.x=0;
+ setPlayer(buildVehicle(v,PAINTS[state.paint],state.wheel,state.sticker,state.spoiler,true),0);race.x=0;
  /* options */
  var pr=$("paintRow");pr.innerHTML="";
  PAINTS.forEach(function(c,i){var b=document.createElement("button");b.className="swatch"+(i===state.paint?" on":"");
@@ -784,7 +823,7 @@ function refreshGarage(){
    b.onclick=function(){if(state.coins<cost)return;state.coins-=cost;state.up[u[0]]++;
      updateCoins();refreshGarage();toast(u[1]+" upgrade ho gaya!");tone(784,.2,"triangle",.18);};
    row.appendChild(b);ub.appendChild(row);});
- refreshMenu();}
+ saveState();refreshMenu();}
 $("vehPrev").onclick=function(){state.garageIdx=(state.garageIdx+VEHICLES.length-1)%VEHICLES.length;refreshGarage();};
 $("vehNext").onclick=function(){state.garageIdx=(state.garageIdx+1)%VEHICLES.length;refreshGarage();};
 $("spoilerBtn").onclick=function(){state.spoiler=!state.spoiler;refreshGarage();};
@@ -800,10 +839,10 @@ $("btnEndless").onclick=function(){startRace("endless");};
 $("btnQuick").onclick=function(){startRace("level",state.level);};
 $("btnRoom").onclick=function(){showScreen("scrRoom");};
 $("btnRetry").onclick=function(){startRace(race.mode==="endless"?"endless":"level",race.cfg.n||state.level);};
-$("btnNext").onclick=function(){state.level=Math.min(50,race.cfg.n+1);startRace("level",state.level);};
+$("btnNext").onclick=function(){state.level=Math.min(50,race.cfg.n+1);saveState();startRace("level",state.level);};
 document.querySelectorAll("[data-back]").forEach(function(b){b.onclick=function(){
  race.playing=false;clearTraffic();rebuildPlayer();applyTheme(THEMES[0]);showScreen("scrMenu");refreshMenu();};});
-$("muteBtn").onclick=function(){state.muted=!state.muted;
+$("muteBtn").onclick=function(){state.muted=!state.muted;saveState();
  $("muteBtn").textContent=state.muted?"🔇":"🔊";if(engineGain)engineGain.gain.value=0;};
 $("shareBtn").onclick=function(){var url="https://kheladda.pages.dev/games/tarzan-city-racer-3d/";
  var text="Tarzan City Racer 3D khelo, supercar se monster truck tak, 50 levels aur room race! "+url;
@@ -928,7 +967,7 @@ $("btnCopyCode").onclick=function(){if(navigator.clipboard)
  navigator.clipboard.writeText(room.code).then(function(){toast("Code copy ho gaya: "+room.code);});};
 
 /* ---------- Init ---------- */
-race.cfg=levelCfg(1);applyTheme(THEMES[0]);rebuildPlayer();refreshMenu();
+race.cfg=levelCfg(state.level);applyTheme(THEMES[0]);$("muteBtn").textContent=state.muted?"🔇":"🔊";rebuildPlayer();refreshMenu();
 for(var ti=0;ti<6;ti++)spawnTraffic(-60-ti*32);
 loop();
 /* room link se aaye ho to code bhar do */
