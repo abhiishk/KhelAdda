@@ -152,7 +152,7 @@ input.name{width:100%;padding:13px;border-radius:14px;border:2px solid rgba(255,
     <div class="guide">
       <div class="box"><b>Ye game kya hai</b><p>Bade Indian sheher me 3D race. Bazaar, baarish, raat, highway, pahad, shaadi ki baraat, har level naya mahaul. Level lamba hoga, checkpoint par time badhega aur mission pure karne par star milenge. Room race me 2 se 8 dost, har dost apni gaadi chune, koi bike, koi truck, koi supercar.</p></div>
       <div class="box"><b>Kaise khelein</b><ol>
-        <li>Neeche ke button se left right karo, green button dabaye rakho to gaadi bhagegi. Har gaadi ki engine aur horn ki awaaz alag hai.</li>
+        <li>GO ke baad gaadi khud bhagegi. Left right se steering sambhalo, green RACE dabaye rakho to full pickup milega. Har gaadi ki engine aur horn ki awaaz alag hai.</li>
         <li>Laal button brake hai, neela button nitro. Gaadi ke bilkul paas se niklo to Near Miss combo badhega aur time milega.</li>
         <li>Takkar se gaadi damage hogi, dhuaan uthega. Repair wala box uthao ya checkpoint par theek karao. Speed breaker aur gaddhe se bachke.</li>
       </ol></div>
@@ -822,7 +822,10 @@ function stopEngineSound(){if(!AC)return;var t=AC.currentTime;
  if(windGain)windGain.gain.setTargetAtTime(0,t,.08);
  if(skidGain)skidGain.gain.setTargetAtTime(0,t,.04);}
 function hornFor(vehId,vol){audio();if(state.muted)return;var v=vol||1;
- if(vehId==="truck"){tone(233,.75,"sawtooth",.13*v);tone(294,.75,"sawtooth",.11*v);tone(349,.75,"sawtooth",.09*v);}
+ if(vehId==="cow"||vehId==="cart"){[0,.16,.32].forEach(function(w){tone(1319,.22,"sine",.10*v,w);tone(1760,.18,"sine",.07*v,w);});}
+ else if(vehId==="tractor"){tone(165,.5,"sawtooth",.14*v);tone(220,.5,"sawtooth",.11*v);}
+ else if(vehId==="tempo"||vehId==="bus"){tone(262,.6,"sawtooth",.12*v);tone(330,.6,"sawtooth",.10*v);}
+ else if(vehId==="truck"){tone(233,.75,"sawtooth",.13*v);tone(294,.75,"sawtooth",.11*v);tone(349,.75,"sawtooth",.09*v);}
  else if(vehId==="monster"){tone(147,.8,"sawtooth",.16*v);tone(185,.8,"sawtooth",.13*v);}
  else if(vehId==="bike"){tone(880,.16,"square",.11*v);tone(880,.2,"square",.11*v,.2);}
  else if(vehId==="cycle"){[0,.14,.28].forEach(function(w){tone(1568,.3,"sine",.14*v,w);tone(2093,.24,"sine",.08*v,w);});}
@@ -920,7 +923,7 @@ function startRace(mode,levelN,seed){
  $("posBox").style.display=race.room?"block":"none";
  $("minimap").style.display=race.room?"block":"none";
  $("combo").style.display="none";
- showScreen(null);race.playing=false;race.count=3.6;race.countPrev=3.6;
+ showScreen(null);race.playing=false;race.count=3.0;race.countPrev=3.0;
  $("countdown").style.display="block";
  $("hudGoalLabel").textContent=mode==="endless"?"ENDLESS, KITNI DOOR?":
    mode==="room"?"ROOM RACE, "+(race.cfg.goal/1000).toFixed(1)+" KM":
@@ -991,8 +994,8 @@ function step(dt){
  var inRace=$("hud").classList.contains("on");
  if(race.count>0&&!race.playing&&!race.finished&&inRace){
    race.countPrev=race.count;race.count-=dt;
-   $("countdown").textContent=race.count<=0.6?"GO!":Math.ceil(race.count-0.6);
-   if(Math.ceil(race.countPrev-0.6)!==Math.ceil(race.count-0.6)&&race.count>0.6)countBeep(false);
+   $("countdown").textContent=race.count<=0?"GO!":Math.ceil(race.count);
+   if(Math.ceil(race.countPrev)!==Math.ceil(race.count)&&race.count>0)countBeep(false);
    if(race.count<=0){race.playing=true;$("countdown").style.display="none";countBeep(true);
      popup("GO! Bhaago Tarzan! 🏁","#7dff9a");}}
  var steer=0,drifting=false;
@@ -1001,9 +1004,13 @@ function step(dt){
    race.usingNitro=keys.nitro&&race.nitro>0&&race.speed>4;
    if(race.usingNitro){maxSp*=1.45;race.nitro=Math.max(0,race.nitro-dt*(.30-state.up.nitro*.035));}
    else race.nitro=Math.min(1,race.nitro+dt*.05);
-   if(keys.gas)race.speed+=v.accel*(race.usingNitro?1.7:1)*dt;
-   else race.speed-=6*dt;
+   /* gaadi khud bhagti hai, player steering aur brake sambhale.
+      RACE dabaye rakho to full pickup, chhodo to cruise speed. */
+   var cruise=maxSp*.55;
    if(keys.brake)race.speed-=v.brake*(1+state.up.brake*.12)*dt;
+   else if(keys.gas||race.usingNitro)race.speed+=v.accel*(race.usingNitro?1.7:1)*dt;
+   else if(race.speed<cruise)race.speed+=v.accel*.45*dt;
+   else race.speed-=4*dt;
    if(race.damage>75)maxSp*=.72;
    race.speed=Math.max(0,Math.min(maxSp,race.speed));
    steer=(keys.left?-1:0)+(keys.right?1:0);
@@ -1098,7 +1105,7 @@ function step(dt){
          spawnSmoke(race.x,0.4,0,8,1.2,1.2);popup("Gaddha! Gaadi ko jhatka laga 🕳️","#ffb03a");}}
      if(hz.g.position.z>20){scene.remove(hz.g);hazards.splice(hi3,1);}}
    /* repair pickups */
-   for(var rp=reairs.length-1;rp>=0;rp--){var rbox=repairs[rp];
+   for(var rp=repairs.length-1;rp>=0;rp--){var rbox=repairs[rp];
      rbox.g.position.z+=race.speed*dt;
      rbox.g.position.x=rbox.baseX+curveOff(rbox.g.position.z);
      rbox.g.rotation.y+=dt*2.4;
@@ -1180,7 +1187,8 @@ function step(dt){
  camera.updateProjectionMatrix();
 }
 function loop(){requestAnimationFrame(loop);
- try{var dt=Math.min(clock.getDelta(),.05);step(dt);renderer.render(scene,camera);}
+ try{var dt=Math.min(clock.getDelta(),.05);step(dt);renderer.render(scene,camera);
+  var eb=$("errbox");if(eb.style.display==="block")eb.style.display="none";}
  catch(e){var b=$("errbox");b.style.display="block";b.textContent="Game me gadbad: "+e.message;}}
 
 /* ---------- UI ---------- */
