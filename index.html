@@ -468,7 +468,7 @@ var OFFICE_GAMES=["undercover-chit-game","quiz-buzzer","draw-guess-desi","5-seco
 GAMES.forEach(function(g){if(OFFICE_GAMES.indexOf(g.slug)>-1)g.cats.push('office');if(SOLO_GAMES.indexOf(g.slug)>-1)g.cats.push('solo');g.cats.push('friends');if(g.cats.indexOf('bachche')>-1)g.cats.push('kids');});var grid=document.getElementById('grid');
 grid.innerHTML=GAMES.map(function(g){
  return '<article class="game" data-cats="'+g.cats.join(' ')+'" data-search="'+(g.name+' '+g.hook+' '+g.players+' '+g.modes+' '+g.cats.join(' ')+' '+(g.slug==='duniya-yatra'||g.slug==='dil-se-dil-tak'?'2 player do log couple date raat':'')+' '+(OFFICE_GAMES.indexOf(g.slug)>-1?'office work colleagues':'')+' '+(g.slug==='antakshari'?'gaana song music antakshri':'')+' '+(g.slug==='draw-guess-desi'?'drawing draw':'')).toLowerCase()+'">'
- +'<div class="art"><img loading="lazy" src="games/'+g.slug+'/banner.svg" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="emo">'+g.emo+'</span>'
+ +'<div class="art"><img loading="lazy" src="games/'+g.slug+'/banner.svg?v=19dec" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="emo">'+g.emo+'</span>'
  +(g.live?'<span class="live">● LIVE</span>':'')
  +(g.daily?'<span class="daily">🔥 ROZ KA</span>':'')
  +'</div><div class="gbody"><h3>'+g.name+'</h3><p class="hook">'+g.hook+'</p>'
