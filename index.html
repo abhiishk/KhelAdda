@@ -253,9 +253,13 @@ footer p,footer a{color:var(--muted);font-weight:700;font-size:14.5px;line-heigh
 .rowviewport{overflow:hidden;border-radius:24px;padding:4px 0 10px;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.marquee-track{display:flex;gap:16px;width:max-content;will-change:transform;animation:rowslide var(--dur,90s) linear infinite}
-@keyframes rowslide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.rowviewport:hover .marquee-track,.rowviewport:focus-within .marquee-track,.catrow.paused .marquee-track{animation-play-state:paused}
+.marquee-track{display:flex;gap:16px;width:max-content;will-change:transform;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rowviewport{cursor:grab;touch-action:pan-y}
+.rowviewport.dragging,.rowviewport.dragging .marquee-track{cursor:grabbing}
+.rowviewport img{-webkit-user-drag:none;pointer-events:none}
+.rowcard,.rowcard a,.rowcard button{touch-action:pan-y}
+.draghint{margin:0 0 18px;color:var(--muted);font-weight:800;font-size:14px}
+.draghint b{color:#ffe9a8}
 .rowcard{flex:0 0 252px;background:linear-gradient(180deg,rgba(255,246,232,.1),rgba(255,246,232,.04));border:1.5px solid var(--cardline);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 26px rgba(0,0,0,.2)}
 .rowcard .art{aspect-ratio:800/420}
 .rowcard:hover .art img{transform:scale(1.06)}
@@ -265,6 +269,16 @@ footer p,footer a{color:var(--muted);font-weight:700;font-size:14.5px;line-heigh
 .rowmeta{font-size:12.5px;font-weight:900;color:#e8cfe0}
 .rowkhelo{margin-top:auto;text-align:center;background:linear-gradient(135deg,#ffb020,#ff4d8d);color:#fff;text-decoration:none;font-family:'Baloo 2',cursive;font-weight:800;font-size:16.5px;padding:11px;border-radius:14px;min-height:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(255,77,141,.32)}
 .rowkhelo:active{transform:scale(.98)}
+.cardactions{display:flex;gap:10px;margin-top:auto;align-items:stretch}
+.cardactions .rowkhelo{flex:1;margin-top:0}
+.cardactions .khelo{flex:1;margin-top:6px}
+.sharemini{flex:0 0 48px;width:48px;min-height:46px;margin:0;padding:0;border-radius:14px;border:1.5px solid rgba(37,211,102,.7);background:rgba(37,211,102,.16);color:#4be38a;display:grid;place-items:center;cursor:pointer;transition:background .18s ease,color .18s ease,transform .15s ease}
+.cardactions .sharemini{margin-top:6px}
+.rowbody .cardactions .sharemini{margin-top:0}
+.sharemini svg{width:21px;height:21px;display:block}
+.sharemini:hover{background:#25D366;color:#fff}
+.sharemini:active{transform:scale(.94)}
+.sharemini:focus-visible{outline:3px solid #ffe9a8;outline-offset:2px}
 .sabhead{margin:38px 0 16px;scroll-margin-top:96px}
 .sabhead h3{font-family:'Baloo 2',cursive;font-size:clamp(27px,4vw,38px);margin:0;line-height:1.05}
 .sabhead p{margin:5px 0 0;color:var(--muted);font-weight:800}
@@ -279,9 +293,7 @@ footer p,footer a{color:var(--muted);font-weight:700;font-size:14.5px;line-heigh
 }
 @media(prefers-reduced-motion:reduce){
  .catrow-emo{animation:none}
- .rowviewport{-webkit-mask-image:none;mask-image:none;overflow:visible}
- .marquee-track{animation:none;flex-wrap:wrap;width:auto}
- .marquee-track .dup{display:none}
+ .rowviewport{-webkit-mask-image:none;mask-image:none}
 }
 
 </style>
@@ -443,6 +455,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
       <button class="cattile" data-cat="puzzle" aria-pressed="false" style="--c1:#06b6d4;--c2:#7c3aed"><span class="catemo">🧩</span><b>Puzzle</b><small data-count></small></button>
     </div>
 
+    <p class="draghint"><b>↔ Drag karke dekho:</b> kisi bhi category ki patti ko left ya right ghaseeto, jo game peeche gaya use wapas lao aur Khelo dabao.</p>
     <div id="catRows" aria-label="Category wise games"></div>
 
     <div class="sabhead" id="sabGames"><h3>🎲 Sab Games</h3><p>Saare 44 games ek jagah. Upar category tile dabao, yahan wahi games dikhenge.</p></div>
@@ -582,7 +595,8 @@ GAMES.forEach(function(g){
  g.cats=g.cats.map(function(c){return c==='bachche'?'kids':c});
  Object.keys(CATEGORY_GAMES).forEach(function(cat){if(CATEGORY_GAMES[cat].indexOf(g.slug)>-1&&g.cats.indexOf(cat)<0)g.cats.push(cat);});
 });
-GAMES.forEach(function(g){if(OFFICE_GAMES.indexOf(g.slug)>-1)g.cats.push('office');if(SOLO_GAMES.indexOf(g.slug)>-1)g.cats.push('solo');g.cats.push('friends');if(g.cats.indexOf('bachche')>-1)g.cats.push('kids');});var grid=document.getElementById('grid');
+GAMES.forEach(function(g){if(OFFICE_GAMES.indexOf(g.slug)>-1)g.cats.push('office');if(SOLO_GAMES.indexOf(g.slug)>-1)g.cats.push('solo');g.cats.push('friends');if(g.cats.indexOf('bachche')>-1)g.cats.push('kids');});var SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="5" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg>';
+var grid=document.getElementById('grid');
 grid.innerHTML=GAMES.map(function(g){
  return '<article class="game" data-cats="'+g.cats.join(' ')+'" data-search="'+(g.name+' '+g.hook+' '+g.players+' '+g.modes+' '+g.cats.join(' ')+' '+(g.slug==='duniya-yatra'||g.slug==='dil-se-dil-tak'?'2 player do log couple date raat':'')+' '+(OFFICE_GAMES.indexOf(g.slug)>-1?'office work colleagues':'')+' '+(g.slug==='antakshari'?'gaana song music antakshri':'')+' '+(g.slug==='draw-guess-desi'?'drawing draw':'')).toLowerCase()+'">'
  +'<div class="art"><img loading="lazy" src="assets/thumbs/'+g.slug+'.jpg" width="800" height="420" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="emo">'+g.emo+'</span><span class="playfab" aria-hidden="true">▶</span>'
@@ -591,16 +605,15 @@ grid.innerHTML=GAMES.map(function(g){
  +'</div><div class="gbody"><h3>'+g.name+'</h3><p class="hook">'+g.hook+'</p>'
  +'<div class="badges"><span class="badge">'+g.players+'</span><span class="badge">'+g.time+'</span></div>'
  +'<div class="modes">'+g.modes+'</div>'
- +'<a class="khelo gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'">Khelo ▶</a>'
- +'<button class="sharebtn" data-share="'+g.slug+'" data-name="'+g.name+'" data-hook="'+g.hook+'">📲 Share Karo</button>'
+ +'<div class="cardactions"><a class="khelo gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'">Khelo ▶</a>'
+ +'<button class="sharebtn sharemini" type="button" data-share="'+g.slug+'" data-name="'+g.name+'" data-hook="'+g.hook+'" aria-label="'+g.name+' ka link share karo" title="'+g.name+' share karo">'+SHARE_SVG+'</button></div>'
  +'</div></article>';
 }).join('');
 
-/* category heading rows: games slide slowly right to left, loop forever.
-   Pause on hover, touch, keyboard focus, or the pause button. */
+/* category heading rows: games slide slowly right to left and loop.
+   Drag either way with mouse or touch, pause button, Couple row last. */
 var ROW_DEFS=[
  {cat:'room',emo:'👥',title:'Dost Room Games',sub:'Room code bhejo, dost kahin se bhi join karein',c1:'#7c3aed',c2:'#2563eb'},
- {cat:'couple',emo:'💞',title:'Couple Games',sub:'Do dil, ek room, dher saari hasi',c1:'#ff4d8d',c2:'#a4135c'},
  {cat:'family',emo:'🏠',title:'Family Games',sub:'Poora parivaar ek saath, ghar baithe',c1:'#ffb020',c2:'#ea580c'},
  {cat:'kids',emo:'🎈',title:'Bachche Games',sub:'Chhoto ke liye easy aur mazedaar',c1:'#22c55e',c2:'#0d9488'},
  {cat:'quiz',emo:'🧠',title:'Quiz Games',sub:'Dimaag ki kasrat, sabse tez jawab jeetega',c1:'#0ea5e9',c2:'#1d4ed8'},
@@ -608,14 +621,16 @@ var ROW_DEFS=[
  {cat:'daily',emo:'📅',title:'Roz Ka Challenge',sub:'Har din naya, streak mat todo',c1:'#f59e0b',c2:'#dc2626'},
  {cat:'office',emo:'💼',title:'Office Games',sub:'Team ke saath break wala maza',c1:'#475569',c2:'#0f766e'},
  {cat:'racing',emo:'🏎️',title:'Racing Games',sub:'Race lagao, doston ko peeche chhodo',c1:'#dc2626',c2:'#f97316'},
- {cat:'puzzle',emo:'🧩',title:'Puzzle Games',sub:'Soch samajh kar khelo, jeet pakki',c1:'#06b6d4',c2:'#7c3aed'}
+ {cat:'puzzle',emo:'🧩',title:'Puzzle Games',sub:'Soch samajh kar khelo, jeet pakki',c1:'#06b6d4',c2:'#7c3aed'},
+ {cat:'couple',emo:'💞',title:'Couple Games',sub:'Do dil, ek room, dher saari hasi',c1:'#ff4d8d',c2:'#a4135c'}
 ];
 function rowCard(g,dup){
  return '<article class="rowcard'+(dup?' dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'
  +'<a class="art gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+' aria-label="'+g.name+' khelo"><img loading="lazy" src="assets/thumbs/'+g.slug+'.jpg" width="800" height="420" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="playfab" aria-hidden="true">▶</span></a>'
  +'<div class="rowbody"><h4>'+g.name+'</h4><p class="hook">'+g.hook+'</p>'
  +'<div class="rowmeta">'+g.players+' • '+g.time+'</div>'
- +'<a class="rowkhelo gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+'>Khelo ▶</a>'
+ +'<div class="cardactions"><a class="rowkhelo gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+'>Khelo ▶</a>'
+ +'<button class="sharebtn sharemini" type="button" data-share="'+g.slug+'" data-name="'+g.name+'" data-hook="'+g.hook+'"'+(dup?' tabindex="-1"':'')+' aria-label="'+g.name+' ka link share karo" title="'+g.name+' share karo">'+SHARE_SVG+'</button></div>'
  +'</div></article>';
 }
 var bySlug={}; GAMES.forEach(function(g){bySlug[g.slug]=g;});
@@ -636,36 +651,169 @@ document.getElementById('catRows').innerHTML=ROW_DEFS.map(function(r){
   +'<span class="catrow-count">'+list.length+' games</span>'
   +'<div class="catrow-actions"><button class="rowbtn rowpause" aria-pressed="false" aria-label="'+r.title+' ki sliding roko ya chalao">⏸ Roko</button>'
   +'<button class="rowbtn rowsab" data-cat="'+r.cat+'">Sab Dekho ↓</button></div></div>'
-  +'<div class="rowviewport"><div class="marquee-track" style="--dur:'+dur+'s">'+cards+'</div></div>'
+  +'<div class="rowviewport" aria-label="'+r.title+', drag karke left right dekho"><div class="marquee-track" data-half="'+half.length+'" data-dur="'+dur+'">'+cards+'</div></div>'
   +'</div>';
 }).join('');
-document.querySelectorAll('.catrow').forEach(function(row){
- var resumeTimer=null;
- function pause(){row.classList.add('paused');}
- function resumeSoon(){
-   if(row.dataset.manual==='1')return;
-   clearTimeout(resumeTimer);
-   resumeTimer=setTimeout(function(){row.classList.remove('paused');},1400);
- }
+/* Draggable category rows.
+   Slow auto slide right to left, drag with mouse or touch in either
+   direction to bring back a game that went past, gentle momentum on
+   release, then the auto slide resumes on its own. A drag never
+   triggers the game or share click underneath it. */
+var REDUCED_MOTION=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var rowControllers=[];
+document.querySelectorAll('.catrow').forEach(function(row,rowIndex){
  var vp=row.querySelector('.rowviewport');
- vp.addEventListener('pointerdown',function(){clearTimeout(resumeTimer);pause();},{passive:true});
- vp.addEventListener('pointerup',resumeSoon,{passive:true});
- vp.addEventListener('pointercancel',resumeSoon,{passive:true});
+ var track=row.querySelector('.marquee-track');
+ var half=parseInt(track.getAttribute('data-half'),10)||0;
+ var dur=parseFloat(track.getAttribute('data-dur'))||90;
+ var st={row:row,vp:vp,track:track,offset:0,period:0,speed:40,
+   manual:false,hover:false,hoverHold:false,focused:false,
+   dragging:false,moved:false,pointerId:null,startX:0,startOffset:0,lastX:0,lastT:0,velocity:0,
+   momentum:0,resumeAt:0,suppressClickUntil:0,hoverHoldUntil:0,visible:true};
+ function measure(){
+   var cards=track.children;
+   if(half>0&&cards.length>half){
+     st.period=cards[half].offsetLeft-cards[0].offsetLeft;
+   }
+   if(st.period>0){
+     st.speed=st.period/dur;
+     if(!st.initialized){
+       /* start mid-loop, staggered per row, so there is room to drag
+          right and bring back games that already went past */
+       st.offset=-st.period*(0.34+(rowIndex%4)*0.06);
+       st.initialized=true;
+     }
+   }
+   render();
+ }
+ function normalize(){
+   if(st.period<=0)return;
+   /* keep offset in (-period, 0] so the duplicated half loops seamlessly
+      whichever direction the user drags */
+   st.offset=-(((-st.offset)%st.period+st.period)%st.period);
+ }
+ function render(){
+   normalize();
+   track.style.transform='translate3d('+st.offset+'px,0,0)';
+ }
+ st.measure=measure; st.render=render;
+ st.tick=function(now,dt){
+   if(st.dragging||!st.visible) return;
+   if(st.momentum!==0){
+     st.offset+=st.momentum*dt;
+     st.momentum*=Math.pow(0.0025,dt/1000); /* fast, soft decay */
+     if(Math.abs(st.momentum)<0.015){st.momentum=0;st.resumeAt=now+1200;}
+     render(); return;
+   }
+   if(REDUCED_MOTION||st.manual||st.focused) return;
+   if(st.hover&&!(st.hoverHold&&now<st.hoverHoldUntil)) return;
+   if(now<st.resumeAt) return;
+   st.offset-=st.speed*dt/1000;
+   render();
+ };
+ rowControllers.push(st);
+ measure();
+
+ vp.addEventListener('pointerdown',function(e){
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   st.dragging=true; st.moved=false; st.pointerId=e.pointerId;
+   st.startX=e.clientX; st.lastX=e.clientX; st.lastT=performance.now();
+   st.startOffset=st.offset; st.velocity=0; st.momentum=0;
+ },{passive:true});
+ vp.addEventListener('pointermove',function(e){
+   if(!st.dragging||e.pointerId!==st.pointerId)return;
+   var dx=e.clientX-st.startX;
+   if(!st.moved&&Math.abs(dx)<5)return;
+   if(!st.moved){st.moved=true;vp.classList.add('dragging');row.classList.add('paused');
+     try{vp.setPointerCapture(e.pointerId);}catch(err){}}
+   e.preventDefault();
+   var now=performance.now(), dt=Math.max(1,now-st.lastT);
+   var v=(e.clientX-st.lastX)/dt; /* px per ms */
+   st.velocity=st.velocity*0.7+v*0.3;
+   st.lastX=e.clientX; st.lastT=now;
+   st.offset=st.startOffset+dx;
+   render();
+ },{passive:false});
+ function endDrag(e){
+   if(!st.dragging||(e.pointerId!==undefined&&e.pointerId!==st.pointerId))return;
+   st.dragging=false; st.pointerId=null;
+   vp.classList.remove('dragging');
+   if(st.moved){
+     /* the click that follows a drag must not open the game or share */
+     st.suppressClickUntil=performance.now()+400;
+     if(performance.now()-st.lastT>80)st.velocity=0;
+     st.momentum=Math.max(-1.1,Math.min(1.1,st.velocity));
+     if(Math.abs(st.momentum)<0.05){st.momentum=0;st.resumeAt=performance.now()+1500;}
+     /* let the auto slide resume even while the pointer still rests
+        on the row, until it leaves and comes back */
+     st.hoverHold=true; st.hoverHoldUntil=performance.now()+6000;
+   }else{
+     st.resumeAt=performance.now()+1200;
+   }
+   if(!st.manual)row.classList.remove('paused');
+ }
+ vp.addEventListener('pointerup',endDrag,{passive:true});
+ vp.addEventListener('pointercancel',endDrag,{passive:true});
+ vp.addEventListener('click',function(e){
+   if(performance.now()<st.suppressClickUntil){
+     e.preventDefault(); e.stopPropagation(); st.suppressClickUntil=0;
+   }
+ },true);
+ vp.addEventListener('dragstart',function(e){e.preventDefault();});
+ vp.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')st.hover=true;});
+ vp.addEventListener('pointerleave',function(e){
+   if(e.pointerType==='mouse'){st.hover=false;st.hoverHold=false;}
+ });
+ vp.addEventListener('focusin',function(e){
+   try{st.focused=!!(e.target.matches&&e.target.matches(':focus-visible'));}
+   catch(err){st.focused=true;}
+ });
+ vp.addEventListener('focusout',function(e){
+   if(!vp.contains(e.relatedTarget)){st.focused=false;st.resumeAt=performance.now()+900;}
+ });
+
  var btn=row.querySelector('.rowpause');
  btn.addEventListener('click',function(){
-   var manual=row.dataset.manual==='1';
-   row.dataset.manual=manual?'0':'1';
-   row.classList.toggle('paused',!manual);
-   btn.textContent=manual?'⏸ Roko':'▶ Chalao';
-   btn.setAttribute('aria-pressed',String(!manual));
-   pop(manual?560:440);
+   st.manual=!st.manual;
+   row.dataset.manual=st.manual?'1':'0';
+   row.classList.toggle('paused',st.manual);
+   btn.textContent=st.manual?'▶ Chalao':'⏸ Roko';
+   btn.setAttribute('aria-pressed',String(st.manual));
+   if(!st.manual)st.resumeAt=performance.now()+300;
+   pop(st.manual?440:560);
  });
  row.querySelector('.rowsab').addEventListener('click',function(){
    pop(620);setCat(this.dataset.cat);
    document.getElementById('sabGames').scrollIntoView({behavior:'smooth'});
  });
 });
-
+(function(){
+ var last=performance.now();
+ function frame(now){
+   var dt=Math.min(100,now-last); last=now;
+   if(!document.hidden){
+     for(var i=0;i<rowControllers.length;i++)rowControllers[i].tick(now,dt);
+   }
+   requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+ /* only slide rows near the screen, keeps phones smooth */
+ if('IntersectionObserver' in window){
+   var io=new IntersectionObserver(function(entries){
+     entries.forEach(function(en){
+       rowControllers.forEach(function(st){if(st.row===en.target)st.visible=en.isIntersecting;});
+     });
+   },{rootMargin:'240px 0px'});
+   rowControllers.forEach(function(st){st.visible=false;io.observe(st.row);});
+ }
+ var resizeTimer=null;
+ window.addEventListener('resize',function(){
+   clearTimeout(resizeTimer);
+   resizeTimer=setTimeout(function(){
+     rowControllers.forEach(function(st){st.measure();});
+   },150);
+ });
+})();
 /* sound: soft pop */
 var soundOn=true, actx=null;
 function pop(f){ if(!soundOn) return; try{
@@ -891,9 +1039,13 @@ document.addEventListener('click',function(e){
  var b=e.target.closest('[data-share]'); if(!b) return;
  var slug=b.getAttribute('data-share'), name=b.getAttribute('data-name'), hook=b.getAttribute('data-hook');
  var url='https://kheladda.pages.dev/games/'+slug+'/';
- var text='🎮 '+name+' khelo KhelAdda par!\n'+hook+'\nNo download, no login. Room code bana kar doston ke saath khelo, kahin se bhi!\n👉 '+url+'\n🇮🇳 Made in India, Play with the World';
- if(navigator.share){ navigator.share({title:name+' | KhelAdda',text:text,url:url}).catch(function(){}); }
- else { window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); }
+ var text='🎮 '+name+' khelo KhelAdda par!\n'+hook+'\nNo download, no login. Room code bana kar doston ke saath khelo, kahin se bhi!\n🇮🇳 Made in India, Play with the World';
+ function whatsapp(){ window.open('https://wa.me/?text='+encodeURIComponent(text+'\n👉 '+url),'_blank'); }
+ if(navigator.share){
+   navigator.share({title:name+' | KhelAdda',text:text,url:url}).catch(function(err){
+     if(!err||err.name!=='AbortError') whatsapp();
+   });
+ } else { whatsapp(); }
 });
 </script>
 <script>try{var P=JSON.parse(localStorage.getItem('kheladda_plays')||'{}');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="games/"]');if(a){var s=a.getAttribute('href').split('/')[1];P[s]=(P[s]||0)+1;localStorage.setItem('kheladda_plays',JSON.stringify(P));}});}catch(e){}</script></body>
