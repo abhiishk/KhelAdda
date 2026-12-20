@@ -599,7 +599,7 @@ GAMES.forEach(function(g){if(OFFICE_GAMES.indexOf(g.slug)>-1)g.cats.push('office
 var grid=document.getElementById('grid');
 grid.innerHTML=GAMES.map(function(g){
  return '<article class="game" data-cats="'+g.cats.join(' ')+'" data-search="'+(g.name+' '+g.hook+' '+g.players+' '+g.modes+' '+g.cats.join(' ')+' '+(g.slug==='duniya-yatra'||g.slug==='dil-se-dil-tak'?'2 player do log couple date raat':'')+' '+(OFFICE_GAMES.indexOf(g.slug)>-1?'office work colleagues':'')+' '+(g.slug==='antakshari'?'gaana song music antakshri':'')+' '+(g.slug==='draw-guess-desi'?'drawing draw':'')).toLowerCase()+'">'
- +'<div class="art"><img loading="lazy" src="assets/thumbs/'+g.slug+'.jpg" width="800" height="420" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="emo">'+g.emo+'</span><span class="playfab" aria-hidden="true">▶</span>'
+ +'<div class="art"><img loading="lazy" src="games/'+g.slug+'/banner.svg" width="800" height="420" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="emo">'+g.emo+'</span><span class="playfab" aria-hidden="true">▶</span>'
  +(g.live?'<span class="live">● LIVE</span>':'')
  +(g.daily?'<span class="daily">🔥 ROZ KA</span>':'')
  +'</div><div class="gbody"><h3>'+g.name+'</h3><p class="hook">'+g.hook+'</p>'
@@ -626,7 +626,7 @@ var ROW_DEFS=[
 ];
 function rowCard(g,dup){
  return '<article class="rowcard'+(dup?' dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'
- +'<a class="art gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+' aria-label="'+g.name+' khelo"><img loading="lazy" src="assets/thumbs/'+g.slug+'.jpg" width="800" height="420" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="playfab" aria-hidden="true">▶</span></a>'
+ +'<a class="art gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+' aria-label="'+g.name+' khelo"><img loading="lazy" src="games/'+g.slug+'/banner.svg" width="800" height="420" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="playfab" aria-hidden="true">▶</span></a>'
  +'<div class="rowbody"><h4>'+g.name+'</h4><p class="hook">'+g.hook+'</p>'
  +'<div class="rowmeta">'+g.players+' • '+g.time+'</div>'
  +'<div class="cardactions"><a class="rowkhelo gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+'>Khelo ▶</a>'
