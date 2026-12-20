@@ -119,17 +119,49 @@ footer a{color:var(--saf2);font-weight:700;text-decoration:none;padding:6px 2px;
 .waitPulse{animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
 @media(prefers-reduced-motion:reduce){.coin.flip{animation:none}.waitPulse{animation:none}}
+/* mobile: kuch bhi overlap na ho */
+html,body{overflow-x:hidden}
+.topbar .brand{flex:1 1 auto;min-width:0}
+.tbtn{flex:none;white-space:nowrap}
+.codeBox .code{font-size:clamp(30px,11vw,44px)}
+@media(max-width:640px){
+ .topbar .brand{font-size:17px;flex-basis:100%}
+ .scorebug{left:8px;top:8px;min-width:0;max-width:56%;padding:6px 9px;font-size:12px}
+ .scorebug .row{gap:8px}.scorebug .row .sc{font-size:14px}
+ .scorebug .meta{font-size:11px;white-space:normal}
+ .viewTog{right:8px;top:8px}
+ .viewTog button{min-height:34px;padding:5px 12px;font-size:13px}
+ .shareRow{flex-direction:column}
+ .roomRow button{flex:1}
+ .comm{font-size:14px}
+}
+/* chhota sa Game Mode button, stage ke kone me, kisi cheez ko dhakta nahi */
+.gmBtn{position:absolute;right:8px;bottom:8px;z-index:6;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 11px;border-radius:999px;background:rgba(4,20,11,.88);border:1px solid rgba(255,255,255,.28);color:var(--yel);font-weight:800;font-size:12.5px;backdrop-filter:blur(4px)}
+.gmBtn:active{transform:scale(.95)}
+.gmBtn svg{flex:none}
+/* Game Mode: poori screen, horizontal khelne ke liye */
+#gameShell:fullscreen,#gameShell:-webkit-full-screen{background:var(--bg);overflow-y:auto;padding:8px 10px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#gameShell.gmOn{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding:8px 10px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#gameShell:fullscreen #stage,#gameShell.gmOn #stage{max-height:52vh}
+@media(orientation:landscape) and (max-height:540px){
+ #gameShell:fullscreen #stage,#gameShell.gmOn #stage{aspect-ratio:auto;height:50vh;max-height:50vh}
+ #gameShell:fullscreen .panel,#gameShell.gmOn .panel{padding:10px 14px;margin-top:8px}
+ #gameShell:fullscreen .pad,#gameShell.gmOn .pad{grid-template-columns:repeat(6,1fr)}
+ #gameShell:fullscreen .numBtn,#gameShell.gmOn .numBtn{min-height:62px}
+ #gameShell:fullscreen .comm,#gameShell.gmOn .comm{min-height:38px;margin-top:6px}
+ #gameShell:fullscreen .turnLine,#gameShell.gmOn .turnLine{font-size:17px;margin-bottom:6px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
     <div class="brand">Hand Cricket <b>Adda Pro</b></div>
-    <a class="tbtn" href="https://kheladda.pages.dev/" aria-label="KhelAdda home">&#8962; Home</a>
-    <button class="tbtn" id="shareBtn" type="button">Share</button>
+    <a class="tbtn" id="homeBtn" href="https://kheladda.pages.dev/" aria-label="KhelAdda home">&#8962; Home</a>
     <button class="tbtn" id="guideBtn" type="button">Kaise Khelein</button>
   </div>
 
+  <div id="gameShell">
   <div class="stageBox">
     <div id="stage" aria-label="Cricket stadium"></div>
     <div class="scorebug" id="scorebug"></div>
@@ -138,12 +170,14 @@ footer a{color:var(--saf2);font-weight:700;text-decoration:none;padding:6px 2px;
       <button id="view3d" type="button" class="on">3D</button>
     </div>
     <div class="banner" id="banner"><span id="bannerTxt"></span></div>
+    <button class="gmBtn" id="gmBtn" type="button" aria-label="Game mode, poori screen me khelo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="gmTxt">Game Mode</span></button>
   </div>
 
   <div class="comm"><span class="mic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="#231300"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#231300" stroke-width="2.4" stroke-linecap="round"/></svg></span><span id="commTxt">Stadium taiyaar hai. Mode chuno aur match shuru karo.</span></div>
   <div class="ballstrip" id="ballstrip" aria-label="Ball by ball"></div>
 
   <div class="panel" id="panel"></div>
+  </div>
 
   <section class="reco">
     <h2>Aur Game Khelo</h2>
@@ -1062,7 +1096,7 @@ function copyText(txt,okMsg){
  }
 }
 
-/* ---------- recommendations, share, guide ---------- */
+/* ---------- recommendations, game mode, guide ---------- */
 var RECO=[
  ["saanp-adda","Saanp Adda Pro"],
  ["ludo","Ludo Adda Pro"],
@@ -1076,12 +1110,53 @@ $("recoGrid").innerHTML=RECO.map(function(r){
   '<img src="assets/reco/'+r[0]+'.jpg" alt="'+r[1]+' game" loading="lazy">'+
   '<span class="rb"><span class="rn">'+r[1]+'</span><span class="play">Khelo</span></span></a>';
 }).join("");
-$("shareBtn").onclick=function(){
+/* Home: jahan se game khola tha, wapas wahi jagah (scroll bhi wahi) */
+$("homeBtn").addEventListener("click",function(e){
+ try{
+   if(document.referrer&&document.referrer.indexOf("kheladda.pages.dev")>-1&&window.history.length>1){
+     e.preventDefault();window.history.back();
+   }
+ }catch(err){}
+});
+/* Game Mode: chhota button, dabate hi poori screen horizontal */
+var gmFallback=false;
+function gmActive(){return !!document.fullscreenElement||gmFallback}
+function gmLabel(){$("gmTxt").textContent=gmActive()?"Band karo":"Game Mode"}
+function gmEnterFallback(){
+ gmFallback=true;$("gameShell").classList.add("gmOn");gmLabel();
+ say("Game Mode on hai. Phone ko horizontal ghumao, poori screen me khelo.");
+ setTimeout(function(){setView(view)},120);
+}
+function gmExit(){
+ gmFallback=false;$("gameShell").classList.remove("gmOn");
+ if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});
+ try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+ gmLabel();setTimeout(function(){setView(view)},120);
+}
+$("gmBtn").onclick=function(){
  audio();sfx.tap();
- var data={title:"Hand Cricket Adda Pro",text:"Hand Cricket Adda Pro khelo. Number mil gaya to OUT. Room code se dost ko bhi bulao.",url:CANON};
- if(navigator.share){navigator.share(data).catch(function(){})}
- else copyText(CANON,"Game ka link copy ho gaya. Dost ko bhej do.");
+ if(gmActive()){gmExit();return}
+ var shell=$("gameShell");
+ var req=shell.requestFullscreen||shell.webkitRequestFullscreen;
+ if(!req){gmEnterFallback();return}
+ try{
+   var pr=req.call(shell);
+   var after=function(){
+     gmLabel();
+     try{
+       if(screen.orientation&&screen.orientation.lock){
+         var lp=screen.orientation.lock("landscape");
+         if(lp&&lp.catch)lp.catch(function(){});
+       }
+     }catch(e){}
+     say("Game Mode on hai. Phone horizontal karke poori screen me khelo.");
+     setTimeout(function(){setView(view)},150);
+   };
+   if(pr&&pr.then)pr.then(after,function(){gmEnterFallback()});
+   else after();
+ }catch(e){gmEnterFallback()}
 };
+document.addEventListener("fullscreenchange",function(){gmLabel();setTimeout(function(){setView(view)},150)});
 $("guideBtn").onclick=function(){sfx.tap();$("guideModal").classList.add("open")};
 $("guideClose").onclick=function(){sfx.tap();$("guideModal").classList.remove("open")};
 $("guideModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
@@ -1099,5 +1174,7 @@ if(qRoom)say("Dost ne room "+qRoom+" me bulaya hai. Room join karo dabao aur mat
 
 
 </script>
-</body>
+<style id="ka-responsive">html,body{max-width:100%;overflow-x:hidden!important}*{box-sizing:border-box}img,canvas{max-width:100%}button{min-height:44px}[class*="share" i],[id*="share" i]{display:none!important}#kaGameMode{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;width:44px;height:44px;min-height:44px;border-radius:50%;border:2px solid #fff;background:#111;color:#fff;font-size:18px;box-shadow:0 4px 14px #0008}@media(max-width:640px){body{font-size:16px}}</style>
+<button id="kaGameMode" aria-label="Game Mode full screen" title="Game Mode">⛶</button>
+<script id="ka-responsive-js">document.getElementById('kaGameMode').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}else{await document.documentElement.requestFullscreen();try{await screen.orientation.lock('landscape')}catch(e){}}}catch(e){}};</script></body>
 </html>
