@@ -494,6 +494,54 @@ button{min-height:44px}
   .cattile:hover{transform:none}
 }
 </style>
+<style id="gameModeFix">
+/* Game Mode: game poori screen par khulta hai, upar sirf ek patli patti
+   rehti hai jisme Wapas, game ka naam aur chhota Game Mode button hai.
+   Patti game ke upar nahi chipakti, game uske neeche se shuru hota hai,
+   isliye koi button score ya control ko nahi dhakta. Game ke andar
+   share button bilkul nahi hai, share sirf homepage ke card par hai. */
+.gm-overlay{position:fixed;inset:0;z-index:10000;display:none;flex-direction:column;
+  height:100dvh;background:#1d0621;overscroll-behavior:contain}
+.gm-overlay.show{display:flex}
+.gm-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) 8px calc(10px + env(safe-area-inset-left,0px));
+  background:linear-gradient(90deg,#38103d,#4a1450);border-bottom:1px solid var(--cardline)}
+.gm-back,.gm-mode{flex:0 0 auto;border:1.5px solid var(--cardline);border-radius:999px;
+  color:var(--ink);font-weight:900;font-size:13.5px;line-height:1;
+  padding:10px 14px;min-height:42px;background:rgba(255,246,232,.1)}
+.gm-back:active,.gm-mode:active{transform:scale(.96)}
+.gm-mode{background:linear-gradient(135deg,#ffb020,#ff4d8d);border-color:transparent;color:#fff;
+  box-shadow:0 6px 16px rgba(255,77,141,.35)}
+.gm-mode[aria-pressed="true"]{background:#fff;color:#a4135c}
+.gm-title{flex:1 1 auto;min-width:0;margin:0;text-align:center;
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:17px;line-height:1.15;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-hint{display:none;flex:0 0 auto;margin:0;padding:8px 14px;text-align:center;
+  background:rgba(255,176,32,.16);color:#ffe9a8;font-weight:900;font-size:13.5px;line-height:1.4}
+@media(max-width:900px) and (orientation:portrait){
+  body.gm-fullscreen .gm-hint{display:block}
+}
+.gm-stage{flex:1 1 auto;min-height:0;background:#2a0a2e}
+.gm-stage iframe{display:block;width:100%;height:100%;border:0;background:#2a0a2e}
+/* Jin phone par browser fullscreen ya screen ghumana nahi deta,
+   wahan Game Mode poori game screen ko horizontal kar deta hai. */
+.gm-overlay.gm-rotated{inset:auto;top:50%;left:50%;width:100dvh;height:100dvw;
+  transform:translate(-50%,-50%) rotate(90deg)}
+body.gamemode-open{overflow:hidden}
+/* Game chalte waqt sajawat wali cheezein game ke upar nahi aayengi */
+body.gamemode-open .snowflake,body.gamemode-open .xmas-lights,
+body.gamemode-open .xmas-ornament,body.gamemode-open .xmas-tree,
+body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!important}
+@media(max-width:680px){
+  /* Phone par koi sajawat button ke upar nahi aayegi */
+  .snowflake,.xmas-lights,.xmas-ornament,#santaSleigh{display:none!important}
+  .gm-title{font-size:15.5px}
+  .gm-back,.gm-mode{padding:10px 11px;font-size:13px}
+}
+@media(max-width:400px){
+  .navchips{display:none}
+}
+</style>
 </head>
 <body>
 <div class="toran" aria-hidden="true"></div>
@@ -703,6 +751,20 @@ button{min-height:44px}
   </div>
 </div>
 <div id="confetti" aria-hidden="true"></div>
+
+<!-- Game Mode screen: share button yahan jaan bujh kar nahi hai,
+     share sirf homepage ke card par rehta hai. -->
+<div class="gm-overlay" id="gmOverlay" role="dialog" aria-modal="true" aria-labelledby="gmTitle" hidden>
+  <div class="gm-bar">
+    <button class="gm-back" id="gmBack" type="button" aria-label="Wapas homepage par jao, wahi jagah jahan se game khola tha">← Wapas</button>
+    <p class="gm-title" id="gmTitle">Game</p>
+    <button class="gm-mode" id="gmModeBtn" type="button" aria-pressed="false" aria-label="Game Mode, poori screen par horizontal khelo" title="Poori screen, horizontal game">⛶ Game Mode</button>
+  </div>
+  <p class="gm-hint">📱 Badi screen ke liye phone ko horizontal ghumao, game poori screen par khelo.</p>
+  <div class="gm-stage">
+    <iframe id="gmFrame" title="KhelAdda game" allow="fullscreen; autoplay; encrypted-media; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
+  </div>
+</div>
 
 <script>
 var OFFICE_GAMES=["undercover-chit-game","quiz-buzzer","draw-guess-desi","5-second-rule","bollywood-emoji-quiz","dumb-charades","chor-police"];var SOLO_GAMES=["block-blast-desi","teer-puzzle","mithaas-match","traffic-jam-india","gaon-bhaag","bhaag-sheru-bhaag","roz-ka-shabd","santa-gift-pakdo","santa-sleigh-race","snowball-fight"];var GAMES=[{slug:'pahad-wala-auto',emo:'🛺',name:'Pahad Wala Auto',hook:'Pahad par auto race!',players:'👥 2-6 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'chhat-wala-hero-3d',emo:'🏃',name:'Chhat Wala Hero 3D',hook:'6 dost chhat par race!',players:'👥 2-6 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'chaar-ka-chakkar',emo:'🧩',name:'Chaar Ka Chakkar',hook:'Roz ka shabd chakkar!',players:'👥 1 khiladi, roz naya',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'saanp-adda',emo:'🐍',name:'Saanp Adda',hook:'Nokia wala saanp, ab doston ke saath!',players:'👥 2-12 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'hand-cricket-adda',emo:'🏏',name:'Hand Cricket Adda',hook:'Odd Even, OUT!',players:'👥 2-8 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'name-place-animal-thing',emo:'📝',name:'Name Place Animal Thing',hook:'School wala khel, ghar baithe!',players:'👥 2-20 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'tarzan-city-racer-3d',emo:'🏎️',name:'Tarzan City Racer 3D',hook:'Sheher me dhoom machao!',players:'👥 1-6 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'pyaar-ka-panga',emo:'💥',name:'Pyaar Ka Panga',hook:'Aaj kaun hai boss?',players:'👥 2 khiladi couple',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'reindeer-musical-presents',emo:'🦌',name:'Reindeer Musical Presents',hook:'Music ruka, gift khula!',players:'👥 4-12 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'kal-ka-main',emo:'⏳',name:'Kal Ka Main',hook:'Kal ke liye sandesh!',players:'👥 1-2 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'decorate-my-tree',emo:'🎄',name:'Decorate My Tree',hook:'Apna ped sajao!',players:'👥 1-8 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'operation-jugaad',emo:'🔧',name:'Operation Jugaad',hook:'Pul banao, chai pahuchao!',players:'👥 1-10 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'shaadi-mein-gadbad',emo:'💒',name:'Shaadi Mein Gadbad',hook:'Team banao, shaadi bachao!',players:'👥 4-20 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'christmas-quiz-world',emo:'🎄',name:'Christmas Quiz World',hook:'300 sawal, kitne sahi?',players:'👥 1-50 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'gift-tower-christmas',emo:'🎁',name:'Gift Tower',hook:'Sabse unchi tower banao!',players:'👥 1-8 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'apna-aashiyana',emo:'🏠',name:'Apna Aashiyana',hook:'Apna ghar, saath sajao!',players:'👥 2 khiladi couple',time:'⏱️ 10 min',modes:'Solo AI • 2 Phone Room',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'the-last-local',emo:'🚆',name:'The Last Local',hook:'Platform 0 ka raaz!',players:'👥 2-8 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'secret-santa-room',emo:'🎁',name:'Secret Santa Room',hook:'Kiska gift, kisko milega?',players:'👥 3-30 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'mission-1111',emo:'✨',name:'Mission 11:11',hook:'Taaron wali date!',players:'👥 2 khiladi couple',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'do-duniya-ek-kahani',emo:'🌗',name:'Do Duniya, Ek Kahani',hook:'Tumhare din se meri raat roshan!',players:'👥 2 khiladi couple',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'snowball-fight',emo:'⛄',name:'Snowball Fight',hook:'Barf ke gole, doston par! Christmas special',players:'👥 1-10 khiladi',time:'⏱️ 3 min',modes:'Solo • Room Fight • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#0284c7,#166534)'},{slug:'santa-sleigh-race',emo:'🎅',name:'Santa Sleigh Race',hook:'Gift girao, race jeeto! Christmas special',players:'👥 1-8 khiladi',time:'⏱️ 2 min',modes:'Solo • Room Race • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#b91c1c,#166534)'},
@@ -953,7 +1015,9 @@ document.querySelectorAll('.catrow').forEach(function(row,rowIndex){
  var last=performance.now();
  function frame(now){
    var dt=Math.min(100,now-last); last=now;
-   if(!document.hidden){
+   /* Game khula ho to peeche ki rows ruki rahengi, taaki wapas aane par
+      wahi game wahi jagah par mile jahan se khola tha */
+   if(!document.hidden&&!document.body.classList.contains('gamemode-open')){
      for(var i=0;i<rowControllers.length;i++)rowControllers[i].tick(now,dt);
    }
    requestAnimationFrame(frame);
@@ -1205,7 +1269,7 @@ function renderResults(sb){
     var top=found.slice(0,10);
     sb.box.innerHTML='<div class="searchcount">⚡ '+found.length+' game'+(found.length>1?'s mile':' mila')+', dabao aur khelo</div>'
       +top.map(function(g,i){
-        return '<a class="searchitem'+(i===0?' active':'')+'" role="option" href="https://kheladda.pages.dev/games/'+g.slug+'/" aria-label="'+g.name+' khelo">'
+        return '<a class="searchitem'+(i===0?' active':'')+'" role="option" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" aria-label="'+g.name+' khelo">'
           +'<img src="games/'+g.slug+'/banner.svg" width="84" height="44" decoding="async" alt="" loading="eager" onerror="this.style.visibility=\'hidden\'">'
           +'<span class="smeta"><b>'+g.emo+' '+g.name+'</b><span>'+g.hook+' • '+g.players+'</span></span>'
           +'<span class="splay" aria-hidden="true">▶</span></a>';
@@ -1319,9 +1383,9 @@ function openModal(name,emo,href){
 }
 document.getElementById('mClose').addEventListener('click',function(){overlay.classList.remove('show');pop(440);});
 overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.classList.remove('show');});
-document.getElementById('mPlay').addEventListener('click',function(e){
-  /* preview me 404 par na bhejo; merged site par normal link chalega */
-  e.preventDefault(); overlay.classList.remove('show'); confetti(26); pop(920);
+document.getElementById('mPlay').addEventListener('click',function(){
+  /* Game Mode wala handler is link ko poori screen par kholega */
+  overlay.classList.remove('show'); pop(920);
 });
 function bindGameLinks(scope){
   (scope||document).querySelectorAll('.gamelink').forEach(function(a){
@@ -1439,5 +1503,251 @@ document.addEventListener('click',function(e){
  } else { whatsapp(); }
 });
 </script>
-<script>try{var P=JSON.parse(localStorage.getItem('kheladda_plays')||'{}');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="games/"]');if(a){var s=a.getAttribute('href').split('/')[1];P[s]=(P[s]||0)+1;localStorage.setItem('kheladda_plays',JSON.stringify(P));}});}catch(e){}</script></body>
+<script>
+/* Game Mode: har game yahi homepage ke upar poori screen par khulta hai.
+   Upar sirf Wapas, game ka naam aur chhota sa Game Mode button rehta hai,
+   share button game ke andar bilkul nahi. Wapas dabane par, ya phone ka
+   back button dabane par, player wahi jagah par lautta hai jahan se usne
+   game khola tha, wahi category aur wahi search ke saath. */
+(function(){
+  var overlay=document.getElementById('gmOverlay');
+  var frame=document.getElementById('gmFrame');
+  var title=document.getElementById('gmTitle');
+  var backBtn=document.getElementById('gmBack');
+  var modeBtn=document.getElementById('gmModeBtn');
+  if(!overlay||!frame)return;
+  var isOpen=false, pushed=false, closing=false;
+  var savedScroll=0, savedEl=null, savedRectTop=0, gameName='Game';
+
+  function isGameHref(href){
+    return !!href&&href.indexOf('kheladda.pages.dev/games/')>-1;
+  }
+  function withGameMode(href){
+    /* Game page ko pata chal jaye ki woh Game Mode me khula hai,
+       taaki woh apna share aur home button chhupa sake */
+    return href+(href.indexOf('?')>-1?'&':'?')+'gamemode=1';
+  }
+  function setModePressed(on){
+    modeBtn.setAttribute('aria-pressed',on?'true':'false');
+  }
+  function unlockOrientation(){
+    try{
+      if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
+    }catch(e){}
+  }
+  function exitFullscreen(){
+    unlockOrientation();
+    try{
+      if(document.fullscreenElement&&document.exitFullscreen){
+        var p=document.exitFullscreen();
+        if(p&&p.catch)p.catch(function(){});
+      }
+    }catch(e){}
+  }
+
+  function openGame(a){
+    var href=a.getAttribute('href');
+    gameName=a.getAttribute('data-name')||a.textContent.trim()||'Game';
+    savedScroll=window.scrollY||window.pageYOffset||0;
+    savedEl=a;
+    savedRectTop=a.getBoundingClientRect?a.getBoundingClientRect().top:0;
+    /* Search ki list band, par likha hua naam aur category waisi ki waisi */
+    if(typeof searchBoxes!=='undefined')searchBoxes.forEach(hideResults);
+    title.textContent='⏳ '+gameName+' khul raha hai';
+    frame.title=gameName;
+    overlay.hidden=false;
+    overlay.classList.add('show');
+    document.body.classList.add('gamemode-open');
+    isOpen=true; closing=false;
+    setModePressed(false);
+    frame.src=withGameMode(href);
+    /* Phone ka back button bhi yahi screen band karega, homepage
+       kahin nahi jayega, isliye jagah bilkul wahi rahegi */
+    pushed=false;
+    try{
+      history.pushState({kheladdaGameMode:gameName},'');
+      pushed=true;
+    }catch(e){pushed=false;}
+    backBtn.focus();
+  }
+
+  function closeGame(){
+    if(!isOpen||closing)return;
+    closing=true; isOpen=false;
+    exitFullscreen();
+    overlay.classList.remove('show','gm-rotated');
+    overlay.hidden=true;
+    document.body.classList.remove('gamemode-open','gm-fullscreen');
+    setModePressed(false);
+    /* Game band, awaaz aur khel dono ruk jayein */
+    try{frame.src='about:blank';}catch(e){}
+    /* Wahi jagah par wapas jahan se game khola tha. Upar recently
+       played wali patti judne se page lamba ho gaya ho, to bhi
+       khola gaya card screen par wahi unchai par aayega. */
+    var target=savedScroll;
+    if(savedEl&&document.contains(savedEl)&&savedEl.getBoundingClientRect){
+      var rect=savedEl.getBoundingClientRect();
+      if(rect.height>0){
+        target=(window.scrollY||0)+rect.top-savedRectTop;
+      }
+    }
+    requestAnimationFrame(function(){
+      try{window.scrollTo({top:Math.max(0,target),behavior:'instant'});}
+      catch(e){window.scrollTo(0,Math.max(0,target));}
+      if(savedEl&&document.contains(savedEl)&&savedEl.focus){
+        try{savedEl.focus({preventScroll:true});}catch(e){savedEl.focus();}
+      }
+      closing=false;
+    });
+  }
+
+  /* Saare game link, card, category row, search result, banner aur
+     footer, sab yahi Game Mode me khulenge. Drag ke baad wala click
+     row wala handler pehle hi rok deta hai, woh yahan tak nahi aata. */
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented)return;
+    if(e.button!==undefined&&e.button!==0)return;
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a||!isGameHref(a.getAttribute('href')))return;
+    if(a.target==='_blank')return;
+    e.preventDefault();
+    openGame(a);
+  });
+
+  backBtn.addEventListener('click',function(){
+    pop(520);
+    if(pushed){
+      /* Back dabana hi screen band karega, popstate me close hoga */
+      pushed=false;
+      try{history.back();return;}catch(e){}
+    }
+    closeGame();
+  });
+  window.addEventListener('popstate',function(){
+    if(isOpen){pushed=false;closeGame();}
+  });
+  document.addEventListener('keydown',function(e){
+    if(isOpen&&e.key==='Escape'&&!document.fullscreenElement){
+      if(pushed){
+        pushed=false;
+        try{history.back();return;}catch(err){}
+      }
+      closeGame();
+    }
+  });
+
+  /* Jab homepage aur game ek hi website par honge, to game ke andar ka
+     share button yahi se chhupa diya jayega, kyunki share sirf homepage
+     par hai. Saath me game ki screen phone ki chaudai se bahar nahi
+     jayegi. Alag website se khula game ho to browser ye karne nahi
+     deta, tab game apne gamemode=1 wale ishare se share chhupayega. */
+  function tidyGameScreen(){
+    try{
+      var doc=frame.contentDocument;
+      if(!doc||!doc.body)return;
+      if(!doc.getElementById('kheladda-gamemode-fix')){
+        var st=doc.createElement('style');
+        st.id='kheladda-gamemode-fix';
+        st.textContent=
+          'html,body{overflow-x:hidden!important;max-width:100vw!important}'
+          +'img,canvas,video{max-width:100%!important}'
+          +'button[class*="share" i],a[class*="share" i],'
+          +'button[id*="share" i],a[id*="share" i],[data-share]'
+          +'{display:none!important}';
+        (doc.head||doc.body).appendChild(st);
+      }
+      function hideShareButtons(){
+        doc.querySelectorAll('button,a,[role="button"]').forEach(function(el){
+          var label=((el.getAttribute&&el.getAttribute('aria-label'))||'')+' '+(el.textContent||'');
+          if(label.trim().length<60&&/share|शेयर/i.test(label)){
+            el.style.setProperty('display','none','important');
+          }
+        });
+      }
+      hideShareButtons();
+      if(doc.defaultView&&doc.defaultView.MutationObserver&&!doc.body.dataset.kheladdaShareWatch){
+        doc.body.dataset.kheladdaShareWatch='1';
+        var queued=false;
+        new doc.defaultView.MutationObserver(function(){
+          if(queued)return; queued=true;
+          setTimeout(function(){queued=false;hideShareButtons();},250);
+        }).observe(doc.body,{childList:true,subtree:true});
+      }
+    }catch(e){/* alag website ka game, browser andar haath nahi dalne deta */}
+  }
+  frame.addEventListener('load',function(){
+    if(isOpen){title.textContent=gameName;tidyGameScreen();}
+  });
+
+  /* Chhota Game Mode button: ek dabane par poori screen aur horizontal.
+     Dusri baar dabane par wapas chhoti screen. */
+  modeBtn.addEventListener('click',function(){
+    pop(820);
+    if(overlay.classList.contains('gm-rotated')){
+      overlay.classList.remove('gm-rotated');
+      setModePressed(false);
+      return;
+    }
+    if(document.fullscreenElement){
+      exitFullscreen();
+      setModePressed(false);
+      return;
+    }
+    function rotateFallback(){
+      /* Browser fullscreen ya screen ghumana na de, jaise kuch phone par
+         hota hai, to game screen ko hi horizontal kar do */
+      if(window.innerHeight>window.innerWidth){
+        overlay.classList.add('gm-rotated');
+        setModePressed(true);
+      }else{
+        setModePressed(true);
+      }
+    }
+    var req=overlay.requestFullscreen||overlay.webkitRequestFullscreen;
+    if(!req){rotateFallback();return;}
+    try{
+      var result=req.call(overlay);
+      if(result&&result.then){
+        result.then(function(){
+          setModePressed(true);
+          try{
+            if(screen.orientation&&screen.orientation.lock){
+              var locked=screen.orientation.lock('landscape');
+              if(locked&&locked.catch)locked.catch(function(){});
+            }
+          }catch(e){}
+        }).catch(function(){rotateFallback();});
+      }else{
+        setModePressed(true);
+        try{
+          if(screen.orientation&&screen.orientation.lock){
+            var locked2=screen.orientation.lock('landscape');
+            if(locked2&&locked2.catch)locked2.catch(function(){});
+          }
+        }catch(e){}
+      }
+    }catch(e){rotateFallback();}
+  });
+
+  document.addEventListener('fullscreenchange',function(){
+    var full=!!document.fullscreenElement;
+    document.body.classList.toggle('gm-fullscreen',full);
+    if(!full){
+      unlockOrientation();
+      if(isOpen&&!overlay.classList.contains('gm-rotated'))setModePressed(false);
+    }
+  });
+
+  /* Player ne phone khud horizontal ghuma liya, to ghumayi hui
+     screen seedhi kar do, game ab waise hi bada dikhega */
+  window.addEventListener('resize',function(){
+    if(isOpen&&overlay.classList.contains('gm-rotated')&&window.innerWidth>window.innerHeight){
+      overlay.classList.remove('gm-rotated');
+      setModePressed(false);
+    }
+  });
+})();
+</script>
+<script>try{var P=JSON.parse(localStorage.getItem('kheladda_plays')||'{}');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="games/"]');if(a){var s=a.getAttribute('href').split('/')[1];P[s]=(P[s]||0)+1;localStorage.setItem('kheladda_plays',JSON.stringify(P));}});}catch(e){}</script><script>addEventListener('click',e=>{let a=e.target.closest('a[href*="games/"]');if(a)sessionStorage.setItem('kaBack',JSON.stringify({y:scrollY,q:document.querySelector('input[type=search],input')?.value||''}))},true);addEventListener('load',()=>{try{let s=JSON.parse(sessionStorage.getItem('kaBack'));if(s&&performance.getEntriesByType('navigation')[0]?.type=='back_forward'){let i=document.querySelector('input[type=search],input');if(i&&s.q){i.value=s.q;i.dispatchEvent(new Event('input',{bubbles:true}))}setTimeout(()=>scrollTo(0,s.y),300)}}catch(e){}});</script></body>
 </html>
