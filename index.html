@@ -99,9 +99,39 @@ h2.sec{font-family:'Baloo 2',cursive;font-size:clamp(27px,5.5vw,38px);margin:0 0
 .dots button.on i{background:var(--marigold);transform:scale(1.25)}
 /* filters + search */
 .searchrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.searchbox{flex:1 1 240px;display:flex;align-items:center;gap:9px;background:rgba(255,246,232,.09);border:1.5px solid var(--cardline);border-radius:999px;padding:4px 16px;min-height:50px}
+.searchwrap{flex:1 1 240px;position:relative;min-width:0}
+.searchbox{display:flex;align-items:center;gap:9px;background:rgba(255,246,232,.09);border:1.5px solid var(--cardline);border-radius:999px;padding:4px 16px;min-height:50px}
+.searchbox:focus-within{border-color:var(--marigold);background:rgba(255,246,232,.14);box-shadow:0 0 0 3px rgba(255,176,32,.25)}
 .searchbox input{flex:1;background:transparent;border:none;outline:none;color:var(--ink);font-family:inherit;font-weight:800;font-size:16px;min-width:0}
 .searchbox input::placeholder{color:#c9a8c2}
+.clearsearch{flex:0 0 auto;width:36px;height:36px;min-height:36px;border:none;border-radius:50%;background:rgba(255,246,232,.14);color:var(--ink);font-size:15px;font-weight:900;line-height:1}
+.clearsearch[hidden],.searchresults[hidden],.headersearch[hidden]{display:none!important}
+.searchresults{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:80;background:#38103d;border:1.5px solid rgba(255,217,77,.45);border-radius:20px;box-shadow:0 24px 54px rgba(0,0,0,.55);padding:8px;max-height:min(64vh,540px);overflow-y:auto;overscroll-behavior:contain}
+.searchcount{padding:7px 10px 9px;color:#ffe9a8;font-weight:900;font-size:13.5px}
+.searchitem{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;text-decoration:none;color:var(--ink)}
+.searchitem:hover,.searchitem.active{background:rgba(255,176,32,.2)}
+.searchitem img{flex:0 0 auto;width:84px;height:44px;object-fit:cover;border-radius:10px;background:#24102b}
+.searchitem .smeta{min-width:0;flex:1}
+.searchitem b{display:block;font-family:'Baloo 2',cursive;font-size:17.5px;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchitem span{display:block;color:var(--muted);font-weight:700;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchitem .splay{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffb020,#ff4d8d);color:#fff;font-size:15px;box-shadow:0 6px 14px rgba(255,77,141,.4)}
+.searchnone{padding:16px 12px;text-align:center;color:var(--muted);font-weight:800;line-height:1.5}
+.searchmore{padding:9px 10px 6px;color:var(--muted);font-weight:800;font-size:13px;text-align:center}
+.quicksearch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.quicksearch span{font-weight:900;color:var(--muted);font-size:13.5px}
+.quicksearch button{border:1.5px solid var(--cardline);background:rgba(255,246,232,.08);color:var(--ink);border-radius:999px;font-weight:900;font-size:13.5px;padding:8px 14px;min-height:40px}
+.quicksearch button:hover{background:rgba(255,176,32,.28)}
+.headersearch{display:flex;gap:10px;align-items:flex-start;max-width:1480px;margin:0 auto;padding:2px clamp(14px,2.4vw,34px) 14px}
+.headersearch .searchwrap{flex:1}
+#headerSearchBtn[aria-expanded="true"]{background:linear-gradient(135deg,#ffb020,#ff4d8d);color:#fff}
+@media(max-width:640px){
+  #headerSearchBtn{margin-left:auto}
+  #soundBtn{margin-left:0}
+  .headersearch{padding-left:12px;padding-right:12px}
+  .searchitem img{width:68px;height:36px}
+  .searchitem b{font-size:16px}
+  .searchresults{max-height:min(58vh,480px)}
+}
 .wabtn{background:#1faa55;color:#fff;border:none;border-radius:999px;font-weight:900;font-size:15px;padding:12px 20px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:50px}
 .chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
 .chip{border:1.5px solid var(--cardline);background:rgba(255,246,232,.07);color:var(--ink);font-weight:900;font-size:14.5px;padding:10px 17px;border-radius:999px;min-height:44px}
@@ -365,7 +395,15 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
       <a href="#dhamaka">🔥 Roz Ka Challenge</a>
       <a href="#kaise">❓ Kaise Khelein</a>
     </nav>
+    <button class="iconbtn" id="headerSearchBtn" aria-label="Game search karo" aria-expanded="false" aria-controls="headerSearchPanel" title="Game search karo">🔍</button>
     <button class="iconbtn" id="soundBtn" aria-label="Sound on ya off karo" aria-pressed="true">🔊</button>
+  </div>
+  <div class="headersearch" id="headerSearchPanel" hidden>
+    <div class="searchwrap">
+      <label class="searchbox">🔍 <input id="headerSearch" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Game ka naam likho, Ludo, Saanp, Cricket" aria-label="Upar wale search se game dhundho" aria-expanded="false" aria-controls="headerResults"></label>
+      <div class="searchresults" id="headerResults" role="listbox" aria-label="Search me mile games" hidden></div>
+    </div>
+    <button class="iconbtn" id="headerSearchClose" aria-label="Search band karo">✕</button>
   </div>
   <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </header>
@@ -436,9 +474,13 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
     </div>
 
     <div class="searchrow">
-      <label class="searchbox">🔍 <input id="search" type="search" placeholder="Game dhundho… Ludo, Tambola, Quiz" aria-label="Game dhundho"></label>
+      <div class="searchwrap">
+        <label class="searchbox">🔍 <input id="search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Game dhundho, Ludo, Saanp, Cricket" aria-label="Game dhundho" aria-expanded="false" aria-controls="searchResults"><button class="clearsearch" id="clearSearch" type="button" aria-label="Search saaf karo" hidden>✕</button></label>
+        <div class="searchresults" id="searchResults" role="listbox" aria-label="Search me mile games" hidden></div>
+      </div>
       <a class="wabtn" target="_blank" rel="noopener" href="https://wa.me/?text=🎲%20KhelAdda%20par%2044%20free%20games%20hain%20, %20no%20download%2C%20no%20login!%20Aao%20saath%20khelte%20hain%3A%20https%3A%2F%2Fkheladda.pages.dev%2F">💬 WhatsApp par doston ko bulao</a>
     </div>
+    <div class="quicksearch" aria-label="Jaldi search karo"><span>⚡ Jaldi dhundho:</span><button type="button" data-q="ludo">🎲 Ludo</button><button type="button" data-q="saanp">🐍 Saanp</button><button type="button" data-q="cricket">🏏 Cricket</button><button type="button" data-q="couple">💞 Couple</button><button type="button" data-q="office">💼 Office</button><button type="button" data-q="tambola">🎟️ Tambola</button></div>
 
     <div class="cathead"><div><h3>Category chuno, khel shuru karo</h3><p>Tile dabao, usi mood ke games turant dikhenge.</p></div><div class="resultpill" id="resultPill" aria-live="polite">Sab Games me 44 games</div></div>
     <div class="cattiles" id="catTiles" role="group" aria-label="Game categories">
@@ -598,8 +640,8 @@ GAMES.forEach(function(g){
 GAMES.forEach(function(g){if(OFFICE_GAMES.indexOf(g.slug)>-1)g.cats.push('office');if(SOLO_GAMES.indexOf(g.slug)>-1)g.cats.push('solo');g.cats.push('friends');if(g.cats.indexOf('bachche')>-1)g.cats.push('kids');});var SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="5" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg>';
 var grid=document.getElementById('grid');
 grid.innerHTML=GAMES.map(function(g){
- return '<article class="game" data-cats="'+g.cats.join(' ')+'" data-search="'+(g.name+' '+g.hook+' '+g.players+' '+g.modes+' '+g.cats.join(' ')+' '+(g.slug==='duniya-yatra'||g.slug==='dil-se-dil-tak'?'2 player do log couple date raat':'')+' '+(OFFICE_GAMES.indexOf(g.slug)>-1?'office work colleagues':'')+' '+(g.slug==='antakshari'?'gaana song music antakshri':'')+' '+(g.slug==='draw-guess-desi'?'drawing draw':'')).toLowerCase()+'">'
- +'<div class="art"><img loading="lazy" src="games/'+g.slug+'/banner.svg" width="800" height="420" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="emo">'+g.emo+'</span><span class="playfab" aria-hidden="true">▶</span>'
+ return '<article class="game" data-slug="'+g.slug+'" data-cats="'+g.cats.join(' ')+'" data-search="'+(g.name+' '+g.hook+' '+g.players+' '+g.modes+' '+g.cats.join(' ')+' '+(g.slug==='duniya-yatra'||g.slug==='dil-se-dil-tak'?'2 player do log couple date raat':'')+' '+(OFFICE_GAMES.indexOf(g.slug)>-1?'office work colleagues':'')+' '+(g.slug==='antakshari'?'gaana song music antakshri':'')+' '+(g.slug==='draw-guess-desi'?'drawing draw':'')).toLowerCase()+'">'
+ +'<div class="art"><img loading="lazy" src="assets/thumbs/'+g.slug+'.jpg" width="800" height="420" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="emo">'+g.emo+'</span><span class="playfab" aria-hidden="true">▶</span>'
  +(g.live?'<span class="live">● LIVE</span>':'')
  +(g.daily?'<span class="daily">🔥 ROZ KA</span>':'')
  +'</div><div class="gbody"><h3>'+g.name+'</h3><p class="hook">'+g.hook+'</p>'
@@ -626,7 +668,7 @@ var ROW_DEFS=[
 ];
 function rowCard(g,dup){
  return '<article class="rowcard'+(dup?' dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'
- +'<a class="art gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+' aria-label="'+g.name+' khelo"><img loading="lazy" src="games/'+g.slug+'/banner.svg" width="800" height="420" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="playfab" aria-hidden="true">▶</span></a>'
+ +'<a class="art gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+' aria-label="'+g.name+' khelo"><img loading="lazy" src="assets/thumbs/'+g.slug+'.jpg" width="800" height="420" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'"><span class="playfab" aria-hidden="true">▶</span></a>'
  +'<div class="rowbody"><h4>'+g.name+'</h4><p class="hook">'+g.hook+'</p>'
  +'<div class="rowmeta">'+g.players+' • '+g.time+'</div>'
  +'<div class="cardactions"><a class="rowkhelo gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+'>Khelo ▶</a>'
@@ -881,10 +923,13 @@ document.querySelectorAll('#catTiles .cattile').forEach(function(tile){
  tile.setAttribute('aria-label',CATEGORY_LABELS[tile.dataset.cat]+', '+count+' games');
 });
 function applyFilter(animate){
-  var q=document.getElementById('search').value.trim().toLowerCase(), shown=0;
+  var raw=document.getElementById('search').value.trim(), q=raw.toLowerCase(), shown=0;
+  /* search hamesha jeetega: category tile jo bhi chuna ho, naam likhte hi
+     woh game milega, warna Ludo jaisa game chhup jata tha */
+  var matched=q?searchGames(q).map(function(g){return g.slug;}):null;
   document.querySelectorAll('#grid .game').forEach(function(card){
-    var okCat=activeCat==='all'||card.dataset.cats.split(' ').indexOf(activeCat)>-1;
-    var okQ=!q||card.dataset.search.indexOf(q)>-1;
+    var okCat=!!q||activeCat==='all'||card.dataset.cats.split(' ').indexOf(activeCat)>-1;
+    var okQ=!q||matched.indexOf(card.dataset.slug)>-1;
     var show=okCat&&okQ;
     card.classList.toggle('hide',!show);
     card.classList.remove('popin');
@@ -894,7 +939,7 @@ function applyFilter(animate){
     }
   });
   document.getElementById('noresult').classList.toggle('show',shown===0);
-  document.getElementById('resultPill').textContent=CATEGORY_LABELS[activeCat]+' me '+shown+' games'+(q?' mile':'');
+  document.getElementById('resultPill').textContent=q?('"'+raw+'" ke '+shown+' games mile'):(CATEGORY_LABELS[activeCat]+' me '+shown+' games');
 }
 function setCat(cat){
   activeCat=cat;
@@ -913,7 +958,218 @@ document.querySelectorAll('.aud button').forEach(function(b){
   b.addEventListener('click',function(){pop(680);setCat(b.dataset.cat);
     document.getElementById('sabGames').scrollIntoView({behavior:'smooth'});});
 });
-document.getElementById('search').addEventListener('input',function(){applyFilter(true);});
+/* Instant search: naam likhte hi photo wale results turant neeche aate
+   hain, dabate hi game khulta hai. Hinglish naam bhi chalte hain. */
+var GAME_ALIASES={
+ 'ludo':'ludo goti dice pasa ghar',
+ 'snake-ladder':'saanp seedhi snake ladder saap',
+ 'saanp-adda':'saanp snake nokia laddoo saap',
+ 'hand-cricket-adda':'cricket bat ball odd even out chhakka',
+ 'tambola-housie':'tambola housie bingo number ticket full house',
+ 'undercover-chit-game':'undercover chit impostor bluff mr white jhooth',
+ 'antakshari':'antakshari gaana song music gana',
+ 'dumb-charades':'dumb charades acting ishara film',
+ 'mafia-night':'mafia gaon raat chor',
+ 'quiz-buzzer':'quiz buzzer sawal gk jawab',
+ 'bollywood-emoji-quiz':'bollywood film movie emoji quiz',
+ 'roz-ka-shabd':'roz shabd wordle daily word',
+ 'chaar-ka-chakkar':'chaar chakkar shabd word puzzle daily',
+ 'name-place-animal-thing':'name place animal thing school npat',
+ 'block-blast-desi':'block blast puzzle line',
+ 'draw-guess-desi':'draw drawing guess sketch',
+ 'dil-se-dil-tak':'dil couple pyaar date sawal',
+ 'pyaar-ka-panga':'pyaar panga couple takiya kambal remote',
+ 'do-duniya-ek-kahani':'do duniya kahani couple raat din',
+ 'duniya-yatra':'duniya yatra safar couple travel',
+ 'apna-aashiyana':'ghar aashiyana couple sajao',
+ 'mission-1111':'mission 1111 taare couple date',
+ 'kal-ka-main':'kal sandesh couple future',
+ 'tarzan-city-racer-3d':'tarzan race racing car bike truck 3d',
+ 'pahad-wala-auto':'pahad auto rickshaw race hill climb 3d',
+ 'chhat-wala-hero-3d':'chhat hero race daud 3d',
+ 'gaon-bhaag':'gaon bhaag bandar runner race',
+ 'bhaag-sheru-bhaag':'sheru bhaag galli runner race sikke',
+ 'traffic-jam-india':'traffic jam bus puzzle gaadi',
+ 'mithaas-match':'mithaas match laddoo jalebi mithai puzzle',
+ 'teer-puzzle':'teer puzzle dimaag arrow',
+ 'chor-police':'chor police raja rani darbar',
+ '5-second-rule':'5 second rule bomb jaldi naam',
+ 'santa-gift-pakdo':'santa gift christmas bachche certificate',
+ 'santa-sleigh-race':'santa sleigh race christmas gift',
+ 'snowball-fight':'snowball barf christmas fight',
+ 'secret-santa-room':'secret santa gift christmas room',
+ 'christmas-quiz-world':'christmas quiz sawal santa',
+ 'gift-tower-christmas':'gift tower christmas unchi',
+ 'decorate-my-tree':'tree ped sajao christmas decorate',
+ 'reindeer-musical-presents':'reindeer musical gift christmas',
+ 'shaadi-mein-gadbad':'shaadi gadbad team baraat',
+ 'operation-jugaad':'jugaad pul chai team',
+ 'the-last-local':'local train platform raaz mystery'
+};
+var CAT_ALIASES={
+ room:'room dost doston online friends',
+ couple:'couple pyaar dil date do log partner',
+ family:'family parivaar parivar ghar',
+ kids:'kids bachche bacche bachcha children chhote',
+ quiz:'quiz sawal gk dimaag',
+ party:'party dost doston mehfil friends hasi',
+ daily:'daily roz har din streak',
+ office:'office kaam team colleagues work break',
+ racing:'racing race car bike gaadi daud',
+ puzzle:'puzzle dimaag soch',
+ solo:'solo akela single',
+ friends:'dost doston friends'
+};
+function normText(s){
+  return String(s||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+}
+GAMES.forEach(function(g,idx){
+  g._idx=idx;
+  g._name=normText(g.name);
+  g._alias=normText(GAME_ALIASES[g.slug]||'');
+  g._cats=normText(g.cats.map(function(c){
+    return c+' '+(CATEGORY_LABELS[c]||'')+' '+(CAT_ALIASES[c]||'');
+  }).join(' '));
+  g._all=normText(g.name+' '+g.slug.replace(/-/g,' ')+' '+g.hook+' '+g.players+' '+g.modes)+' '+g._alias+' '+g._cats;
+});
+function searchGames(query){
+  var q=normText(query);
+  if(!q)return [];
+  var tokens=q.split(' ');
+  var scored=[];
+  GAMES.forEach(function(g){
+    var score=0;
+    if(g._name===q)score+=120;
+    else if(g._name.indexOf(q)===0)score+=90;
+    else if(g._name.indexOf(q)>-1)score+=65;
+    if(normText(g.slug.replace(/-/g,' ')).indexOf(q)>-1)score+=40;
+    for(var i=0;i<tokens.length;i++){
+      var t=tokens[i];
+      if(g._all.indexOf(t)<0)return;
+      if((' '+g._name).indexOf(' '+t)>-1)score+=34;
+      else if(g._name.indexOf(t)>-1)score+=24;
+      if((' '+g._alias+' ').indexOf(' '+t+' ')>-1)score+=30;
+      else if(g._alias.indexOf(t)>-1)score+=16;
+      if((' '+g._cats+' ').indexOf(' '+t+' ')>-1)score+=26;
+      else if(g._cats.indexOf(t)>-1)score+=10;
+    }
+    scored.push({g:g,score:score});
+  });
+  scored.sort(function(a,b){return b.score-a.score||a.g._idx-b.g._idx;});
+  return scored.map(function(s){return s.g;});
+}
+var mainSearch=document.getElementById('search');
+var headerSearch=document.getElementById('headerSearch');
+var clearSearchBtn=document.getElementById('clearSearch');
+var searchBoxes=[
+  {input:mainSearch,box:document.getElementById('searchResults'),active:0},
+  {input:headerSearch,box:document.getElementById('headerResults'),active:0}
+];
+function hideResults(sb){
+  sb.box.hidden=true; sb.box.innerHTML=''; sb.active=0;
+  sb.input.setAttribute('aria-expanded','false');
+}
+function renderResults(sb){
+  var q=sb.input.value.trim();
+  if(!q){hideResults(sb);return;}
+  var found=searchGames(q);
+  sb.active=0;
+  if(!found.length){
+    sb.box.innerHTML='<div class="searchnone">😅 "'+q.replace(/</g,'&lt;')+'" naam ka game nahi mila.<br>Ludo, Saanp, Cricket ya Couple likh kar dekho.</div>';
+  }else{
+    var top=found.slice(0,10);
+    sb.box.innerHTML='<div class="searchcount">⚡ '+found.length+' game'+(found.length>1?'s mile':' mila')+', dabao aur khelo</div>'
+      +top.map(function(g,i){
+        return '<a class="searchitem'+(i===0?' active':'')+'" role="option" href="https://kheladda.pages.dev/games/'+g.slug+'/" aria-label="'+g.name+' khelo">'
+          +'<img src="assets/thumbs/'+g.slug+'.jpg" width="84" height="44" alt="" loading="eager" onerror="this.style.visibility=\'hidden\'">'
+          +'<span class="smeta"><b>'+g.emo+' '+g.name+'</b><span>'+g.hook+' • '+g.players+'</span></span>'
+          +'<span class="splay" aria-hidden="true">▶</span></a>';
+      }).join('')
+      +(found.length>top.length?'<div class="searchmore">Aur '+(found.length-top.length)+' games neeche Sab Games me dikh rahe hain</div>':'');
+  }
+  sb.box.hidden=false;
+  sb.input.setAttribute('aria-expanded','true');
+}
+function onSearchTyping(sb){
+  var other=searchBoxes[0]===sb?searchBoxes[1]:searchBoxes[0];
+  other.input.value=sb.input.value;
+  hideResults(other);
+  clearSearchBtn.hidden=!mainSearch.value;
+  applyFilter(false);
+  renderResults(sb);
+}
+searchBoxes.forEach(function(sb){
+  sb.input.addEventListener('input',function(){onSearchTyping(sb);});
+  sb.input.addEventListener('focus',function(){if(sb.input.value.trim())renderResults(sb);});
+  sb.input.addEventListener('keydown',function(e){
+    var items=sb.box.querySelectorAll('.searchitem');
+    if(e.key==='Escape'){
+      hideResults(sb);
+      if(sb.input===headerSearch)closeHeaderSearch(true);
+      return;
+    }
+    if(!items.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      sb.active=(sb.active+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
+      items.forEach(function(it,i){it.classList.toggle('active',i===sb.active);});
+      items[sb.active].scrollIntoView({block:'nearest'});
+    }else if(e.key==='Enter'){
+      e.preventDefault();
+      pop(760);
+      items[sb.active].click();
+    }
+  });
+  sb.box.addEventListener('click',function(e){
+    if(e.target.closest('.searchitem'))pop(760);
+  });
+});
+clearSearchBtn.addEventListener('click',function(){
+  mainSearch.value=''; headerSearch.value=''; clearSearchBtn.hidden=true;
+  searchBoxes.forEach(hideResults);
+  applyFilter(false);
+  mainSearch.focus();
+});
+document.querySelectorAll('.quicksearch button').forEach(function(b){
+  b.addEventListener('click',function(){
+    pop(620);
+    mainSearch.value=b.dataset.q;
+    onSearchTyping(searchBoxes[0]);
+    mainSearch.focus();
+  });
+});
+document.addEventListener('click',function(e){
+  searchBoxes.forEach(function(sb){
+    if(!sb.box.hidden&&!e.target.closest('.searchwrap'))hideResults(sb);
+  });
+});
+/* header wala chhota search icon: kahin se bhi dabao, search khul jayega */
+var headerPanel=document.getElementById('headerSearchPanel');
+var headerBtn=document.getElementById('headerSearchBtn');
+function openHeaderSearch(){
+  headerPanel.hidden=false;
+  headerBtn.setAttribute('aria-expanded','true');
+  if(headerSearch.value.trim())renderResults(searchBoxes[1]);
+  setTimeout(function(){headerSearch.focus();headerSearch.select();},30);
+}
+function closeHeaderSearch(refocus){
+  headerPanel.hidden=true;
+  headerBtn.setAttribute('aria-expanded','false');
+  hideResults(searchBoxes[1]);
+  if(refocus)headerBtn.focus();
+}
+headerBtn.addEventListener('click',function(){
+  pop(620);
+  if(headerPanel.hidden)openHeaderSearch(); else closeHeaderSearch(false);
+});
+document.getElementById('headerSearchClose').addEventListener('click',function(){
+  pop(440); closeHeaderSearch(true);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)){
+    e.preventDefault(); openHeaderSearch();
+  }
+});
 applyFilter(false);
 
 /* recently played (this visit) + game link handling.
