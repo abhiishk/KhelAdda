@@ -170,7 +170,7 @@ html,body{overflow-x:hidden}
       <button id="view3d" type="button" class="on">3D</button>
     </div>
     <div class="banner" id="banner"><span id="bannerTxt"></span></div>
-    <button class="gmBtn" id="gmBtn" type="button" aria-label="Game mode, poori screen me khelo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="gmTxt">Game Mode</span></button>
+    
   </div>
 
   <div class="comm"><span class="mic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="#231300"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#231300" stroke-width="2.4" stroke-linecap="round"/></svg></span><span id="commTxt">Stadium taiyaar hai. Mode chuno aur match shuru karo.</span></div>
@@ -1107,7 +1107,7 @@ var RECO=[
 ];
 $("recoGrid").innerHTML=RECO.map(function(r){
  return '<a class="recoCard" href="https://kheladda.pages.dev/games/'+r[0]+'/">'+
-  '<img src="assets/reco/'+r[0]+'.jpg" alt="'+r[1]+' game" loading="lazy">'+
+  '<img src="https://kheladda.pages.dev/games/'+r[0]+'/banner.jpg" alt="'+r[1]+' game" loading="lazy">'+
   '<span class="rb"><span class="rn">'+r[1]+'</span><span class="play">Khelo</span></span></a>';
 }).join("");
 /* Home: jahan se game khola tha, wapas wahi jagah (scroll bhi wahi) */
@@ -1175,6 +1175,6 @@ if(qRoom)say("Dost ne room "+qRoom+" me bulaya hai. Room join karo dabao aur mat
 
 </script>
 <style id="ka-responsive">html,body{max-width:100%;overflow-x:hidden!important}*{box-sizing:border-box}img,canvas{max-width:100%}button{min-height:44px}[class*="share" i],[id*="share" i]{display:none!important}#kaGameMode{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;width:44px;height:44px;min-height:44px;border-radius:50%;border:2px solid #fff;background:#111;color:#fff;font-size:18px;box-shadow:0 4px 14px #0008}@media(max-width:640px){body{font-size:16px}}</style>
-<button id="kaGameMode" aria-label="Game Mode full screen" title="Game Mode">⛶</button>
+
 <script id="ka-responsive-js">document.getElementById('kaGameMode').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}else{await document.documentElement.requestFullscreen();try{await screen.orientation.lock('landscape')}catch(e){}}}catch(e){}};</script></body>
 </html>
