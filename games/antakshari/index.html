@@ -215,10 +215,10 @@ footer a{color:var(--gold);font-weight:900}
 <section class="card" style="margin-top:14px">
     <h2>Aur games khelo</h2>
     <div class="recs">
-      <a class="rec" href="https://kheladda.pages.dev/games/hand-cricket/"><img src="https://kheladda.pages.dev/games/hand-cricket/banner.jpg" alt="Hand Cricket Adda" loading="lazy" onerror="this.style.display='none'"><b>Hand Cricket Adda</b></a>
-      <a class="rec" href="https://kheladda.pages.dev/games/undercover/"><img src="https://kheladda.pages.dev/games/undercover/banner.jpg" alt="Undercover" loading="lazy" onerror="this.style.display='none'"><b>Undercover</b></a>
+      <a class="rec" href="https://kheladda.pages.dev/games/hand-cricket/"><img src="https://kheladda.pages.dev/games/hand-cricket-adda/banner.jpg" alt="Hand Cricket Adda" loading="lazy" onerror="this.style.display='none'"><b>Hand Cricket Adda</b></a>
+      <a class="rec" href="https://kheladda.pages.dev/games/undercover/"><img src="https://kheladda.pages.dev/games/undercover-chit-game/banner.jpg" alt="Undercover" loading="lazy" onerror="this.style.display='none'"><b>Undercover</b></a>
       <a class="rec" href="https://kheladda.pages.dev/games/snake-ladder/"><img src="https://kheladda.pages.dev/games/snake-ladder/banner.jpg" alt="Snake Ladder" loading="lazy" onerror="this.style.display='none'"><b>Snake Ladder</b></a>
-      <a class="rec" href="https://kheladda.pages.dev/games/block-blast/"><img src="https://kheladda.pages.dev/games/block-blast/banner.jpg" alt="Block Blast" loading="lazy" onerror="this.style.display='none'"><b>Block Blast</b></a>
+      <a class="rec" href="https://kheladda.pages.dev/games/block-blast/"><img src="https://kheladda.pages.dev/games/block-blast-desi/banner.jpg" alt="Block Blast" loading="lazy" onerror="this.style.display='none'"><b>Block Blast</b></a>
     </div>
   </section>
 </div>
@@ -630,6 +630,6 @@ init2D();
 renderScores();
 </script>
 <style id="ka-responsive">html,body{max-width:100%;overflow-x:hidden!important}*{box-sizing:border-box}img,canvas{max-width:100%}button{min-height:44px}[class*="share" i],[id*="share" i]{display:none!important}#kaGameMode{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;width:44px;height:44px;min-height:44px;border-radius:50%;border:2px solid #fff;background:#111;color:#fff;font-size:18px;box-shadow:0 4px 14px #0008}@media(max-width:640px){body{font-size:16px}}</style>
-<button id="kaGameMode" aria-label="Game Mode full screen" title="Game Mode">⛶</button>
+
 <script id="ka-responsive-js">document.getElementById('kaGameMode').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}else{await document.documentElement.requestFullscreen();try{await screen.orientation.lock('landscape')}catch(e){}}}catch(e){}};</script></body>
 </html>
