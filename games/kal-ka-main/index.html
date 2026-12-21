@@ -3,1003 +3,672 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>Kal Ka Main | KhelAdda Future Self Game</title>
-<meta name="description" content="Kal Ka Main khelo. Apne kal ke liye prediction aur future self message seal karo, clue do, aur dost se guess karwao ki kal tum kya karoge. 2 player room ya solo AI Dost ke saath.">
+<meta name="color-scheme" content="light">
+<title>Kal Ka Main Pro, Kal Ki Prediction Capsule Game | KhelAdda</title>
+<meta name="description" content="Kal Ka Main Pro khelo. Kal ke liye apna jawab capsule me seal karo, chhota clue do, dost guess karega ki kal tum kya karoge. 6 round, 2D aur 3D capsule, solo ya room code se dost ke saath.">
 <link rel="canonical" href="https://kheladda.pages.dev/games/kal-ka-main/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="KhelAdda">
-<meta property="og:title" content="Kal Ka Main | KhelAdda">
-<meta property="og:description" content="Apne kal ka prediction seal karo, clue do, dost guess karega. Future self capsule game, 2 player ya solo.">
+<meta property="og:title" content="Kal Ka Main Pro, Kal Tum Kya Karoge? | KhelAdda">
+<meta property="og:description" content="Apna kal capsule me seal karo, clue do, dost guess kare. Sahi guess par point. Room banao, dost bulao.">
 <meta property="og:url" content="https://kheladda.pages.dev/games/kal-ka-main/">
 <meta property="og:image" content="https://kheladda.pages.dev/games/kal-ka-main/banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kal Ka Main | KhelAdda">
-<meta name="twitter:description" content="Kal tum kya karoge, dost guess karega. Apna future self capsule seal karo.">
+<meta name="twitter:title" content="Kal Ka Main Pro | KhelAdda">
+<meta name="twitter:description" content="Kal ki prediction capsule game. Solo ya room me dost ke saath, 2D aur 3D dono me.">
 <meta name="twitter:image" content="https://kheladda.pages.dev/games/kal-ka-main/banner.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23241b4d'/%3E%3Ccircle cx='50' cy='58' r='22' fill='%23ffb35c'/%3E%3Crect x='14' y='58' width='72' height='8' rx='4' fill='%23fff3e0'/%3E%3C/svg%3E">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root{
-  --ink:#fff7ea; --muted:#cfc6ea; --bg:#171233; --bg2:#241b4d; --card:#2b2160;
-  --card2:#342a72; --line:rgba(255,247,234,.16); --sun:#ffb35c; --rose:#ff7a90;
-  --mint:#5ee0b8; --sky:#7cc7ff; --gold:#ffd166; --danger:#ff8f8f;
-  --shadow:0 18px 44px rgba(0,0,0,.38);
-}
-*{box-sizing:border-box}
+:root{--bg:#e8f6ff;--bg2:#fff7e6;--card:#fff;--ink:#24324d;--muted:#5d6b82;--orange:#f06414;--amber:#ffb703;--teal:#0e9b8f;--sky:#2b9fd8;--green:#1da851;--red:#e83a3a;--line:#f3ddba;--shadow:0 14px 34px rgba(90,55,10,.15);--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{
-  margin:0; color:var(--ink); font-family:"Nunito",system-ui,sans-serif;
-  background:
-    radial-gradient(700px 420px at 85% -60px, rgba(255,179,92,.34), transparent 62%),
-    radial-gradient(620px 460px at -10% 18%, rgba(124,199,255,.18), transparent 60%),
-    linear-gradient(180deg,var(--bg2),var(--bg) 52%,#120d2b);
-  min-height:100dvh;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.wrap{max-width:620px;margin:0 auto;padding:14px 16px 34px;position:relative}
-.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.55;animation:tw 3.4s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.18}50%{opacity:.75}}
-@media (prefers-reduced-motion:reduce){.stars i{animation:none}*{transition:none!important}}
-.topbar{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
+body{margin:0;color:var(--ink);font-family:"Hind",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 460px at 88% -90px,rgba(255,183,3,.45),transparent 60%),radial-gradient(760px 420px at -12% 10%,rgba(43,159,216,.25),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 62%,#ffeeda);min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,textarea{font:inherit}button{cursor:pointer;min-height:44px}a{color:#c24e08}
+.wrap{max-width:920px;margin:0 auto;padding:10px 14px 36px}
+.topbar{display:flex;align-items:center;gap:8px;padding:4px 0 10px}
 .topbar .spacer{flex:1}
-.iconbtn{
-  min-width:44px;min-height:44px;border-radius:14px;border:1px solid var(--line);
-  background:rgba(255,247,234,.08);color:var(--ink);font-weight:900;padding:8px 12px;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:.92rem;white-space:nowrap;
-}
-.iconbtn:active{transform:scale(.97)}
-.brandline{font-family:"Baloo 2",cursive;font-weight:800;letter-spacing:.02em;color:var(--gold);font-size:.95rem}
-.hero{text-align:center;padding:8px 2px 4px}
-.capsule-art{width:150px;height:104px;margin:0 auto 4px;position:relative}
-.capsule-art .sunrise{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffe3ae,var(--sun) 58%,#ff8a5c);box-shadow:0 0 44px rgba(255,179,92,.55)}
-.capsule-art .horizon{position:absolute;left:8px;right:8px;bottom:20px;height:10px;border-radius:99px;background:#fff3e0}
-.capsule-art .ring{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:132px;height:58px;border:4px solid rgba(124,199,255,.75);border-top:0;border-radius:0 0 90px 90px}
-.capsule-art .lid{position:absolute;left:50%;top:0;z-index:3;transform:translateX(-50%) rotate(-7deg);background:var(--mint);color:#123528;font-weight:900;font-size:.72rem;padding:4px 12px;border-radius:99px;box-shadow:var(--shadow);white-space:nowrap}
-h1{font-family:"Baloo 2",cursive;font-size:clamp(2.5rem,11vw,3.7rem);line-height:.98;margin:6px 0 8px}
-h1 .kal{color:var(--sun)} h1 .main{color:var(--mint)}
-.tagline{color:var(--muted);font-weight:800;font-size:1.05rem;line-height:1.45;margin:0 auto;max-width:480px}
-.card{background:linear-gradient(180deg,rgba(255,247,234,.09),rgba(255,247,234,.045));border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:16px;box-shadow:var(--shadow)}
-.card h2{font-family:"Baloo 2",cursive;font-size:1.45rem;margin:0 0 8px}
-.card p{color:var(--muted);font-weight:700;line-height:1.55;margin:0}
-.steps{display:grid;gap:12px;margin-top:14px}
-.step{display:flex;gap:12px;align-items:flex-start;background:rgba(18,13,43,.42);border:1px solid var(--line);border-radius:18px;padding:13px}
-.step .n{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:"Baloo 2",cursive;font-weight:800;color:#241b4d;background:var(--gold)}
-.step:nth-child(2) .n{background:var(--rose);color:#fff}
-.step:nth-child(3) .n{background:var(--sky)}
-.step:nth-child(4) .n{background:var(--mint)}
-.step b{display:block;font-size:1.02rem}
-.step span{color:var(--muted);font-weight:700;line-height:1.45;font-size:.95rem}
-.example{margin-top:14px;border:1.5px dashed rgba(255,209,102,.55);border-radius:18px;padding:14px;background:rgba(255,209,102,.07)}
-.example b{color:var(--gold)}
-.example p{margin-top:5px;font-size:.96rem}
-label.flabel{display:block;font-weight:900;margin:14px 0 7px}
-input[type=text],textarea{
-  width:100%;border:1.5px solid var(--line);border-radius:15px;background:rgba(18,13,43,.55);
-  color:var(--ink);padding:13px 14px;font-weight:800;min-height:48px;
-}
-textarea{min-height:84px;resize:vertical;line-height:1.45}
-input::placeholder,textarea::placeholder{color:#9d93c4;font-weight:700}
-.hint{color:var(--muted);font-size:.88rem;font-weight:700;margin-top:6px;line-height:1.45}
-.modes{display:grid;gap:11px;margin-top:16px}
-.modebtn{
-  width:100%;text-align:left;border-radius:20px;border:1.5px solid var(--line);padding:16px;
-  background:var(--card);color:var(--ink);display:flex;gap:13px;align-items:center;min-height:74px;
-  transition:transform .15s ease,border-color .15s ease;
-}
-.modebtn:hover{border-color:var(--sun);transform:translateY(-1px)}
-.modebtn .ic{flex:0 0 48px;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:1.45rem;background:rgba(255,179,92,.18)}
-.modebtn:nth-child(2) .ic{background:rgba(94,224,184,.16)}
-.modebtn:nth-child(3) .ic{background:rgba(124,199,255,.16)}
-.modebtn b{font-family:"Baloo 2",cursive;font-size:1.18rem;display:block}
-.modebtn span{color:var(--muted);font-weight:700;font-size:.93rem;line-height:1.4;display:block}
-.modebtn .go{margin-left:auto;font-size:1.3rem;color:var(--sun);font-weight:900}
-.primary,.secondary,.ghostbtn,.dangerbtn{
-  min-height:52px;border-radius:16px;border:0;padding:13px 18px;font-weight:900;font-size:1.02rem;width:100%;
-}
-.primary{background:linear-gradient(180deg,#ffc37a,var(--sun));color:#3a2103;box-shadow:0 10px 24px rgba(255,150,60,.32)}
-.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-.secondary{background:var(--mint);color:#0d3527}
-.ghostbtn{background:rgba(255,247,234,.09);color:var(--ink);border:1px solid var(--line)}
-.dangerbtn{background:rgba(255,122,144,.16);color:#ffc4cd;border:1px solid rgba(255,122,144,.45)}
-.btnrow{display:grid;gap:10px;margin-top:14px}
-.btnrow.two{grid-template-columns:1fr 1fr}
-@media(max-width:420px){.btnrow.two{grid-template-columns:1fr}}
-.scorebar{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:6px}
-.scorebox{background:rgba(18,13,43,.5);border:1px solid var(--line);border-radius:18px;padding:11px;text-align:center}
-.scorebox .who{color:var(--muted);font-weight:900;font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.scorebox .pts{font-family:"Baloo 2",cursive;font-size:1.8rem;line-height:1.05}
-.roundpill{align-self:center;background:var(--gold);color:#3a2a03;font-weight:900;border-radius:99px;padding:7px 12px;font-size:.85rem;white-space:nowrap}
-.progress{height:9px;background:rgba(255,247,234,.12);border-radius:99px;overflow:hidden;margin-top:12px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--rose));border-radius:99px;transition:width .4s ease}
-.prompt{font-family:"Baloo 2",cursive;font-size:clamp(1.5rem,6.4vw,2rem);line-height:1.2;margin:4px 0 6px}
-.kicker{color:var(--sky);font-weight:900;font-size:.86rem;letter-spacing:.04em;text-transform:uppercase}
-.options{display:grid;gap:10px;margin-top:14px}
-.opt{
-  width:100%;text-align:left;min-height:56px;border-radius:17px;border:1.5px solid var(--line);
-  background:rgba(18,13,43,.45);color:var(--ink);padding:13px 15px;font-weight:900;font-size:1.02rem;
-  display:flex;align-items:center;gap:11px;
-}
-.opt .dot{flex:0 0 16px;width:16px;height:16px;border-radius:50%;border:2.5px solid var(--muted)}
-.opt.sel{border-color:var(--sun);background:rgba(255,179,92,.16)}
-.opt.sel .dot{background:var(--sun);border-color:var(--sun)}
-.opt.right{border-color:var(--mint);background:rgba(94,224,184,.16)}
-.opt.wrong{border-color:var(--rose);background:rgba(255,122,144,.13)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
-.chip{min-height:40px;border-radius:99px;border:1px solid var(--line);background:rgba(124,199,255,.12);color:var(--ink);font-weight:900;padding:8px 14px;font-size:.92rem}
-.chip:active{transform:scale(.96)}
-.cluebig{
-  text-align:center;font-family:"Baloo 2",cursive;font-size:clamp(1.7rem,8vw,2.4rem);line-height:1.15;
-  background:rgba(255,209,102,.1);border:1.5px dashed rgba(255,209,102,.6);border-radius:20px;padding:20px 14px;margin-top:14px;color:var(--gold);
-  overflow-wrap:anywhere;
-}
-.sealed{text-align:center;padding:22px 10px}
-.sealed .lock{font-size:3rem}
-.sealed h2{font-family:"Baloo 2",cursive;font-size:1.7rem;margin:8px 0 6px}
-.sealed p{color:var(--muted);font-weight:800;line-height:1.55}
-.waitdots{display:inline-block;animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
-.revealgrid{display:grid;gap:12px;margin-top:14px}
-@media(min-width:560px){.revealgrid{grid-template-columns:1fr 1fr}}
-.capsule{border-radius:20px;padding:16px;border:1.5px solid var(--line);background:rgba(18,13,43,.5)}
-.capsule.mine{border-color:rgba(255,179,92,.65)}
-.capsule.theirs{border-color:rgba(94,224,184,.55)}
-.capsule .who{font-weight:900;color:var(--muted);font-size:.86rem;text-transform:uppercase;letter-spacing:.05em}
-.capsule .choice{font-family:"Baloo 2",cursive;font-size:1.3rem;line-height:1.25;margin:7px 0}
-.capsule .msg{color:var(--muted);font-weight:700;line-height:1.55;font-style:italic;overflow-wrap:anywhere}
-.verdict{margin-top:11px;font-weight:900;border-radius:13px;padding:10px 12px;font-size:.95rem;line-height:1.45}
-.verdict.ok{background:rgba(94,224,184,.16);color:#a9f2d8}
-.verdict.no{background:rgba(255,122,144,.14);color:#ffc4cd}
-.roomcode{font-family:"Baloo 2",cursive;font-size:2.2rem;letter-spacing:.22em;text-align:center;background:rgba(18,13,43,.55);border:1.5px dashed rgba(255,209,102,.6);border-radius:18px;padding:14px 8px 14px 18px;color:var(--gold);margin-top:12px}
-#qrbox{display:flex;justify-content:center;margin-top:14px}
-#qrbox img,#qrbox canvas{background:#fff;padding:10px;border-radius:16px}
-.statusline{margin-top:12px;font-weight:900;color:var(--sky);line-height:1.5;text-align:center}
-.statusline.err{color:var(--danger)}
-.orline{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:900;margin:20px 0 4px}
-.orline:before,.orline:after{content:"";flex:1;height:1px;background:var(--line)}
-.finalcapsule{border:1.5px solid rgba(255,209,102,.55);background:linear-gradient(180deg,rgba(255,209,102,.1),rgba(18,13,43,.45));border-radius:22px;padding:17px;margin-top:14px}
-.finalcapsule h3{font-family:"Baloo 2",cursive;margin:0 0 4px;font-size:1.3rem;color:var(--gold)}
-.historyitem{border-top:1px solid var(--line);padding:12px 0}
-.historyitem:first-of-type{border-top:0}
-.historyitem b{color:var(--sky)}
-.historyitem p{margin:4px 0 0;color:var(--muted);font-weight:700;line-height:1.55;overflow-wrap:anywhere}
-.toast{
-  position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  transform:translate(-50%,90px);background:#fff3e0;color:#241b4d;font-weight:900;border-radius:99px;
-  padding:13px 20px;box-shadow:var(--shadow);z-index:50;transition:transform .3s ease,opacity .3s ease;max-width:92vw;text-align:center;
-  opacity:0;pointer-events:none;
-}
-.toast.show{transform:translate(-50%,0);opacity:1}
-footer{text-align:center;color:var(--muted);font-weight:700;font-size:.9rem;line-height:1.6;padding:26px 10px 6px}
-footer a{color:var(--gold);font-weight:900;text-decoration:none;padding:6px 2px;display:inline-block;min-height:32px}
-.safety{margin-top:14px;font-size:.88rem;color:var(--muted);font-weight:700;line-height:1.55;text-align:center}
+.pillbtn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;box-shadow:0 3px 0 #e8cfa4}
+.pillbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #e8cfa4}
+#kaGameMode{width:44px;height:44px;min-height:44px;border-radius:50%;border:2px solid #fff;background:#24324d;color:#fff;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.brand{font-family:"Baloo 2",cursive;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--orange)}
+.banner{position:relative;overflow:hidden;border-radius:24px;border:3px solid #fff;box-shadow:var(--shadow);background:linear-gradient(180deg,#bfe9ff 0%,#e6f7ff 42%,#fff3d6 78%,#ffe3ae 100%);padding:22px 20px 18px;text-align:center}
+.sun{position:absolute;left:50%;top:96px;width:190px;height:190px;margin-left:-95px;border-radius:50%;background:radial-gradient(circle,#fff8d6,#ffd23c 62%,#ffb703);opacity:.9}
+.hills{position:absolute;left:-10%;right:-10%;bottom:-46px;height:110px;background:radial-gradient(60% 100% at 20% 100%,#8fd694 60%,transparent 61%),radial-gradient(60% 100% at 82% 100%,#5cb87a 60%,transparent 61%)}
+.banner .inner{position:relative;z-index:2}
+.banner h1{font-family:"Baloo 2",cursive;font-size:clamp(38px,9vw,64px);line-height:1.02;margin:2px 0 4px}
+.banner h1 .kal{color:#e85d04}.banner h1 .main{color:#0e7c86}
+.banner .tag{font-size:clamp(16px,4.4vw,20px);font-weight:600;max-width:560px;margin:6px auto 10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
+.badge{background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 13px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #e8cfa4}
+.badge.hot{background:var(--orange);color:#fff;border-color:#d14e08;box-shadow:0 3px 0 #a83e05}
+.datepill{display:inline-block;background:#24324d;color:#ffe9b8;border-radius:999px;padding:6px 16px;font-weight:800;margin-top:8px}
+.cap2d{width:150px;height:64px;margin:14px auto 2px;position:relative;transform:rotate(-18deg);animation:bob 3s ease-in-out infinite}
+.cap2d .half{position:absolute;top:0;width:75px;height:64px}
+.cap2d .l{left:0;background:linear-gradient(180deg,#ffb703,#f06414);border-radius:32px 0 0 32px;border:3px solid #fff;border-right:none}
+.cap2d .r{right:0;background:linear-gradient(180deg,#7fe3dc,#0e9b8f);border-radius:0 32px 32px 0;border:3px solid #fff;border-left:none}
+.cap2d .shine{position:absolute;left:16px;top:10px;width:52px;height:14px;border-radius:99px;background:rgba(255,255,255,.75);transform:rotate(-4deg)}
+@keyframes bob{0%,100%{transform:rotate(-18deg) translateY(0)}50%{transform:rotate(-14deg) translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.cap2d{animation:none}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-top:16px}
+.card h2{font-family:"Baloo 2",cursive;font-size:26px;margin:0 0 8px}
+.card p{margin:6px 0;line-height:1.55}
+.kicker{font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.step{background:#fffaf0;border:2px solid var(--line);border-radius:14px;padding:12px}
+.step b{display:block;font-family:"Baloo 2",cursive;font-size:17px}
+.step .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;align-items:center;justify-content:center;font-weight:800;margin-bottom:6px}
+.example{background:#eef9ff;border:2px dashed #9fd4f2;border-radius:14px;padding:12px 14px;margin-top:12px;line-height:1.6}
+.flabel{display:block;font-weight:800;margin:14px 0 6px}
+input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;background:#fffdf7;color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid #ffd23c;border-color:var(--amber)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.modebtn{text-align:left;background:#fffaf0;border:3px solid var(--line);border-radius:16px;padding:14px;min-height:96px}
+.modebtn b{display:block;font-family:"Baloo 2",cursive;font-size:20px}
+.modebtn span{color:var(--muted);font-weight:600;line-height:1.35;display:block}
+.modebtn:active{transform:translateY(2px)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btnrow.two>*{flex:1;min-width:150px}
+.primary{background:linear-gradient(180deg,#ff8a3c,#f06414);color:#fff;border:none;border-radius:14px;padding:13px 20px;font-weight:800;font-size:18px;box-shadow:0 5px 0 #b34406;flex:1}
+.primary:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.secondary{background:linear-gradient(180deg,#19c2b8,#0e9b8f);color:#fff;border:none;border-radius:14px;padding:13px 20px;font-weight:800;font-size:18px;box-shadow:0 5px 0 #076b62;flex:1}
+.ghostbtn{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:800;box-shadow:0 4px 0 #e8cfa4}
+.hint{color:var(--muted);font-weight:600}
+.statusline{font-weight:800;color:var(--teal);min-height:24px}
+.orline{text-align:center;font-weight:800;color:var(--muted);margin:16px 0 4px}
+.roomcode{font-family:"Baloo 2",cursive;font-size:44px;letter-spacing:.18em;text-align:center;background:#24324d;color:#ffe9b8;border-radius:16px;padding:12px;margin:12px 0}
+#qrbox{display:flex;justify-content:center;margin:10px 0}
+#qrbox img,#qrbox canvas{border:6px solid #fff;border-radius:12px;box-shadow:var(--shadow)}
+.scorebar{display:flex;gap:10px;align-items:stretch;margin-top:16px}
+.scorebox{flex:1;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center;box-shadow:var(--shadow)}
+.scorebox .who{font-weight:800;color:var(--muted);word-break:break-word}
+.scorebox .pts{font-family:"Baloo 2",cursive;font-size:34px;line-height:1}
+.roundpill{align-self:center;background:var(--amber);border:2px solid #fff;border-radius:999px;padding:8px 14px;font-weight:800;white-space:nowrap;box-shadow:0 3px 0 #d99a00}
+.progress{height:12px;background:#ffe9c4;border-radius:99px;margin-top:12px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--orange));border-radius:99px;transition:width .4s}
+.prompt{font-family:"Baloo 2",cursive;font-size:clamp(24px,6vw,32px);line-height:1.25;margin:6px 0 12px}
+.options{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fffdf7;border:3px solid var(--line);border-radius:14px;padding:14px;font-weight:700;font-size:17px;width:100%}
+.opt .dot{width:22px;height:22px;border-radius:50%;border:3px solid #d9c39a;flex:none}
+.opt.sel{border-color:var(--orange);background:#fff1e2}
+.opt.sel .dot{background:var(--orange);border-color:var(--orange)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:#eef9ff;border:2px solid #bfe3f7;border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px}
+.cluebig{font-family:"Baloo 2",cursive;font-size:clamp(26px,7vw,38px);text-align:center;background:#fff7e6;border:3px dashed var(--amber);border-radius:16px;padding:18px 12px;margin:12px 0;word-break:break-word}
+.sealed{text-align:center;padding:30px 18px}
+.lock{font-size:58px;line-height:1}
+.waitdots{animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.revealgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.capsule{border-radius:16px;padding:16px;border:3px solid #fff;box-shadow:var(--shadow)}
+.capsule.mine{background:linear-gradient(160deg,#fff1d6,#ffe0b8)}
+.capsule.theirs{background:linear-gradient(160deg,#dcf7f4,#c4efe9)}
+.capsule .who{font-weight:800;color:var(--muted)}
+.capsule .choice{font-family:"Baloo 2",cursive;font-size:22px;line-height:1.3;margin:4px 0}
+.capsule .msg{font-style:italic}
+.verdict{font-weight:800;border-radius:12px;padding:10px 12px;margin-top:10px}
+.verdict.ok{background:#e8f9ee;color:#0d7a38}
+.verdict.no{background:#fff3e0;color:#9a5b00}
+.historyitem{background:#fffaf0;border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;line-height:1.55}
+.viewtoggle{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.viewtoggle button{border:3px solid var(--line);background:#fff;border-radius:999px;padding:9px 22px;font-weight:800;font-size:16px}
+.viewtoggle button.on{background:var(--ink);color:#ffe9b8;border-color:var(--ink)}
+.stage{margin-top:12px;border-radius:20px;overflow:hidden;border:3px solid #fff;box-shadow:var(--shadow);background:linear-gradient(180deg,#cdefff,#fff3d6);min-height:230px;position:relative}
+.stage canvas{display:block;width:100%}
+.stage .caplabel{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:800;color:#7a4a00;text-shadow:0 1px 0 #fff;pointer-events:none;padding:0 10px}
+.stage2d{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:230px;padding:18px 20px 48px}
+.bigcap{width:min(240px,68vw);height:104px;position:relative;transition:transform .6s}
+.bigcap .half{position:absolute;top:0;width:50%;height:100%;transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
+.bigcap .l{left:0;background:linear-gradient(180deg,#ffb703,#f06414);border-radius:64px 0 0 64px;border:4px solid #fff;border-right:none}
+.bigcap .r{right:0;background:linear-gradient(180deg,#7fe3dc,#0e9b8f);border-radius:0 64px 64px 0;border:4px solid #fff;border-left:none}
+.bigcap.open .l{transform:translateX(-46px) rotate(-14deg)}
+.bigcap.open .r{transform:translateX(46px) rotate(14deg)}
+.bigcap .glow{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:radial-gradient(circle,#fffbe8,#ffd23c 70%,transparent);opacity:0;transition:opacity .5s}
+.bigcap.open .glow{opacity:1}
+.reco{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.reco a{text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(90,55,10,.12)}
+.reco img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block;background:#ffe9c4}
+.reco b{display:block;padding:9px 11px 11px;font-family:"Baloo 2",cursive;font-size:16px;line-height:1.25}
+footer{text-align:center;color:var(--muted);font-weight:600;margin-top:26px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#24324d;color:#fff;font-weight:700;border-radius:999px;padding:12px 22px;z-index:9999;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:520px){.scorebar{gap:6px}.roundpill{padding:6px 10px;font-size:14px}.roomcode{font-size:34px}.brand{display:none}}
 </style>
 </head>
 <body>
-<div class="stars" id="stars" aria-hidden="true"></div>
 <div class="wrap">
   <div class="topbar">
-    <a class="iconbtn" href="../../" aria-label="KhelAdda home par wapas jao">&#8592; Home</a>
-    <span class="brandline">KhelAdda</span>
-    <span class="spacer"></span>
-    <button class="iconbtn" id="muteBtn" type="button" aria-label="Awaaz band ya chalu karo">Awaaz: On</button>
-    <button class="iconbtn" id="shareBtn" type="button" aria-label="Game share karo">Share</button>
+    <a class="pillbtn" href="../../">&#8592; Wapas</a>
+    <a class="brand" href="../../">Khel<b>Adda</b></a>
+    <div class="spacer"></div>
+    <button class="pillbtn" id="soundBtn" type="button" aria-label="Awaaz band ya chalu karo">Awaaz: On</button>
+    <button id="kaGameMode" type="button" title="Game Mode" aria-label="Game Mode, full screen">&#9974;</button>
   </div>
-  <main id="app" aria-live="polite"></main>
+
+  <section class="banner" aria-label="Kal Ka Main Pro">
+    <div class="sun"></div><div class="hills"></div>
+    <div class="inner">
+      <div class="kicker">Kal ki prediction capsule</div>
+      <h1><span class="kal">Kal Ka</span> <span class="main">Main</span> Pro</h1>
+      <div class="cap2d" aria-hidden="true"><div class="half l"></div><div class="half r"></div><div class="shine"></div></div>
+      <p class="tag">Aaj apne kal ke liye ek chhota sa capsule seal karo. Dost sirf clue padh kar guess karega ki kal tum kya karoge.</p>
+      <div class="badges">
+        <span class="badge hot">6 Round</span><span class="badge">2D + 3D Capsule</span>
+        <span class="badge">Solo ya Room</span><span class="badge">Clue se Guess</span>
+      </div>
+      <div><span class="datepill" id="tomorrowPill">Kal ki tareekh</span></div>
+    </div>
+  </section>
+
+  <div class="viewtoggle" role="group" aria-label="2D ya 3D capsule dekho">
+    <button id="view2d" type="button">2D Capsule</button>
+    <button id="view3d" type="button" class="on">3D Capsule</button>
+  </div>
+  <div class="stage" id="stage" aria-label="Capsule stage">
+    <div class="stage2d" id="stage2d" hidden>
+      <div class="bigcap" id="bigcap"><div class="glow"></div><div class="half l"></div><div class="half r"></div></div>
+    </div>
+    <div class="caplabel" id="capLabel">Capsule band hai. Jawab seal karo, phir guess par khulega.</div>
+  </div>
+
+  <main id="app"></main>
+
+  <section class="card" aria-label="Ye bhi khelo">
+    <h2>Ye Bhi Khelo</h2>
+    <p class="hint">Capsule seal ho gaya? Ab ye game bhi doston ke saath try karo.</p>
+    <div class="reco">
+      <a href="../dil-se-dil-tak/"><img src="https://kheladda.pages.dev/games/dil-se-dil-tak/banner.jpg" alt="Dil Se Dil Tak game thumbnail" loading="lazy"><b>Dil Se Dil Tak</b></a>
+      <a href="../quiz-buzzer/"><img src="https://kheladda.pages.dev/games/quiz-buzzer/banner.jpg" alt="Quiz Buzzer game thumbnail" loading="lazy"><b>Quiz Buzzer</b></a>
+      <a href="../dumb-charades/"><img src="https://kheladda.pages.dev/games/dumb-charades/banner.jpg" alt="Dumb Charades game thumbnail" loading="lazy"><b>Dumb Charades</b></a>
+      <a href="../mafia-night/"><img src="https://kheladda.pages.dev/games/mafia-night/banner.jpg" alt="Mafia Night game thumbnail" loading="lazy"><b>Mafia Night</b></a>
+      <a href="../antakshari/"><img src="https://kheladda.pages.dev/games/antakshari/banner.jpg" alt="Antakshari game thumbnail" loading="lazy"><b>Antakshari</b></a>
+      <a href="../roz-ka-shabd/"><img src="https://kheladda.pages.dev/games/roz-ka-shabd/banner.jpg" alt="Roz Ka Shabd game thumbnail" loading="lazy"><b>Roz Ka Shabd</b></a>
+    </div>
+  </section>
+
   <footer>
-    Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma
+    Design and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World (gmtworld.space)</a>, Abhishek Sharma<br>
+    KhelAdda, India ka Dost Wala Gaming Adda. Room banao, dost bulao.
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 "use strict";
-var GAME_URL = "https://kheladda.pages.dev/games/kal-ka-main/";
-var TOTAL_ROUNDS = 5;
-
-var PROMPTS = [
-  {id:"subah", cat:"Kal subah", q:"Kal subah uthte hi tum sabse pehle kya karoge?",
-   options:["Phone check karunga","Chai ya coffee piyunga","Thodi der aur sounga","Walk ya exercise karunga"],
-   clues:["screen","garam cup","alarm snooze","taazi hawa"],
-   aiMsg:"Kal subah aaram se uthna, din accha jayega."},
-  {id:"khana", cat:"Kal ka khana", q:"Kal tumhe sabse zyada kis khane ki craving hogi?",
-   options:["Ghar ka khana","Chaat ya street food","Pizza ya burger","Meetha kuch"],
-   clues:["maa ke haath","teekha tangy","cheesy","mithaas"],
-   aiMsg:"Kal jo khao, maze se khao."},
-  {id:"dost", cat:"Kal ka message", q:"Kal tum sabse pehle kis ko message karoge?",
-   options:["Best friend ko","Family ko","Kaam wale saathi ko","Kisi ko nahi, offline rahunga"],
-   clues:["yaar","ghar","team","shaanti"],
-   aiMsg:"Kal ek purane dost ko yaad kar lena."},
-  {id:"goal", cat:"Kal ka chhota goal", q:"Kal tumhara sabse bada chhota goal kya hoga?",
-   options:["Padhai ya seekhna","Kaam khatm karna","Safai aur setting","Aaram, full recharge"],
-   clues:["nayi cheez","list tick","sab jagah par","slow day"],
-   aiMsg:"Kal ek chhota kaam pura karke khud ko shabashi dena."},
-  {id:"shaam", cat:"Kal ki shaam", q:"Kal shaam ko tum kya karna pasand karoge?",
-   options:["Doston ke saath bahar","Ghar par film ya series","Music aur akela time","Family ke saath baithna"],
-   clues:["adda","screen time","gaane","sab saath"],
-   aiMsg:"Kal shaam apne liye thoda waqt nikaalna."},
-  {id:"khushi", cat:"Kal ki khushi", q:"Kal tumhe sabse zyada khushi kis baat se milegi?",
-   options:["Koi acchi khabar","Accha khana","Kisi ki muskurahat","Apna kaam pura hona"],
-   clues:["surprise","svaad","pyaari si","mehnat rang"],
-   aiMsg:"Kal chhoti khushiyon par dhyaan dena."},
-  {id:"gaana", cat:"Kal ka mood", q:"Kal tumhara gaana wala mood kaisa hoga?",
-   options:["Purane gaane, sukoon","Dance number, full energy","Romantic slow gaane","Bina music, shaanti"],
-   clues:["golden era","thumka","dil se","khamoshi"],
-   aiMsg:"Kal apna pasandeeda gaana zor se sunna."},
-  {id:"seekh", cat:"Kal ki seekh", q:"Kal tum kya naya try karne ka sochoge?",
-   options:["Nayi recipe","Naya hobby","Nayi jagah ghoomna","Kuch nahi, routine hi sahi"],
-   clues:["kitchen experiment","haath ki kala","nayi gali","roz jaisa"],
-   aiMsg:"Kal kuch chhota sa naya try karna, maza aayega."}
+var GAME_URL="https://kheladda.pages.dev/games/kal-ka-main/";
+var TOTAL_ROUNDS=6;
+var PROMPTS=[
+{id:"subah",cat:"Kal subah",q:"Kal subah uthte hi tum sabse pehle kya karoge?",options:["Phone check karunga","Chai ya coffee piyunga","Thodi der aur sounga","Walk ya exercise karunga"],clues:["screen","garam cup","alarm snooze","taazi hawa"],aiMsg:"Kal subah aaram se uthna, din accha jayega."},
+{id:"khana",cat:"Kal ka khana",q:"Kal tumhe sabse zyada kis khane ki craving hogi?",options:["Ghar ka khana","Chaat ya street food","Pizza ya burger","Meetha kuch"],clues:["maa ke haath","teekha tangy","cheesy","mithaas"],aiMsg:"Kal jo khao, maze se khao."},
+{id:"dost",cat:"Kal ka message",q:"Kal tum sabse pehle kis ko message karoge?",options:["Best friend ko","Family ko","Kaam wale saathi ko","Kisi ko nahi, offline rahunga"],clues:["yaar","ghar","team","shaanti"],aiMsg:"Kal ek purane dost ko yaad kar lena."},
+{id:"goal",cat:"Kal ka chhota goal",q:"Kal tumhara sabse bada chhota goal kya hoga?",options:["Padhai ya seekhna","Kaam khatm karna","Safai aur setting","Aaram, full recharge"],clues:["nayi cheez","list tick","sab jagah par","slow day"],aiMsg:"Kal ek chhota kaam pura karke khud ko shabashi dena."},
+{id:"shaam",cat:"Kal ki shaam",q:"Kal shaam ko tum kya karna pasand karoge?",options:["Doston ke saath bahar","Ghar par film ya series","Music aur akela time","Family ke saath baithna"],clues:["adda","screen time","gaane","sab saath"],aiMsg:"Kal shaam apne liye thoda waqt nikaalna."},
+{id:"khushi",cat:"Kal ki khushi",q:"Kal tumhe sabse zyada khushi kis baat se milegi?",options:["Koi acchi khabar","Accha khana","Kisi ki muskurahat","Apna kaam pura hona"],clues:["surprise","svaad","pyaari si","mehnat rang"],aiMsg:"Kal chhoti khushiyon par dhyaan dena."},
+{id:"gaana",cat:"Kal ka mood",q:"Kal tumhara gaana wala mood kaisa hoga?",options:["Purane gaane, sukoon","Dance number, full energy","Romantic slow gaane","Bina music, shaanti"],clues:["golden era","thumka","dil se","khamoshi"],aiMsg:"Kal apna pasandeeda gaana zor se sunna."},
+{id:"seekh",cat:"Kal ki seekh",q:"Kal tum kya naya try karne ka sochoge?",options:["Nayi recipe","Naya hobby","Nayi jagah ghoomna","Kuch nahi, routine hi sahi"],clues:["kitchen experiment","haath ki kala","nayi gali","roz jaisa"],aiMsg:"Kal kuch chhota sa naya try karna, maza aayega."},
+{id:"safar",cat:"Kal ka safar",q:"Kal tum kahin jaoge to kaise jaoge?",options:["Paidale, aaram se","Bike ya scooter se","Bus ya metro se","Ghar par hi rahunga"],clues:["kadam kadam","hawa tez","ticket line","sofa mode"],aiMsg:"Kal safar me aas paas ki duniya bhi dekhna."},
+{id:"paisa",cat:"Kal ka kharcha",q:"Kal tumhara sabse pehla kharcha kis par hoga?",options:["Nashta ya chai","Recharge ya bill","Kuch chhoti shopping","Bachat, kharcha zero"],clues:["subah ki bhook","phone zinda","bag bhar gaya","gullak khush"],aiMsg:"Kal kharcha soch kar, khushi bina soche."},
+{id:"mausam",cat:"Kal ka mausam plan",q:"Kal baarish aa gayi to tum kya karoge?",options:["Pakode aur chai","Khidki se baarish dekhunga","Bheegne nikal jaunga","Plan cancel, ghar par"],clues:["garam plate","boondein","masti full","blanket"],aiMsg:"Kal mausam jaisa bhi ho, mood apna rakho."},
+{id:"photo",cat:"Kal ki photo",q:"Kal tum sabse pehle kis ki photo kheenchoge?",options:["Khane ki","Apni selfie","Aasman ya nature","Family ya dost"],clues:["plate ready","angle set","neela upar","sab smile"],aiMsg:"Kal ek photo aisi lena jo baad me hasaye."},
+{id:"khel",cat:"Kal ka khel",q:"Kal free time mila to kaunsa khel kheloge?",options:["Cricket ya outdoor","Phone game","Board ya card game","Khel nahi, so jaunga"],clues:["bat ball","level up","adda jama","neend jeeti"],aiMsg:"Kal thoda khelna, dimag fresh rahega."},
+{id:"sapna",cat:"Kal ka sapna",q:"Kal raat sapne me tum kahan honge?",options:["Pahadon me","Samundar kinare","Apne purane ghar","Kisi nayi city me"],clues:["thandi hawa","lehrein","yaadein","nayi sadkein"],aiMsg:"Kal sapna accha aaye, subah yaad bhi rahe."},
+{id:"surprise",cat:"Kal ka surprise",q:"Kal tum kise chhota surprise doge?",options:["Mummy papa ko","Best friend ko","Khud ko","Kisi ko nahi, kal dekhenge"],clues:["ghar ki khushi","yaar khush","treat day","wait karo"],aiMsg:"Kal kisi ke chehre par smile lana."},
+{id:"raat",cat:"Kal ki raat",q:"Kal sone se pehle aakhri kaam kya hoga?",options:["Phone scroll","Kitab padhna","Kal ki planning","Music sunte sunte neend"],clues:["screen light","panna palta","list ready","slow gaana"],aiMsg:"Kal raat phone jaldi side me rakhna."}
 ];
-
-var S = {
-  mode:null, myName:"", partnerName:"Dost",
-  prompts:[], round:0, scoreMe:0, scorePartner:0,
-  myData:null, partnerData:null, myGuess:null, partnerGuess:null,
-  history:[], capsuleDeleted:false,
-  peer:null, conn:null, isHost:false, roomCode:"", onlineReady:false,
-  passTurn:1, muted:false, demoOpen:false, pendingClueFromPartner:null
-};
-
-var app = document.getElementById("app");
-var toastEl = document.getElementById("toast");
-var toastTimer = null;
-function toast(msg){
-  toastEl.textContent = msg;
-  toastEl.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+var S={mode:null,myName:"Main",partnerName:"Dost",prompts:[],round:0,scoreMe:0,scorePartner:0,myData:null,partnerData:null,myGuess:null,partnerGuess:null,history:[],peer:null,conn:null,isHost:false,roomCode:"",onlineReady:false,passTurn:1,muted:false,view:"3d",capsuleOpen:false};
+var app=document.getElementById("app"),toastEl=document.getElementById("toast"),toastTimer=null;
+function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show")},2600)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function shuffle(a){var x=a.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=x[i];x[i]=x[j];x[j]=t}return x}
+function tomorrowLabel(){var d=new Date();d.setDate(d.getDate()+1);var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return d.getDate()+" "+m[d.getMonth()]+" "+d.getFullYear()}
+document.getElementById("tomorrowPill").textContent="Kal, "+tomorrowLabel()+" ke liye capsule";
+var audioCtx=null;
+function beep(f,dur,delay,type){if(S.muted)return;try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();var t=audioCtx.currentTime+(delay||0);var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}}
+function sndClick(){beep(620,.08,0,"triangle")}
+function sndSeal(){beep(440,.14,0,"triangle");beep(660,.16,.1,"triangle")}
+function sndReveal(){beep(523,.16,0);beep(659,.16,.12);beep(784,.24,.24)}
+function sndWin(){[523,659,784,1046].forEach(function(f,i){beep(f,.22,i*.13,"triangle")})}
+document.getElementById("soundBtn").onclick=function(){S.muted=!S.muted;this.textContent=S.muted?"Awaaz: Off":"Awaaz: On";if(!S.muted)sndClick()};
+var three=null;
+function setCapsule(open,label){S.capsuleOpen=open;document.getElementById("bigcap").classList.toggle("open",open);if(label)document.getElementById("capLabel").textContent=label}
+function setView(v){
+  S.view=v;
+  document.getElementById("view2d").classList.toggle("on",v==="2d");
+  document.getElementById("view3d").classList.toggle("on",v==="3d");
+  document.getElementById("stage2d").hidden=(v!=="2d");
+  if(three)three.renderer.domElement.style.display=(v==="3d")?"block":"none";
+  if(v==="3d"&&!three)init3D();
+  if(v==="3d"&&three)resize3D();
 }
-function esc(s){
-  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-  });
-}
-function shuffle(arr){
-  var a = arr.slice();
-  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
-  return a;
-}
-function tomorrowLabel(){
-  var d = new Date(); d.setDate(d.getDate()+1);
-  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  return d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
-}
-
-/* Soft sound engine */
-var audioCtx = null;
-function beep(freq, dur, delay, type){
-  if(S.muted) return;
+document.getElementById("view2d").onclick=function(){sndClick();setView("2d")};
+document.getElementById("view3d").onclick=function(){sndClick();setView("3d")};
+function init3D(){
+  if(typeof THREE==="undefined"){setView("2d");return}
   try{
-    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state === "suspended") audioCtx.resume();
-    var t = audioCtx.currentTime + (delay||0);
-    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = type || "sine"; o.frequency.value = freq;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.12, t+0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t+(dur||0.18));
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(t); o.stop(t+(dur||0.18)+0.05);
-  }catch(e){}
+    var stage=document.getElementById("stage");
+    var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    stage.insertBefore(renderer.domElement,document.getElementById("capLabel"));
+    var scene=new THREE.Scene();
+    var camera=new THREE.PerspectiveCamera(42,2,.1,100);camera.position.set(0,1.4,7.2);camera.lookAt(0,.2,0);
+    scene.add(new THREE.AmbientLight(0xffffff,.75));
+    var sun=new THREE.DirectionalLight(0xffe3ae,1.1);sun.position.set(3,5,4);scene.add(sun);
+    var fill=new THREE.PointLight(0x7fd4ff,.7,20);fill.position.set(-4,2,3);scene.add(fill);
+    var group=new THREE.Group();scene.add(group);
+    function half(color,left){
+      var g=new THREE.Group();
+      var mat=new THREE.MeshStandardMaterial({color:color,roughness:.32,metalness:.08});
+      var cyl=new THREE.Mesh(new THREE.CylinderGeometry(.82,.82,1.5,36),mat);
+      cyl.rotation.z=Math.PI/2;cyl.position.x=left?-.75:.75;g.add(cyl);
+      var cap=new THREE.Mesh(new THREE.SphereGeometry(.82,36,24),mat);
+      cap.position.x=left?-1.5:1.5;g.add(cap);
+      var ring=new THREE.Mesh(new THREE.TorusGeometry(.83,.055,12,40),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.25}));
+      ring.rotation.y=Math.PI/2;ring.position.x=left?-.02:.02;g.add(ring);
+      return g;
+    }
+    var leftHalf=half(0xf06414,true),rightHalf=half(0x0e9b8f,false);
+    group.add(leftHalf);group.add(rightHalf);
+    var core=new THREE.Mesh(new THREE.SphereGeometry(.5,28,20),new THREE.MeshStandardMaterial({color:0xffd23c,emissive:0xffb703,emissiveIntensity:.9,roughness:.2}));
+    core.scale.setScalar(.01);group.add(core);
+    var ground=new THREE.Mesh(new THREE.CircleGeometry(3.4,40),new THREE.MeshStandardMaterial({color:0x9fd98f,roughness:1}));
+    ground.rotation.x=-Math.PI/2;ground.position.y=-1.55;scene.add(ground);
+    var sunBall=new THREE.Mesh(new THREE.SphereGeometry(.55,24,18),new THREE.MeshBasicMaterial({color:0xffd23c}));
+    sunBall.position.set(2.9,1.9,-2.4);scene.add(sunBall);
+    for(var i=0;i<42;i++){var st=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),new THREE.MeshBasicMaterial({color:0xffffff}));st.position.set((Math.random()-.5)*10,Math.random()*3.6-.4,-2.8-Math.random());scene.add(st)}
+    group.rotation.z=-.32;
+    three={renderer:renderer,scene:scene,camera:camera,group:group,left:leftHalf,right:rightHalf,core:core,openAmt:0,t:0};
+    resize3D();
+    (function loop(){
+      requestAnimationFrame(loop);
+      if(S.view!=="3d")return;
+      three.t+=.016;
+      var target=S.capsuleOpen?1:0;
+      three.openAmt+=(target-three.openAmt)*.07;
+      var o=three.openAmt;
+      three.left.position.x=-o*1.15;three.left.rotation.z=o*.5;
+      three.right.position.x=o*1.15;three.right.rotation.z=-o*.5;
+      three.core.scale.setScalar(Math.max(.01,o*(1+Math.sin(three.t*4)*.08)));
+      three.group.position.y=Math.sin(three.t*1.6)*.14;
+      three.group.rotation.y=Math.sin(three.t*.7)*.35;
+      renderer.render(scene,camera);
+    })();
+  }catch(e){three=null;setView("2d")}
 }
-function sndClick(){ beep(620,0.09,0,"triangle"); }
-function sndSeal(){ beep(440,0.16,0,"sine"); beep(660,0.2,0.12,"sine"); }
-function sndReveal(){ beep(523,0.18,0,"triangle"); beep(659,0.18,0.13,"triangle"); beep(784,0.3,0.26,"triangle"); }
-function sndWin(){ beep(659,0.16,0,"triangle"); beep(784,0.16,0.14,"triangle"); beep(1047,0.34,0.28,"triangle"); }
-
-document.getElementById("muteBtn").addEventListener("click", function(){
-  S.muted = !S.muted;
-  this.textContent = S.muted ? "Awaaz: Off" : "Awaaz: On";
-  if(!S.muted) sndClick();
-  toast(S.muted ? "Awaaz band ho gayi" : "Awaaz chalu ho gayi");
-});
-document.getElementById("shareBtn").addEventListener("click", function(){ shareGame(); });
-function shareGame(){
-  var text = "Kal Ka Main khelo. Apne kal ka prediction seal karo, clue do, dost guess karega ki kal tum kya karoge. " + GAME_URL;
-  if(navigator.share){
-    navigator.share({title:"Kal Ka Main | KhelAdda", text:text, url:GAME_URL}).catch(function(){});
-  }else if(navigator.clipboard){
-    navigator.clipboard.writeText(text).then(function(){ toast("Link copy ho gaya, dost ko bhejo"); }, function(){ toast(GAME_URL); });
-  }else{ toast(GAME_URL); }
+function resize3D(){
+  if(!three)return;
+  var stage=document.getElementById("stage");
+  var w=stage.clientWidth||600,h=Math.max(230,Math.min(320,w*.42));
+  three.renderer.setSize(w,h);
+  three.camera.aspect=w/h;three.camera.updateProjectionMatrix();
 }
-
-/* Stars */
-(function(){
-  var box = document.getElementById("stars"), html = "";
-  for(var i=0;i<42;i++){
-    html += '<i style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*70)+'%;animation-delay:'+(Math.random()*3)+'s"></i>';
-  }
-  box.innerHTML = html;
-})();
-
+window.addEventListener("resize",resize3D);
+function curPrompt(){return S.prompts[S.round]}
+function readName(){var el=document.getElementById("nameInput");var v=el?el.value.trim():"";S.myName=v||"Main"}
 function scoreBar(){
-  var p = S.prompts[S.round];
-  return '<div class="scorebar">' +
-    '<div class="scorebox"><div class="who">'+esc(S.myName||"Main")+'</div><div class="pts">'+S.scoreMe+'</div></div>' +
-    '<div class="roundpill">Round '+(S.round+1)+' / '+TOTAL_ROUNDS+'</div>' +
-    '<div class="scorebox"><div class="who">'+esc(S.partnerName)+'</div><div class="pts">'+S.scorePartner+'</div></div>' +
-    '</div><div class="progress"><i style="width:'+((S.round)/TOTAL_ROUNDS*100)+'%"></i></div>';
+  return '<div class="scorebar"><div class="scorebox"><div class="who">'+esc(S.myName)+'</div><div class="pts">'+S.scoreMe+'</div></div>'+
+  '<div class="roundpill">Round '+(S.round+1)+' / '+TOTAL_ROUNDS+'</div>'+
+  '<div class="scorebox"><div class="who">'+esc(S.partnerName)+'</div><div class="pts">'+S.scorePartner+'</div></div></div>'+
+  '<div class="progress"><i style="width:'+Math.round(S.round/TOTAL_ROUNDS*100)+'%"></i></div>';
 }
-
-/* ---------- HOME : first screen explains the game ---------- */
 function renderHome(prefillRoom){
-  S.mode = null;
-  app.innerHTML =
-  '<section class="hero">' +
-    '<div class="capsule-art" aria-hidden="true"><div class="lid">Kal ke liye seal</div><div class="sunrise"></div><div class="horizon"></div><div class="ring"></div></div>' +
-    '<h1><span class="kal">Kal Ka</span> <span class="main">Main</span></h1>' +
-    '<p class="tagline">Aaj apne kal ke liye ek chhota sa capsule seal karo. Dost clue padh kar guess karega ki kal tum kya karoge.</p>' +
-  '</section>' +
-
-  '<section class="card" aria-label="Game ke baare me">' +
-    '<h2>Ye game kya hai?</h2>' +
-    '<p>Ye ek future self wala dostana game hai. Har round me tum kal ke baare me apna prediction chunte ho, apne kal wale khud ke liye ek chhota message likhte ho, aur ek clue dete ho. Phir dusra khiladi sirf clue dekh kar guess karta hai ki tumne kya chuna tha. Sahi guess par point milta hai. Kul '+TOTAL_ROUNDS+' round hote hain, aur aakhir me tumhara time capsule banta hai jise tum export ya delete kar sakte ho.</p>' +
-    '<div class="example"><b>Ek example samjho</b>' +
-      '<p>Sawaal: Kal subah uthte hi tum sabse pehle kya karoge?<br>' +
-      'Tumne chuna: Chai ya coffee piyunga. Clue diya: garam cup.<br>' +
-      'Future self message: Kal subah aaram se uthna, din accha jayega.<br>' +
-      'Ab dost sirf garam cup clue dekh kar guess karega. Sahi guess, ek point.</p>' +
-    '</div>' +
-  '</section>' +
-
-  '<section class="card" aria-label="Kaise khelein">' +
-    '<h2>Kaise khelein?</h2>' +
-    '<div class="steps">' +
-      '<div class="step"><div class="n">1</div><div><b>Apna kal chuno</b><span>Sawaal padho aur 4 options me se woh chuno jo kal sach me hone wala lagta hai.</span></div></div>' +
-      '<div class="step"><div class="n">2</div><div><b>Message aur clue do</b><span>Apne kal wale khud ke liye ek chhota message likho, chaaho to skip bhi kar sakte ho. Phir dost ke liye ek chhota clue do.</span></div></div>' +
-      '<div class="step"><div class="n">3</div><div><b>Dost guess karega</b><span>Dost ko tumhara jawab nahi dikhega, sirf clue dikhega. Woh guess karega, tum bhi uska guess karoge.</span></div></div>' +
-      '<div class="step"><div class="n">4</div><div><b>Capsule khulega</b><span>Dono ke jawab aur message khulenge, point milega. Aakhir me poora capsule export ya delete kar sakte ho.</span></div></div>' +
-    '</div>' +
-    '<p class="hint" style="margin-top:13px">Ye sirf maza ke liye hai. Isme sehat ya paise ko lekar koi prediction nahi hota, aur personal baat likhna bilkul tumhari marzi hai, har jagah skip ka option hai.</p>' +
-  '</section>' +
-
-  '<section class="card" aria-label="Khel shuru karo">' +
-    '<h2>Khel shuru karo</h2>' +
-    '<label class="flabel" for="nameInput">Tumhara naam (chaaho to khaali chhodo)</label>' +
-    '<input type="text" id="nameInput" maxlength="18" placeholder="Jaise Aarav, Priya, ya bas Main" autocomplete="off">' +
-    '<div class="modes">' +
-      '<button class="modebtn" id="modeOnline" type="button"><span class="ic" aria-hidden="true">&#128101;</span><span><b>Dost ke saath Room</b><span>Room banao ya code se judo. Do alag phone par, QR ya WhatsApp invite se.</span></span><span class="go">&#8594;</span></button>' +
-      '<button class="modebtn" id="modeSolo" type="button"><span class="ic" aria-hidden="true">&#129302;</span><span><b>Solo, AI Dost ke saath</b><span>Akela khelo. AI Dost computer hai, woh apna capsule banayega aur tumhara guess karega.</span></span><span class="go">&#8594;</span></button>' +
-      '<button class="modebtn" id="modePass" type="button"><span class="ic" aria-hidden="true">&#128241;</span><span><b>Ek hi phone, Pass and Play</b><span>Do dost ek hi phone baari baari pakad kar khelo.</span></span><span class="go">&#8594;</span></button>' +
-    '</div>' +
-    '<div class="btnrow"><button class="ghostbtn" id="demoBtn" type="button">Demo capsule dekho, khel kaisa dikhega</button></div>' +
-    '<div id="demoBox"></div>' +
+  cleanupPeer(false);
+  S.mode=null;S.history=[];S.round=0;S.scoreMe=0;S.scorePartner=0;
+  setCapsule(false,"Capsule band hai. Jawab seal karo, phir guess par khulega.");
+  app.innerHTML=
+  '<section class="card"><div class="kicker">Ye game kya hai?</div><h2>Kal tum kya karoge, dost guess karega</h2>'+
+  '<p>Har round ek sawaal aayega kal ke baare me. Tum apna sach wala jawab capsule me seal karoge aur ek chhota clue doge. Dost sirf clue dekh kar guess karega. Sahi guess par dost ko 1 point. Phir ulta, tum dost ka capsule guess karoge. Kul '+TOTAL_ROUNDS+' round, aakhri 2 round me clue sirf ek chhota shabd hoga, isliye mushkil badhegi.</p>'+
+  '<div class="example"><b>Ek example samjho</b><p>Sawaal: Kal subah uthte hi tum sabse pehle kya karoge?<br>Tumne chuna: Chai ya coffee piyunga. Clue diya: garam cup.<br>Dost sirf garam cup clue dekh kar guess karega. Sahi guess, ek point.</p></div></section>'+
+  '<section class="card"><div class="kicker">Kaise khelein?</div><h2>Teen step, bas</h2><div class="steps">'+
+  '<div class="step"><span class="n">1</span><b>Jawab seal karo</b>Kal ke sawaal ka apna jawab chuno, chhota clue likho, chaaho to kal wale khud ke liye message bhi.</div>'+
+  '<div class="step"><span class="n">2</span><b>Clue se guess karo</b>Dost ka clue padho aur 4 jawabon me se sahi wala guess karo.</div>'+
+  '<div class="step"><span class="n">3</span><b>Capsule kholo</b>2D ya 3D capsule khulega, sahi guess par point, aakhir me poora time capsule milega.</div>'+
+  '</div></section>'+
+  '<section class="card"><div class="kicker">Khel shuru karo</div><h2>Mode chuno</h2>'+
+  '<label class="flabel" for="nameInput">Tumhara naam (chaaho to khaali chhodo)</label>'+
+  '<input type="text" id="nameInput" maxlength="18" placeholder="Jaise Aarav, Priya, ya bas Main" autocomplete="off">'+
+  '<div class="modes">'+
+  '<button class="modebtn" id="soloBtn" type="button"><b>Solo khelo</b><span>Kal Dost ke saath. Wo tumhara clue guess karega, tum uska.</span></button>'+
+  '<button class="modebtn" id="roomBtn" type="button"><b>Room me khelo</b><span>Room code banao, dost apne phone se jodega.</span></button>'+
+  '<button class="modebtn" id="passBtn" type="button"><b>Ek phone, 2 dost</b><span>Phone pass karke baari baari seal aur guess karo.</span></button>'+
+  '</div>'+
+  (prefillRoom?'<p class="statusline">Dost ke room code ke saath aaye ho. Naam likho aur Room me khelo dabao, code pehle se bhara milega.</p>':'')+
   '</section>';
-
-  function readName(){
-    var v = document.getElementById("nameInput").value.trim();
-    S.myName = v || "Main";
+  document.getElementById("soloBtn").onclick=function(){readName();sndClick();startGame("solo")};
+  document.getElementById("passBtn").onclick=function(){readName();sndClick();startGame("pass")};
+  document.getElementById("roomBtn").onclick=function(){readName();sndClick();renderLobby(prefillRoom||"")};
+}
+function startGame(mode){
+  S.mode=mode;S.prompts=shuffle(PROMPTS).slice(0,TOTAL_ROUNDS);S.round=0;S.scoreMe=0;S.scorePartner=0;S.history=[];
+  if(mode==="solo")S.partnerName="Kal Dost";
+  if(mode==="pass")S.partnerName="Dost 2";
+  resetRound();renderWrite();
+}
+function resetRound(){S.myData=null;S.partnerData=null;S.myGuess=null;S.partnerGuess=null;S.passTurn=1;setCapsule(false,"Round "+(S.round+1)+". Capsule band hai, jawab seal karo.")}
+function clueLimit(){return S.round>=TOTAL_ROUNDS-2?14:40}
+function renderWrite(){
+  var p=curPrompt();
+  var who=S.mode==="pass"?(S.passTurn===1?S.myName:S.partnerName):S.myName;
+  var sel=null,skipped=false;
+  app.innerHTML=scoreBar()+
+  '<section class="card"><div class="kicker">'+esc(p.cat)+' · '+esc(who)+' ki baari, capsule seal karo</div>'+
+  '<div class="prompt">'+esc(p.q)+'</div>'+
+  '<p class="hint">Apna sach wala jawab chuno. '+(S.mode==="pass"?"Dost ko mat dikhao.":"Dost ko sirf clue dikhega, jawab nahi.")+'</p>'+
+  '<div class="options" id="optBox" role="radiogroup" aria-label="Apna jawab chuno">'+
+  p.options.map(function(o,i){return '<button class="opt" type="button" role="radio" aria-checked="false" data-i="'+i+'"><span class="dot"></span>'+esc(o)+'</button>'}).join("")+
+  '</div>'+
+  '<label class="flabel" for="clueInput">Dost ke liye clue '+(clueLimit()===14?"(aakhri round, sirf ek chhota shabd)":"(ek do shabd)")+'</label>'+
+  '<input type="text" id="clueInput" maxlength="'+clueLimit()+'" placeholder="Jaise garam cup" autocomplete="off">'+
+  '<div class="chips" id="clueChips">'+p.clues.map(function(c){return '<button class="chip" type="button" data-clue="'+esc(c)+'">'+esc(c)+'</button>'}).join("")+
+  '<button class="chip" type="button" data-clue="koi clue nahi">Koi clue nahi</button></div>'+
+  '<label class="flabel" for="msgInput">Kal wale khud ke liye message (marzi hai)</label>'+
+  '<textarea id="msgInput" rows="2" maxlength="140" placeholder="Kal ke liye ek pyaari si line"></textarea>'+
+  '<div class="btnrow two"><button class="ghostbtn" id="skipMsg" type="button">Message skip karo</button>'+
+  '<button class="primary" id="sealBtn" type="button" disabled>Capsule seal karo</button></div>'+
+  '<p class="hint">Pehle ek jawab chuno aur clue likho, phir seal karo.</p></section>';
+  var sealBtn=document.getElementById("sealBtn"),clueInput=document.getElementById("clueInput"),msgInput=document.getElementById("msgInput");
+  function validate(){sealBtn.disabled=!(sel!==null&&clueInput.value.trim().length>0)}
+  document.getElementById("optBox").addEventListener("click",function(e){
+    var b=e.target.closest(".opt");if(!b)return;sndClick();sel=+b.dataset.i;
+    this.querySelectorAll(".opt").forEach(function(x){x.classList.toggle("sel",x===b);x.setAttribute("aria-checked",x===b?"true":"false")});
+    validate();
+  });
+  document.getElementById("clueChips").addEventListener("click",function(e){
+    var b=e.target.closest(".chip");if(!b)return;sndClick();clueInput.value=b.dataset.clue.slice(0,clueLimit());validate();
+  });
+  clueInput.addEventListener("input",validate);
+  document.getElementById("skipMsg").onclick=function(){skipped=true;msgInput.value="";msgInput.disabled=true;this.textContent="Message skip ho gaya";sndClick()};
+  sealBtn.onclick=function(){sndSeal();onSealed({choice:sel,clue:clueInput.value.trim(),message:skipped?"":msgInput.value.trim()})};
+  app.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function aiMakeData(p){var i=Math.floor(Math.random()*p.options.length);return{choice:i,clue:Math.random()<.78?p.clues[i]:"koi clue nahi",message:p.aiMsg}}
+function aiGuess(p,clue){
+  var c=(clue||"").toLowerCase();
+  for(var i=0;i<p.clues.length;i++){var words=p.clues[i].toLowerCase().split(" ");
+    for(var w=0;w<words.length;w++){if(words[w].length>2&&c.indexOf(words[w])>-1&&Math.random()<.85)return i}}
+  return Math.floor(Math.random()*p.options.length);
+}
+function onSealed(data){
+  if(S.mode==="solo"){S.myData=data;S.partnerData=aiMakeData(curPrompt());renderGuess()}
+  else if(S.mode==="pass"){
+    if(S.passTurn===1){S.myData=data;S.passTurn=2;renderPassScreen("seal")}
+    else{S.partnerData=data;renderPassScreen("guess1")}
+  }else if(S.mode==="room"){
+    S.myData=data;sendMsg({t:"sealed",round:S.round,data:data});
+    if(S.partnerData)renderGuess();else renderWaiting("Tumhara capsule seal ho gaya. Dost ke seal karne ka intezaar hai.");
   }
-  document.getElementById("modeOnline").addEventListener("click", function(){ readName(); sndClick(); renderLobby(prefillRoom||""); });
-  document.getElementById("modeSolo").addEventListener("click", function(){ readName(); sndClick(); startGame("solo"); });
-  document.getElementById("modePass").addEventListener("click", function(){ readName(); sndClick(); startGame("pass"); });
-  document.getElementById("demoBtn").addEventListener("click", function(){
+}
+function renderPassScreen(next){
+  var who=next==="seal"?S.partnerName:(next==="guess1"?S.myName:S.partnerName);
+  var what=next==="seal"?"apna capsule seal karega":(next==="guess1"?"dost ka clue guess karega":"tumhara clue guess karega");
+  setCapsule(false,"Phone pass karo. Capsule band hai.");
+  app.innerHTML=scoreBar()+'<section class="card sealed"><div class="lock" aria-hidden="true">&#128241;</div>'+
+  '<h2>Phone '+esc(who)+' ko do</h2><p>Ab '+esc(who)+' '+what+'. Screen mat dikhao.</p>'+
+  '<div class="btnrow"><button class="primary" id="passGo" type="button">Phone mil gaya, aage badho</button></div></section>';
+  document.getElementById("passGo").onclick=function(){
     sndClick();
-    S.demoOpen = !S.demoOpen;
-    document.getElementById("demoBox").innerHTML = S.demoOpen ?
-      '<div class="example"><b>Demo capsule, sirf samajhne ke liye</b>' +
-      '<p>Kal ki tareekh: '+tomorrowLabel()+'<br>' +
-      'Sawaal: Kal shaam ko tum kya karna pasand karoge?<br>' +
-      'Chuna gaya jawab: Doston ke saath bahar. Clue: adda.<br>' +
-      'Future self message: Kal shaam phone side me rakh kar doston ke saath hasna.<br>' +
-      'Dost ka guess sahi nikla, use 1 point mila. Asli khel me aise hi '+TOTAL_ROUNDS+' round ke baad tumhara apna capsule banega.</p></div>' : "";
-    this.textContent = S.demoOpen ? "Demo capsule band karo" : "Demo capsule dekho, khel kaisa dikhega";
+    if(next==="seal")renderWrite();
+    else if(next==="guess1")renderGuess();
+    else renderPartnerGuessPass();
+  };
+}
+function renderWaiting(msg){
+  app.innerHTML=scoreBar()+'<section class="card sealed"><div class="lock" aria-hidden="true">&#128274;</div>'+
+  '<h2>Capsule seal ho gaya</h2><p>'+esc(msg)+'</p><p style="color:var(--sky);font-weight:900">Dost ka intezaar hai<span class="waitdots">...</span></p></section>';
+}
+function guessCard(who,clueName,clue){
+  var p=curPrompt();
+  return '<section class="card"><div class="kicker">Guess karo · '+esc(who)+' ki baari</div>'+
+  '<div class="prompt">'+esc(p.q)+'</div>'+
+  '<p class="hint">'+esc(clueName)+' ne ye clue diya hai. Uska jawab guess karo.</p>'+
+  '<div class="cluebig">&ldquo;'+esc(clue)+'&rdquo;</div>'+
+  '<div class="options" id="guessBox" role="radiogroup" aria-label="Apna guess chuno">'+
+  p.options.map(function(o,i){return '<button class="opt" type="button" role="radio" aria-checked="false" data-i="'+i+'"><span class="dot"></span>'+esc(o)+'</button>'}).join("")+
+  '</div><div class="btnrow"><button class="primary" id="lockGuess" type="button" disabled>Guess lock karo, capsule kholo</button></div></section>';
+}
+function wireGuess(done){
+  var sel=null,lock=document.getElementById("lockGuess");
+  document.getElementById("guessBox").addEventListener("click",function(e){
+    var b=e.target.closest(".opt");if(!b)return;sndClick();sel=+b.dataset.i;
+    this.querySelectorAll(".opt").forEach(function(x){x.classList.toggle("sel",x===b);x.setAttribute("aria-checked",x===b?"true":"false")});
+    lock.disabled=false;
   });
-  window.scrollTo(0,0);
+  lock.onclick=function(){sndClick();done(sel)};
 }
-
-/* ---------- ONLINE LOBBY ---------- */
-function renderLobby(prefillRoom){
-  S.mode = "online";
-  app.innerHTML =
-  '<section class="card">' +
-    '<div class="kicker">Dost ke saath room</div>' +
-    '<h2 style="margin-top:5px">Room banao ya dost ke room me judo</h2>' +
-    '<p>Ek dost room banayega, dusra code, QR ya WhatsApp link se judega. Dono ke judte hi khel shuru ho jayega. Tumhara jawab aur message tab tak chhupa rahega jab tak capsule nahi khulta, dost ko sirf clue dikhega.</p>' +
-    '<div class="btnrow"><button class="primary" id="createRoom" type="button">Naya room banao</button></div>' +
-    '<div id="roomArea"></div>' +
-    '<div class="orline">ya</div>' +
-    '<label class="flabel" for="joinCode">Dost ka room code daalo</label>' +
-    '<input type="text" id="joinCode" maxlength="6" placeholder="Jaise K7PX2Q" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em;text-align:center;font-size:1.2rem" value="'+esc(prefillRoom)+'">' +
-    '<div class="btnrow"><button class="secondary" id="joinRoom" type="button">Room me judo</button></div>' +
-    '<p class="statusline" id="lobbyStatus"></p>' +
-    '<div class="btnrow"><button class="ghostbtn" id="backHome" type="button">&#8592; Wapas, dusra mode chuno</button></div>' +
-  '</section>';
-
-  document.getElementById("backHome").addEventListener("click", function(){ cleanupPeer(); renderHome(); });
-  document.getElementById("createRoom").addEventListener("click", createRoom);
-  document.getElementById("joinRoom").addEventListener("click", function(){
-    var code = document.getElementById("joinCode").value.trim().toUpperCase();
-    if(code.length < 4){ setLobbyStatus("Sahi room code daalo, dost se pooch kar dekho.", true); return; }
-    joinRoom(code);
+function renderGuess(){
+  setCapsule(false,S.partnerName+" ka capsule band hai. Clue padho, guess karo.");
+  app.innerHTML=scoreBar()+guessCard(S.myName,S.partnerName,S.partnerData.clue);
+  wireGuess(onGuessLocked);
+  app.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderPartnerGuessPass(){
+  app.innerHTML=scoreBar()+guessCard(S.partnerName,S.myName,S.myData.clue);
+  wireGuess(function(sel){S.partnerGuess=sel;showReveal()});
+}
+function onGuessLocked(sel){
+  S.myGuess=sel;
+  if(S.mode==="solo"){S.partnerGuess=aiGuess(curPrompt(),S.myData.clue);showReveal()}
+  else if(S.mode==="pass"){renderPassScreen("guess2")}
+  else if(S.mode==="room"){
+    sendMsg({t:"guess",round:S.round,guess:sel});
+    if(S.partnerGuess!==null)showReveal();else renderWaiting("Tumhara guess lock ho gaya. Dost ke guess ka intezaar hai.");
+  }
+}
+function capsuleCard(who,data,guess,guesserName,p,cls){
+  var ok=guess===data.choice;
+  return '<div class="capsule '+cls+'"><div class="who">'+esc(who)+' ka capsule · clue: &ldquo;'+esc(data.clue)+'&rdquo;</div>'+
+  '<div class="choice">'+esc(p.options[data.choice])+'</div>'+
+  (data.message?'<p class="msg">&ldquo;'+esc(data.message)+'&rdquo;</p>':'')+
+  '<div class="verdict '+(ok?"ok":"no")+'">'+(ok?esc(guesserName)+" ka guess bilkul sahi, 1 point mila.":esc(guesserName)+" ne guess kiya tha: "+esc(p.options[guess])+". Koi baat nahi, clue thoda tricky tha.")+'</div></div>';
+}
+function showReveal(){
+  var p=curPrompt();
+  var meRight=S.myGuess===S.partnerData.choice;
+  var partnerRight=S.partnerGuess===S.myData.choice;
+  if(meRight)S.scoreMe++;if(partnerRight)S.scorePartner++;
+  S.history.push({prompt:p.q,myChoice:p.options[S.myData.choice],myClue:S.myData.clue,myMessage:S.myData.message,partnerChoice:p.options[S.partnerData.choice],partnerClue:S.partnerData.clue,partnerMessage:S.partnerData.message});
+  setCapsule(true,"Capsule khul gaya. Kal ka jawab saamne hai.");
+  sndReveal();if(meRight)setTimeout(sndWin,350);
+  var last=S.round>=TOTAL_ROUNDS-1;
+  app.innerHTML=scoreBar()+
+  '<section class="card"><div class="kicker">'+esc(p.cat)+' · Capsule khul gaya</div>'+
+  '<div class="prompt">'+esc(p.q)+'</div><div class="revealgrid">'+
+  capsuleCard(S.myName,S.myData,S.partnerGuess,S.partnerName,p,"mine")+
+  capsuleCard(S.partnerName,S.partnerData,S.myGuess,S.myName,p,"theirs")+
+  '</div><div class="btnrow"><button class="primary" id="nextBtn" type="button">'+(last?"Final capsule dekho":"Agla round khelo")+'</button></div></section>';
+  document.getElementById("nextBtn").onclick=function(){
+    sndClick();
+    if(last){renderFinal();return}
+    S.round++;resetRound();renderWrite();
+  };
+  app.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function capsuleText(){
+  var lines=["Kal Ka Main Pro, Mera Time Capsule","Kal ki tareekh: "+tomorrowLabel(),"Score: "+S.myName+" "+S.scoreMe+", "+S.partnerName+" "+S.scorePartner,""];
+  S.history.forEach(function(h,i){
+    lines.push("Round "+(i+1)+": "+h.prompt);
+    lines.push(S.myName+": "+h.myChoice+" (clue: "+h.myClue+")"+(h.myMessage?" Message: "+h.myMessage:""));
+    lines.push(S.partnerName+": "+h.partnerChoice+" (clue: "+h.partnerClue+")"+(h.partnerMessage?" Message: "+h.partnerMessage:""));
+    lines.push("");
   });
-  if(prefillRoom){ setLobbyStatus("Invite link se aaye ho. Naam upar wali screen par tha, ab bas Room me judo dabao."); }
-  window.scrollTo(0,0);
+  lines.push("KhelAdda, "+GAME_URL);
+  return lines.join("\n");
 }
-function setLobbyStatus(msg, isErr){
-  var el = document.getElementById("lobbyStatus");
-  if(el){ el.textContent = msg; el.className = "statusline" + (isErr ? " err" : ""); }
+function renderFinal(){
+  var headline=S.scoreMe>S.scorePartner?S.myName+" jeet gaya, kal ko sabse accha pehchana.":
+    S.scoreMe<S.scorePartner?S.partnerName+" jeet gaya, tumhe khoob pehchanta hai.":
+    "Barabari. Dono ek dusre ko barabar pehchante ho.";
+  setCapsule(true,"Poora time capsule khul gaya. Kal, "+tomorrowLabel()+".");
+  sndWin();
+  app.innerHTML=scoreBar()+
+  '<section class="card sealed" style="padding-bottom:8px"><div class="lock" aria-hidden="true">&#127749;</div>'+
+  '<h2>'+esc(headline)+'</h2><p>Kal, '+tomorrowLabel()+' ke liye tumhara time capsule taiyaar hai.</p></section>'+
+  '<section class="card"><div class="kicker">Tumhara time capsule</div><h2>Kal ke saare jawab</h2>'+
+  S.history.map(function(h,i){
+    return '<div class="historyitem"><b>Round '+(i+1)+'.</b> '+esc(h.prompt)+'<br>'+
+    esc(S.myName)+': <b>'+esc(h.myChoice)+'</b> (clue: '+esc(h.myClue)+')'+(h.myMessage?'<br><i>&ldquo;'+esc(h.myMessage)+'&rdquo;</i>':'')+'<br>'+
+    esc(S.partnerName)+': <b>'+esc(h.partnerChoice)+'</b> (clue: '+esc(h.partnerClue)+')'+(h.partnerMessage?'<br><i>&ldquo;'+esc(h.partnerMessage)+'&rdquo;</i>':'')+'</div>';
+  }).join("")+
+  '<div class="btnrow two"><button class="secondary" id="downloadBtn" type="button">Capsule download karo</button>'+
+  '<button class="ghostbtn" id="deleteBtn" type="button">Capsule delete karo</button></div>'+
+  '<div class="btnrow two"><button class="primary" id="againBtn" type="button">Phir se khelo</button>'+
+  '<button class="ghostbtn" id="homeBtn" type="button">Mode badlo</button></div>'+
+  '<p class="hint">Capsule sirf is page par hai. Page band karte hi chala jayega, chaaho to download kar lo.</p></section>';
+  document.getElementById("downloadBtn").onclick=function(){
+    var blob=new Blob([capsuleText()],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kal-ka-main-capsule.txt";a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Capsule download ho gaya");
+  };
+  document.getElementById("deleteBtn").onclick=function(){
+    S.history=[];setCapsule(false,"Capsule delete ho gaya.");
+    app.innerHTML='<section class="card sealed"><div class="lock" aria-hidden="true">&#128465;</div><h2>Capsule delete ho gaya</h2>'+
+    '<p>Is phone par ab koi message ya prediction nahi bacha.</p>'+
+    '<div class="btnrow"><button class="primary" id="againBtn2" type="button">Naya khel shuru karo</button></div></section>';
+    document.getElementById("againBtn2").onclick=function(){renderHome("")};
+  };
+  document.getElementById("againBtn").onclick=function(){
+    sndClick();
+    if(S.mode==="room"){
+      if(S.isHost){S.prompts=shuffle(PROMPTS).slice(0,TOTAL_ROUNDS);sendMsg({t:"start",name:S.myName,promptIds:S.prompts.map(function(p){return p.id})});startRoomGame()}
+      else{sendMsg({t:"restart"});renderWaiting("Naya khel shuru ho raha hai. Host ke start karne ka intezaar hai.")}
+    }else startGame(S.mode);
+  };
+  document.getElementById("homeBtn").onclick=function(){sndClick();renderHome("")};
+  app.scrollIntoView({behavior:"smooth",block:"start"});
 }
-function peerIdFor(code){ return "kheladda-kalka-main-" + code.toLowerCase(); }
-function makeCode(){
-  var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", out = "";
-  for(var i=0;i<6;i++) out += chars[Math.floor(Math.random()*chars.length)];
-  return out;
+function makeCode(){var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";for(var i=0;i<6;i++)c+=chars[Math.floor(Math.random()*chars.length)];return c}
+function peerIdFor(code){return "kheladda-kalkamain-"+code.toLowerCase()}
+function renderLobby(prefill){
+  app.innerHTML='<section class="card"><div class="kicker">Dost ke saath room</div>'+
+  '<h2>Room banao ya dost ke room me judo</h2>'+
+  '<p>Dono apne apne phone se kheloge. Ek room banaye, dusra code daale ya QR scan kare.</p>'+
+  '<div class="btnrow"><button class="primary" id="createRoom" type="button">Naya room banao</button></div>'+
+  '<div id="roomArea"></div><div class="orline">ya</div>'+
+  '<label class="flabel" for="joinCode">Dost ka room code daalo</label>'+
+  '<input type="text" id="joinCode" maxlength="6" placeholder="Jaise K7PX2A" autocomplete="off" style="text-transform:uppercase" value="'+esc(prefill||"")+'">'+
+  '<div class="btnrow"><button class="secondary" id="joinRoom" type="button">Room me judo</button></div>'+
+  '<p class="statusline" id="lobbyStatus"></p>'+
+  '<div class="btnrow"><button class="ghostbtn" id="backHome" type="button">&#8592; Wapas, dusra mode chuno</button></div></section>';
+  document.getElementById("backHome").onclick=function(){renderHome("")};
+  document.getElementById("createRoom").onclick=function(){sndClick();createRoom()};
+  document.getElementById("joinRoom").onclick=function(){
+    var code=document.getElementById("joinCode").value.trim().toUpperCase();
+    if(code.length<4){toast("Sahi room code daalo");return}
+    sndClick();joinRoom(code);
+  };
+  app.scrollIntoView({behavior:"smooth",block:"start"});
 }
-function cleanupPeer(){
-  try{ if(S.conn) S.conn.close(); }catch(e){}
-  try{ if(S.peer) S.peer.destroy(); }catch(e){}
-  S.conn = null; S.peer = null; S.onlineReady = false;
-}
-function peerUnavailable(){
-  setLobbyStatus("Room service abhi nahi jud pa rahi. Internet check karo, ya Solo AI Dost ya Pass and Play khelo.", true);
-}
+function setLobbyStatus(m){var el=document.getElementById("lobbyStatus");if(el)el.textContent=m}
+function peerUnavailable(){setLobbyStatus("Room connection abhi nahi ban raha. Internet check karke phir try karo, ya Solo khelo.")}
 function createRoom(){
-  if(typeof Peer === "undefined"){ peerUnavailable(); return; }
-  cleanupPeer();
-  S.isHost = true;
-  S.roomCode = makeCode();
-  setLobbyStatus("Room ban raha hai, ek pal ruko.");
-  S.peer = new Peer(peerIdFor(S.roomCode));
-  S.peer.on("open", function(){
-    var link = GAME_URL + "?room=" + S.roomCode;
-    var wa = "https://wa.me/?text=" + encodeURIComponent("Kal Ka Main khelo mere saath. Mere room me judo, code " + S.roomCode + " hai. Link: " + link);
-    document.getElementById("roomArea").innerHTML =
-      '<div class="roomcode" aria-label="Room code '+S.roomCode+'">'+S.roomCode+'</div>' +
-      '<div id="qrbox" aria-label="Room join karne ka QR code"></div>' +
-      '<p class="hint" style="text-align:center">Dost QR scan kare, ya code daale, ya WhatsApp link khole.</p>' +
-      '<div class="btnrow two">' +
-        '<button class="ghostbtn" id="copyInvite" type="button">Invite link copy karo</button>' +
-        '<a class="secondary" style="display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:16px;min-height:52px;font-weight:900" href="'+wa+'" target="_blank" rel="noopener">WhatsApp par bhejo</a>' +
-      '</div>';
-    try{ if(typeof QRCode !== "undefined") new QRCode(document.getElementById("qrbox"), {text:link, width:168, height:168}); }catch(e){}
-    document.getElementById("copyInvite").addEventListener("click", function(){
-      if(navigator.clipboard) navigator.clipboard.writeText(link).then(function(){ toast("Invite link copy ho gaya"); });
-      else toast(link);
-    });
-    setLobbyStatus("Room taiyaar hai. Dost ke judne ka intezaar hai.");
+  if(typeof Peer==="undefined"){peerUnavailable();return}
+  cleanupPeer(false);S.isHost=true;S.roomCode=makeCode();
+  setLobbyStatus("Room ban raha hai...");
+  try{S.peer=new Peer(peerIdFor(S.roomCode))}catch(e){peerUnavailable();return}
+  S.peer.on("open",function(){
+    var area=document.getElementById("roomArea");if(!area)return;
+    var invite=GAME_URL+"?room="+S.roomCode;
+    area.innerHTML='<div class="roomcode" aria-label="Room code '+S.roomCode+'">'+S.roomCode+'</div>'+
+    '<div id="qrbox" aria-label="Room join karne ka QR code"></div>'+
+    '<p class="hint" style="text-align:center">Dost QR scan kare, ya code daale, ya invite link khole. Dost judte hi khel shuru hoga.</p>'+
+    '<div class="btnrow two"><button class="ghostbtn" id="copyInvite" type="button">Invite link copy karo</button>'+
+    '<a class="ghostbtn" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center" href="https://wa.me/?text='+encodeURIComponent("Kal Ka Main Pro khelo mere saath. Room code "+S.roomCode+" hai, ya ye link kholo: "+invite)+'" target="_blank" rel="noopener">WhatsApp par bhejo</a></div>';
+    try{if(typeof QRCode!=="undefined")new QRCode(document.getElementById("qrbox"),{text:invite,width:170,height:170})}catch(e){}
+    document.getElementById("copyInvite").onclick=function(){
+      if(navigator.clipboard)navigator.clipboard.writeText(invite).then(function(){toast("Invite link copy ho gaya")});
+      else toast(invite);
+    };
+    setLobbyStatus("Room taiyaar hai. Dost ka intezaar hai...");
   });
-  S.peer.on("connection", function(conn){ setupConn(conn); });
-  S.peer.on("error", function(err){
-    if(err && err.type === "unavailable-id"){ createRoom(); return; }
+  S.peer.on("connection",function(conn){S.conn=conn;setupConn()});
+  S.peer.on("error",function(err){
+    if(err&&err.type==="unavailable-id"){createRoom();return}
     peerUnavailable();
   });
 }
 function joinRoom(code){
-  if(typeof Peer === "undefined"){ peerUnavailable(); return; }
-  cleanupPeer();
-  S.isHost = false;
-  S.roomCode = code;
-  setLobbyStatus("Dost ke room se jud rahe hain, ek pal ruko.");
-  S.peer = new Peer();
-  S.peer.on("open", function(){
-    var conn = S.peer.connect(peerIdFor(code), {reliable:true});
-    setupConn(conn);
+  if(typeof Peer==="undefined"){peerUnavailable();return}
+  cleanupPeer(false);S.isHost=false;S.roomCode=code;
+  setLobbyStatus("Room me jud rahe hain...");
+  try{S.peer=new Peer()}catch(e){peerUnavailable();return}
+  S.peer.on("open",function(){
+    S.conn=S.peer.connect(peerIdFor(code),{reliable:true});
+    setupConn();
+    setTimeout(function(){if(!S.onlineReady)setLobbyStatus("Dost ka room nahi mila. Code check karo, dost ne room khula rakha hai ya nahi.")},9000);
   });
-  S.peer.on("error", function(){ peerUnavailable(); });
+  S.peer.on("error",function(){peerUnavailable()});
 }
-function setupConn(conn){
-  S.conn = conn;
-  conn.on("open", function(){
-    S.onlineReady = true;
-    sendMsg({t:"hello", name:S.myName});
-    setLobbyStatus("Dost jud gaya. Khel shuru ho raha hai.");
-  });
-  conn.on("data", onPeerMsg);
-  conn.on("close", function(){
-    if(S.mode === "online" && S.prompts.length){
-      toast("Dost ka connection toot gaya");
-      renderDisconnected();
+function setupConn(){
+  S.conn.on("open",function(){
+    S.onlineReady=true;
+    sendMsg({t:"hello",name:S.myName});
+    if(S.isHost){
+      S.prompts=shuffle(PROMPTS).slice(0,TOTAL_ROUNDS);
+      sendMsg({t:"start",name:S.myName,promptIds:S.prompts.map(function(p){return p.id})});
+      startRoomGame();
     }
   });
-  conn.on("error", function(){ peerUnavailable(); });
+  S.conn.on("data",onPeerMsg);
+  S.conn.on("close",renderDisconnected);
+  S.conn.on("error",renderDisconnected);
 }
-function sendMsg(obj){
-  try{ if(S.conn && S.conn.open) S.conn.send(obj); }catch(e){}
+function startRoomGame(){
+  S.mode="room";S.round=0;S.scoreMe=0;S.scorePartner=0;S.history=[];
+  resetRound();renderWrite();
+  toast("Dost jud gaya, khel shuru");
 }
 function onPeerMsg(m){
-  if(!m || !m.t) return;
-  if(m.t === "hello"){
-    S.partnerName = (m.name || "Dost").slice(0,18);
-    if(S.isHost){
-      var ids = shuffle(PROMPTS).slice(0,TOTAL_ROUNDS).map(function(p){ return p.id; });
-      sendMsg({t:"start", ids:ids, name:S.myName});
-      beginRounds(ids);
-    }
+  if(!m||!m.t)return;
+  if(m.t==="hello"){S.partnerName=m.name||"Dost"}
+  else if(m.t==="start"){
+    S.partnerName=m.name||"Dost";
+    S.prompts=m.promptIds.map(function(id){return PROMPTS.filter(function(p){return p.id===id})[0]}).filter(Boolean);
+    startRoomGame();
   }
-  else if(m.t === "start"){
-    S.partnerName = (m.name || "Dost").slice(0,18);
-    beginRounds(m.ids);
+  else if(m.t==="sealed"&&m.round===S.round){
+    S.partnerData=m.data;
+    if(S.myData&&S.myGuess===null)renderGuess();
   }
-  else if(m.t === "clue"){
-    S.pendingClueFromPartner = m.clue;
-    maybeGoGuess();
+  else if(m.t==="guess"&&m.round===S.round){
+    S.partnerGuess=m.guess;
+    if(S.myGuess!==null)showReveal();
   }
-  else if(m.t === "guess"){
-    S.partnerGuess = m.guess;
-    maybeRevealOnline();
-  }
-  else if(m.t === "reveal"){
-    S.partnerData = m.data;
-    maybeShowReveal();
-  }
-  else if(m.t === "next"){
-    S.round = m.round;
-    resetRoundState();
-    renderWrite();
-  }
-  else if(m.t === "again"){
-    if(!S.isHost){ /* host sends fresh start */ }
+  else if(m.t==="restart"&&S.isHost){
+    S.prompts=shuffle(PROMPTS).slice(0,TOTAL_ROUNDS);
+    sendMsg({t:"start",name:S.myName,promptIds:S.prompts.map(function(p){return p.id})});
+    startRoomGame();
   }
 }
+function sendMsg(m){try{if(S.conn&&S.conn.open)S.conn.send(m)}catch(e){}}
 function renderDisconnected(){
-  app.innerHTML =
-  '<section class="card sealed"><div class="lock" aria-hidden="true">&#128268;</div>' +
-  '<h2>Dost ka connection toot gaya</h2>' +
-  '<p>Internet check karke naya room banao, ya tab tak Solo AI Dost ke saath khelo. Tumhara capsule is phone par hi tha, kahin save nahi hua.</p>' +
+  if(S.mode!=="room")return;
+  S.onlineReady=false;
+  app.innerHTML='<section class="card sealed"><div class="lock" aria-hidden="true">&#128268;</div>'+
+  '<h2>Dost ka connection toot gaya</h2><p>Room band ho gaya hai. Naya room bana kar phir khelo, ya Solo try karo.</p>'+
   '<div class="btnrow"><button class="primary" id="dcHome" type="button">Home par jao</button></div></section>';
-  document.getElementById("dcHome").addEventListener("click", function(){ cleanupPeer(); renderHome(); });
+  document.getElementById("dcHome").onclick=function(){renderHome("")};
 }
-
-/* ---------- GAME START ---------- */
-function startGame(mode){
-  S.mode = mode;
-  if(mode === "solo") S.partnerName = "AI Dost (computer)";
-  if(mode === "pass") S.partnerName = "Dost 2";
-  var ids = shuffle(PROMPTS).slice(0,TOTAL_ROUNDS).map(function(p){ return p.id; });
-  beginRounds(ids);
+function cleanupPeer(keepMode){
+  try{if(S.conn)S.conn.close()}catch(e){}
+  try{if(S.peer)S.peer.destroy()}catch(e){}
+  S.conn=null;S.peer=null;S.onlineReady=false;
+  if(!keepMode&&S.mode==="room")S.mode=null;
 }
-function beginRounds(ids){
-  S.prompts = ids.map(function(id){
-    for(var i=0;i<PROMPTS.length;i++) if(PROMPTS[i].id === id) return PROMPTS[i];
-    return PROMPTS[0];
-  });
-  S.round = 0; S.scoreMe = 0; S.scorePartner = 0;
-  S.history = []; S.capsuleDeleted = false;
-  resetRoundState();
-  renderWrite();
-}
-function resetRoundState(){
-  S.myData = null; S.partnerData = null;
-  S.myGuess = null; S.partnerGuess = null;
-  S.pendingClueFromPartner = null;
-  S.passTurn = 1;
-  S._revealShown = false; S._scored = false; S._revealSent = false;
-}
-function curPrompt(){ return S.prompts[S.round]; }
-
-/* ---------- WRITE PHASE ---------- */
-function renderWrite(){
-  var p = curPrompt();
-  var whoWriting = S.myName || "Main";
-  if(S.mode === "pass") whoWriting = (S.passTurn === 1 ? (S.myName||"Main") : "Dost 2");
-  var sel = -1, skippedMsg = false;
-
-  app.innerHTML = scoreBar() +
-  '<section class="card">' +
-    '<div class="kicker">'+esc(p.cat)+' &middot; '+esc(whoWriting)+' ka capsule</div>' +
-    '<div class="prompt">'+esc(p.q)+'</div>' +
-    '<p>Apna sach wala jawab chuno. '+(S.mode==="solo" ? "AI Dost ko sirf tumhara clue dikhega, jawab nahi." : "Dost ko sirf tumhara clue dikhega, jawab capsule khulne par hi dikhega.")+'</p>' +
-    '<div class="options" id="optBox" role="radiogroup" aria-label="Apna jawab chuno">' +
-      p.options.map(function(o,i){
-        return '<button class="opt" type="button" role="radio" aria-checked="false" data-i="'+i+'"><span class="dot"></span>'+esc(o)+'</button>';
-      }).join("") +
-    '</div>' +
-    '<label class="flabel" for="clueInput">Dost ke liye ek chhota clue</label>' +
-    '<input type="text" id="clueInput" maxlength="40" placeholder="Ek do shabd, jaise garam cup" autocomplete="off">' +
-    '<div class="chips" id="clueChips">' +
-      p.clues.map(function(c){ return '<button class="chip" type="button" data-clue="'+esc(c)+'">'+esc(c)+'</button>'; }).join("") +
-      '<button class="chip" type="button" data-clue="koi clue nahi">Koi clue nahi</button>' +
-    '</div>' +
-    '<label class="flabel" for="msgInput">Kal wale khud ke liye message (marzi hai)</label>' +
-    '<textarea id="msgInput" maxlength="180" placeholder="Jaise, kal aaram se uthna aur dost ko call karna. Personal baat mat likho agar nahi chahte."></textarea>' +
-    '<div class="btnrow two">' +
-      '<button class="ghostbtn" id="skipMsg" type="button">Message skip karo</button>' +
-      '<button class="primary" id="sealBtn" type="button" disabled>Capsule seal karo</button>' +
-    '</div>' +
-    '<p class="hint" id="writeHint">Pehle ek jawab chuno aur clue likho, phir seal karo. Message skip karne se koi point nahi katega.</p>' +
-  '</section>';
-
-  var sealBtn = document.getElementById("sealBtn");
-  var clueInput = document.getElementById("clueInput");
-  var msgInput = document.getElementById("msgInput");
-  function validate(){
-    sealBtn.disabled = !(sel >= 0 && clueInput.value.trim().length >= 2);
-  }
-  document.getElementById("optBox").addEventListener("click", function(e){
-    var btn = e.target.closest(".opt"); if(!btn) return;
-    sel = parseInt(btn.getAttribute("data-i"),10);
-    sndClick();
-    var all = this.querySelectorAll(".opt");
-    for(var i=0;i<all.length;i++){
-      all[i].classList.toggle("sel", i===sel);
-      all[i].setAttribute("aria-checked", i===sel ? "true" : "false");
-    }
-    validate();
-  });
-  document.getElementById("clueChips").addEventListener("click", function(e){
-    var chip = e.target.closest(".chip"); if(!chip) return;
-    clueInput.value = chip.getAttribute("data-clue");
-    sndClick(); validate();
-  });
-  clueInput.addEventListener("input", validate);
-  document.getElementById("skipMsg").addEventListener("click", function(){
-    skippedMsg = true;
-    msgInput.value = "";
-    msgInput.placeholder = "Message skip ho gaya. Koi baat nahi, capsule bina message ke seal hoga.";
-    toast("Message skip ho gaya");
-    sndClick();
-  });
-  sealBtn.addEventListener("click", function(){
-    var data = {
-      choice: sel,
-      clue: clueInput.value.trim().slice(0,40),
-      message: skippedMsg ? "" : msgInput.value.trim().slice(0,180),
-      skipped: skippedMsg || !msgInput.value.trim()
-    };
-    sndSeal();
-    onSealed(data);
-  });
-  window.scrollTo(0,0);
-}
-
-function onSealed(data){
-  if(S.mode === "solo"){
-    S.myData = data;
-    S.partnerData = aiMakeData(curPrompt());
-    renderGuess();
-  }
-  else if(S.mode === "pass"){
-    if(S.passTurn === 1){
-      S.myData = data;
-      renderPassScreen("Dost 2 ko phone do", "Tumhara capsule seal ho gaya aur chhupa hai. Ab Dost 2 apna capsule banayega, woh tumhara jawab nahi dekh payega.", function(){
-        S.passTurn = 2; renderWrite();
-      });
-    }else{
-      S.partnerData = data;
-      renderPassScreen((S.myName||"Main") + " ko phone wapas do", "Dono capsule seal ho gaye. Ab pehle tum Dost 2 ke clue se guess karoge.", function(){
-        S.passTurn = 1; renderGuess();
-      });
-    }
-  }
-  else if(S.mode === "online"){
-    S.myData = data;
-    sendMsg({t:"clue", clue:data.clue});
-    renderWaiting("Capsule seal ho gaya", "Dost ko sirf tumhara clue gaya hai, jawab aur message abhi chhupe hain. Dost ke seal karte hi guess wala hissa khulega.");
-    maybeGoGuess();
-  }
-}
-function renderWaiting(title, text){
-  app.innerHTML = scoreBar() +
-  '<section class="card sealed"><div class="lock" aria-hidden="true">&#128274;</div>' +
-  '<h2>'+esc(title)+'</h2><p>'+esc(text)+'</p>' +
-  '<p style="margin-top:12px;color:var(--sky);font-weight:900">Dost ka intezaar hai<span class="waitdots">...</span></p></section>';
-  window.scrollTo(0,0);
-}
-function renderPassScreen(title, text, next){
-  app.innerHTML = scoreBar() +
-  '<section class="card sealed"><div class="lock" aria-hidden="true">&#128241;</div>' +
-  '<h2>'+esc(title)+'</h2><p>'+esc(text)+'</p>' +
-  '<div class="btnrow"><button class="primary" id="passGo" type="button">Phone mil gaya, aage badho</button></div></section>';
-  document.getElementById("passGo").addEventListener("click", function(){ sndClick(); next(); });
-  window.scrollTo(0,0);
-}
-function maybeGoGuess(){
-  if(S.mode !== "online") return;
-  if(S.myData && S.pendingClueFromPartner !== null){
-    S.partnerData = {choice:null, clue:S.pendingClueFromPartner, message:"", skipped:false};
-    renderGuess();
-  }
-}
-
-/* ---------- AI DOST ---------- */
-function aiMakeData(p){
-  var choice = Math.floor(Math.random()*p.options.length);
-  return {choice:choice, clue:p.clues[choice], message:p.aiMsg, skipped:false};
-}
-function aiGuess(p, myData){
-  var clue = (myData.clue||"").toLowerCase();
-  var match = -1;
-  for(var i=0;i<p.clues.length;i++){
-    var words = p.clues[i].toLowerCase().split(" ");
-    for(var w=0;w<words.length;w++){
-      if(words[w].length > 2 && clue.indexOf(words[w]) !== -1) match = i;
-    }
-  }
-  if(match >= 0 && Math.random() < 0.8) return match;
-  if(Math.random() < 0.35) return myData.choice;
-  var others = [0,1,2,3].filter(function(i){ return i !== myData.choice; });
-  return others[Math.floor(Math.random()*others.length)];
-}
-
-/* ---------- GUESS PHASE ---------- */
-function renderGuess(){
-  var p = curPrompt();
-  var guesserName, targetName, clue;
-  if(S.mode === "pass" && S.passTurn === 2){
-    guesserName = "Dost 2"; targetName = S.myName || "Main"; clue = S.myData.clue;
-  }else{
-    guesserName = S.myName || "Main"; targetName = S.partnerName; clue = S.partnerData.clue;
-  }
-  var sel = -1;
-  app.innerHTML = scoreBar() +
-  '<section class="card">' +
-    '<div class="kicker">Guess karo &middot; '+esc(guesserName)+' ki baari</div>' +
-    '<div class="prompt">'+esc(p.q)+'</div>' +
-    '<p>'+esc(targetName)+' ne ye clue diya hai. Clue padh kar guess karo ki usne kya chuna hoga.</p>' +
-    '<div class="cluebig">&ldquo;'+esc(clue)+'&rdquo;</div>' +
-    '<div class="options" id="guessBox" role="radiogroup" aria-label="Apna guess chuno">' +
-      p.options.map(function(o,i){
-        return '<button class="opt" type="button" role="radio" aria-checked="false" data-i="'+i+'"><span class="dot"></span>'+esc(o)+'</button>';
-      }).join("") +
-    '</div>' +
-    '<div class="btnrow"><button class="primary" id="lockGuess" type="button" disabled>Guess lock karo, capsule kholo</button></div>' +
-  '</section>';
-
-  var lockBtn = document.getElementById("lockGuess");
-  document.getElementById("guessBox").addEventListener("click", function(e){
-    var btn = e.target.closest(".opt"); if(!btn) return;
-    sel = parseInt(btn.getAttribute("data-i"),10);
-    sndClick();
-    var all = this.querySelectorAll(".opt");
-    for(var i=0;i<all.length;i++){
-      all[i].classList.toggle("sel", i===sel);
-      all[i].setAttribute("aria-checked", i===sel ? "true" : "false");
-    }
-    lockBtn.disabled = false;
-  });
-  lockBtn.addEventListener("click", function(){
-    sndSeal();
-    onGuessLocked(sel);
-  });
-  window.scrollTo(0,0);
-}
-function onGuessLocked(sel){
-  if(S.mode === "solo"){
-    S.myGuess = sel;
-    S.partnerGuess = aiGuess(curPrompt(), S.myData);
-    showReveal();
-  }
-  else if(S.mode === "pass"){
-    if(S.passTurn === 1){
-      S.myGuess = sel;
-      renderPassScreen("Dost 2 ko phone do", "Tumhara guess lock ho gaya. Ab Dost 2 tumhare clue se guess karega, phir dono capsule khulenge.", function(){
-        S.passTurn = 2; renderGuess();
-      });
-    }else{
-      S.partnerGuess = sel;
-      showReveal();
-    }
-  }
-  else if(S.mode === "online"){
-    S.myGuess = sel;
-    sendMsg({t:"guess", guess:sel});
-    renderWaiting("Guess lock ho gaya", "Dost ke guess karte hi dono capsule khul jayenge.");
-    maybeRevealOnline();
-  }
-}
-function maybeRevealOnline(){
-  if(S.mode !== "online") return;
-  if(S.myGuess !== null && S.partnerGuess !== null && !S._revealSent){
-    S._revealSent = true;
-    sendMsg({t:"reveal", data:S.myData});
-    maybeShowReveal();
-  }
-}
-function maybeShowReveal(){
-  if(S.mode !== "online") return;
-  if(S.partnerData && S.partnerData.choice !== null && S.myGuess !== null && S.partnerGuess !== null){
-    showReveal();
-  }
-}
-
-/* ---------- REVEAL ---------- */
-function showReveal(){
-  if(S._revealShown) return;
-  S._revealShown = true;
-  var p = curPrompt();
-  var meRight = S.myGuess === S.partnerData.choice;
-  var partnerRight = S.partnerGuess === S.myData.choice;
-  if(!S._scored){
-    S._scored = true;
-    if(meRight) S.scoreMe += 1;
-    if(partnerRight) S.scorePartner += 1;
-    S.history.push({
-      prompt:p.q, cat:p.cat,
-      myChoice:p.options[S.myData.choice], myClue:S.myData.clue, myMessage:S.myData.skipped ? "" : S.myData.message,
-      partnerChoice:p.options[S.partnerData.choice], partnerClue:S.partnerData.clue,
-      partnerMessage:S.partnerData.skipped ? "" : S.partnerData.message,
-      meRight:meRight, partnerRight:partnerRight
-    });
-  }
-  sndReveal();
-  var last = S.round >= TOTAL_ROUNDS - 1;
-  function capsuleCard(cls, who, data, guess, guesser, right){
-    return '<div class="capsule '+cls+'">' +
-      '<div class="who">'+esc(who)+' ka capsule</div>' +
-      '<div class="choice">'+esc(p.options[data.choice])+'</div>' +
-      '<p class="msg">'+(data.skipped || !data.message ? "Message skip kiya tha, koi baat nahi." : "&ldquo;"+esc(data.message)+"&rdquo;")+'</p>' +
-      '<div class="verdict '+(right?"ok":"no")+'">' +
-        (right
-          ? esc(guesser)+' ka guess bilkul sahi, 1 point mila.'
-          : esc(guesser)+' ne guess kiya tha: '+esc(p.options[guess])+'. Koi baat nahi, clue thoda tricky tha.') +
-      '</div></div>';
-  }
-  app.innerHTML = scoreBar() +
-  '<section class="card">' +
-    '<div class="kicker">'+esc(p.cat)+' &middot; Capsule khul gaya</div>' +
-    '<div class="prompt">'+esc(p.q)+'</div>' +
-    '<div class="revealgrid">' +
-      capsuleCard("mine", S.myName||"Main", S.myData, S.partnerGuess, S.partnerName, partnerRight) +
-      capsuleCard("theirs", S.partnerName, S.partnerData, S.myGuess, S.myName||"Main", meRight) +
-    '</div>' +
-    '<div class="btnrow"><button class="primary" id="nextBtn" type="button">'+(last ? "Final capsule dekho" : "Agla round, naya sawaal")+'</button></div>' +
-  '</section>';
-
-  document.getElementById("nextBtn").addEventListener("click", function(){
-    sndClick();
-    if(last){ renderFinal(); return; }
-    if(S.mode === "online"){
-      if(S.isHost){
-        S.round += 1;
-        sendMsg({t:"next", round:S.round});
-        resetRoundState();
-        renderWrite();
-      }else{
-        renderWaiting("Agla round aa raha hai", "Room banane wala dost agla round shuru karega, bas ek pal.");
-      }
-    }else{
-      S.round += 1;
-      resetRoundState();
-      renderWrite();
-    }
-  });
-  window.scrollTo(0,0);
-}
-
-/* ---------- FINAL CAPSULE ---------- */
-function capsuleText(){
-  var lines = [];
-  lines.push("Kal Ka Main, mera time capsule");
-  lines.push("Kal ki tareekh: " + tomorrowLabel());
-  lines.push("Khiladi: " + (S.myName||"Main") + " aur " + S.partnerName);
-  lines.push("Score: " + (S.myName||"Main") + " " + S.scoreMe + ", " + S.partnerName + " " + S.scorePartner);
-  lines.push("");
-  S.history.forEach(function(h,i){
-    lines.push("Round " + (i+1) + ", " + h.cat);
-    lines.push("Sawaal: " + h.prompt);
-    lines.push((S.myName||"Main") + " ka prediction: " + h.myChoice + " (clue: " + h.myClue + ")");
-    if(h.myMessage) lines.push((S.myName||"Main") + " ka future self message: " + h.myMessage);
-    lines.push(S.partnerName + " ka prediction: " + h.partnerChoice + " (clue: " + h.partnerClue + ")");
-    if(h.partnerMessage) lines.push(S.partnerName + " ka future self message: " + h.partnerMessage);
-    lines.push("");
-  });
-  lines.push("KhelAdda par khelo: " + GAME_URL);
-  return lines.join("\n");
-}
-function renderFinal(){
-  sndWin();
-  var me = S.myName || "Main";
-  var headline, sub;
-  if(S.scoreMe > S.scorePartner){
-    headline = me + ", tum dost ko sabse accha jaante ho";
-    sub = "Tumne " + S.scoreMe + " sahi guess kiye, " + S.partnerName + " ne " + S.scorePartner + ". Kal apna capsule khol kar dekhna, prediction kitna sach hua.";
-  }else if(S.scorePartner > S.scoreMe){
-    headline = S.partnerName + " tumhe sabse accha jaanta hai";
-    sub = S.partnerName + " ne " + S.scorePartner + " sahi guess kiye, tumne " + S.scoreMe + ". Kal capsule khol kar dekhna, kis ka prediction sach hua.";
-  }else{
-    headline = "Barabari, dono ek dusre ko khoob jaante ho";
-    sub = "Dono ke " + S.scoreMe + " sahi guess hue. Kal capsule khol kar dekhna, prediction kitna sach hua.";
-  }
-  var historyHtml = S.capsuleDeleted
-    ? '<p>Capsule delete ho gaya hai. Is phone par ab koi message ya prediction nahi bacha.</p>'
-    : S.history.map(function(h,i){
-        return '<div class="historyitem"><b>Round '+(i+1)+', '+esc(h.cat)+'</b>' +
-          '<p>'+esc(h.prompt)+'</p>' +
-          '<p>'+esc(me)+': '+esc(h.myChoice)+(h.myMessage ? '<br>Message: &ldquo;'+esc(h.myMessage)+'&rdquo;' : '')+'</p>' +
-          '<p>'+esc(S.partnerName)+': '+esc(h.partnerChoice)+(h.partnerMessage ? '<br>Message: &ldquo;'+esc(h.partnerMessage)+'&rdquo;' : '')+'</p></div>';
-      }).join("");
-
-  app.innerHTML = scoreBar() +
-  '<section class="card sealed" style="padding-bottom:8px">' +
-    '<div class="lock" aria-hidden="true">&#127749;</div>' +
-    '<h2>'+esc(headline)+'</h2><p>'+esc(sub)+'</p>' +
-  '</section>' +
-  '<section class="finalcapsule" aria-label="Tumhara time capsule">' +
-    '<h3>Tumhara time capsule</h3>' +
-    '<p style="color:var(--muted);font-weight:800">Kal, '+tomorrowLabel()+' ke liye seal kiya gaya. Ye sirf is phone par hai, kahin save ya bheja nahi gaya. Chaaho to export karke apne paas rakho, chaaho to delete kar do.</p>' +
-    historyHtml +
-  '</section>' +
-  '<div class="btnrow two">' +
-    '<button class="secondary" id="exportBtn" type="button" '+(S.capsuleDeleted?"disabled style='opacity:.45'":"")+'>Capsule export karo</button>' +
-    '<button class="ghostbtn" id="copyCapsule" type="button" '+(S.capsuleDeleted?"disabled style='opacity:.45'":"")+'>Capsule copy karo</button>' +
-  '</div>' +
-  '<div class="btnrow">' +
-    '<button class="dangerbtn" id="deleteCapsule" type="button" '+(S.capsuleDeleted?"disabled style='opacity:.45'":"")+'>Capsule delete karo</button>' +
-    '<div id="deleteConfirm"></div>' +
-    '<button class="primary" id="playAgain" type="button">Phir se khelo</button>' +
-    '<button class="ghostbtn" id="shareScore" type="button">Score share karo, message private rahega</button>' +
-    '<button class="ghostbtn" id="finalHome" type="button">&#8592; Home, dusra mode chuno</button>' +
-  '</div>' +
-  '<p class="safety">Share me sirf score jayega, tumhare message aur prediction nahi jayenge.</p>';
-
-  document.getElementById("exportBtn").addEventListener("click", function(){
-    var blob = new Blob([capsuleText()], {type:"text/plain;charset=utf-8"});
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "kal-ka-main-capsule.txt";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-    toast("Capsule download ho gaya");
-    sndClick();
-  });
-  document.getElementById("copyCapsule").addEventListener("click", function(){
-    if(navigator.clipboard){
-      navigator.clipboard.writeText(capsuleText()).then(function(){ toast("Capsule copy ho gaya"); }, function(){ toast("Copy nahi ho paya, export try karo"); });
-    }else toast("Copy nahi ho paya, export try karo");
-  });
-  document.getElementById("deleteCapsule").addEventListener("click", function(){
-    document.getElementById("deleteConfirm").innerHTML =
-      '<div class="example" style="margin-top:0"><b>Pakka delete karein?</b>' +
-      '<p>Saare message aur prediction is phone se mit jayenge. Ye wapas nahi aayega.</p>' +
-      '<div class="btnrow two"><button class="dangerbtn" id="deleteYes" type="button">Haan, delete karo</button>' +
-      '<button class="ghostbtn" id="deleteNo" type="button">Nahi, rehne do</button></div></div>';
-    document.getElementById("deleteYes").addEventListener("click", function(){
-      S.history = []; S.capsuleDeleted = true;
-      S.myData = null; S.partnerData = null;
-      toast("Capsule delete ho gaya");
-      renderFinal();
-    });
-    document.getElementById("deleteNo").addEventListener("click", function(){
-      document.getElementById("deleteConfirm").innerHTML = "";
-    });
-  });
-  document.getElementById("playAgain").addEventListener("click", function(){
-    sndClick();
-    if(S.mode === "online"){
-      if(S.isHost){
-        var ids = shuffle(PROMPTS).slice(0,TOTAL_ROUNDS).map(function(p){ return p.id; });
-        sendMsg({t:"start", ids:ids, name:S.myName});
-        beginRounds(ids);
-      }else{
-        toast("Room banane wale dost ke phir shuru karne ka intezaar karo");
-        renderWaiting("Phir se khelne ke liye taiyaar", "Room banane wala dost naya khel shuru karega, bas ek pal.");
-      }
-    }else{
-      startGame(S.mode);
-    }
-  });
-  document.getElementById("shareScore").addEventListener("click", function(){
-    var text = "Kal Ka Main me mera score " + S.scoreMe + " raha, " + S.partnerName + " ka " + S.scorePartner + ". Apne kal ka capsule seal karo aur dost se guess karwao: " + GAME_URL;
-    if(navigator.share) navigator.share({title:"Kal Ka Main | KhelAdda", text:text, url:GAME_URL}).catch(function(){});
-    else if(navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ toast("Score copy ho gaya"); });
-    else toast(text);
-  });
-  document.getElementById("finalHome").addEventListener("click", function(){ cleanupPeer(); renderHome(); });
-  window.scrollTo(0,0);
-}
-
-/* Boot, invite link room code pehle se bhar do */
-(function(){
-  var room = "";
+document.getElementById("kaGameMode").onclick=async function(){
   try{
-    var params = new URLSearchParams(window.location.search);
-    room = (params.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
-  }catch(e){}
-  renderHome(room);
-  if(room) toast("Invite mila hai, Dost ke saath Room dabakar jud jao");
-})();
+    if(document.fullscreenElement){await document.exitFullscreen();if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}
+    else{await document.documentElement.requestFullscreen();try{await screen.orientation.lock("landscape")}catch(e){}}
+  }catch(e){toast("Full screen is browser me nahi khula")}
+};
+var prefill="";
+try{prefill=(new URLSearchParams(location.search).get("room")||"").toUpperCase().slice(0,6)}catch(e){}
+setView("3d");
+renderHome(prefill);
 </script>
-<style id="ka-responsive">html,body{max-width:100%;overflow-x:hidden!important}*{box-sizing:border-box}img,canvas{max-width:100%}button{min-height:44px}[class*="share" i],[id*="share" i]{display:none!important}#kaGameMode{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;width:44px;height:44px;min-height:44px;border-radius:50%;border:2px solid #fff;background:#111;color:#fff;font-size:18px;box-shadow:0 4px 14px #0008}@media(max-width:640px){body{font-size:16px}}</style>
-<button id="kaGameMode" aria-label="Game Mode full screen" title="Game Mode">⛶</button>
-<script id="ka-responsive-js">document.getElementById('kaGameMode').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}else{await document.documentElement.requestFullscreen();try{await screen.orientation.lock('landscape')}catch(e){}}}catch(e){}};</script><script src="/ka-common.js"></script></body>
+<script src="https://kheladda.pages.dev/ka-common.js"></script>
+</body>
 </html>
