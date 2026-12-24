@@ -79,6 +79,20 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
 .subBtns .btn{padding:13px 10px;font-size:14.5px}
 .menuFoot{margin:26px 0 2px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#8aa3b8;line-height:1.6}
 .menuFoot a{color:#ffd23f;text-decoration:none;font-weight:800}
+.flagship{border-radius:16px;padding:13px 14px;margin-bottom:16px;background:linear-gradient(120deg,rgba(216,31,38,.32),rgba(245,166,35,.22) 55%,rgba(20,83,45,.35));border:1.5px solid rgba(255,210,63,.65);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.flagship .ft{font-weight:900;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.flagship .ft em{font-style:normal;color:#ffd23f}
+.flagship .fs{font-size:12.5px;color:#e6eef6;line-height:1.45;margin:3px 0 10px}
+.quickRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quickBtn{border-radius:12px;padding:10px 6px;background:rgba(6,16,28,.72);border:1.5px solid rgba(255,255,255,.28);color:#fff;font-weight:900;font-size:12.5px;line-height:1.3}
+.quickBtn:hover{border-color:#ffd23f;background:rgba(6,16,28,.92)}
+.quickBtn span{display:block;font-size:19px;margin-bottom:2px}
+@media (max-width:560px){.quickRow{grid-template-columns:1fr 1fr}}
+.formatRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.formatBtn{border-radius:13px;padding:12px 8px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2);color:#eaf2f9;font-weight:900;font-size:13px;line-height:1.35}
+.formatBtn small{display:block;font-weight:700;color:#a9bfd2;font-size:11.5px;margin-top:2px}
+.formatBtn.sel{border-color:#ffd23f;background:rgba(255,210,63,.16);color:#ffd23f}
+@media (max-width:560px){.formatRow{grid-template-columns:1fr}}
 @media (max-width:560px){.featStrip{grid-template-columns:1fr 1fr 1fr}.feat .v{font-size:15px}.subBtns{grid-template-columns:1fr}}
 #showcaseTag{position:fixed;right:22px;bottom:22px;z-index:19;padding:12px 16px;pointer-events:none;max-width:340px}
 #showcaseTag .t{font-weight:900;font-size:15px}
@@ -216,17 +230,27 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
 <!-- ============ MENU / GARAGE ============ -->
 <div id="menu">
   <section id="menuLeft" class="panel">
+    <div class="flagship">
+      <div class="ft">&#11088; Flagship Game <em>Featured on KhelAdda</em></div>
+      <div class="fs">City streets, a full NH highway ring, mountain snow and winter fog. The hospital is now far across the map, so plan your route and use the highway to save time.</div>
+      <div class="quickRow">
+        <button class="quickBtn" data-quick="highway"><span>&#128739;</span>Highway Mission</button>
+        <button class="quickBtn" data-quick="mountain"><span>&#127956;</span>Mountain Snow</button>
+        <button class="quickBtn" data-quick="winter"><span>&#10052;</span>Winter Fog</button>
+        <button class="quickBtn" data-quick="champ"><span>&#127942;</span>5 Missions, 10 Min</button>
+      </div>
+    </div>
     <div style="display:flex;gap:14px;align-items:center">
       <span class="cross"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
-      <span class="chip"><span class="dot"></span> 10 Cities &middot; 15 Levels &middot; Room Race</span>
+      <span class="chip"><span class="dot"></span> 10 Cities &middot; 15 Levels &middot; Highway, Mountain, Winter</span>
     </div>
     <h1>Ambulance<br><span class="red">Wala</span> <span class="amber">Hero</span></h1>
-    <p class="tagline">Reach critical patients across <b>10 Indian cities</b> and deliver them to hospital in time. Every city has its own landmarks, traffic and weather.</p>
+    <p class="tagline">Reach critical patients across <b>10 Indian cities</b>, then race the far hospital through city traffic, the <b>NH highway ring</b>, mountain snow and winter fog. Every level puts the hospital on the far side of the map.</p>
 
     <div class="featStrip">
-      <div class="feat"><div class="v">130 <em>km/h</em></div><div class="l">Cruise speed</div></div>
-      <div class="feat"><div class="v">300 <em>km/h</em></div><div class="l">SPACE boost</div></div>
-      <div class="feat"><div class="v">B <em>/ CTRL</em></div><div class="l">Hard brake</div></div>
+      <div class="feat"><div class="v">300 <em>km/h</em></div><div class="l">SPACE boost, cruise 130</div></div>
+      <div class="feat"><div class="v">NH <em>Highway</em></div><div class="l">Fast ring road, toll and trucks</div></div>
+      <div class="feat"><div class="v">5 <em>in 10 min</em></div><div class="l">Room championship with friends</div></div>
     </div>
 
     <div class="missionCard">
@@ -284,7 +308,7 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
 </div>
 <div id="showcaseTag" class="panel">
   <div class="t">Hero Ambulance, Garage View</div>
-  <div class="s">Pick a city and the garage backdrop changes with it, from the Mumbai seafront to the pink walls of Jaipur. Pick a level to preview its weather too.</div>
+  <div class="s">Pick a level to preview its world, from the Mumbai seafront and Jaipur pink walls to mountain snow. The NH highway ring and the far hospital wait in every mission.</div>
 </div>
 
 <!-- ============ ROOM ============ -->
@@ -295,6 +319,12 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
     <p>Share the room code with friends. <b style="color:#fff">The same code means the same level, patient and hospital</b> on every phone and computer. Rival ambulances race beside you, your position updates live, and the race ends on a podium.</p>
     <div class="roomCode" id="roomCode">------</div>
     <p id="roomMission" style="text-align:center;font-weight:800;color:#ffd23f;margin:10px 0 0"></p>
+    <div class="formatRow" id="formatRow" aria-label="Room race format">
+      <button class="formatBtn sel" data-format="single">Single Race<small>One mission, fastest hero wins</small></button>
+      <button class="formatBtn" data-format="champ5">5 Missions in 10 Minutes<small>Most deliveries wins the room</small></button>
+      <button class="formatBtn" data-format="champ10">10 Mission Championship<small>City, highway, mountain, winter</small></button>
+    </div>
+    <p id="formatNote" style="margin:0 0 4px;font-size:13px">Every racer gets a different coloured ambulance. In a championship, each mission is a new city and route, and the winner is the hero with the most patients delivered. Score breaks a tie.</p>
     <div class="roomGrid">
       <div class="roomField">
         <label for="playerName">Your name</label>
@@ -325,7 +355,7 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
       <button class="btn btn-ghost" id="copyInviteBtn">Copy Invite</button>
     </div>
     <div class="riders" id="riderList"></div>
-    <div class="roomNote">Please note: live sync between phones is not available in this version, so the racers beside you are computer controlled and labelled Computer. Compete with friends using result codes. Finish your race, share your result code, and add your friends' codes below to build the podium.</div>
+    <div class="roomNote">Please note: live sync between phones is not available in this version, so the racers beside you are computer controlled and labelled Computer. Compete with friends using result codes. The same room code gives every friend the same mission sequence. Finish, share your result code, and add your friends' codes below to build the podium.</div>
     <h2 class="sec">Friends' Result Codes</h2>
     <div class="joinRow" style="margin-top:0">
       <input id="resultInput" placeholder="ENTER RESULT CODE" aria-label="Result code" style="letter-spacing:.04em">
@@ -361,11 +391,11 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
   <div id="mapWrap" class="panel">
     <canvas id="minimap" width="344" height="344"></canvas>
     <div class="l" id="mapCity">Delhi Map</div>
-    <div class="l" style="font-size:9.5px;letter-spacing:.02em;text-transform:none;line-height:1.5"><span style="color:#ff9f1c">■</span> Market <span style="color:#b388ff">■</span> Flyover <span style="color:#3ddc84">■</span> Shortcut<br><span style="color:#ff4740">✕</span> Road Closed, P / + at the edge shows direction</div>
+    <div class="l" style="font-size:9.5px;letter-spacing:.02em;text-transform:none;line-height:1.5"><span style="color:#2ee06f">■</span> NH Highway <span style="color:#ff9f1c">■</span> Market <span style="color:#b388ff">■</span> Flyover<br><span style="color:#3ddc84">■</span> Shortcut <span style="color:#ff4740">✕</span> Closed, P / + at the edge shows direction</div>
   </div>
 
   <div id="rivalBox" class="panel">
-    <div class="t">Room Race, Live Position</div>
+    <div class="t" id="rivalTitle">Room Race, Live Position</div>
     <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:7px"><span id="posBig">1 / 4</span><span id="posGap" style="font-size:12.5px;font-weight:800;color:#a9bfd2">You are leading</span></div>
     <div id="rivalRows"></div>
   </div>
@@ -376,6 +406,7 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
     <div class="row"><span>Coins</span><b id="hudCoinVal">0</b></div>
     <div class="row"><span>City</span><b id="cityVal">Delhi</b></div>
     <div class="row"><span>Hospital</span><b id="hospVal" style="font-family:Arial">—</b></div>
+    <div class="row"><span>Route</span><b id="routeVal" style="font-family:Arial">City</b></div>
     <div class="row"><span>Crashes</span><b id="crashVal">0</b></div>
   </div>
 
@@ -466,7 +497,9 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
     <p><b style="color:#fff">5. City routes.</b> The yellow alert at the top warns you about hazards ahead. Green shortcut lanes and the flyover save time. Roads marked with a red cross are closed, take the diversion. Crossing a signal with the siren on earns a bonus; running it in silence costs score.</p>
     <p><b style="color:#fff">6. Protect the patient.</b> Once the patient is on board, sharp turns, hard braking at 300 km/h, fast driving on footpaths and crashes all hurt the heartbeat. Slow down with S before corners. Drive fast, but drive clean; close overtakes earn bonus points.</p>
     <p><b style="color:#fff">7. Levels and weather.</b> Winning a level unlocks the next. Night levels switch the headlights on, rain makes the road slippery, fog hides the road ahead, and VIP convoys block the way until the siren moves them aside. Double patient levels send you out twice. Stars and coins unlock new ambulance designs.</p>
-    <p><b style="color:#fff">8. Room race.</b> Open Room Race from the menu, enter your name, choose 2 to 6 racers and share the code on WhatsApp. The same code opens the same mission for your friends. Rival ambulances appear on the road and map, your position updates live, and the race ends with a podium and your result code. Add a friend's result code in the room to compare, and use Room Race Rematch on the end screen to race again.</p>
+    <p><b style="color:#fff">8. Highway, mountain and winter.</b> A wide NH highway ring now circles every city, with fast trucks, a median, toll booths and green checkpoint gates that refill your boost. The hospital sits far beyond the highway, so crossing the city on the highway is often faster than cutting through traffic. Mountain levels add snow peaks, pine forest, rockfall and slippery bends. Winter levels add snowfall, icy patches and thick cold fog, so brake earlier and steer gently.</p>
+    <p><b style="color:#fff">9. Room championship.</b> Choose Single Race, 5 Missions in 10 Minutes, or the 10 Mission Championship. Every racer drives a different coloured ambulance through the same sequence of city, highway, mountain and winter missions. The winner delivers the most patients before the championship clock ends. Score breaks a tie, and the final podium shows every racer.</p>
+    <p><b style="color:#fff">10. Room race.</b> Open Room Race from the menu, enter your name, choose 2 to 6 racers and share the code on WhatsApp. The same code opens the same mission for your friends. Rival ambulances appear on the road and map, your position updates live, and the race ends with a podium and your result code. Add a friend's result code in the room to compare, and use Room Race Rematch on the end screen to race again.</p>
     <p><b style="color:#fff">Controls:</b> W A S D or arrow keys to drive, SPACE boost, S strong brake, B or CTRL hard brake, H horn, L siren on or off, C camera, R back on road, P pause, M all sound. On phones, on screen BOOST and BRAKE buttons appear.</p>
     <button class="btn btn-red" id="helpCloseBtn" style="width:100%">Got It, Let's Drive</button>
   </div>
@@ -498,23 +531,25 @@ var SHOP_NAMES=["Chai Wala","Medical Store","Mobile Point","Mithaas Bhandar","Ho
 /* ================= PHASE 3: 15 LEVEL ================= */
 /* weather: day, dawn, rain, storm, fog, night. special: none, closed, heavy, vip, double */
 var LEVELS=[
- {name:"Delhi Morning Mission",city:0,patient:"Ramesh Uncle, 58, chest pain",hosp:"AIIMS City Hospital",weather:"day",special:"none",time:200,trafficAdd:0,coins:100,crit:1,desc:"First mission, wide roads, light traffic"},
- {name:"Purnia Bazaar Mission",city:2,patient:"Chotu, 9, fell off his cycle",hosp:"Purnia Sadar Hospital",weather:"day",special:"none",time:180,trafficAdd:0,coins:120,crit:1,desc:"Home town streets, through the bazaar and fair"},
- {name:"Mumbai Rain Mission",city:1,patient:"Priya, 29, high fever, unconscious",hosp:"Seaside City Hospital",weather:"rain",special:"none",time:195,trafficAdd:2,coins:160,crit:1.1,desc:"Wet roads are slippery, brake early"},
- {name:"Jaipur Pink City Mission",city:5,patient:"Kavita, 24, scooty accident",hosp:"Pink City Hospital",weather:"day",special:"closed",time:185,trafficAdd:1,coins:180,crit:1.1,desc:"An extra road is closed, plan the diversion"},
- {name:"Patna Ganga Mission",city:3,patient:"Sunita Aunty, 47, breathing trouble",hosp:"Ganga Riverside Hospital",weather:"dawn",special:"heavy",time:190,trafficAdd:5,coins:200,crit:1.15,desc:"Morning crowds and a jam towards the bridge"},
- {name:"Kolkata Tram Mission",city:4,patient:"Dada Ji, 71, injured in a fall",hosp:"Howrah City Hospital",weather:"fog",special:"none",time:195,trafficAdd:2,coins:220,crit:1.15,desc:"Trams and yellow taxis in the fog, follow the marker"},
- {name:"Chennai Seafront Mission",city:7,patient:"Meena Amma, 63, very high blood pressure",hosp:"Marina Beach Hospital",weather:"day",special:"heavy",time:185,trafficAdd:5,coins:240,crit:1.2,desc:"Crowds of autos along the seafront"},
- {name:"Bengaluru Double Patient",city:6,patient:"Arjun, 31, collapsed at office",patient2:"Neha, 27, fell down the stairs",hosp:"Tech Park General Hospital",weather:"day",special:"double",time:300,trafficAdd:3,coins:320,crit:1.15,desc:"Two patients, one after the other"},
- {name:"Varanasi Haze Mission",city:8,patient:"Pandit Ji, 66, dizzy and faint",hosp:"Ganga Ghat Hospital",weather:"fog",special:"closed",time:190,trafficAdd:2,coins:280,crit:1.25,desc:"Golden haze and a closed road, watch the map"},
- {name:"Hill City Fog Mission",city:9,patient:"Trekker Rohit, 26, broken leg",hosp:"Hill Life Hospital",weather:"fog",special:"none",time:200,trafficAdd:1,coins:300,crit:1.25,desc:"Thick fog and pine trees, low visibility"},
- {name:"Delhi Night VIP Mission",city:0,patient:"Vikram, 42, road accident",hosp:"Capital Night Hospital",weather:"night",special:"vip",time:190,trafficAdd:3,coins:360,crit:1.3,desc:"A VIP convoy blocks the road at night, use the siren"},
- {name:"Mumbai Storm Mission",city:1,patient:"Sana, 22, fell from a building",hosp:"Bandra Trauma Centre",weather:"storm",special:"closed",time:190,trafficAdd:3,coins:400,crit:1.35,desc:"Storm rain, slippery roads, a closed route"},
- {name:"Kolkata Night VIP Mission",city:4,patient:"Maa Ji, 68, heart trouble",hosp:"Park Street Heart Hospital",weather:"night",special:"vip",time:190,trafficAdd:4,coins:440,crit:1.4,desc:"Night, tram lines and a VIP convoy together"},
- {name:"Bengaluru Morning Double",city:6,patient:"Kiran, 35, injured at the factory",patient2:"Deepak, 19, fell off his bike",hosp:"Whitefield Care Hospital",weather:"dawn",special:"double",time:295,trafficAdd:6,coins:500,crit:1.35,desc:"Morning jam and two patients, drive your fastest"},
- {name:"Final Hero Mission",city:0,patient:"Inspector Raj, 45, seriously injured",patient2:"Anjali, 26, found unconscious",hosp:"National Life Hospital",weather:"night",special:"doubleVip",time:320,trafficAdd:5,coins:700,crit:1.45,desc:"Night, two patients and a VIP convoy. The real hero test"}
+ {name:"Delhi Winter Morning",city:0,patient:"Ramesh Uncle, 58, chest pain",hosp:"AIIMS City Hospital",weather:"dawn",env:"winter",special:"none",time:128,trafficAdd:1,coins:120,crit:1.05,desc:"Cold winter fog, hospital far across the highway ring"},
+ {name:"Purnia Bazaar Mission",city:2,patient:"Chotu, 9, fell off his cycle",hosp:"Purnia Sadar Hospital",weather:"day",env:"city",special:"none",time:118,trafficAdd:1,coins:140,crit:1.05,desc:"Home town streets, then a long run to the far hospital"},
+ {name:"Mumbai Rain Mission",city:1,patient:"Priya, 29, high fever, unconscious",hosp:"Seaside City Hospital",weather:"rain",env:"coastal",special:"none",time:128,trafficAdd:3,coins:180,crit:1.15,desc:"Wet coastal roads are slippery, brake early"},
+ {name:"Jaipur Pink City Mission",city:5,patient:"Kavita, 24, scooty accident",hosp:"Pink City Hospital",weather:"day",env:"city",special:"closed",time:122,trafficAdd:2,coins:200,crit:1.15,desc:"An extra road is closed, plan the diversion"},
+ {name:"Patna Highway Mission",city:3,patient:"Sunita Aunty, 47, breathing trouble",hosp:"Ganga Riverside Hospital",weather:"dawn",env:"highway",special:"heavy",time:128,trafficAdd:6,coins:230,crit:1.2,desc:"Leave the jam, take the NH highway ring at full speed"},
+ {name:"Kolkata Winter Fog",city:4,patient:"Dada Ji, 71, injured in a fall",hosp:"Howrah City Hospital",weather:"fog",env:"winter",special:"none",time:132,trafficAdd:3,coins:250,crit:1.2,desc:"Trams and yellow taxis in cold fog, icy patches on the road"},
+ {name:"Chennai Coastal Highway",city:7,patient:"Meena Amma, 63, very high blood pressure",hosp:"Marina Beach Hospital",weather:"day",env:"highway",special:"heavy",time:122,trafficAdd:6,coins:270,crit:1.25,desc:"Autos in the city, trucks on the highway, hospital far away"},
+ {name:"Bengaluru Double Patient",city:6,patient:"Arjun, 31, collapsed at office",patient2:"Neha, 27, fell down the stairs",hosp:"Tech Park General Hospital",weather:"day",env:"city",special:"double",time:205,trafficAdd:4,coins:360,crit:1.2,desc:"Two patients, one after the other, both far from hospital"},
+ {name:"Varanasi Haze Mission",city:8,patient:"Pandit Ji, 66, dizzy and faint",hosp:"Ganga Ghat Hospital",weather:"fog",env:"city",special:"closed",time:128,trafficAdd:3,coins:310,crit:1.3,desc:"Golden haze and a closed road, watch the map"},
+ {name:"Mountain Snow Mission",city:9,patient:"Trekker Rohit, 26, broken leg",hosp:"Hill Life Hospital",weather:"snow",env:"mountain",special:"closed",time:150,trafficAdd:2,coins:380,crit:1.3,desc:"Snowfall, pine forest, rockfall and slippery mountain bends"},
+ {name:"Delhi Night Highway VIP",city:0,patient:"Vikram, 42, road accident",hosp:"Capital Night Hospital",weather:"night",env:"highway",special:"vip",time:128,trafficAdd:4,coins:420,crit:1.35,desc:"A VIP convoy in the city, then the dark highway at 300"},
+ {name:"Mumbai Storm Mission",city:1,patient:"Sana, 22, fell from a building",hosp:"Bandra Trauma Centre",weather:"storm",env:"coastal",special:"closed",time:132,trafficAdd:4,coins:460,crit:1.4,desc:"Storm rain, slippery roads, a closed route"},
+ {name:"Kolkata Night VIP Mission",city:4,patient:"Maa Ji, 68, heart trouble",hosp:"Park Street Heart Hospital",weather:"night",env:"city",special:"vip",time:130,trafficAdd:5,coins:500,crit:1.45,desc:"Night, tram lines and a VIP convoy together"},
+ {name:"Bengaluru Highway Double",city:6,patient:"Kiran, 35, injured at the factory",patient2:"Deepak, 19, fell off his bike",hosp:"Whitefield Care Hospital",weather:"dawn",env:"highway",special:"double",time:200,trafficAdd:7,coins:580,crit:1.4,desc:"Morning jam, two patients, use the highway both ways"},
+ {name:"Final Hero Mission",city:0,patient:"Inspector Raj, 45, seriously injured",patient2:"Anjali, 26, found unconscious",hosp:"National Life Hospital",weather:"night",env:"highway",special:"doubleVip",time:225,trafficAdd:6,coins:800,crit:1.5,desc:"Night, two patients, a VIP convoy and the far highway hospital. The real hero test"}
 ];
-var WEATHER_LABEL={day:"Day",dawn:"Early morning",rain:"Rain",storm:"Storm rain",fog:"Fog",night:"Night"};
+var WEATHER_LABEL={day:"Day",dawn:"Early morning",rain:"Rain",storm:"Storm rain",fog:"Fog",night:"Night",snow:"Snowfall"};
+var ENV_LABEL={city:"City route",highway:"NH highway route",mountain:"Mountain route",winter:"Winter route",coastal:"Coastal route"};
+function envLabel(L){return ENV_LABEL[(L&&L.env)||"city"]||"City route";}
 var SPECIAL_LABEL={none:"Standard mission",closed:"Extra road closed",heavy:"Heavy traffic",vip:"VIP convoy",double:"Two patients",doubleVip:"Two patients and VIP convoy"};
 var SKINS=[
  {name:"Hero Red",stars:0,main:0xd81f26,sub:0xffd23f,css:"#d81f26"},
@@ -527,7 +562,16 @@ function curLevel(){return LEVELS[G.level];}
 function curPatient(){var L=curLevel();return (G.patientNo===2&&L.patient2)?L.patient2:L.patient;}
 function totalStars(){return G.starsByLevel.reduce(function(a,b){return a+b;},0);}
 var RIVALS=[{name:"Ritik",color:"#2563eb",hex:0x2563eb},{name:"Ayush",color:"#0e7c86",hex:0x0e7c86},{name:"Priya",color:"#d97706",hex:0xd97706},{name:"Sahil",color:"#7c3aed",hex:0x7c3aed},{name:"Neha",color:"#e84393",hex:0xe84393}];
-var ROOM={code:"",racers:4,name:"Hero",seed:7,friendResults:[],myResult:""};
+var ROOM={code:"",racers:4,name:"Hero",seed:7,friendResults:[],myResult:"",format:"single"};
+var CHAMP={active:false,idx:0,total:1,limit:0,timeLeft:0,sequence:[],results:[],score:0,elapsed:0,completed:0,pendingNext:false,finished:false,rivalTimes:[]};
+function champTotal(){return ROOM.format==="champ5"?5:ROOM.format==="champ10"?10:1;}
+function champLimit(){return ROOM.format==="champ5"?600:ROOM.format==="champ10"?1200:0;}
+function champSequence(startLevel,total){
+ var curated=[4,9,10,2,13,5,7,11,14,0,6,12,3,8,1];
+ var seq=[startLevel];
+ curated.forEach(function(li){if(seq.length<total&&seq.indexOf(li)<0)seq.push(li);});
+ return seq.slice(0,total);
+}
 /* ================= HAR SHEHER KA ASLI NAKSHA =================
    Bazaar, flyover, baraat wali sadak aur chowk ki jagah har sheher me alag hai.
    Area ke naam asli jagahen hain, patient wahi se milta hai aur board bhi wahi lagta hai. */
@@ -595,7 +639,7 @@ function levelPlace(){return LEVEL_PLACE[G.level]||LEVEL_PLACE[0];}
 
 /* ================= STATE ================= */
 var G={mode:"menu",city:0,level:0,unlocked:0,coins:0,starsByLevel:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],skin:0,patientNo:1,lastWon:false,room:false,phase:"pickup",timeLeft:150,health:100,damage:0,score:0,crashes:0,
- speed:0,steer:0,heading:0,camMode:0,paused:false,muted:false,sirenOn:true,hospNear:false,loadT:0,rivalProg:[],elapsed:0,boost:false,onFlyover:false,flyY:0,jhatkaCd:0,signalCd:0,nearMissCd:0,sigVert:true,sigHoriz:false,sigYellow:false,boostMeter:100,boosting:false,boostCd:0,playerProg:0,finishOrder:[],raceTime:0,throttle:0,brakeDecel:0,braking:false};
+ speed:0,steer:0,heading:0,camMode:0,paused:false,muted:false,sirenOn:true,hospNear:false,loadT:0,rivalProg:[],elapsed:0,boost:false,onFlyover:false,flyY:0,jhatkaCd:0,signalCd:0,nearMissCd:0,sigVert:true,sigHoriz:false,sigYellow:false,boostMeter:100,boosting:false,boostCd:0,playerProg:0,finishOrder:[],raceTime:0,throttle:0,brakeDecel:0,braking:false,slip:0,iceT:0,checkpoints:{}};
 var keys={};
 var camYaw=Math.PI,hospPlace=null,camObs=[],BAND_X=52,BAND_Z=-22,jamCenter=0;
 var vipConvoy=null,EXTRA_BAND=null,headlight=null,skinGroup=null;
@@ -648,7 +692,8 @@ var cityGroup=null,ambulance=null,hero=null,heroStand=null,traffic=[],peds=[],bl
 var cows=[],crowd=[],hazards=[],alleys=[],circleObs=[],flyVehicles=[],baraat=null;
 var pickupPos=new THREE.Vector3(),hospPos=new THREE.Vector3(),pickupMarker=null,hospMarker=null,guideArrow=null;
 var wheels=[],frontWheels=[],lightRed=null,lightBlue=null,beaconL=null,beaconR=null;
-var GRID=6,CELL=72,ROAD=22,EXT=GRID*CELL; /* bada sheher: 864x864 area, lambe raaste, ring road kinare par */ /* roads at -EXT..EXT step CELL */
+var GRID=6,CELL=72,ROAD=22,EXT=GRID*CELL,HWY=EXT+78; /* NH highway ring sheher ke chaaron or */
+var highwayVehicles=[],icePatches=[]; /* bada sheher: 864x864 area, lambe raaste, ring road kinare par */ /* roads at -EXT..EXT step CELL */
 var clockT=0;
 
 function mat(color,rough,metal){return new THREE.MeshStandardMaterial({color:color,roughness:rough==null?0.75:rough,metalness:metal||0});}
@@ -1547,43 +1592,264 @@ function buildSignature(cityIdx,rnd){
  }
 }
 
-/* ---------- sheher ke bahar: ring road, suburb ghar, khet ---------- */
+
+/* ---------- mausam aur ilaaka: pahad, sardi, barf ---------- */
+function buildEnvironment(city,rnd,L,dna){
+ var env=L?(L.env||"city"):(CITIES.indexOf(city)===9?"mountain":"city");
+ var weather=cityGroup.userData.weather;
+ cityGroup.userData.env=env;
+ var cold=env==="winter"||env==="mountain"||weather==="snow";
+ if(cold){
+  /* barf ki chaadar sadak ke neeche, kinare aur khaali jagah safed dikhegi */
+  var blanket=new THREE.Mesh(new THREE.PlaneGeometry(1500,1500),mat(0xe8f1f6,1));
+  blanket.rotation.x=-Math.PI/2;blanket.position.y=0.004;blanket.receiveShadow=true;cityGroup.add(blanket);
+  /* barf girti hui */
+  var snowN=weather==="snow"?850:480,snowPos=new Float32Array(snowN*3);
+  for(var si=0;si<snowN;si++){
+   snowPos[si*3]=(Math.random()-0.5)*190;
+   snowPos[si*3+1]=Math.random()*70;
+   snowPos[si*3+2]=(Math.random()-0.5)*190;
+  }
+  var snowGeo=new THREE.BufferGeometry();
+  snowGeo.setAttribute("position",new THREE.BufferAttribute(snowPos,3));
+  var snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:0.85,transparent:true,opacity:0.92,depthWrite:false}));
+  cityGroup.add(snow);cityGroup.userData.snow=snow;
+  /* barf ke gole aur sardi wali dukaan ke board kinare par */
+  for(var sm=0;sm<5;sm++){
+   var smx=(rnd()-0.5)*620,smz=(rnd()-0.5)*620;
+   smx=Math.round(smx/CELL)*CELL+(ROAD/2+4.5)*(sm%2?1:-1);
+   var snowman=new THREE.Group();
+   var b1=new THREE.Mesh(new THREE.SphereGeometry(0.85,16,12),mat(0xffffff,0.9));b1.position.y=0.8;snowman.add(b1);
+   var b2=new THREE.Mesh(new THREE.SphereGeometry(0.58,16,12),mat(0xffffff,0.9));b2.position.y=1.95;snowman.add(b2);
+   var nose=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.55,10),mat(0xff7a1a,0.7));
+   nose.rotation.x=Math.PI/2;nose.position.set(0,1.95,0.68);snowman.add(nose);
+   var scarf=box(0.95,0.2,0.95,0xd81f26,0.8);scarf.position.y=1.52;snowman.add(scarf);
+   snowman.position.set(smx,0,smz);cityGroup.add(snowman);
+   circleObs.push({x:smx,z:smz,r:1.05,type:"snowman"});
+  }
+  /* barfili fislan wale hisse sadak par, upar se guzro to grip kam hogi */
+  icePatches=[];
+  for(var ip=0;ip<9;ip++){
+   var vert=rnd()>0.5;
+   var roadLine=(Math.floor(rnd()*9)-4)*CELL;
+   var along=(rnd()*2-1)*(EXT-70);
+   var ix=vert?roadLine+(rnd()-0.5)*7:along;
+   var iz=vert?along:roadLine+(rnd()-0.5)*7;
+   var ice=new THREE.Mesh(new THREE.CircleGeometry(6.5+rnd()*4,22),
+    new THREE.MeshStandardMaterial({color:0xbfe6ff,roughness:0.12,metalness:0.2,transparent:true,opacity:0.72}));
+   ice.rotation.x=-Math.PI/2;ice.position.set(ix,0.045,iz);ice.receiveShadow=true;cityGroup.add(ice);
+   icePatches.push({x:ix,z:iz,r:8.5});
+  }
+  hazards.push({icon:"🧊",name:"Icy Patch",tip:"ice on the road, steer gently and brake early",x:icePatches[0].x,z:icePatches[0].z,r:76});
+ }else icePatches=[];
+ if(env==="mountain"){
+  /* chaaron or barf wale pahad aur pine jungle, highway pahadon ke beech se */
+  for(var pk=0;pk<22;pk++){
+   var ang=pk/22*Math.PI*2+rnd()*0.16;
+   var rad=655+rnd()*150;
+   var px=Math.cos(ang)*rad,pz=Math.sin(ang)*rad;
+   if(dna.water==="west"&&px<-560)continue;
+   if(dna.water==="east"&&px>560)continue;
+   if(dna.water==="north"&&pz<-560)continue;
+   var ph=72+rnd()*85;
+   var peak=new THREE.Mesh(new THREE.ConeGeometry(58+rnd()*42,ph,7),mat(env==="mountain"?0x4d665e:0x6d8278,0.98));
+   peak.position.set(px,ph/2-4,pz);peak.rotation.y=rnd()*3;peak.castShadow=false;cityGroup.add(peak);
+   var cap=new THREE.Mesh(new THREE.ConeGeometry(24+rnd()*13,ph*0.36,7),mat(0xffffff,0.92));
+   cap.position.set(px,ph*0.82-4,pz);cap.rotation.y=peak.rotation.y;cap.castShadow=false;cityGroup.add(cap);
+  }
+  for(var pn=0;pn<42;pn++){
+   var pang=rnd()*Math.PI*2,prad=HWY+52+rnd()*105;
+   var pnx=Math.cos(pang)*prad,pnz=Math.sin(pang)*prad;
+   if(hospPlace&&Math.hypot(pnx-hospPlace.cx,pnz-hospPlace.cz)<105)continue;
+   if(Math.abs(Math.abs(pnx)-HWY)<30||Math.abs(Math.abs(pnz)-HWY)<30)continue;
+   var pine=tree(pnx,pnz,rand(1.5,2.5),rnd,"pine");
+   pine.traverse(function(o){if(o.isMesh)o.castShadow=false;});
+   cityGroup.add(pine);
+  }
+ }
+ if(env==="mountain"){
+  /* pahadi mod ke chevron board aur kinare gira pathar */
+  [[-HWY+24,-216,Math.PI/2],[HWY-24,216,-Math.PI/2],[-216,HWY-24,Math.PI],[216,-HWY+24,0]].forEach(function(cv){
+   var board=boardSign("HAIRPIN BEND, SLOW","#7c2d12",13);
+   board.position.set(cv[0],4.6,cv[1]);board.rotation.y=cv[2];cityGroup.add(board);
+   var pole=cyl(0.11,0.14,4.4,0x39434e,8,0.5);pole.position.set(cv[0],2.2,cv[1]);cityGroup.add(pole);
+  });
+  for(var rk=0;rk<7;rk++){
+   var onHwy=rk<4;
+   var rx=onHwy?(rk%2?HWY-13:-HWY+13):(Math.floor(rnd()*7)-3)*CELL+ROAD/2-2.4;
+   var rz=onHwy?(rnd()*2-1)*300:(rnd()*2-1)*300;
+   var rock=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15+rnd()*0.8,0),mat(0x6b7280,0.98));
+   rock.position.set(rx,0.8,rz);rock.rotation.set(rnd()*3,rnd()*3,rnd()*3);
+   rock.castShadow=true;cityGroup.add(rock);
+   var rock2=new THREE.Mesh(new THREE.IcosahedronGeometry(0.65+rnd()*0.4,0),mat(0x8a96a2,0.98));
+   rock2.position.set(rx+1.7,0.45,rz+1.2);cityGroup.add(rock2);
+   circleObs.push({x:rx,z:rz,r:1.75,type:"rockfall"});
+   if(rk===0)hazards.push({icon:"🪨",name:"Rockfall",tip:"fallen rocks near the bend, pass on the clear side",x:rx,z:rz,r:80});
+  }
+  hazards.push({icon:"🏔️",name:"Mountain Pass",tip:"snow, fog and slippery bends. The hospital is far beyond the pass",x:0,z:-HWY,r:95});
+ }
+ if(env==="winter")hazards.push({icon:"❄️",name:"Winter Cold Wave",tip:"thick cold fog and ice. Headlights on, brake early",x:0,z:0,r:120});
+}
+
+/* ---------- sheher ke bahar: NH highway ring, suburb ghar, khet ---------- */
 function buildOuter(city,rnd,dna){
- /* ring road: kinare wali chaudi sadak, board ke saath */
+ /* NH HIGHWAY RING: chaudi 6 lane sadak, beech me divider, kinare rail,
+    tez truck aur bus, toll plaza aur checkpoint gate. Hospital iske paar hai. */
+ highwayVehicles=[];
  var rTex2=roadTex();
- [[0,-EXT,0],[0,EXT,0],[-EXT,0,1],[EXT,0,1]].forEach(function(side){
-  var t=rTex2.clone();t.needsUpdate=true;t.repeat.set(1,(EXT*2+ROAD)/22);
-  var strip=new THREE.Mesh(new THREE.PlaneGeometry(ROAD+13,EXT*2+ROAD+13),
-   new THREE.MeshStandardMaterial({map:t,roughness:0.95}));
+ var HW=36,HL=HWY*2+HW;
+ [[0,-HWY,0],[0,HWY,0],[-HWY,0,1],[HWY,0,1]].forEach(function(side){
+  var t=rTex2.clone();t.needsUpdate=true;t.repeat.set(2.2,HL/22);
+  var strip=new THREE.Mesh(new THREE.PlaneGeometry(HW,HL),
+   new THREE.MeshStandardMaterial({map:t,roughness:0.92}));
   strip.rotation.x=-Math.PI/2;
   if(side[2])strip.rotation.z=Math.PI/2;
-  strip.position.set(side[0],0.022,side[1]);strip.receiveShadow=true;cityGroup.add(strip);
+  strip.position.set(side[0],0.03,side[1]);strip.receiveShadow=true;cityGroup.add(strip);
+  /* kinare safed patti aur guard rail */
+  [-HW/2+0.7,HW/2-0.7].forEach(function(off){
+   var edge=box(side[2]?0.55:HL,0.06,side[2]?HL:0.55,0xf5f0dc,0.9);
+   edge.position.set(side[2]?side[0]+off:0,0.06,side[2]?0:side[1]+off);
+   edge.castShadow=false;cityGroup.add(edge);
+   /* guard rail alag hisso me banti hai taaki connector aur hospital mod khula rahe */
+  });
  });
- [[-216,-EXT-15,0],[216,-EXT-15,0],[-216,EXT+15,Math.PI],[216,EXT+15,Math.PI],
-  [-EXT-15,-216,Math.PI/2],[-EXT-15,216,Math.PI/2],[EXT+15,-216,-Math.PI/2],[EXT+15,216,-Math.PI/2]].forEach(function(bd){
-  if(dna.water==="west"&&bd[0]<-EXT) return;
-  if(dna.water==="east"&&bd[0]>EXT) return;
-  if(dna.water==="north"&&bd[1]<-EXT) return;
-  if(hospPlace&&Math.hypot(bd[0]-hospPlace.cx,bd[1]-hospPlace.cz)<85)return;
-  if(bd[1]>EXT&&Math.abs(bd[0])<105)return;
-  var pole=cyl(0.11,0.14,5.2,0x39434e,8,0.5);pole.position.set(bd[0],2.6,bd[1]);pole.castShadow=false;cityGroup.add(pole);
-  var board=boardSign("RING ROAD","#14532d",11.5);
-  board.position.set(bd[0],5.9,bd[1]);board.rotation.y=bd[2];cityGroup.add(board);
+ /* divider, hospital wale mod aur chaar connector par gap rahega */
+ var hospAlong=hospPlace?((hospPlace.side===0||hospPlace.side===2)?hospPlace.cx:hospPlace.cz):9999;
+ function medianSide(sideIdx){
+  var gaps=[0];
+  if(hospPlace&&hospPlace.side===sideIdx)gaps.push(hospAlong);
+  var cuts=[-HWY];
+  gaps.forEach(function(g){cuts.push(g-17);cuts.push(g+17);});
+  cuts.push(HWY);cuts.sort(function(a,b){return a-b;});
+  for(var ci=0;ci<cuts.length;ci+=2){
+   var a=cuts[ci],b=cuts[ci+1];
+   if(b-a<8)continue;
+   var mid=(a+b)/2,len=b-a;
+   var horiz=sideIdx===0||sideIdx===2;
+   var fixed=sideIdx===0?-HWY:sideIdx===2?HWY:sideIdx===1?HWY:-HWY;
+   var med=box(horiz?len:1.15,0.95,horiz?1.15:len,0xd8dee4,0.85);
+   med.position.set(horiz?mid:fixed,0.48,horiz?fixed:mid);
+   med.castShadow=false;cityGroup.add(med);
+   var medTop=box(horiz?len:1.3,0.16,horiz?1.3:len,0x2e7d43,0.9);
+   medTop.position.set(horiz?mid:fixed,1.02,horiz?fixed:mid);
+   medTop.castShadow=false;cityGroup.add(medTop);
+   blockers.push({x:horiz?mid:fixed,z:horiz?fixed:mid,hw:horiz?len/2:0.75,hd:horiz?0.75:len/2});
+  }
+ }
+ [0,1,2,3].forEach(medianSide);
+ /* guard rails, gap wahi jahan divider me gap hai */
+ [0,1,2,3].forEach(function(sideIdx){
+  var horiz=sideIdx===0||sideIdx===2;
+  var fixed=sideIdx===0?-HWY:sideIdx===2?HWY:sideIdx===1?HWY:-HWY;
+  var gaps=[0];
+  if(hospPlace&&hospPlace.side===sideIdx)gaps.push(hospAlong);
+  [-18.7,18.7].forEach(function(off){
+   var cuts=[-HWY-18];
+   gaps.forEach(function(g){cuts.push(g-17);cuts.push(g+17);});
+   cuts.push(HWY+18);cuts.sort(function(a,b){return a-b;});
+   for(var ci=0;ci<cuts.length;ci+=2){
+    var a=cuts[ci],b=cuts[ci+1];
+    if(b-a<8)continue;
+    var mid=(a+b)/2,len=b-a;
+    var rail=box(horiz?len:0.28,0.62,horiz?0.28:len,0xc7d2dc,0.45,0.5);
+    rail.position.set(horiz?mid:fixed+off,0.72,horiz?fixed+off:mid);
+    rail.castShadow=false;cityGroup.add(rail);
+   }
+  });
  });
- hazards.push({icon:"🛣️",name:"Ring Road",tip:"the long outer road, best for crossing the city",x:0,z:-EXT,r:70});
+ /* connector sadak: sheher se highway tak chaar jagah, aur hospital tak seedhi sadak */
+ function connector(x,z,vert,len,wid){
+  var t=rTex2.clone();t.needsUpdate=true;t.repeat.set(1,len/22);
+  var strip=new THREE.Mesh(new THREE.PlaneGeometry(wid||ROAD+6,len),
+   new THREE.MeshStandardMaterial({map:t,roughness:0.94}));
+  strip.rotation.x=-Math.PI/2;
+  if(!vert)strip.rotation.z=Math.PI/2;
+  strip.position.set(x,0.028,z);strip.receiveShadow=true;cityGroup.add(strip);
+ }
+ var connLen=HWY-EXT+44,connMid=(EXT+HWY)/2;
+ connector(0,-connMid,true,connLen);connector(0,connMid,true,connLen);
+ connector(-connMid,0,false,connLen);connector(connMid,0,false,connLen);
+ if(hospPlace){
+  var hLen=hospPlace.gateX!==undefined?Math.abs((hospPlace.side===1||hospPlace.side===3)?hospPlace.gateX:hospPlace.gateZ)-EXT+30:170;
+  var hMid=EXT+hLen/2-15;
+  if(hospPlace.side===0)connector(hospPlace.cx,-hMid,true,hLen,32);
+  else if(hospPlace.side===2)connector(hospPlace.cx,hMid,true,hLen,32);
+  else if(hospPlace.side===1)connector(hMid,hospPlace.cz,false,hLen,32);
+  else connector(-hMid,hospPlace.cz,false,hLen,32);
+  var hospSign=boardSign("HOSPITAL, EMERGENCY","#a8151c",16);
+  var hsx=hospPlace.side===1?HWY-24:hospPlace.side===3?-HWY+24:hospPlace.cx+20;
+  var hsz=hospPlace.side===0?-HWY+24:hospPlace.side===2?HWY-24:hospPlace.cz+20;
+  hospSign.position.set(hsx,5.4,hsz);
+  hospSign.rotation.y=hospPlace.side===1?-Math.PI/2:hospPlace.side===3?Math.PI/2:hospPlace.side===2?Math.PI:0;
+  cityGroup.add(hospSign);
+  var hsPole=cyl(0.12,0.15,5.2,0x39434e,8,0.5);hsPole.position.set(hsx,2.6,hsz);cityGroup.add(hsPole);
+ }
+ /* highway board aur checkpoint gate, gate se guzro to boost bhar jayega */
+ [[0,-HWY-23,0,"NH HIGHWAY"],[0,HWY+23,Math.PI,"NH HIGHWAY"],
+  [-HWY-23,0,Math.PI/2,"NH HIGHWAY"],[HWY+23,0,-Math.PI/2,"NH HIGHWAY"],
+  [-288,-HWY-23,0,"HOSPITAL AHEAD"],[288,HWY+23,Math.PI,"HOSPITAL AHEAD"]].forEach(function(bd){
+  if(hospPlace&&Math.hypot(bd[0]-hospPlace.cx,bd[1]-hospPlace.cz)<95)return;
+  var pole=cyl(0.12,0.15,5.6,0x39434e,8,0.5);pole.position.set(bd[0],2.8,bd[1]);pole.castShadow=false;cityGroup.add(pole);
+  var board=boardSign(bd[3],"#14532d",15);
+  board.position.set(bd[0],6.3,bd[1]);board.rotation.y=bd[2];cityGroup.add(board);
+ });
+ cityGroup.userData.checkpoints=[];
+ [[0,-HWY],[0,HWY],[-HWY,0],[HWY,0]].forEach(function(cp,ci){
+  var horiz=ci<2;
+  [-19,19].forEach(function(off){
+   var post=cyl(0.22,0.28,8.6,0x14532d,10,0.5);
+   post.position.set(horiz?cp[0]+off:cp[0],4.3,horiz?cp[1]:cp[1]+off);
+   cityGroup.add(post);
+  });
+  var beam=box(horiz?39:0.7,0.8,horiz?0.7:39,0x14532d,0.55);
+  beam.position.set(cp[0],8.7,cp[1]);cityGroup.add(beam);
+  var sign=boardSign("CHECKPOINT, BOOST","#14532d",17);
+  sign.position.set(cp[0],7.35,cp[1]);
+  if(!horiz)sign.rotation.y=Math.PI/2;
+  cityGroup.add(sign);
+  cityGroup.userData.checkpoints.push({x:cp[0],z:cp[1],id:ci});
+ });
+ /* toll plaza purab connector par, beech wala gate ambulance ke liye khula.
+    Dakshin garage showcase saaf rahega. */
+ for(var tb=-2;tb<=2;tb++){
+  if(tb===0)continue;
+  var booth=rbox(3.4,3.4,3.1,0.14,0xe8eef4,0.6);
+  booth.position.set(connMid,1.7,tb*7.4);cityGroup.add(booth);
+  var boothRoof=box(4,0.32,3.7,0x14532d,0.7);
+  boothRoof.position.set(connMid,3.6,tb*7.4);cityGroup.add(boothRoof);
+  circleObs.push({x:connMid,z:tb*7.4,r:2.35,type:"toll"});
+ }
+ var tollSign=boardSign("TOLL PLAZA, AMBULANCE FREE","#14532d",19);
+ tollSign.position.set(connMid-9,6.1,0);tollSign.rotation.y=-Math.PI/2;cityGroup.add(tollSign);
+ [-13,13].forEach(function(off){
+  var tp=cyl(0.13,0.16,6,0x39434e,8,0.5);tp.position.set(connMid-9,3,off);cityGroup.add(tp);
+ });
+ /* highway par tez gaadiyaan, truck aur bus zyada */
+ var hwKinds=["truck","bus","car","truck","car","bus","tempo","car"];
+ for(var hv=0;hv<hwKinds.length;hv++){
+  var hKind=hwKinds[hv];
+  var hMesh=buildVehicle(hKind,hKind==="bus"?0x2471a3:hKind==="truck"?pick([0xe67e22,0x2e7d5b,0x8a4a2f]):pick([0xe8eef4,0xd81f26,0x2563eb,0xf5a623]));
+  hMesh.traverse(function(o){if(o.isMesh)o.castShadow=false;});
+  cityGroup.add(hMesh);
+  highwayVehicles.push({mesh:hMesh,kind:hKind,s:(hv/hwKinds.length)*HWY*8+rnd()*180,
+   speed:(19+rnd()*9)*(hv%2?1:-1),lane:7.5+(hv%3)*4.2});
+ }
+ hazards.push({icon:"🛣️",name:"NH Highway Ring",tip:"wide fast road around the city. Checkpoint gates refill your boost",x:0,z:-HWY,r:105});
+ hazards.push({icon:"🧾",name:"Toll Plaza",tip:"ambulance passes free through the middle gate",x:connMid,z:0,r:82});
  /* suburb: sheher ke bahar ghar, ped aur khet, bada area dikhega */
  function outerSkip(x,z){
   if(dna.water==="west"&&x<-EXT-8)return true;
   if(dna.water==="east"&&x>EXT+8)return true;
   if(dna.water==="north"&&z<-EXT-8)return true;
-  if(hospPlace&&Math.hypot(x-hospPlace.cx,z-hospPlace.cz)<130)return true;
+  if(hospPlace&&Math.hypot(x-hospPlace.cx,z-hospPlace.cz)<150)return true;
+  if(Math.abs(Math.abs(x)-HWY)<58||Math.abs(Math.abs(z)-HWY)<58)return true;
   if(z>EXT&&Math.abs(x)<115)return true;
   if(ZONE.lmSide==="north"&&z<-EXT-8&&Math.abs(x)<170)return true;
   return false;
  }
  for(var hi=0;hi<38;hi++){
   var ang=hi/38*Math.PI*2+rnd()*0.11;
-  var rad=EXT+100+rnd()*165;
+  var rad=HWY+95+rnd()*190;
   var hx=Math.cos(ang)*rad,hz=Math.sin(ang)*rad;
   if(outerSkip(hx,hz))continue;
   var hw=15+rnd()*15,hh=7+rnd()*rnd()*22,hd=15+rnd()*15;
@@ -1598,7 +1864,7 @@ function buildOuter(city,rnd,dna){
   }
  }
  for(var fi=0;fi<10;fi++){
-  var fang=rnd()*Math.PI*2,frad=EXT+190+rnd()*240;
+  var fang=rnd()*Math.PI*2,frad=HWY+170+rnd()*260;
   var fx2=Math.cos(fang)*frad,fz2=Math.sin(fang)*frad;
   if(outerSkip(fx2,fz2))continue;
   var field2=new THREE.Mesh(new THREE.PlaneGeometry(120+rnd()*70,75+rnd()*45),
@@ -1658,7 +1924,7 @@ function buildCity(cityIdx){
  });
  var alongMag=(rnd()>0.45?CELL*4:CELL*3);
  var hAlong=((hSide===0||hSide===2)?(pArea[0]>0?-1:1):(pArea[1]>0?-1:1))*alongMag;
- var hDist=EXT+52;
+ var hDist=EXT+150; /* hospital highway ke paar, patient se bahut door */
  var hCx=hSide===0||hSide===2?hAlong:(hSide===1?hDist:-hDist);
  var hCz=hSide===0?-hDist:hSide===2?hDist:hAlong;
  var hFx=hSide===1?-1:hSide===3?1:0,hFz=hSide===0?1:hSide===2?-1:0;
@@ -1675,20 +1941,23 @@ function buildCity(cityIdx){
  else if(weather==="storm"){skyC=0x5d7183;fogC=0x74889a;fogN=45;fogF=300;sunC=0xc9d6e2;sunI=0.85;hemiI=0.34;}
  else if(weather==="fog"){skyC=0xd9e2e2;fogC=0xdde6e4;fogN=34;fogF=230;sunC=0xfff2d8;sunI=1.25;hemiI=0.5;}
  else if(weather==="dawn"){skyC=0xf2c49b;fogC=0xf0d3ae;fogN=110;fogF=540;sunC=0xffb36b;sunI=1.7;hemiI=0.46;}
+ else if(weather==="snow"){skyC=0xc9dbe8;fogC=0xe4eef5;fogN=42;fogF=285;sunC=0xffffff;sunI=1.35;hemiI=0.58;}
+ if(L&&L.env==="winter"&&weather!=="night"){skyC=0xc4d4e2;fogC=0xdfe9f0;fogN=Math.min(fogN,58);fogF=Math.min(fogF,340);sunI=Math.min(sunI,1.5);}
+ if(L&&L.env==="mountain"&&weather!=="night"){fogN=48;fogF=840;} /* barf wale pahad dhund me dikhenge */
  if(weather==="day"||weather==="dawn"){fogN*=1.3;fogF*=1.38;} /* bada sheher door tak dikhe */
  scene.background=new THREE.Color(skyC);
  scene.fog=new THREE.Fog(fogC,fogN,fogF);
  hemi.color.set(skyC);hemi.intensity=hemiI;
  sunLight.color.set(sunC);sunLight.intensity=sunI;
- if(headlight)headlight.intensity=(weather==="night")?260:(weather==="storm"||weather==="fog")?150:0;
+ if(headlight)headlight.intensity=(weather==="night")?260:(weather==="storm"||weather==="fog"||weather==="snow"||(L&&L.env==="winter"))?165:0;
 
  /* ground base */
- var ground=new THREE.Mesh(new THREE.PlaneGeometry(1650,1650),mat(new THREE.Color(city.ground).multiplyScalar(0.78).getHex(),1));
+ var ground=new THREE.Mesh(new THREE.PlaneGeometry(2100,2100),mat(new THREE.Color(city.ground).multiplyScalar(0.78).getHex(),1));
  ground.rotation.x=-Math.PI/2;ground.position.y=-0.08;ground.receiveShadow=true;cityGroup.add(ground);
 
  /* garage plaza south of city where hero ambulance is showcased */
- var plaza=new THREE.Mesh(new THREE.PlaneGeometry(110,52),mat(0x39424c,0.95));
- plaza.rotation.x=-Math.PI/2;plaza.position.set(0,0.02,EXT+36);plaza.receiveShadow=true;cityGroup.add(plaza);
+ var plaza=new THREE.Mesh(new THREE.PlaneGeometry(110,44),mat(0x39424c,0.95));
+ plaza.rotation.x=-Math.PI/2;plaza.position.set(0,0.02,EXT+30);plaza.receiveShadow=true;cityGroup.add(plaza);
  for(var pl=-4;pl<=4;pl++){
   var pline=new THREE.Mesh(new THREE.PlaneGeometry(0.5,46),mat(0xf5f0dc,0.9));
   pline.rotation.x=-Math.PI/2;pline.position.set(pl*12,0.04,EXT+36);cityGroup.add(pline);
@@ -1881,11 +2150,11 @@ function buildCity(cityIdx){
 
  /* distant skyline silhouettes */
  for(var sk=0;sk<26;sk++){
-  var ang=sk/26*Math.PI*2,dist=610+rnd()*170;
+  var ang=sk/26*Math.PI*2,dist=720+rnd()*190;
   var sh=48+rnd()*105;
   var sil=box(36+rnd()*40,sh,36+rnd()*40,new THREE.Color(city.fog).multiplyScalar(0.82).getHex(),1);
   sil.position.set(Math.cos(ang)*dist,sh/2,Math.sin(ang)*dist);
-  if(Math.hypot(sil.position.x-hospPlace.cx,sil.position.z-hospPlace.cz)<135)continue;
+  if(Math.hypot(sil.position.x-hospPlace.cx,sil.position.z-hospPlace.cz)<190)continue;
   sil.castShadow=false;cityGroup.add(sil);
  }
  /* clouds */
@@ -1932,6 +2201,7 @@ function buildCity(cityIdx){
     new THREE.MeshBasicMaterial({color:0xcfd9ee,transparent:true,opacity:0.22,fog:false}));
   moonGlow.position.copy(moon.position);cityGroup.add(moonGlow);
  }
+ buildEnvironment(city,rnd,L,dna);
  buildOuter(city,rnd,dna);
  scene.add(cityGroup);
  spawnTraffic(city,rnd);
@@ -3021,8 +3291,37 @@ function updatePhase3(dt){
  }
 }
 
+function updateHighway(dt){
+ var per=HWY*8;
+ highwayVehicles.forEach(function(hv){
+  hv.s=((hv.s+hv.speed*dt)%per+per)%per;
+  var seg=Math.floor(hv.s/(HWY*2)),along=(hv.s%(HWY*2))-HWY;
+  var dir=hv.speed>=0?1:-1,mag=hv.lane;
+  var x,z,heading;
+  if(seg===0){x=along;z=-HWY-dir*mag;heading=dir>0?Math.PI/2:-Math.PI/2;}
+  else if(seg===1){x=HWY-dir*mag;z=along;heading=dir>0?0:Math.PI;}
+  else if(seg===2){x=-along;z=HWY-dir*mag;heading=dir>0?-Math.PI/2:Math.PI/2;}
+  else{x=-HWY+dir*mag;z=-along;heading=dir>0?Math.PI:0;}
+  hv.mesh.position.set(x,0,z);
+  hv.mesh.rotation.y=heading;
+ });
+}
 function updatePhase2(dt){
  updatePhase3(dt);
+ updateHighway(dt);
+ if(cityGroup&&cityGroup.userData.snow&&ambulance&&frameNo%3===0){
+  var snowP=cityGroup.userData.snow,sp2=snowP.geometry.attributes.position;
+  snowP.position.set(ambulance.position.x,0,ambulance.position.z);
+  for(var sj=0;sj<sp2.count;sj++){
+   var sy=sp2.getY(sj)-dt*3*(9+(sj%5));
+   if(sy<0)sy+=70;
+   sp2.setY(sj,sy);
+   var sx2=sp2.getX(sj)+Math.sin(clockT*1.7+sj)*dt*2.4;
+   if(sx2>95)sx2-=190;if(sx2<-95)sx2+=190;
+   sp2.setX(sj,sx2);
+  }
+  sp2.needsUpdate=true;
+ }
  var p=ambulance?ambulance.position:new THREE.Vector3();
  if(cityGroup&&cityGroup.userData.rain){
   var rain=cityGroup.userData.rain,rp=rain.geometry.attributes.position;
@@ -3137,7 +3436,7 @@ function updateAlert(){
 /* ================= INIT ================= */
 function init(){
  renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1));
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,0.9));
  renderer.setSize(window.innerWidth,window.innerHeight);
  renderer.shadowMap.enabled=true;
  renderer.shadowMap.type=THREE.PCFShadowMap;
@@ -3282,7 +3581,8 @@ function buildCityGrid(){
   grid.appendChild(b);
  });
 }
-function weatherIcon(w){return {day:"☀️",dawn:"🌅",rain:"🌧️",storm:"⛈️",fog:"🌫️",night:"🌙"}[w]||"☀️";}
+function weatherIcon(w){return {day:"☀️",dawn:"🌅",rain:"🌧️",storm:"⛈️",fog:"🌫️",night:"🌙",snow:"❄️"}[w]||"☀️";}
+function envIcon(e){return {city:"🏙️",highway:"🛣️",mountain:"🏔️",winter:"❄️",coastal:"🌊"}[e]||"🏙️";}
 function buildLevelGrid(){
  var grid=$("levelGrid");if(!grid)return;grid.innerHTML="";
  LEVELS.forEach(function(L,i){
@@ -3291,9 +3591,9 @@ function buildLevelGrid(){
   b.className="level"+(i===G.level?" sel":"")+(locked?" locked":"");
   var stars=[1,2,3].map(function(k){
    return '<span class="'+(k<=G.starsByLevel[i]?"on":"")+'">★</span>';}).join("");
-  b.innerHTML='<div class="no">Level '+(i+1)+' '+weatherIcon(L.weather)+(locked?" 🔒":"")+'</div>'+
+  b.innerHTML='<div class="no">Level '+(i+1)+' '+envIcon(L.env)+' '+weatherIcon(L.weather)+(locked?" 🔒":"")+'</div>'+
    '<div class="nm">'+L.name+'</div>'+
-   '<div class="ds">'+CITIES[L.city].name+', '+WEATHER_LABEL[L.weather]+'. '+SPECIAL_LABEL[L.special]+'. 🪙 '+L.coins+'</div>'+
+   '<div class="ds">'+CITIES[L.city].name+', '+envLabel(L)+', '+WEATHER_LABEL[L.weather]+'. '+SPECIAL_LABEL[L.special]+'. 🪙 '+L.coins+'</div>'+
    '<div class="st">'+stars+'</div>';
   b.addEventListener("click",function(){selectLevel(i);});
   grid.appendChild(b);
@@ -3302,13 +3602,13 @@ function buildLevelGrid(){
 function updateMissionCard(){
  var L=curLevel(),c=CITIES[L.city],lp=levelPlace();
  var totalTime=L.time+(lp.addTime||0);
- var routeKm=(G.leg1Total&&G.leg2Total)?" Route about "+(((G.leg1Total+G.leg2Total)*2.2)/1000).toFixed(1)+" km, hospital across the city.":"";
+ var routeKm=(G.leg1Total&&G.leg2Total)?" Route about "+(((G.leg1Total+G.leg2Total)*2.2)/1000).toFixed(1)+" km. The hospital is far beyond the NH highway ring, so the highway can save your patient.":"";
  $("missionWho").textContent="Level "+(G.level+1)+": "+L.name;
  $("missionSub").textContent=lp.story+". Patient: "+L.patient+" at "+lp.from+"."+
   (L.patient2?" Then a second patient: "+L.patient2+" at "+(lp.from2||"another location")+".":"")+
   (lp.doctorArea!=null?" Pick up the doctor at "+lp.doctorFrom+" first.":"")+
   " Hospital: "+L.hosp+"."+routeKm+" Time: "+Math.floor(totalTime/60)+" min "+(totalTime%60)+" sec. "+
-  weatherIcon(L.weather)+" "+WEATHER_LABEL[L.weather]+", "+SPECIAL_LABEL[L.special]+". Reward: "+L.coins+" coins and up to 3 stars.";
+  envIcon(L.env)+" "+envLabel(L)+", "+weatherIcon(L.weather)+" "+WEATHER_LABEL[L.weather]+", "+SPECIAL_LABEL[L.special]+". Reward: "+L.coins+" coins and up to 3 stars.";
  $("startBtn").innerHTML="&#9654; &nbsp;Start Level "+(G.level+1);
 }
 function selectLevel(i){
@@ -3379,13 +3679,15 @@ function renderRiders(code){
   catch(e){qrBox.textContent=code;}
  }
  var L=curLevel();
- $("roomMission").textContent="Level "+(G.level+1)+": "+L.name+", "+CITIES[L.city].name+". Patient: "+L.patient+". Hospital: "+L.hosp;
+ $("roomMission").textContent=(ROOM.format==="single"?"Single race. ":"Championship, "+champTotal()+" missions"+(ROOM.format==="champ5"?" in 10 minutes":"")+". ")+
+  "First mission Level "+(G.level+1)+": "+L.name+", "+CITIES[L.city].name+", "+envLabel(L)+". Hospital: "+L.hosp+" (far beyond the highway)";
  renderFriendPodium();
 }
 function inviteText(){
  var L=curLevel();
+ var fmt=ROOM.format==="champ5"?"5 missions in 10 minutes, most deliveries wins":ROOM.format==="champ10"?"10 mission championship, most deliveries wins":"single race";
  return "Join my Ambulance Wala Hero room race! Room code: "+ROOM.code+
-  ". Level "+(G.level+1)+": "+L.name+" ("+CITIES[L.city].name+"). Open the game, enter this code in Room Race for the same mission, then send me your result code. Let us see who the real hero is!";
+  ". Format: "+fmt+". First mission Level "+(G.level+1)+": "+L.name+" ("+CITIES[L.city].name+", "+envLabel(L)+"). Open the game, choose the same format in Room Race, enter this code for the same mission sequence, then send me your result code. Let us see who the real hero is!";
 }
 function copyText(text,msg){
  function done(){toast(msg||"Copied",2400);beep(880,0.12,"triangle",0.1);}
@@ -3402,6 +3704,12 @@ function copyText(text,msg){
 /* Result code: AWH-level-samay-score-star-naam-checksum, sab base36 me */
 function makeResultCode(){
  var name=((ROOM.name||"Hero").replace(/[^A-Za-z0-9]/g,"").slice(0,10)||"Hero").toUpperCase();
+ if(CHAMP.active||CHAMP.finished){
+  var ct=Math.round(CHAMP.elapsed),csc=Math.round(CHAMP.score);
+  var ccore=CHAMP.total+"-"+CHAMP.completed+"-"+ct.toString(36).toUpperCase()+"-"+csc.toString(36).toUpperCase()+"-"+name;
+  var cchk=0;for(var ci=0;ci<ccore.length;ci++)cchk=(cchk*17+ccore.charCodeAt(ci))%1296;
+  return "AWHC-"+ccore+"-"+cchk.toString(36).toUpperCase();
+ }
  var t=Math.round(G.elapsed),sc=Math.round(G.score);
  var stars=G.starsByLevel[G.level]||0;
  var core=(G.level+1)+"-"+t.toString(36).toUpperCase()+"-"+sc.toString(36).toUpperCase()+"-"+stars+"-"+name;
@@ -3410,6 +3718,15 @@ function makeResultCode(){
 }
 function parseResultCode(raw){
  var parts=String(raw||"").trim().toUpperCase().split("-");
+ if(parts.length===7&&parts[0]==="AWHC"){
+  var ctotal=parseInt(parts[1],10),cdone=parseInt(parts[2],10),ct2=parseInt(parts[3],36),csc2=parseInt(parts[4],36);
+  if(!/^[A-Z0-9]{1,10}$/.test(parts[5]))return null;
+  var ccore2=parts[1]+"-"+parts[2]+"-"+parts[3]+"-"+parts[4]+"-"+parts[5];
+  var cchk2=0;for(var cj=0;cj<ccore2.length;cj++)cchk2=(cchk2*17+ccore2.charCodeAt(cj))%1296;
+  if(cchk2.toString(36).toUpperCase()!==parts[6])return null;
+  if(!((ctotal===5||ctotal===10)&&cdone>=0&&cdone<=ctotal&&ct2>0&&csc2>=0))return null;
+  return {name:parts[5].charAt(0)+parts[5].slice(1).toLowerCase(),level:ctotal,champ:true,completed:cdone,time:ct2,score:csc2,stars:0};
+ }
  if(parts.length!==7||parts[0]!=="AWH")return null;
  var level=parseInt(parts[1],10),t=parseInt(parts[2],36),sc=parseInt(parts[3],36),stars=parseInt(parts[4],10);
  if(!/^[A-Z0-9]{1,10}$/.test(parts[5]))return null;
@@ -3434,14 +3751,20 @@ function renderFriendPodium(){
   return;
  }
  var rows=ROOM.friendResults.slice().sort(function(a,b){
+  if(a.champ||b.champ)return (b.completed||0)-(a.completed||0)||b.score-a.score||a.time-b.time;
   return a.level-b.level||a.time-b.time||b.score-a.score;
  }).map(function(r){
-  return {name:r.name,me:!!r.me,meta:"Level "+r.level+" · "+fmtTime(r.time)+" · "+r.score+" score · "+r.stars+" stars"};
+  return {name:r.name,me:!!r.me,meta:r.champ?(r.completed+" / "+r.level+" missions · "+fmtTime(r.time)+" · "+r.score+" score"):("Level "+r.level+" · "+fmtTime(r.time)+" · "+r.score+" score · "+r.stars+" stars")};
  });
  box.innerHTML=podiumHTML(rows);
 }
 function openRoom(){
  initAudio();
+ document.querySelectorAll(".formatBtn").forEach(function(x){
+  x.classList.toggle("sel",x.getAttribute("data-format")===ROOM.format);
+ });
+ $("roomStartBtn").textContent=ROOM.format==="single"?"Start Room Race":
+  ROOM.format==="champ5"?"Start 5 Missions in 10 Minutes":"Start 10 Mission Championship";
  $("room").style.display="grid";
  if(!ROOM.code||ROOM.code.charAt(0)!=="ABCDEFGHIJKLMNO"[G.level])renderRiders(makeRoomCode());
  else renderRiders(ROOM.code);
@@ -3498,10 +3821,17 @@ function setupRivals(){
  var rnd=seededRand(ROOM.seed||7);
  var start={x:5.2,z:CELL*4.6};
  var gate={x:hospPlace?hospPlace.gateX:hospPos.x,z:hospPlace?hospPlace.gateZ:hospPos.z};
+ var approach=hospPlace?{x:gate.x+hospPlace.fx*105,z:gate.z+hospPlace.fz*105}:gate;
  activeRivals().forEach(function(rival,i){
   var lane=3.4+i*1.15;
   var leg1=manhattanRoute({x:start.x-(i+1)*3.1,z:start.z+(i%2)*4},pickupPos,lane);
-  var leg2=manhattanRoute(pickupPos,gate,lane);
+  var leg2=manhattanRoute(pickupPos,approach,lane);
+  if(hospPlace){
+   var cross=hospPlace.side===0?{x:hospPlace.cx,z:-HWY}:hospPlace.side===2?{x:hospPlace.cx,z:HWY}:
+    hospPlace.side===1?{x:HWY,z:hospPlace.cz}:{x:-HWY,z:hospPlace.cz};
+   leg2.push({x:cross.x+(i-1)*3.4,z:cross.z+(i-1)*3.4});
+  }
+  leg2.push({x:gate.x+(i-1)*3.4,z:gate.z});
   leg2.push({x:hospPos.x+(i-1)*3.4,z:hospPos.z});
   var route=leg1.concat(leg2.slice(1));
   var total=routeLength(route);
@@ -3559,16 +3889,66 @@ function updateRivals(dt){
  G.rivalProg=rivalMeshes.map(function(r){return r.prog;});
 }
 
+
+/* ================= ROOM CHAMPIONSHIP: 5 in 10 min / 10 missions ================= */
+function startChampionship(){
+ var total=champTotal();
+ CHAMP={active:true,idx:0,total:total,limit:champLimit(),timeLeft:champLimit(),
+  sequence:champSequence(G.level,total),results:[],score:0,elapsed:0,baseElapsed:0,
+  completed:0,pendingNext:false,finished:false,rivalTimes:[]};
+ G.level=CHAMP.sequence[0];G.city=LEVELS[G.level].city;
+ var rnd=seededRand(ROOM.seed||7);
+ activeRivals().forEach(function(rival){
+  var cum=0,times=[];
+  CHAMP.sequence.forEach(function(li){
+   var mt=(LEVELS[li].time+((LEVEL_PLACE[li]||{}).addTime||0))*(0.58+rnd()*0.36);
+   cum+=mt;times.push(cum);
+  });
+  CHAMP.rivalTimes.push({name:rival.name,color:rival.color,times:times});
+ });
+}
+function champStandings(){
+ var elapsedNow=CHAMP.active?(CHAMP.baseElapsed+G.elapsed):CHAMP.elapsed;
+ var rows=[{name:ROOM.name,me:true,completed:CHAMP.completed,
+  score:Math.round(CHAMP.score+(CHAMP.active?G.score:0)),time:elapsedNow,
+  prog:clamp((CHAMP.completed+(CHAMP.active?G.playerProg/100:0))/CHAMP.total*100,0,100)}];
+ CHAMP.rivalTimes.forEach(function(rt,i){
+  var done=0;
+  rt.times.forEach(function(t){if(t<=Math.min(elapsedNow,CHAMP.limit||elapsedNow))done++;});
+  done=Math.min(done,CHAMP.total);
+  var curProg=(rivalMeshes[i]&&done<=CHAMP.idx)?rivalMeshes[i].prog/100:0;
+  rows.push({name:rt.name+" (Computer)",me:false,completed:done,
+   score:done*1450+Math.round(curProg*700),time:elapsedNow,
+   prog:clamp((done+curProg)/CHAMP.total*100,0,100)});
+ });
+ rows.sort(function(a,b){return b.completed-a.completed||b.score-a.score||a.time-b.time;});
+ return rows;
+}
+function champNextMission(){
+ CHAMP.idx++;CHAMP.pendingNext=false;
+ G.level=CHAMP.sequence[CHAMP.idx];G.city=LEVELS[G.level].city;G.patientNo=1;
+ startMission(true,true);
+}
+
 /* ================= GAME FLOW ================= */
-function startMission(room){
+function startMission(room,keepChamp){
  initAudio();
- G.room=!!room;G.mode="countdown";G.phase=(LEVEL_PLACE[G.level]&&LEVEL_PLACE[G.level].doctorArea!=null)?"doctor":"pickup";G.paused=false;G.patientNo=1;G.lastWon=false;
+ G.room=!!room;
+ if(G.room&&ROOM.format!=="single"&&!keepChamp)startChampionship();
+ if(!G.room){CHAMP.active=false;CHAMP.pendingNext=false;CHAMP.finished=false;}
+ if(G.room&&ROOM.format==="single"){CHAMP.active=false;CHAMP.pendingNext=false;CHAMP.finished=false;}G.mode="countdown";G.phase=(LEVEL_PLACE[G.level]&&LEVEL_PLACE[G.level].doctorArea!=null)?"doctor":"pickup";G.paused=false;G.patientNo=1;G.lastWon=false;
  var L=curLevel();G.city=L.city;
  var c=CITIES[G.city];
  G.timeLeft=L.time+((LEVEL_PLACE[G.level]||{}).addTime||0);G.hospNear=false;G.health=100;G.damage=0;G.score=0;G.crashes=0;G.elapsed=0;
  G.rivalProg=RIVALS.map(function(){return 0;});
  G.boostMeter=100;G.boosting=false;G.boostCd=0;G.boostEmpty=false;
+ G.checkpoints={};G.slip=0;G.iceT=0;G.playerProg=0;
+ if(CHAMP.active)G.timeLeft=Math.min(G.timeLeft,Math.max(5,CHAMP.timeLeft));
  buildCity(G.city);resetAmbulanceToStart();
+ G.leg1Total=Math.max(60,routeLength(manhattanRoute({x:5.2,z:CELL*4.6},pickupPos,5.2))+
+  ((LEVEL_PLACE[G.level]&&LEVEL_PLACE[G.level].doctorArea!=null)?routeLength(manhattanRoute(doctorPos,pickupPos,5.2))*0.4:0));
+ G.leg2Total=Math.max(60,routeLength(manhattanRoute(pickupPos,hospPos,5.2)));
+ setupRivals();
  if(typeof clearBrakeFx==="function")clearBrakeFx();
  heroStand.visible=false;
  if(ambulance.userData.stretcher)ambulance.userData.stretcher.visible=false;
@@ -3579,6 +3959,10 @@ function startMission(room){
  $("patientName").textContent=curPatient().split(",")[0];
  $("cityVal").textContent=c.name;$("hospVal").textContent=L.hosp;
  $("levelVal").textContent=(G.level+1)+" / 15";$("hudCoinVal").textContent=G.coins;
+ if($("routeVal"))$("routeVal").textContent=envLabel(L)+", "+WEATHER_LABEL[L.weather];
+ if($("rivalTitle"))$("rivalTitle").textContent=CHAMP.active?
+  ("Championship, Mission "+(CHAMP.idx+1)+" / "+CHAMP.total+", "+fmtTime(Math.max(0,CHAMP.timeLeft))+" left"):
+  "Room Race, Live Position";
  $("mapCity").textContent=c.name+" Map, Level "+(G.level+1);
  guideArrow.visible=true;
  camYaw=G.heading;camera.position.set(ambulance.position.x-Math.sin(G.heading)*20,10.5,ambulance.position.z-Math.cos(G.heading)*20);
@@ -3591,7 +3975,9 @@ function startMission(room){
   if(n>0){cd.textContent=n;beep(440,0.18,"square",0.12);}
   else if(n===0){cd.textContent="GO!";cd.style.color="#3ddc84";beep(880,0.4,"square",0.14);horn();}
   else{clearInterval(iv);cd.style.display="none";cd.style.color="#fff";G.mode="playing";
-   var intro=G.room?
+   var intro=CHAMP.active?
+    "🏆 Championship mission "+(CHAMP.idx+1)+" of "+CHAMP.total+": "+L.name+", "+envLabel(L)+". "+fmtTime(Math.max(0,CHAMP.timeLeft))+" on the championship clock. Most deliveries wins the room":
+    G.room?
     "🏁 Room race started! "+ROOM.racers+" racers, code "+ROOM.code+". Rival ambulances are on the road, reach the hospital first":
     "🚑 Level "+(G.level+1)+": "+L.name+". "+levelPlace().story+". "+(G.phase==="doctor"?"Pick up the doctor at the green D marker, then follow the blue marker.":"Follow the blue marker.")+" SPACE boost, S strong brake, B hard brake";
    toast(intro,4200);}
@@ -3655,8 +4041,22 @@ function endMission(won,reason){
   });
   if(G.level===LEVELS.length-1)unlockNote+=" You have won all 15 levels. You are a true Ambulance Wala Hero.";
  }
- $("endChip").textContent=won?"Level "+(G.level+1)+" Complete, "+c.name:"Level "+(G.level+1)+" Failed, "+c.name;
- $("endTitle").textContent=won?"Patient Saved!":"Time Ran Out";
+ var champFinal=false,champRows=null;
+ if(CHAMP.active){
+  CHAMP.baseElapsed+=G.elapsed;CHAMP.elapsed=CHAMP.baseElapsed;
+  CHAMP.score+=G.score;
+  if(won)CHAMP.completed++;
+  CHAMP.results.push({level:G.level,won:won,time:G.elapsed,score:Math.round(G.score)});
+  CHAMP.pendingNext=(CHAMP.idx+1<CHAMP.total&&CHAMP.timeLeft>3);
+  champFinal=!CHAMP.pendingNext;
+  if(champFinal){CHAMP.active=false;CHAMP.finished=true;}
+  champRows=champStandings();
+ }
+ $("endChip").textContent=CHAMP.finished?("Championship Final, "+CHAMP.total+" Missions, Code "+ROOM.code):
+  CHAMP.active?("Championship Mission "+(CHAMP.idx+1)+" / "+CHAMP.total+", "+c.name):
+  won?"Level "+(G.level+1)+" Complete, "+c.name:"Level "+(G.level+1)+" Failed, "+c.name;
+ $("endTitle").textContent=CHAMP.finished?(champRows&&champRows[0].me?"🏆 Room Champion!":"Championship Over"):
+  won?"Patient Saved!":"Mission Missed";
  $("endStars").innerHTML=[1,2,3].map(function(i){
   return '<span class="'+(i<=stars?"on":"")+'">★</span>';}).join("");
  var rivalNote="";
@@ -3665,15 +4065,29 @@ function endMission(won,reason){
   rivalNote=won?" Your room race position was "+(ahead+1)+" / "+ROOM.racers+".":
    " "+ahead+" rivals reached the hospital before you.";
  }
- $("endText").textContent=(won?
+ $("endText").textContent=CHAMP.finished?
+   ("You delivered "+CHAMP.completed+" of "+CHAMP.total+" patients in "+fmtTime(CHAMP.elapsed)+", with "+Math.round(CHAMP.score)+" championship points. "+
+    (champRows&&champRows[0].me?"You finished first in the room. Share your result code and let your friends try to beat it.":
+     (champRows?champRows[0].name+" won the room with "+champRows[0].completed+" deliveries. ":"")+"Share your result code, then take a rematch.")):
+  CHAMP.active?
+   ((won?"Patient delivered. ":"This mission is missed, but the championship is still open. ")+
+    "You have delivered "+CHAMP.completed+" so far. "+fmtTime(Math.max(0,CHAMP.timeLeft))+" left on the championship clock. Next mission: "+
+    LEVELS[CHAMP.sequence[CHAMP.idx+1]].name+", "+envLabel(LEVELS[CHAMP.sequence[CHAMP.idx+1]])+"."):
+  (won?
    "You delivered "+curPatient().split(",")[0]+" from "+levelPlace().from+" to the "+L.hosp+" emergency bay in time. The doctor team started treatment at once."+unlockNote:
-   reason+" Never mind, hero. Try again, and use shortcuts, the siren and SPACE boost wisely.")+rivalNote;
+   reason+" Never mind, hero. Try again, and use the highway, shortcuts, the siren and SPACE boost wisely.")+rivalNote;
  $("endReward").textContent=won?
   "🪙 +"+coinsEarned+" coins earned. Total coins "+G.coins+", total stars "+totalStars()+" / 45.":
   "No coins earned. Win the level to earn 🪙 "+L.coins+" coins and stars.";
- /* Phase 4 podium aur result code */
+ /* podium aur result code */
  var pod=$("endPodium");
- if(G.room){
+ if(champRows){
+  pod.style.display="grid";
+  pod.innerHTML='<div style="font-weight:900;font-size:17px;text-align:left">🏆 '+(CHAMP.finished?"Championship Podium":"Championship Standings")+', Code '+ROOM.code+'</div>'+
+   podiumHTML(champRows.map(function(r){
+    return {name:r.name,me:r.me,meta:r.completed+" / "+CHAMP.total+" delivered · "+r.score+" points"};
+   }));
+ }else if(G.room){
   var rows=[{name:ROOM.name,me:true,prog:won?100:G.playerProg,
    meta:won?"Finish "+fmtTime(G.elapsed):Math.round(G.playerProg)+"% of the route"}];
   rivalMeshes.forEach(function(r){
@@ -3684,26 +4098,32 @@ function endMission(won,reason){
   pod.style.display="grid";
   pod.innerHTML='<div style="font-weight:900;font-size:17px;text-align:left">🏆 Room Podium, Code '+ROOM.code+'</div>'+podiumHTML(rows);
  }else pod.style.display="none";
- ROOM.myResult=won?makeResultCode():"";
- $("resultCodeBox").style.display=won?"block":"none";
- if(won)$("resultCode").textContent=ROOM.myResult;
- if(won){
+ ROOM.myResult=(CHAMP.finished||won)?makeResultCode():"";
+ $("resultCodeBox").style.display=ROOM.myResult?"block":"none";
+ if(ROOM.myResult)$("resultCode").textContent=ROOM.myResult;
+ if(ROOM.myResult){
   var mine=parseResultCode(ROOM.myResult);
   if(mine){mine.me=true;
    ROOM.friendResults=ROOM.friendResults.filter(function(r){return !r.me;});
    ROOM.friendResults.push(mine);
   }
  }
- $("stScore").textContent=Math.round(G.score);
- $("stTime").textContent=won?Math.round(G.timeLeft)+"s":"0s";
- $("stCrash").textContent=G.crashes;
- $("nextBtn").textContent=!won?"Try Again ▶":
+ $("stScore").textContent=Math.round(CHAMP.active||CHAMP.finished?CHAMP.score:G.score);
+ $("stTime").textContent=CHAMP.active?fmtTime(Math.max(0,CHAMP.timeLeft)):CHAMP.finished?fmtTime(CHAMP.elapsed):won?Math.round(G.timeLeft)+"s":"0s";
+ $("stCrash").textContent=CHAMP.active||CHAMP.finished?(CHAMP.completed+" / "+CHAMP.total):G.crashes;
+ document.querySelectorAll(".stat .l")[1].textContent=CHAMP.active?"Champ Clock":CHAMP.finished?"Total Time":"Time Left";
+ document.querySelectorAll(".stat .l")[2].textContent=CHAMP.active||CHAMP.finished?"Delivered":"Crashes";
+ $("nextBtn").textContent=CHAMP.pendingNext?("Next Mission "+(CHAMP.idx+2)+" / "+CHAMP.total+": "+LEVELS[CHAMP.sequence[CHAMP.idx+1]].name+" ▶"):
+  CHAMP.finished?"Play Championship Again ▶":
+  !won?"Try Again ▶":
    (G.level<LEVELS.length-1?"Next Level: "+LEVELS[G.level+1].name+" ▶":"Play Level 1 Again ▶");
+ $("replayBtn").textContent=CHAMP.active||CHAMP.finished?"Restart Championship":"Play Again";
  buildLevelGrid();buildWallet();updateMissionCard();
  setTimeout(function(){$("endScreen").style.display="grid";},650);
  if(won)successSound();else failSound();
 }
 function goMenu(){
+ CHAMP.active=false;CHAMP.pendingNext=false;CHAMP.finished=false;
  G.mode="menu";G.paused=false;guideArrow.visible=false;$("alertBar").style.display="none";
  if(engineGain)engineGain.gain.value=0;
  if(sirenGain)sirenGain.gain.value=0;
@@ -3762,7 +4182,7 @@ function wireUI(){
  $("addResultBtn").addEventListener("click",function(){
   var r=parseResultCode($("resultInput").value);
   if(!r){beep(220,0.2,"square",0.1);toast("That result code is not valid. Enter the full code",3000);return;}
-  ROOM.friendResults=ROOM.friendResults.filter(function(x){return !(x.name===r.name&&x.level===r.level);});
+  ROOM.friendResults=ROOM.friendResults.filter(function(x){return !(x.name===r.name&&x.level===r.level&&!!x.champ===!!r.champ);});
   ROOM.friendResults.push(r);$("resultInput").value="";
   renderFriendPodium();beep(880,0.14,"triangle",0.11);
   toast(r.name+"'s result added to the podium",2600);
@@ -3771,14 +4191,52 @@ function wireUI(){
  $("waResultBtn").addEventListener("click",function(){
   if(!ROOM.myResult)return;
   var L=curLevel();
-  var txt="I finished Level "+(G.level+1)+", "+L.name+" in Ambulance Wala Hero in "+fmtTime(G.elapsed)+", score "+Math.round(G.score)+". My result code: "+ROOM.myResult+". Play the same mission with room code "+ROOM.code+" and send me your code!";
+  var txt=CHAMP.finished?
+   "I delivered "+CHAMP.completed+" of "+CHAMP.total+" patients in the Ambulance Wala Hero room championship in "+fmtTime(CHAMP.elapsed)+", score "+Math.round(CHAMP.score)+". My result code: "+ROOM.myResult+". Play the same championship with room code "+ROOM.code+" and send me your code!":
+   "I finished Level "+(G.level+1)+", "+L.name+" in Ambulance Wala Hero in "+fmtTime(G.elapsed)+", score "+Math.round(G.score)+". My result code: "+ROOM.myResult+". Play the same mission with room code "+ROOM.code+" and send me your code!";
   window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
  });
  $("roomStartBtn").addEventListener("click",function(){startMission(true);});
+ document.querySelectorAll(".formatBtn").forEach(function(b){
+  b.addEventListener("click",function(){
+   document.querySelectorAll(".formatBtn").forEach(function(x){x.classList.remove("sel");});
+   b.classList.add("sel");ROOM.format=b.getAttribute("data-format");
+   beep(660,0.1,"triangle",0.1);
+   $("roomStartBtn").textContent=ROOM.format==="single"?"Start Room Race":
+    ROOM.format==="champ5"?"Start 5 Missions in 10 Minutes":"Start 10 Mission Championship";
+   if(ROOM.code)renderRiders(ROOM.code);
+  });
+ });
+ document.querySelectorAll(".quickBtn").forEach(function(b){
+  b.addEventListener("click",function(){
+   initAudio();
+   var q=b.getAttribute("data-quick");
+   if(q==="champ"){
+    ROOM.format="champ5";
+    document.querySelectorAll(".formatBtn").forEach(function(x){
+     x.classList.toggle("sel",x.getAttribute("data-format")==="champ5");
+    });
+    $("roomStartBtn").textContent="Start 5 Missions in 10 Minutes";
+    openRoom();return;
+   }
+   var target=q==="highway"?4:q==="mountain"?9:5;
+   if(target>G.unlocked)G.unlocked=target; /* featured route seedha khulega, dhoondhna aasan */
+   selectLevel(target);
+   levelMsg(q==="highway"?"Highway Mission selected. Take the NH highway ring, checkpoint gates refill your boost, and the hospital is far beyond the highway.":
+    q==="mountain"?"Mountain Snow selected. Snowfall, rockfall and icy bends. Brake early and steer gently.":
+    "Winter Fog selected. Cold fog and icy patches. Headlights on, brake early.");
+   document.getElementById("menuLeft").scrollTo({top:0,behavior:"smooth"});
+  });
+ });
  $("howBtn").addEventListener("click",function(){initAudio();$("helpScreen").style.display="grid";});
  $("helpCloseBtn").addEventListener("click",function(){$("helpScreen").style.display="none";});
- $("replayBtn").addEventListener("click",function(){startMission(G.room);});
+ $("replayBtn").addEventListener("click",function(){
+  if(CHAMP.active||CHAMP.finished){CHAMP.finished=false;startMission(true);return;}
+  startMission(G.room);
+ });
  $("nextBtn").addEventListener("click",function(){
+  if(CHAMP.pendingNext){champNextMission();return;}
+  if(CHAMP.finished){CHAMP.finished=false;startMission(true);return;}
   if(G.lastWon)G.level=(G.level+1)%LEVELS.length;
   G.city=LEVELS[G.level].city;G.patientNo=1;
   buildCityGrid();buildLevelGrid();buildWallet();updateMissionCard();startMission(G.room);
@@ -3866,6 +4324,16 @@ function toggleSound(){
 function resetToRoad(){
  if(G.mode!=="playing")return;
  var p=ambulance.position;
+ if(Math.abs(Math.abs(p.x)-HWY)<30||Math.abs(Math.abs(p.z)-HWY)<30){
+  if(Math.abs(Math.abs(p.x)-HWY)<Math.abs(Math.abs(p.z)-HWY)){
+   p.x=(p.x>0?HWY+8:-HWY-8);G.heading=p.x>0?0:Math.PI;
+  }else{
+   p.z=(p.z>0?HWY-8:-HWY+8);G.heading=p.z>0?Math.PI/2:-Math.PI/2;
+  }
+  camYaw=G.heading;G.speed=0;G.slip=0;
+  camera.position.set(p.x-Math.sin(G.heading)*18,9.5,p.z-Math.cos(G.heading)*18);
+  toast("Ambulance back on the highway",1600);return;
+ }
  var rx=Math.round(p.x/CELL)*CELL,rz=Math.round(p.z/CELL)*CELL;
  if(Math.abs(p.x-rx)<Math.abs(p.z-rz)){p.x=rx+5.2;G.heading=p.z>0?Math.PI:0;}
  else{p.z=rz-5.2;G.heading=p.x>0?-Math.PI/2:Math.PI/2;}
@@ -3989,7 +4457,16 @@ function poolCircle(x,z,r,type){
 function updateDriving(dt){
  /* Speed pakki hai: normal 130 km/h (36.1), boost 300 km/h (83.3). Display speed se hi banta hai. */
  var NORMAL_TOP=36.1,BOOST_TOP=83.3;
- var grip=(cityGroup&&cityGroup.userData.weather==="storm")?0.72:(cityGroup&&cityGroup.userData.weather==="rain")?0.84:1;
+ var wNow=cityGroup?cityGroup.userData.weather:"day";
+ var envNow=cityGroup?cityGroup.userData.env:"city";
+ var grip=wNow==="storm"?0.72:wNow==="snow"?0.76:wNow==="rain"?0.84:envNow==="winter"?0.86:envNow==="mountain"?0.92:1;
+ G.iceT=Math.max(0,(G.iceT||0)-dt);
+ if(icePatches.length&&ambulance){
+  for(var ipi=0;ipi<icePatches.length;ipi++){
+   if(Math.hypot(ambulance.position.x-icePatches[ipi].x,ambulance.position.z-icePatches[ipi].z)<icePatches[ipi].r){G.iceT=0.55;break;}
+  }
+ }
+ if(G.iceT>0)grip=Math.min(grip,0.62);
  G.boostCd-=dt;
  if(!keys.boost||G.boostMeter>24)G.boostEmpty=false;
  var braking=!!keys.down||!!keys.hardBrake;
@@ -4068,16 +4545,22 @@ function updateDriving(dt){
   if(Math.abs(diff)<0.16)G.heading+=diff*Math.min(1,dt*1.15);
  }
 
+ /* Proper balance: body pehle ghumti hai, raasta halka peeche aata hai.
+    Barf aur baarish me ye fislan zyada hogi, counter steer se sambhalegi. */
+ var slipTarget=(G.speed>3)?-G.steer*clamp(spd/83.3,0,1)*(grip<0.8?0.24:grip<0.92?0.16:0.09):0;
+ if(keys.hardBrake&&spd>16)slipTarget*=1.7; /* hard brake drift */
+ G.slip=lerp(G.slip||0,slipTarget,1-Math.exp(-(steerInput===0?7.5:4.6)*dt));
+ var moveHeading=G.heading+G.slip;
  var p=ambulance.position;
  var prevX=p.x,prevZ=p.z;
- var nx=p.x+Math.sin(G.heading)*G.speed*dt;
- var nz=p.z+Math.cos(G.heading)*G.speed*dt;
- var minX=-EXT-8,maxX=EXT+8,minZ=-EXT-8,maxZ=EXT+8;
+ var nx=p.x+Math.sin(moveHeading)*G.speed*dt;
+ var nz=p.z+Math.cos(moveHeading)*G.speed*dt;
+ var minX=-HWY-27,maxX=HWY+27,minZ=-HWY-27,maxZ=HWY+27;
  if(hospPlace){
-  if(hospPlace.side===0&&Math.abs(nx-hospPlace.cx)<19)minZ=-EXT-38;
-  if(hospPlace.side===2&&Math.abs(nx-hospPlace.cx)<19)maxZ=EXT+38;
-  if(hospPlace.side===1&&Math.abs(nz-hospPlace.cz)<19)maxX=EXT+38;
-  if(hospPlace.side===3&&Math.abs(nz-hospPlace.cz)<19)minX=-EXT-38;
+  if(hospPlace.side===0&&Math.abs(nx-hospPlace.cx)<25)minZ=-EXT-148;
+  if(hospPlace.side===2&&Math.abs(nx-hospPlace.cx)<25)maxZ=EXT+148;
+  if(hospPlace.side===1&&Math.abs(nz-hospPlace.cz)<25)maxX=EXT+148;
+  if(hospPlace.side===3&&Math.abs(nz-hospPlace.cz)<25)minX=-EXT-148;
  }
  nx=clamp(nx,minX,maxX);nz=clamp(nz,minZ,maxZ);
  /* flyover shortcut: ramp se chadho, upar jam ke upar se niklo */
@@ -4141,6 +4624,10 @@ function updateDriving(dt){
  if(G.flyY>3.2)flyVehicles.forEach(function(fv){
   circles.push(poolCircle(fv.mesh.position.x,fv.mesh.position.z,2.55,"fly"));
  });
+ if(G.flyY<=3.2)highwayVehicles.forEach(function(hv){
+  if(Math.abs(hv.mesh.position.x-nx)<26&&Math.abs(hv.mesh.position.z-nz)<26)
+   circles.push(poolCircle(hv.mesh.position.x,hv.mesh.position.z,hv.kind==="truck"||hv.kind==="bus"?3.15:2.35,"highway"));
+ });
  for(var ci=0;ci<circles.length;ci++){
   var cc=circles[ci];
   var cdx=nx-cc.x,cdz=nz-cc.z,crr=cc.r+0.85;
@@ -4179,7 +4666,10 @@ function updateDriving(dt){
   if(Math.abs(G.steer)>0.92&&Math.abs(G.speed)>48){jhatka=1.7;jMsg="⚠️ Sharp turn jolted the patient, heartbeat worsened";}
   else if(keys.hardBrake&&G.speed>52){jhatka=1.5;jMsg="⚠️ Hard braking at high speed jolted the patient. Slow down with S first";}
   var dxr=Math.abs(p.x-Math.round(p.x/CELL)*CELL),dzr=Math.abs(p.z-Math.round(p.z/CELL)*CELL);
-  var onRoad=dxr<ROAD/2+1.2||dzr<ROAD/2+1.2||G.flyY>1||inAlley(p.x,p.z)||Math.hypot(p.x-hospPos.x,p.z-hospPos.z)<62;
+  var onHwy=(Math.abs(Math.abs(p.x)-HWY)<19&&Math.abs(p.z)<HWY+19)||(Math.abs(Math.abs(p.z)-HWY)<19&&Math.abs(p.x)<HWY+19);
+  var onConn=(Math.abs(p.x)<17&&Math.abs(p.z)>EXT-14)||(Math.abs(p.z)<17&&Math.abs(p.x)>EXT-14);
+  var onHospRoad=hospPlace&&(((hospPlace.side===0||hospPlace.side===2)&&Math.abs(p.x-hospPlace.cx)<17&&Math.abs(p.z)>EXT-14)||((hospPlace.side===1||hospPlace.side===3)&&Math.abs(p.z-hospPlace.cz)<17&&Math.abs(p.x)>EXT-14));
+  var onRoad=dxr<ROAD/2+1.2||dzr<ROAD/2+1.2||G.flyY>1||inAlley(p.x,p.z)||onHwy||onConn||onHospRoad||Math.hypot(p.x-hospPos.x,p.z-hospPos.z)<70;
   if(!onRoad&&Math.abs(G.speed)>9){jhatka=Math.max(jhatka,1.15);jMsg="⚠️ Footpath bumps hurt the patient. Stay on the road";}
   if(jhatka>0){
    G.health=clamp(G.health-jhatka*dt,0,100);
@@ -4205,6 +4695,18 @@ function updateDriving(dt){
     }
    }
   }
+ }
+ /* highway checkpoint gate: boost bhar jayega, har gate ek baar */
+ if(cityGroup&&cityGroup.userData.checkpoints&&Math.abs(G.speed)>7){
+  cityGroup.userData.checkpoints.forEach(function(cp){
+   if(G.checkpoints[cp.id])return;
+   if(Math.hypot(p.x-cp.x,p.z-cp.z)<17){
+    G.checkpoints[cp.id]=true;
+    G.boostMeter=100;G.score+=40;
+    toast("🛣️ Highway checkpoint! Boost full, +40 score",2200);
+    beep(880,0.16,"triangle",0.11);beep(1174,0.22,"triangle",0.11,0.14);
+   }
+  });
  }
 }
 function updateTraffic(dt){
@@ -4318,6 +4820,16 @@ function targetPos(){return G.phase==="deliver"?hospPos:(G.phase==="doctor"?doct
 function updateMission(dt){
  G.elapsed+=dt;
  G.timeLeft-=dt;
+ if(CHAMP.active){
+  CHAMP.timeLeft-=dt;
+  if($("rivalTitle")&&frameNo%20===0)$("rivalTitle").textContent=
+   "Championship, Mission "+(CHAMP.idx+1)+" / "+CHAMP.total+", "+fmtTime(Math.max(0,CHAMP.timeLeft))+" left";
+  if(CHAMP.timeLeft<=0){
+   CHAMP.timeLeft=0;
+   endMission(false,"The championship clock ran out.");
+   return;
+  }
+ }
  var p=ambulance.position;
  var target=targetPos();
  var dist=Math.hypot(p.x-target.x,p.z-target.z);
@@ -4444,7 +4956,19 @@ function updateHUD(dist){
  if(G.room&&frameNo%8===0)drawRivals();
 }
 function drawRivals(){
- var rows=[{name:ROOM.name+" (Tum)",prog:G.playerProg||0,color:"#ff4740",me:true}];
+ if(CHAMP.active){
+  var crows=champStandings();
+  var myPos2=crows.findIndex(function(r){return r.me;})+1;
+  $("posBig").textContent=myPos2+" / "+crows.length;
+  var meRow=crows[myPos2-1];
+  $("posGap").textContent="You delivered "+meRow.completed+" / "+CHAMP.total+". "+
+   fmtTime(Math.max(0,CHAMP.timeLeft))+" left, most deliveries wins";
+  $("rivalRows").innerHTML=crows.map(function(r,i){
+   return '<div class="rivalRow"><span>'+(i+1)+". "+escHtml(r.name.replace(" (Computer)",""))+'</span><span class="barWrap"><span class="barFill" style="display:block;width:'+r.prog+'%;background:'+(r.me?"#ff4740":"#ffd23f")+'"></span></span><span class="mono">'+r.completed+"/"+CHAMP.total+'</span></div>';
+  }).join("");
+  return;
+ }
+ var rows=[{name:ROOM.name+" (You)",prog:G.playerProg||0,color:"#ff4740",me:true}];
  rivalMeshes.forEach(function(r){
   rows.push({name:r.rival.name,prog:r.prog,color:r.rival.color,fin:r.finished});
  });
@@ -4516,9 +5040,17 @@ function drawMinimap(){
  x.strokeStyle="#e84393";x.lineWidth=4;x.setLineDash([3,7]);
  x.beginPath();x.moveTo(mx(-408),mz(ZONE.barZ));x.lineTo(mx(408),mz(ZONE.barZ));x.stroke();
  x.setLineDash([]);
- /* ring road kinare par */
- x.strokeStyle="#8fe3a8";x.lineWidth=4;
+ /* NH highway ring sheher ke bahar, chaudi hari patti */
+ x.strokeStyle="#14532d";x.lineWidth=15;
+ x.strokeRect(mx(-HWY),mz(-HWY),HWY*2*scale,HWY*2*scale);
+ x.strokeStyle="#2ee06f";x.lineWidth=4;
+ x.strokeRect(mx(-HWY),mz(-HWY),HWY*2*scale,HWY*2*scale);
+ x.strokeStyle="#8fe3a8";x.lineWidth=3;
  x.strokeRect(mx(-EXT),mz(-EXT),EXT*2*scale,EXT*2*scale);
+ if(cityGroup&&cityGroup.userData.checkpoints)cityGroup.userData.checkpoints.forEach(function(cp){
+  x.fillStyle="#2ee06f";x.strokeStyle="#fff";x.lineWidth=2;
+  x.beginPath();x.arc(mx(cp.x),mz(cp.z),6,0,6.29);x.fill();x.stroke();
+ });
  /* stadium, mall, station jaise ilaake */
  poiList.forEach(function(poi){
   x.fillStyle="#ffffff";x.strokeStyle="#12263c";x.lineWidth=2;
@@ -4838,14 +5370,15 @@ function adaptQuality(rawDt){
 }
 function loop(now){
  requestAnimationFrame(loop);
- frameNo++;if(frameNo%8===0&&renderer.shadowMap.enabled)renderer.shadowMap.needsUpdate=true;
+ frameNo++;if(frameNo%18===0&&renderer.shadowMap.enabled&&G.mode!=="menu")renderer.shadowMap.needsUpdate=true;
  var rawDt=(now-lastT)/1000;
  var dt=Math.min(0.05,rawDt);lastT=now;
  adaptQuality(Math.min(rawDt,0.1));
  try{
   if(!G.paused){
    clockT+=dt;
-   updateTraffic(dt);
+   /* menu me sheher halka chalega, driving ke time pura update */
+   if(G.mode!=="menu"||frameNo%3===0)updateTraffic(G.mode==="menu"?dt*3:dt);
    if(G.mode==="playing"){
     if(G.phase!=="loading"){
      /* physics chhote step me, kam FPS par bhi steering aur takkar sahi rahegi */
