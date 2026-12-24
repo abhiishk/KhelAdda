@@ -573,6 +573,42 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
   .navchips{display:none}
 }
 </style>
+<style id="computerGames">
+/* Computer Games: chhota, saaf, professional section.
+   Koi bada blurry banner nahi. Card ek normal game card jitna hi bada hai,
+   thumbnail vector hai isliye har screen par sharp dikhta hai. */
+#computer-games{padding-top:26px}
+.pc-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pc-ico{flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:linear-gradient(140deg,#2563eb,#0f766e);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.pc-head h2{font-family:'Baloo 2',cursive;font-size:clamp(25px,3.6vw,36px);line-height:1;margin:0}
+.pc-head p{margin:3px 0 0;color:var(--muted);font-weight:800;font-size:14.5px}
+.pc-pill{margin-left:auto;background:rgba(37,99,235,.2);border:1px solid rgba(147,197,253,.6);color:#bfdbfe;border-radius:999px;padding:8px 14px;font-weight:900;font-size:13px;white-space:nowrap}
+.pc-card{display:grid;grid-template-columns:300px 1fr auto;gap:0;align-items:stretch;background:linear-gradient(180deg,rgba(255,246,232,.1),rgba(255,246,232,.04));border:1.5px solid rgba(147,197,253,.45);border-radius:22px;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.2);max-width:1080px}
+.pc-thumb{display:block;min-height:168px;background:linear-gradient(180deg,#12325e 0%,#12325e 69%,#1f2937 69%,#1f2937 100%)}
+.pc-thumb svg{display:block;width:100%;height:100%}
+.pc-body{padding:16px 18px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.pc-tag{align-self:flex-start;background:rgba(220,38,38,.22);border:1px solid rgba(248,113,113,.65);color:#fecaca;font-size:11.5px;font-weight:900;letter-spacing:.5px;padding:4px 10px;border-radius:999px}
+.pc-body h3{font-family:'Baloo 2',cursive;font-size:25px;line-height:1.1;margin:0}
+.pc-body p{margin:0;color:var(--muted);font-weight:700;font-size:14.5px;line-height:1.45}
+.pc-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.pc-meta span{font-size:12px;font-weight:900;background:rgba(255,246,232,.12);border:1px solid var(--cardline);padding:5px 10px;border-radius:999px}
+.pc-keys{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:#c9a8c2;font-weight:800;font-size:12.5px}
+.pc-keys kbd{font-family:inherit;background:rgba(0,0,0,.35);border:1px solid rgba(255,246,232,.35);border-bottom-width:3px;border-radius:7px;padding:3px 8px;color:#fff;font-weight:900;font-size:12px}
+.pc-actions{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 18px 16px 0}
+.pc-play{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#ffb020,#ff4d8d);color:#fff;text-decoration:none;font-family:'Baloo 2',cursive;font-weight:800;font-size:17px;padding:13px 22px;border-radius:16px;min-height:52px;white-space:nowrap;box-shadow:0 6px 16px rgba(255,77,141,.35)}
+.pc-play:active{transform:scale(.98)}
+.pc-note{margin:0;text-align:center;color:var(--muted);font-weight:800;font-size:12.5px;line-height:1.4}
+@media(max-width:900px){.pc-card{grid-template-columns:240px 1fr}.pc-actions{grid-column:1/-1;flex-direction:row;align-items:center;padding:0 16px 16px}.pc-play{flex:1}.pc-note{text-align:left}}
+@media(max-width:620px){
+ .pc-pill{margin-left:0}
+ .pc-card{grid-template-columns:1fr}
+ .pc-thumb{min-height:0;aspect-ratio:16/8}
+ .pc-body{padding:14px 15px 6px}
+ .pc-body h3{font-size:22px}
+ .pc-actions{flex-direction:column;align-items:stretch;padding:10px 15px 15px}
+ .pc-note{text-align:center}
+}
+</style>
 </head>
 <body>
 <div class="toran" aria-hidden="true"></div>
@@ -581,6 +617,7 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
     <a class="logo" href="#top">🎲 Khel<b>Adda</b><span>.</span></a>
     <nav class="navchips" aria-label="Main">
       <a href="#games">🎮 Games</a>
+      <a href="#computer-games">💻 Computer Games</a>
       <a href="#dhamaka">🔥 Roz Ka Challenge</a>
       <a href="#kaise">❓ Kaise Khelein</a>
     </nav>
@@ -595,7 +632,7 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
     <button class="iconbtn" id="headerSearchClose" aria-label="Search band karo">✕</button>
   </div>
   <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</header><section style="max-width:1200px;margin:24px auto;padding:0 16px"><h2 style="color:#fff">🚑 FLAGSHIP GAME, Ambulance Wala Hero, Sabse Bada Game</h2><a href="games/ambulance-wala-hero/" style="display:block;border-radius:20px;overflow:hidden"><img src="games/ambulance-wala-hero/banner.svg" alt="Ambulance Wala Hero" style="width:100%;display:block"></a><p style="color:#fff">10 sheher, critical patient, time par hospital. Computer par best chalega.</p></section>
+</header>
 
 <main id="top">
   <!-- HERO -->
@@ -616,6 +653,57 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
       <div class="stat"><b>0</b><span>Download / Login</span></div>
     </div>
   </div>
+
+  <!-- COMPUTER GAMES: sirf laptop / computer par best chalne wale games.
+       Chhota professional card hai, koi bada blurry banner nahi hai. -->
+  <section id="computer-games"><div class="wrap">
+    <div class="pc-head">
+      <span class="pc-ico" aria-hidden="true">💻</span>
+      <div>
+        <h2>Computer Games</h2>
+        <p>Laptop aur computer par khelo. Keyboard se control, badi screen par pura maza.</p>
+      </div>
+      <span class="pc-pill">⌨️ Best on Laptop / Computer</span>
+    </div>
+    <article class="pc-card">
+      <a class="pc-thumb gamelink" href="https://kheladda.pages.dev/games/ambulance-wala-hero/" data-name="Ambulance Wala Hero" data-emo="🚑" aria-label="Ambulance Wala Hero khelo">
+        <svg viewBox="0 0 400 225" role="img" aria-label="Ambulance Wala Hero, sheher me ambulance" preserveAspectRatio="xMidYMid meet">
+          <rect width="400" height="225" fill="#0b1e3a"/>
+          <rect width="400" height="150" fill="#12325e"/>
+          <circle cx="342" cy="38" r="20" fill="#ffd94d"/>
+          <g fill="#1d4a7a"><rect x="8" y="62" width="42" height="96"/><rect x="58" y="42" width="36" height="116"/><rect x="286" y="52" width="40" height="106"/><rect x="334" y="74" width="52" height="84"/></g>
+          <g fill="#ffe9a8"><rect x="18" y="76" width="9" height="11"/><rect x="34" y="96" width="9" height="11"/><rect x="68" y="58" width="9" height="11"/><rect x="68" y="84" width="9" height="11"/><rect x="298" y="68" width="9" height="11"/><rect x="346" y="90" width="9" height="11"/><rect x="364" y="108" width="9" height="11"/></g>
+          <rect y="156" width="400" height="69" fill="#1f2937"/>
+          <rect y="156" width="400" height="6" fill="#fbbf24"/>
+          <g fill="#f8fafc"><rect x="6" y="188" width="46" height="7" rx="3"/><rect x="86" y="188" width="46" height="7" rx="3"/><rect x="268" y="188" width="46" height="7" rx="3"/><rect x="348" y="188" width="46" height="7" rx="3"/></g>
+          <g>
+            <rect x="96" y="86" width="168" height="74" rx="12" fill="#ffffff"/>
+            <path d="M264 104 h34 l30 30 v26 h-64 z" fill="#ffffff"/>
+            <path d="M272 112 h24 l20 20 h-44 z" fill="#7dd3fc"/>
+            <rect x="96" y="132" width="232" height="16" fill="#dc2626"/>
+            <rect x="112" y="98" width="52" height="30" rx="5" fill="#bae6fd"/>
+            <g fill="#dc2626"><rect x="198" y="96" width="14" height="38" rx="2"/><rect x="186" y="108" width="38" height="14" rx="2"/></g>
+            <rect x="150" y="74" width="34" height="14" rx="7" fill="#dc2626"/>
+            <rect x="162" y="66" width="10" height="10" rx="3" fill="#fbbf24"/>
+            <circle cx="140" cy="164" r="19" fill="#111827"/><circle cx="140" cy="164" r="8" fill="#e5e7eb"/>
+            <circle cx="286" cy="164" r="19" fill="#111827"/><circle cx="286" cy="164" r="8" fill="#e5e7eb"/>
+            <rect x="318" y="136" width="12" height="10" rx="3" fill="#fbbf24"/>
+          </g>
+        </svg>
+      </a>
+      <div class="pc-body">
+        <span class="pc-tag">🚑 FLAGSHIP • 3D DRIVING</span>
+        <h3>Ambulance Wala Hero</h3>
+        <p>10 Indian cities me ambulance chalao, patient uthao aur time par hospital pahunchao. Highway, bazaar, baarish aur pahadi raaste, sab milega.</p>
+        <div class="pc-meta"><span>🏙️ 10 Cities</span><span>👥 Room Race</span><span>🏁 15 Levels</span></div>
+        <div class="pc-keys"><kbd>W A S D</kbd> chalao <kbd>SPACE</kbd> boost <kbd>B</kbd> hard brake</div>
+      </div>
+      <div class="pc-actions">
+        <a class="pc-play gamelink" href="https://kheladda.pages.dev/games/ambulance-wala-hero/" data-name="Ambulance Wala Hero" data-emo="🚑">Play on Computer ▶</a>
+        <p class="pc-note">Phone par bhi khulega,<br>laptop par best chalega.</p>
+      </div>
+    </article>
+  </div></section>
 
   <!-- AAJ KA DHAMAKA -->
   <section id="dhamaka"><div class="wrap">
@@ -762,6 +850,7 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
     <div class="footlinks">
       <h4>Adda</h4>
       <a href="#games">🎮 Saare Games</a>
+      <a href="#computer-games">💻 Computer Games</a>
       <a href="#dhamaka">🔥 Roz Ka Challenge</a>
       <a href="#kaise">❓ Kaise Khelein</a>
     </div>
@@ -798,7 +887,7 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
 </div>
 
 <script>
-var OFFICE_GAMES=["undercover-chit-game","quiz-buzzer","draw-guess-desi","5-second-rule","bollywood-emoji-quiz","dumb-charades","chor-police"];var SOLO_GAMES=["block-blast-desi","teer-puzzle","mithaas-match","traffic-jam-india","gaon-bhaag","bhaag-sheru-bhaag","roz-ka-shabd","santa-gift-pakdo","santa-sleigh-race","snowball-fight"];var GAMES=[{slug:'ambulance-wala-hero',emo:'🚑',name:'Ambulance Wala Hero',hook:'Patient Bachao Mission, 10 Sheher',players:'👥 1-6 dost',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'pahad-wala-auto',emo:'🛺',name:'Pahad Wala Auto',hook:'Pahad par auto race!',players:'👥 2-6 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'chhat-wala-hero-3d',emo:'🏃',name:'Chhat Wala Hero 3D',hook:'6 dost chhat par race!',players:'👥 2-6 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'chaar-ka-chakkar',emo:'🧩',name:'Chaar Ka Chakkar',hook:'Roz ka shabd chakkar!',players:'👥 1 khiladi, roz naya',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'saanp-adda',emo:'🐍',name:'Saanp Adda',hook:'Nokia wala saanp, ab doston ke saath!',players:'👥 2-12 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'hand-cricket-adda',emo:'🏏',name:'Hand Cricket Adda',hook:'Odd Even, OUT!',players:'👥 2-8 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'name-place-animal-thing',emo:'📝',name:'Name Place Animal Thing',hook:'School wala khel, ghar baithe!',players:'👥 2-20 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'tarzan-city-racer-3d',emo:'🏎️',name:'Tarzan City Racer 3D',hook:'Sheher me dhoom machao!',players:'👥 1-6 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'pyaar-ka-panga',emo:'💥',name:'Pyaar Ka Panga',hook:'Aaj kaun hai boss?',players:'👥 2 khiladi couple',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'reindeer-musical-presents',emo:'🦌',name:'Reindeer Musical Presents',hook:'Music ruka, gift khula!',players:'👥 4-12 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'kal-ka-main',emo:'⏳',name:'Kal Ka Main',hook:'Kal ke liye sandesh!',players:'👥 1-2 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'decorate-my-tree',emo:'🎄',name:'Decorate My Tree',hook:'Apna ped sajao!',players:'👥 1-8 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'operation-jugaad',emo:'🔧',name:'Operation Jugaad',hook:'Pul banao, chai pahuchao!',players:'👥 1-10 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'shaadi-mein-gadbad',emo:'💒',name:'Shaadi Mein Gadbad',hook:'Team banao, shaadi bachao!',players:'👥 4-20 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'christmas-quiz-world',emo:'🎄',name:'Christmas Quiz World',hook:'300 sawal, kitne sahi?',players:'👥 1-50 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'gift-tower-christmas',emo:'🎁',name:'Gift Tower',hook:'Sabse unchi tower banao!',players:'👥 1-8 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'apna-aashiyana',emo:'🏠',name:'Apna Aashiyana',hook:'Apna ghar, saath sajao!',players:'👥 2 khiladi couple',time:'⏱️ 10 min',modes:'Solo AI • 2 Phone Room',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'the-last-local',emo:'🚆',name:'The Last Local',hook:'Platform 0 ka raaz!',players:'👥 2-8 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'secret-santa-room',emo:'🎁',name:'Secret Santa Room',hook:'Kiska gift, kisko milega?',players:'👥 3-30 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'mission-1111',emo:'✨',name:'Mission 11:11',hook:'Taaron wali date!',players:'👥 2 khiladi couple',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'do-duniya-ek-kahani',emo:'🌗',name:'Do Duniya, Ek Kahani',hook:'Tumhare din se meri raat roshan!',players:'👥 2 khiladi couple',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'snowball-fight',emo:'⛄',name:'Snowball Fight',hook:'Barf ke gole, doston par! Christmas special',players:'👥 1-10 khiladi',time:'⏱️ 3 min',modes:'Solo • Room Fight • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#0284c7,#166534)'},{slug:'santa-sleigh-race',emo:'🎅',name:'Santa Sleigh Race',hook:'Gift girao, race jeeto! Christmas special',players:'👥 1-8 khiladi',time:'⏱️ 2 min',modes:'Solo • Room Race • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#b91c1c,#166534)'},
+var OFFICE_GAMES=["undercover-chit-game","quiz-buzzer","draw-guess-desi","5-second-rule","bollywood-emoji-quiz","dumb-charades","chor-police"];var SOLO_GAMES=["block-blast-desi","teer-puzzle","mithaas-match","traffic-jam-india","gaon-bhaag","bhaag-sheru-bhaag","roz-ka-shabd","santa-gift-pakdo","santa-sleigh-race","snowball-fight"];var GAMES=[{slug:"ambulance-wala-hero",name:"Ambulance Wala Hero",hook:"Patient Bachao Mission, 10 Sheher",emoji:"🚑",players:"1-6 dost",cats:["dost","family","racing"]},{slug:'pahad-wala-auto',emo:'🛺',name:'Pahad Wala Auto',hook:'Pahad par auto race!',players:'👥 2-6 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'chhat-wala-hero-3d',emo:'🏃',name:'Chhat Wala Hero 3D',hook:'6 dost chhat par race!',players:'👥 2-6 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'chaar-ka-chakkar',emo:'🧩',name:'Chaar Ka Chakkar',hook:'Roz ka shabd chakkar!',players:'👥 1 khiladi, roz naya',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'saanp-adda',emo:'🐍',name:'Saanp Adda',hook:'Nokia wala saanp, ab doston ke saath!',players:'👥 2-12 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'hand-cricket-adda',emo:'🏏',name:'Hand Cricket Adda',hook:'Odd Even, OUT!',players:'👥 2-8 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'name-place-animal-thing',emo:'📝',name:'Name Place Animal Thing',hook:'School wala khel, ghar baithe!',players:'👥 2-20 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'tarzan-city-racer-3d',emo:'🏎️',name:'Tarzan City Racer 3D',hook:'Sheher me dhoom machao!',players:'👥 1-6 khiladi',time:'⏱️ 3 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'pyaar-ka-panga',emo:'💥',name:'Pyaar Ka Panga',hook:'Aaj kaun hai boss?',players:'👥 2 khiladi couple',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'reindeer-musical-presents',emo:'🦌',name:'Reindeer Musical Presents',hook:'Music ruka, gift khula!',players:'👥 4-12 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'kal-ka-main',emo:'⏳',name:'Kal Ka Main',hook:'Kal ke liye sandesh!',players:'👥 1-2 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'decorate-my-tree',emo:'🎄',name:'Decorate My Tree',hook:'Apna ped sajao!',players:'👥 1-8 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'operation-jugaad',emo:'🔧',name:'Operation Jugaad',hook:'Pul banao, chai pahuchao!',players:'👥 1-10 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'shaadi-mein-gadbad',emo:'💒',name:'Shaadi Mein Gadbad',hook:'Team banao, shaadi bachao!',players:'👥 4-20 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'christmas-quiz-world',emo:'🎄',name:'Christmas Quiz World',hook:'300 sawal, kitne sahi?',players:'👥 1-50 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'gift-tower-christmas',emo:'🎁',name:'Gift Tower',hook:'Sabse unchi tower banao!',players:'👥 1-8 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'apna-aashiyana',emo:'🏠',name:'Apna Aashiyana',hook:'Apna ghar, saath sajao!',players:'👥 2 khiladi couple',time:'⏱️ 10 min',modes:'Solo AI • 2 Phone Room',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'the-last-local',emo:'🚆',name:'The Last Local',hook:'Platform 0 ka raaz!',players:'👥 2-8 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'secret-santa-room',emo:'🎁',name:'Secret Santa Room',hook:'Kiska gift, kisko milega?',players:'👥 3-30 khiladi',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'mission-1111',emo:'✨',name:'Mission 11:11',hook:'Taaron wali date!',players:'👥 2 khiladi couple',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'do-duniya-ek-kahani',emo:'🌗',name:'Do Duniya, Ek Kahani',hook:'Tumhare din se meri raat roshan!',players:'👥 2 khiladi couple',time:'⏱️ 5 min',modes:'Solo • Room • Daily',cats:['couple','family'],grad:'linear-gradient(135deg,#db2777,#f59e0b)'},{slug:'snowball-fight',emo:'⛄',name:'Snowball Fight',hook:'Barf ke gole, doston par! Christmas special',players:'👥 1-10 khiladi',time:'⏱️ 3 min',modes:'Solo • Room Fight • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#0284c7,#166534)'},{slug:'santa-sleigh-race',emo:'🎅',name:'Santa Sleigh Race',hook:'Gift girao, race jeeto! Christmas special',players:'👥 1-8 khiladi',time:'⏱️ 2 min',modes:'Solo • Room Race • Daily',cats:['family','bachche'],grad:'linear-gradient(135deg,#b91c1c,#166534)'},
  {slug:'block-blast-desi',emo:'🧱',name:'Block Blast Desi',hook:'Block lagao, line blast karo!',players:'👥 Solo + Room',time:'⏱️ 5 min',modes:'Solo • Room Challenge',cats:['family','bachche'],grad:'linear-gradient(135deg,#ff8a00,#ff2e88)'},
 {slug:'gaon-bhaag',emo:'🐒',name:'Gaon Bhaag',hook:'Lambu ke peeche bandar pade hain!',players:'👥 Solo + Room',time:'⏱️ 5 min',modes:'3D Runner • Room Race',cats:['bachche','party'],grad:'linear-gradient(135deg,#16a34a,#f59e0b)'},
 {slug:'bhaag-sheru-bhaag',emo:'🏃',name:'Bhaag Sheru Bhaag',hook:'Galli me bhaago, sikke looto!',players:'👥 Solo + Room',time:'⏱️ 5 min',modes:'3D Runner • Room Race',cats:['bachche','party'],grad:'linear-gradient(135deg,#dc2626,#f97316)'},
