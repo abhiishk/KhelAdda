@@ -347,17 +347,15 @@ footer p,footer a{color:var(--muted);font-weight:700;font-size:14.5px;line-heigh
 .xmas-lights{position:fixed;top:0;left:0;right:0;height:18px;z-index:9995;pointer-events:none;display:flex;justify-content:space-around}
 .xmas-lights i{width:12px;height:12px;border-radius:50%;display:block;animation:twinkle .8s infinite alternate;box-shadow:0 0 14px currentColor}
 @keyframes twinkle{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
-/* Santa nachte hue scroll ke saath left se right jata hai, phir wapas.
-   Neeche wali apni lane me rehta hai, topbar aur search results uske
-   upar hain, aur pointer-events none hai taaki koi card ya button
-   kabhi block na ho. */
-#santaLane{position:fixed;left:0;right:0;bottom:0;height:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:39;pointer-events:none;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.5) 2px,transparent 3px),radial-gradient(circle at 38% 65%,rgba(255,255,255,.4) 2px,transparent 3px),radial-gradient(circle at 64% 28%,rgba(255,255,255,.5) 2px,transparent 3px),radial-gradient(circle at 88% 60%,rgba(255,255,255,.4) 2px,transparent 3px),linear-gradient(90deg,#7f1d1d,#38103d 45%,#14532d);border-top:2px solid rgba(255,217,77,.65);box-shadow:0 -10px 28px rgba(0,0,0,.35)}
-body.xmas-on{padding-bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#santaSleigh{position:fixed;left:0;bottom:max(6px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));width:78px;height:60px;z-index:40;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
-#santaSleigh .santa-body{position:absolute;left:14px;bottom:6px;font-size:46px;line-height:1;display:inline-block;transform-origin:50% 90%;animation:santaDance .62s ease-in-out infinite alternate}
-#santaSleigh .santa-gift{position:absolute;left:0;bottom:2px;font-size:24px;line-height:1;display:inline-block;animation:santaGift .62s ease-in-out infinite alternate-reverse}
-#santaSleigh .santa-note{position:absolute;right:2px;top:0;font-size:20px;line-height:1;color:#ffd94d;font-weight:900;display:inline-block;animation:santaNote .9s ease-in-out infinite alternate}
-#santaSleigh:after{content:"";position:absolute;left:6px;right:6px;bottom:0;height:9px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 14px rgba(255,255,255,.65)}
+/* Santa ke neeche koi patti ya lane nahi hai. Santa screen ke right
+   kinare par nachte hue rehta hai aur scroll ke saath header se
+   footer tak upar se neeche jata hai. Wapas upar scroll karne par
+   woh header ki taraf laut aata hai. Pointer events band hain,
+   taaki koi card ya button kabhi block na ho. */
+#santaSleigh{position:fixed;right:2px;top:0;width:68px;height:62px;z-index:40;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+#santaSleigh .santa-body{position:absolute;right:8px;bottom:6px;font-size:44px;line-height:1;display:inline-block;transform-origin:50% 90%;animation:santaDance .62s ease-in-out infinite alternate}
+#santaSleigh .santa-gift{position:absolute;left:0;bottom:2px;font-size:22px;line-height:1;display:inline-block;animation:santaGift .62s ease-in-out infinite alternate-reverse}
+#santaSleigh .santa-note{position:absolute;right:0;top:0;font-size:19px;line-height:1;color:#ffd94d;font-weight:900;display:inline-block;animation:santaNote .9s ease-in-out infinite alternate}
 @keyframes santaDance{0%{transform:translateY(0) rotate(-9deg) scale(1,1)}45%{transform:translateY(-13px) rotate(7deg) scale(.96,1.05)}100%{transform:translateY(-3px) rotate(11deg) scale(1.04,.94)}}
 @keyframes santaGift{from{transform:translateY(0) rotate(-12deg)}to{transform:translateY(-9px) rotate(14deg)}}
 @keyframes santaNote{from{transform:translateY(4px) rotate(-10deg);opacity:.55}to{transform:translateY(-6px) rotate(12deg);opacity:1}}
@@ -365,7 +363,6 @@ body.xmas-on{padding-bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(
 @media(prefers-reduced-motion:reduce){#santaSleigh .santa-body,#santaSleigh .santa-gift,#santaSleigh .santa-note{animation:none}}
 .cursor-snow{position:fixed;pointer-events:none;z-index:9999;color:#fff;text-shadow:0 0 8px #7dd3fc;animation:cursorFall .9s ease-out forwards}
 @keyframes cursorFall{to{transform:translateY(46px) rotate(180deg) scale(.4);opacity:0}}
-.xmas-tree{position:fixed;bottom:74px;font-size:42px;opacity:.82;z-index:39;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));animation:bob 2s ease-in-out infinite alternate}
 .xmas-ornament{position:fixed;top:4px;font-size:20px;opacity:.72;z-index:9994;pointer-events:none;transform-origin:top center;animation:swing 2.4s ease-in-out infinite alternate}
 @keyframes swing{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='24' font-size='24'%3E❄️%3C/text%3E%3C/svg%3E") 16 16,auto}
@@ -382,33 +379,33 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
   var banner=document.createElement('div'); banner.className='xmas-banner';
   var xmas=new Date('2026-12-25T00:00:00+05:30'); var ny=new Date('2027-01-01T00:00:00+05:30');
   var days=Math.max(0,Math.ceil(((now<xmas?xmas:ny)-now)/86400000));
-  banner.innerHTML=(now<xmas?'🎄 Merry Christmas! Santa ke games khelo, doston ke saath room banao! 🎅':'🎉 Happy New Year! Naye saal ke games khelo, doston ke saath room banao! ✨')+'<small>'+(now<xmas?'Christmas me sirf '+days+' din baki! Scroll karo, Santa nachte hue left se right jayega!':'New Year ka jashn chal raha hai! Scroll karo, Santa nachte hue left se right jayega!')+' KhelAdda, Made in India, Doston Ke Saath Kahin Se Bhi</small>';
+  banner.innerHTML=(now<xmas?'🎄 Merry Christmas! Santa ke games khelo, doston ke saath room banao! 🎅':'🎉 Happy New Year! Naye saal ke games khelo, doston ke saath room banao! ✨')+'<small>'+(now<xmas?'Christmas me sirf '+days+' din baki! Scroll karo, Santa nachte hue header se footer tak jayega!':'New Year ka jashn chal raha hai! Scroll karo, Santa nachte hue header se footer tak jayega!')+' KhelAdda, Made in India, Doston Ke Saath Kahin Se Bhi</small>';
   document.body.insertBefore(banner,document.body.firstChild);
   var flakeCount=innerWidth<680?12:28; for(var i=0;i<flakeCount;i++){var s=document.createElement('div');s.className='snowflake';s.textContent=['❄','✦','•'][i%3];s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*10)+'px';s.style.animationDuration=(6+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.opacity=.35+Math.random()*.35;document.body.appendChild(s);}
-  document.body.classList.add('xmas-on');
-  var lane=document.createElement('div'); lane.id='santaLane'; lane.setAttribute('aria-hidden','true'); document.body.appendChild(lane);
   var santa=document.createElement('div'); santa.id='santaSleigh'; santa.setAttribute('aria-hidden','true');
   santa.innerHTML='<span class="santa-gift">🎁</span><span class="santa-body">🎅</span><span class="santa-note">♪</span>';
   document.body.appendChild(santa);
-  /* Har lagbhag ek screen scroll par Santa ek baar left se right
-     nachte hue jata hai, agli screen par wapas right se left aata hai.
-     Shuruaat me woh bilkul left par hota hai. */
+  /* Page jitna scroll hota hai, Santa utna hi header se footer ki
+     taraf neeche aata hai. Page ke sabse upar woh header ke paas
+     hota hai, footer par pahuchne par woh screen ke neeche hota hai.
+     Upar scroll karne par woh wapas header ki taraf chala jata hai. */
   var santaTick=false;
+  var header=document.querySelector('.topbar');
   function moveSanta(){
     santaTick=false;
-    var w=santa.offsetWidth||78;
-    var travel=Math.max(0,innerWidth-w-16);
-    var cycle=Math.max(420,innerHeight*1.15);
-    var phase=(scrollY/cycle)%2;
-    var tri=phase<1?phase:2-phase;
-    var dir=phase<1?1:-1;
-    var x=8+tri*travel;
-    santa.style.transform='translate3d('+x+'px,0,0) scaleX('+dir+')';
+    var h=santa.offsetHeight||62;
+    /* Shuruaat header ke bilkul neeche se, taaki banner ka text na dhake */
+    var top=(header?header.getBoundingClientRect().bottom:84)+8;
+    var shellBottom=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bottom-padding'))||0;
+    var bottomGap=14+shellBottom;
+    var maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    var progress=Math.min(1,Math.max(0,scrollY/maxScroll));
+    var travel=Math.max(0,innerHeight-top-h-bottomGap);
+    var y=top+progress*travel;
+    santa.style.transform='translate3d(0,'+y+'px,0)';
   }
   function queueSanta(){if(!santaTick){santaTick=true;requestAnimationFrame(moveSanta);}}
   addEventListener('scroll',queueSanta,{passive:true}); addEventListener('resize',queueSanta); moveSanta();
-  var treeL=document.createElement('div');treeL.className='xmas-tree';treeL.style.left='4px';treeL.textContent='🎄';document.body.appendChild(treeL);
-  var treeR=document.createElement('div');treeR.className='xmas-tree';treeR.style.right='4px';treeR.textContent='🎄';document.body.appendChild(treeR);
   ['🔔','⭐','🎁','🔔'].forEach(function(e,i){var o=document.createElement('div');o.className='xmas-ornament';o.textContent=e;o.style.left=(12+i*24)+'vw';o.style.animationDelay=(i*.3)+'s';document.body.appendChild(o);});
   var last=0;
   addEventListener('pointermove',function(ev){if(ev.pointerType==='touch')return;var t=Date.now();if(t-last<90)return;last=t;var c=document.createElement('div');c.className='cursor-snow';c.textContent=['❄','✨','⭐'][Math.floor(Math.random()*3)];c.style.left=ev.clientX+'px';c.style.top=ev.clientY+'px';c.style.fontSize=(12+Math.random()*14)+'px';document.body.appendChild(c);setTimeout(function(){c.remove();},950);},{passive:true});
@@ -502,7 +499,6 @@ button{min-height:44px}
   .xmas-banner{font-size:17px;padding:32px 12px 13px;line-height:1.4}
   .xmas-banner small{font-size:13px}
   .xmas-banner:before{letter-spacing:8px}
-  .xmas-tree{display:none}
   .modal{padding:24px 18px}
   .modal .playbtn{width:100%;justify-content:center}
   .modal .closebtn{width:100%;margin:10px 0 0;min-height:50px}
@@ -561,17 +557,15 @@ button{min-height:44px}
 body.gamemode-open{overflow:hidden}
 /* Game chalte waqt sajawat wali cheezein game ke upar nahi aayengi */
 body.gamemode-open .snowflake,body.gamemode-open .xmas-lights,
-body.gamemode-open .xmas-ornament,body.gamemode-open .xmas-tree,
-body.gamemode-open #santaSleigh,body.gamemode-open #santaLane,body.gamemode-open .cursor-snow{display:none!important}
+body.gamemode-open .xmas-ornament,
+body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!important}
 @media(max-width:680px){
   /* Phone par koi sajawat button ke upar nahi aayegi */
   .snowflake,.xmas-lights,.xmas-ornament{display:none!important}
-  #santaLane{height:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  body.xmas-on{padding-bottom:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #santaSleigh{width:66px;height:52px;bottom:max(4px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  #santaSleigh .santa-body{font-size:40px;left:12px}
-  #santaSleigh .santa-gift{font-size:21px}
-  #santaSleigh .santa-note{font-size:17px}
+  #santaSleigh{width:56px;height:52px;right:0}
+  #santaSleigh .santa-body{font-size:36px;right:6px}
+  #santaSleigh .santa-gift{font-size:19px}
+  #santaSleigh .santa-note{font-size:16px}
   .gm-title{font-size:15.5px}
   .gm-back,.gm-mode{padding:10px 11px;font-size:13px}
 }
@@ -1786,5 +1780,5 @@ document.addEventListener('click',function(e){
   });
 })();
 </script>
-<script>try{var P=JSON.parse(localStorage.getItem('kheladda_plays')||'{}');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="games/"]');if(a){var s=a.getAttribute('href').split('/')[1];P[s]=(P[s]||0)+1;localStorage.setItem('kheladda_plays',JSON.stringify(P));}});}catch(e){}</script><script>addEventListener('click',e=>{let a=e.target.closest('a[href*="games/"]');if(a)sessionStorage.setItem('kaBack',JSON.stringify({y:scrollY}))},true);addEventListener('load',()=>{try{let s=JSON.parse(sessionStorage.getItem('kaBack'));if(s&&performance.getEntriesByType('navigation')[0]?.type=='back_forward')setTimeout(()=>scrollTo(0,s.y),300)}catch(e){}});</script></body>
+<script>try{var P=JSON.parse(localStorage.getItem('kheladda_plays')||'{}');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="games/"]');if(a){var s=a.getAttribute('href').split('/')[1];P[s]=(P[s]||0)+1;localStorage.setItem('kheladda_plays',JSON.stringify(P));}});}catch(e){}</script></body>
 </html>
