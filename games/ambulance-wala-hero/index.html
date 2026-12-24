@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Ambulance Wala Hero, Patient Bachao Mission</title>
+<title>Ambulance Wala Hero | Patient Rescue Mission</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#0a1420;font-family:"Segoe UI",system-ui,Segoe UI,Arial,sans-serif;color:#f2f6fa;user-select:none}
@@ -31,7 +31,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offse
 .cross svg{width:34px;height:34px}
 h1{margin:14px 0 2px;font-size:clamp(38px,5.2vw,62px);line-height:.96;font-weight:900;letter-spacing:-.01em;text-transform:uppercase}
 h1 .red{color:#ff4740} h1 .amber{color:#ffd23f}
-.tagline{margin:10px 0 16px;font-size:16.5px;line-height:1.5;color:#c9d8e6}
+.tagline{margin:12px 0 18px;font-size:16.5px;line-height:1.55;color:#c9d8e6;max-width:46ch}
 .tagline b{color:#fff}
 .menuBtns{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin:16px 0}
 .menuBtns .btn{font-size:18px;padding:17px 10px}
@@ -70,11 +70,16 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
 .keys{display:flex;flex-wrap:wrap;gap:7px}
 .key{display:inline-flex;gap:7px;align-items:center;font-size:12.5px;color:#c9d8e6}
 .key b{background:#fff;color:#10233a;border-radius:6px;padding:3px 8px;font-size:12px;box-shadow:0 3px 0 #9db4c8;font-family:ui-monospace,Consolas,monospace}
-.phases{display:grid;gap:8px}
-.phase{display:flex;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);font-size:13px;line-height:1.45;color:#c9d8e6}
-.phase b{color:#fff}
-.phase .n{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:900;background:#1d3a56;color:#ffd23f}
-.phase.now{border-color:rgba(255,210,63,.55)} .phase.now .n{background:#ffd23f;color:#231600}
+.featStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 16px}
+.feat{border-radius:14px;padding:12px 13px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11)}
+.feat .v{font-size:19px;font-weight:900;color:#fff;line-height:1.1}
+.feat .v em{font-style:normal;color:#ffd23f}
+.feat .l{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9fb6ca;margin-top:4px;line-height:1.4}
+.subBtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.subBtns .btn{padding:13px 10px;font-size:14.5px}
+.menuFoot{margin:26px 0 2px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#8aa3b8;line-height:1.6}
+.menuFoot a{color:#ffd23f;text-decoration:none;font-weight:800}
+@media (max-width:560px){.featStrip{grid-template-columns:1fr 1fr 1fr}.feat .v{font-size:15px}.subBtns{grid-template-columns:1fr}}
 #showcaseTag{position:fixed;right:22px;bottom:22px;z-index:19;padding:12px 16px;pointer-events:none;max-width:340px}
 #showcaseTag .t{font-weight:900;font-size:15px}
 #showcaseTag .s{font-size:12.5px;color:#b7cbdd;line-height:1.45;margin-top:2px}
@@ -213,90 +218,90 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
   <section id="menuLeft" class="panel">
     <div style="display:flex;gap:14px;align-items:center">
       <span class="cross"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
-      <span class="chip"><span class="dot"></span> Bahut Bada Sheher, 10 Alag Nakshay, Mazboot Brake</span>
+      <span class="chip"><span class="dot"></span> 10 Cities &middot; 15 Levels &middot; Room Race</span>
     </div>
     <h1>Ambulance<br><span class="red">Wala</span> <span class="amber">Hero</span></h1>
-    <p class="tagline">Ab har sheher sach me alag hai. <b>Delhi</b> me India Gate aur Connaught Place, <b>Mumbai</b> me Marine Drive ka samundar aur local train, <b>Purnia</b> me Line Bazar aur Gulabbagh mela, <b>Kolkata</b> me Howrah pul aur tram, <b>Jaipur</b> me Hawa Mahal aur gulabi purana sheher. Bazaar, chowk aur flyover ki jagah har sheher me badli hai, patient bhi har level me kisi <b>asli jagah</b> se milega, area ke board sadak par lage hain. Kuch mission me pehle <b>doctor ko uthana</b> hoga, phir patient. <b>15 level</b>, room race, raat, baarish, fog aur VIP convoy bhi hai. Ab sheher pehle se <b>bahut bada</b> hai. Lambe raaste, charo taraf <b>ring road</b>, stadium, city mall, railway station, petrol pump, school, cinema aur sabzi mandi jaise naye ilaake har taraf milenge. Patient door milega aur hospital sheher ki dusri taraf hoga, isliye <b>SPACE boost</b> aur <b>mazboot brake</b> dono ka sahi samay par istemal karna padega.</p>
+    <p class="tagline">Reach critical patients across <b>10 Indian cities</b> and deliver them to hospital in time. Every city has its own landmarks, traffic and weather.</p>
+
+    <div class="featStrip">
+      <div class="feat"><div class="v">130 <em>km/h</em></div><div class="l">Cruise speed</div></div>
+      <div class="feat"><div class="v">300 <em>km/h</em></div><div class="l">SPACE boost</div></div>
+      <div class="feat"><div class="v">B <em>/ CTRL</em></div><div class="l">Hard brake</div></div>
+    </div>
 
     <div class="missionCard">
-      <div style="font-size:34px" aria-hidden="true">🚑</div>
+      <span class="cross" style="width:44px;height:44px;border-radius:12px"><svg viewBox="0 0 24 24" fill="#fff" style="width:28px;height:28px"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
       <div>
-        <div class="who" id="missionWho">Delhi Mission</div>
+        <div class="who" id="missionWho">Level 1: Delhi Morning Mission</div>
         <div class="sub" id="missionSub"></div>
       </div>
     </div>
 
-    <div id="wallet">
-      <span class="walletChip">🪙 <span id="coinVal">0</span> Coin</span>
-      <span class="walletChip star">⭐ <span id="starVal">0</span> / 45 Star</span>
-      <span class="walletChip star">🏁 Level <span id="progVal">1</span> / 15</span>
-    </div>
-    <div id="skinRow" aria-label="Ambulance design chuno"></div>
-
     <div class="menuBtns">
-      <button class="btn btn-red" id="startBtn">▶ &nbsp;Level 1 Shuru Karo</button>
-      <button class="btn btn-ghost" id="roomBtn">👥 &nbsp;Room Race, Phase 4</button>
+      <button class="btn btn-red" id="startBtn">&#9654; &nbsp;Start Level 1</button>
+      <button class="btn btn-ghost" id="roomBtn">Room Race with Friends</button>
     </div>
-    <button class="btn btn-amber" id="howBtn" style="width:100%">Kaise Khelein, Controls Dekho</button>
-    <button class="btn btn-ghost" id="menuSirenBtn" style="width:100%;margin-top:10px" aria-pressed="true">🚨 Siren Sound: ON, band karne ke liye dabao</button>
+    <div class="subBtns">
+      <button class="btn btn-amber" id="howBtn">How to Play</button>
+      <button class="btn btn-ghost" id="menuSirenBtn" aria-pressed="true">&#128680; Siren Sound: ON</button>
+    </div>
 
-    <h2 class="sec">Phase 3: 15 Level, Ek Ek Karke Khulenge</h2>
+    <div id="wallet">
+      <span class="walletChip">&#129689; <span id="coinVal">0</span> Coins</span>
+      <span class="walletChip star">&#11088; <span id="starVal">0</span> / 45 Stars</span>
+      <span class="walletChip star">Level <span id="progVal">1</span> / 15</span>
+    </div>
+    <h2 class="sec">Ambulance Design</h2>
+    <div id="skinRow" aria-label="Choose ambulance design"></div>
+
+    <h2 class="sec">Levels</h2>
     <div id="levelGrid"></div>
     <div id="levelMsg" role="status"></div>
-    <button class="btn btn-ghost" id="unlockAllBtn">Testing ke liye sab 15 level khol do</button>
+    <button class="btn btn-ghost" id="unlockAllBtn">Unlock all 15 levels for testing</button>
 
-    <h2 class="sec">10 Sheher, Har Sheher Asli Jagah Jaisa</h2>
+    <h2 class="sec">Cities</h2>
     <div id="cityGrid"></div>
 
-    <h2 class="sec">Computer Controls</h2>
+    <h2 class="sec">Controls</h2>
     <div class="keys">
-      <span class="key"><b>W A S D</b> Chalao</span>
-      <span class="key"><b>↑ ↓ ← →</b> Bhi chalega</span>
-      <span class="key"><b>SPACE</b> Boost 300 km/h, dabakar rakho</span>
-      <span class="key"><b>W</b> Normal speed 130 km/h tak</span>
-      <span class="key"><b>S / ↓</b> Mazboot Brake, tez speed par bhi jaldi ghategi</span>
-      <span class="key"><b>B / CTRL</b> Hard Brake, 300 par bhi jaldi rokegi</span>
-      <span class="key"><b>SHIFT</b> Boost bhi chalega</span>
-      <span class="key"><b>L</b> Siren Sound On / Off</span>
-      <span class="key"><b>H</b> Horn, gaay aur baraat hategi</span>
+      <span class="key"><b>W A S D</b> Drive</span>
+      <span class="key"><b>&#8593; &#8595; &#8592; &#8594;</b> Also works</span>
+      <span class="key"><b>SPACE</b> Boost to 300 km/h, hold to use</span>
+      <span class="key"><b>W</b> Cruise up to 130 km/h</span>
+      <span class="key"><b>S / &#8595;</b> Strong brake, gentle on the patient</span>
+      <span class="key"><b>B / CTRL</b> Hard brake, stops fast even at 300</span>
+      <span class="key"><b>SHIFT</b> Boost also works</span>
+      <span class="key"><b>L</b> Siren sound on / off</span>
+      <span class="key"><b>H</b> Horn, clears cows and processions</span>
       <span class="key"><b>C</b> Camera</span>
-      <span class="key"><b>R</b> Sadak Par Wapas</span>
+      <span class="key"><b>R</b> Back on road</span>
       <span class="key"><b>P</b> Pause</span>
-      <span class="key"><b>M</b> Poora Sound On / Off</span>
+      <span class="key"><b>M</b> All sound on / off</span>
     </div>
 
-    <h2 class="sec">Game Ke Phases</h2>
-    <div class="phases">
-      <div class="phase"><span class="n">✓</span><div><b>Design + Pehla Mission (ho gaya).</b> Detailed ambulance, hero driver, bada 3D sheher, patient pickup, hospital delivery, siren, timer, heartbeat.</div></div>
-      <div class="phase"><span class="n">✓</span><div><b>Sheher aur Traffic (ho gaya).</b> Chaudi 4 lane sadak, bazaar, Hero Chowk, baraat, gaay, jam, band sadak, shortcut, flyover aur bada hospital campus. Siren sound L key ya screen button se band kar sakte ho.</div></div>
-      <div class="phase now"><span class="n">✓</span><div><b>Missions aur Levels (ho gaya).</b> 15 level, har level alag patient aur hospital, mushkil badhti jati hai. Raat me headlight aur chamakti dukaanen, baarish me fisalti sadak, fog me kam dikhai, VIP convoy raasta rokta hai, kuch level me do patient ek ke baad ek. Jeetne par star aur coin milte hain, star badhne par nayi ambulance design unlock hoti hai. Agla level jeetne par khulta hai, testing ke liye upar sab level kholne ka button bhi hai.</div></div>
-      <div class="phase now"><span class="n">✓</span><div><b>Room Race (preview ready).</b> 2 se 6 racers, room code se same mission, WhatsApp invite, sadak par rival ambulance, live position, map par rival dots, podium aur rematch. Race ke baad result code doston ko bhejo, unke code yahan daalo to doston wala podium bhi banega. Sach ye hai ki is preview me live phone sync nahi hai, wo KhelAdda server ke saath aayega, isliye computer rivals ko computer hi likha hai.</div></div>
-      <div class="phase now"><span class="n">✓</span><div><b>Har Sheher Asli Jagah Jaisa (ho gaya).</b> Ab naam hi nahi, naksha bhi alag hai. Delhi me Connaught Place ka gol chowk aur Kartavya Path, Mumbai me paschim kinare samundar, Gateway aur Sea Link, Purnia me Line Bazar ki clinic wali sadak, Ford Company Chowk aur Gulabbagh mela maidan, Patna me Gandhi Maidan, Kolkata me Howrah pul, College Street aur Victoria Memorial, Jaipur me Hawa Mahal aur gulabi sheher ki deewar aur darwaze, Bengaluru me Whitefield tech park aur jheel, Chennai me Marina Beach aur Mylapore mandir, Varanasi me Dashashwamedh Ghat aur aarti ke diye, Pahadi me Mall Road aur pine jungle. Sadak ki chaudai bhi sheher ke hisaab se hai, Purnia aur Varanasi ki sadak sankri, Delhi ki chaudi. Patient har level me asli jagah se milta hai, kuch mission me pehle doctor ko uthana padta hai.</div></div>
-      <div class="phase now"><span class="n">✓</span><div><b>Bada Sheher aur Mazboot Brake (ho gaya).</b> Sheher ka area pehle se dugna se zyada bada hai. Har sheher me 10 ilaake, ring road, stadium, mall, railway station, petrol pump, school, cinema, bus adda, police chowki, fire station aur sabzi mandi hai. Patient sheher ke ek hisse me milega aur bada hospital dusri taraf hoga, raasta lamba aur mazedaar hoga. Brake bhi mazboot ho gaya hai. S dabane se tez speed par bhi ambulance jaldi slow hogi aur B ya CTRL wali hard brake 300 km/h par bhi ambulance ko jaldi rok degi, pahiyon se dhuaan aur sadak par brake ke nishan bhi dikhenge.</div></div>
-      <div class="phase"><span class="n">5</span><div><b>Sound aur Polish.</b> Siren on off switch ho gaya hai. Aage doctor ki call, jeet ka celebration aur KhelAdda homepage card aayega.</div></div>
-    </div>
+    <p class="menuFoot">Ambulance Wala Hero, a KhelAdda flagship game. Designed and developed by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World</a>, Abhishek Sharma.</p>
   </section>
 </div>
 <div id="showcaseTag" class="panel">
-  <div class="t">🚑 Hero Ambulance, Garage View</div>
-  <div class="s">Sheher chuno to garage ke peeche wahi sheher dikhega. Mumbai me samundar kinara, Purnia me mela, Jaipur me gulabi deewarein. Level chuno to wahi mausam bhi dikhega, raat, baarish ya fog.</div>
+  <div class="t">Hero Ambulance, Garage View</div>
+  <div class="s">Pick a city and the garage backdrop changes with it, from the Mumbai seafront to the pink walls of Jaipur. Pick a level to preview its weather too.</div>
 </div>
 
 <!-- ============ ROOM ============ -->
 <div id="room" role="dialog" aria-label="Room race">
   <div class="panel">
-    <span class="chip"><span class="dot"></span> Phase 4, Room Race</span>
-    <h2>Doston Wala Room</h2>
-    <p>Room code doston ko bhejo. <b style="color:#fff">Same code matlab same level, same patient, same hospital</b> har phone aur computer par. Race me rival ambulance tumhare saath sadak par chalegi, position live dikhegi aur aakhir me podium milega.</p>
+    <span class="chip"><span class="dot"></span> Room Race</span>
+    <h2>Friends Room</h2>
+    <p>Share the room code with friends. <b style="color:#fff">The same code means the same level, patient and hospital</b> on every phone and computer. Rival ambulances race beside you, your position updates live, and the race ends on a podium.</p>
     <div class="roomCode" id="roomCode">------</div>
     <p id="roomMission" style="text-align:center;font-weight:800;color:#ffd23f;margin:10px 0 0"></p>
     <div class="roomGrid">
       <div class="roomField">
-        <label for="playerName">Tumhara naam</label>
+        <label for="playerName">Your name</label>
         <input id="playerName" maxlength="14" placeholder="Hero" autocomplete="off">
       </div>
       <div class="roomField">
-        <label>Kitne racers, kul 2 se 6</label>
+        <label>Racers, 2 to 6 in total</label>
         <div class="countRow" id="countRow">
           <button class="countBtn" data-n="2">2</button>
           <button class="countBtn" data-n="3">3</button>
@@ -307,29 +312,29 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
       </div>
     </div>
     <div class="joinRow" style="margin-top:0">
-      <input id="joinInput" maxlength="6" placeholder="DOST KA CODE" aria-label="Room code">
-      <button class="btn btn-ghost" id="joinBtn">Join Karo</button>
-      <button class="btn btn-ghost" id="newCodeBtn">Naya Code</button>
+      <input id="joinInput" maxlength="6" placeholder="FRIEND'S CODE" aria-label="Room code">
+      <button class="btn btn-ghost" id="joinBtn">Join Room</button>
+      <button class="btn btn-ghost" id="newCodeBtn">New Code</button>
     </div>
     <div style="display:flex;gap:16px;align-items:center;margin-top:14px;flex-wrap:wrap">
       <div id="roomQr" style="background:#fff;padding:10px;border-radius:14px;width:132px;height:132px;flex:none" aria-label="Room invite QR code"></div>
-      <p style="flex:1;min-width:210px;margin:0">Dost phone camera se <b style="color:#fff">QR scan</b> kare to room code aur mission ki jaankari mil jayegi. Ya WhatsApp par invite bhejo, ya code bol kar bata do.</p>
+      <p style="flex:1;min-width:210px;margin:0">Friends can <b style="color:#fff">scan the QR code</b> with a phone camera to get the room code and mission details, or you can send the invite on WhatsApp.</p>
     </div>
     <div class="inviteRow">
-      <button class="btn btn-wa" id="waInviteBtn">WhatsApp Par Bulao</button>
-      <button class="btn btn-ghost" id="copyInviteBtn">Invite Copy Karo</button>
+      <button class="btn btn-wa" id="waInviteBtn">Invite on WhatsApp</button>
+      <button class="btn btn-ghost" id="copyInviteBtn">Copy Invite</button>
     </div>
     <div class="riders" id="riderList"></div>
-    <div class="roomNote">Sach wali baat. Is preview me doston ke phone live sync nahi hote, isliye saath wale racers computer rivals hain aur unpar Computer likha hai. Doston ke saath asli muqabla result code se hoga. Tum race khatm karke apna result code bhejoge, dost apna code bhejega, code yahan neeche daalte hi podium ban jayega. Live sync KhelAdda server ke saath aayega.</div>
-    <h2 class="sec">Doston Ke Result Code, Podium Banao</h2>
+    <div class="roomNote">Please note: live sync between phones is not available in this version, so the racers beside you are computer controlled and labelled Computer. Compete with friends using result codes. Finish your race, share your result code, and add your friends' codes below to build the podium.</div>
+    <h2 class="sec">Friends' Result Codes</h2>
     <div class="joinRow" style="margin-top:0">
-      <input id="resultInput" placeholder="RESULT CODE DAALO" aria-label="Result code" style="letter-spacing:.04em">
-      <button class="btn btn-amber" id="addResultBtn">Podium Me Jodo</button>
+      <input id="resultInput" placeholder="ENTER RESULT CODE" aria-label="Result code" style="letter-spacing:.04em">
+      <button class="btn btn-amber" id="addResultBtn">Add to Podium</button>
     </div>
     <div class="podium" id="friendPodium"></div>
     <div class="endBtns">
-      <button class="btn btn-red" id="roomStartBtn">🏁 Room Race Shuru</button>
-      <button class="btn btn-ghost" id="roomCloseBtn">Band Karo</button>
+      <button class="btn btn-red" id="roomStartBtn">Start Room Race</button>
+      <button class="btn btn-ghost" id="roomCloseBtn">Close</button>
     </div>
   </div>
 </div>
@@ -339,16 +344,16 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
   <div id="patientCard" class="panel">
     <div class="who"><span id="patientName">Patient</span><span id="bpm">-- BPM</span></div>
     <canvas id="ecg" width="440" height="88"></canvas>
-    <div class="barLbl"><span>Patient Halat</span><span id="healthPct">100%</span></div>
+    <div class="barLbl"><span>Patient Condition</span><span id="healthPct">100%</span></div>
     <div class="barWrap"><div class="barFill" id="healthFill" style="width:100%"></div></div>
     <div class="barLbl"><span>Ambulance Damage</span><span id="dmgPct">0%</span></div>
     <div class="barWrap"><div class="barFill" id="dmgFill" style="width:0%;background:#ff4740"></div></div>
   </div>
 
   <div id="topBar" class="panel">
-    <div id="objective">Patient tak pahuncho<small id="objectiveSub">Neela marker follow karo</small></div>
+    <div id="objective">Reach the patient<small id="objectiveSub">Follow the blue marker</small></div>
     <div id="timer">2:00</div>
-    <div id="distBox"><div class="v" id="distVal">0 m</div><div class="l">Doori</div></div>
+    <div id="distBox"><div class="v" id="distVal">0 m</div><div class="l">Distance</div></div>
   </div>
 
   <div id="alertBar" role="status"></div>
@@ -356,38 +361,38 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
   <div id="mapWrap" class="panel">
     <canvas id="minimap" width="344" height="344"></canvas>
     <div class="l" id="mapCity">Delhi Map</div>
-    <div class="l" style="font-size:9.5px;letter-spacing:.02em;text-transform:none;line-height:1.5"><span style="color:#ff9f1c">■</span> Bazaar <span style="color:#b388ff">■</span> Flyover <span style="color:#3ddc84">■</span> Shortcut<br><span style="color:#ff4740">✕</span> Band Sadak, kinare par P / + disha hai</div>
+    <div class="l" style="font-size:9.5px;letter-spacing:.02em;text-transform:none;line-height:1.5"><span style="color:#ff9f1c">■</span> Market <span style="color:#b388ff">■</span> Flyover <span style="color:#3ddc84">■</span> Shortcut<br><span style="color:#ff4740">✕</span> Road Closed, P / + at the edge shows direction</div>
   </div>
 
   <div id="rivalBox" class="panel">
     <div class="t">Room Race, Live Position</div>
-    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:7px"><span id="posBig">1 / 4</span><span id="posGap" style="font-size:12.5px;font-weight:800;color:#a9bfd2">Sabse aage ho</span></div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:7px"><span id="posBig">1 / 4</span><span id="posGap" style="font-size:12.5px;font-weight:800;color:#a9bfd2">You are leading</span></div>
     <div id="rivalRows"></div>
   </div>
 
   <div id="scoreWrap" class="panel">
     <div class="row"><span>Level</span><b id="levelVal">1 / 15</b></div>
     <div class="row"><span>Score</span><b id="scoreVal">0</b></div>
-    <div class="row"><span>Coin</span><b id="hudCoinVal">0</b></div>
-    <div class="row"><span>Sheher</span><b id="cityVal">Delhi</b></div>
+    <div class="row"><span>Coins</span><b id="hudCoinVal">0</b></div>
+    <div class="row"><span>City</span><b id="cityVal">Delhi</b></div>
     <div class="row"><span>Hospital</span><b id="hospVal" style="font-family:Arial">—</b></div>
-    <div class="row"><span>Takkar</span><b id="crashVal">0</b></div>
+    <div class="row"><span>Crashes</span><b id="crashVal">0</b></div>
   </div>
 
   <div id="speedWrap" class="panel">
     <div id="speedNum">0</div>
     <div class="unit">KM / H</div>
     <div id="gear">SIREN ON, SPACE BOOST</div>
-    <div id="speedLimit">NORMAL 130, BOOST 300, BRAKE MAZBOOT</div>
+    <div id="speedLimit">CRUISE 130 &middot; BOOST 300 &middot; STRONG BRAKES</div>
     <div id="boostWrap"><div class="bl"><span>Boost</span><span>SPACE</span></div><div id="boostBar"><div id="boostFill"></div></div></div>
   </div>
 
   <div id="hudBtns">
-    <button class="iconBtn wide" id="sirenBtn" aria-label="Siren sound on off" aria-pressed="true">🚨 SIREN ON</button>
+    <button class="iconBtn wide" id="sirenBtn" aria-label="Siren sound on or off" aria-pressed="true">🚨 SIREN ON</button>
     <button class="iconBtn" id="pauseBtn" aria-label="Pause">⏸</button>
-    <button class="iconBtn" id="camBtn" aria-label="Camera badlo">🎥</button>
-    <button class="iconBtn" id="soundBtn" aria-label="Sound on off">🔊</button>
-    <button class="iconBtn" id="homeBtn" aria-label="Menu par wapas">⌂</button>
+    <button class="iconBtn" id="camBtn" aria-label="Change camera">🎥</button>
+    <button class="iconBtn" id="soundBtn" aria-label="Sound on or off">🔊</button>
+    <button class="iconBtn" id="homeBtn" aria-label="Back to menu">⌂</button>
   </div>
 
   <div id="toast" class="panel"></div>
@@ -395,14 +400,14 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
 
   <div id="touch">
     <div class="tGroup">
-      <button class="tBtn" data-k="left" aria-label="Baayein">◀</button>
-      <button class="tBtn" data-k="right" aria-label="Daayein">▶</button>
+      <button class="tBtn" data-k="left" aria-label="Steer left">◀</button>
+      <button class="tBtn" data-k="right" aria-label="Steer right">▶</button>
     </div>
     <div class="tGroup">
       <button class="tBtn sm" data-k="hardBrake" aria-label="Hard brake">BRAKE</button>
       <button class="tBtn sm" data-k="boost" aria-label="Boost">BOOST</button>
-      <button class="tBtn" data-k="down" aria-label="Peeche">▼</button>
-      <button class="tBtn" data-k="up" aria-label="Race do">▲</button>
+      <button class="tBtn" data-k="down" aria-label="Brake and reverse">▼</button>
+      <button class="tBtn" data-k="up" aria-label="Accelerate">▲</button>
     </div>
   </div>
 </div>
@@ -413,28 +418,28 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
 <div class="overlay" id="endScreen">
   <div class="panel">
     <span class="chip" id="endChip">Mission Complete</span>
-    <h2 id="endTitle">Patient Bach Gaya!</h2>
+    <h2 id="endTitle">Patient Saved!</h2>
     <div class="stars" id="endStars">★★★</div>
     <p id="endText"></p>
     <p id="endReward" style="font-weight:900;color:#ffd23f;font-size:17px"></p>
     <div class="podium" id="endPodium" style="display:none"></div>
     <div id="resultCodeBox">
-      <div style="font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#9fb6ca;margin-bottom:6px">Tumhara Result Code, doston ko bhejo</div>
+      <div style="font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#9fb6ca;margin-bottom:6px">Your Result Code, share it with friends</div>
       <div id="resultCode">-</div>
       <div class="inviteRow">
-        <button class="btn btn-wa" id="waResultBtn">WhatsApp Par Bhejo</button>
-        <button class="btn btn-ghost" id="copyResultBtn">Code Copy Karo</button>
+        <button class="btn btn-wa" id="waResultBtn">Send on WhatsApp</button>
+        <button class="btn btn-ghost" id="copyResultBtn">Copy Code</button>
       </div>
     </div>
     <div class="statGrid">
       <div class="stat"><div class="v" id="stScore">0</div><div class="l">Score</div></div>
-      <div class="stat"><div class="v" id="stTime">0s</div><div class="l">Samay Bacha</div></div>
-      <div class="stat"><div class="v" id="stCrash">0</div><div class="l">Takkar</div></div>
+      <div class="stat"><div class="v" id="stTime">0s</div><div class="l">Time Left</div></div>
+      <div class="stat"><div class="v" id="stCrash">0</div><div class="l">Crashes</div></div>
     </div>
     <div class="endBtns">
-      <button class="btn btn-red" id="nextBtn">Agla Level ▶</button>
-      <button class="btn btn-ghost" id="replayBtn">Phir Se Khelo</button>
-      <button class="btn btn-amber" id="endRoomBtn">Room Race, Rematch</button>
+      <button class="btn btn-red" id="nextBtn">Next Level &#9654;</button>
+      <button class="btn btn-ghost" id="replayBtn">Play Again</button>
+      <button class="btn btn-amber" id="endRoomBtn">Room Race Rematch</button>
       <button class="btn btn-ghost" id="endMenuBtn">Menu</button>
     </div>
   </div>
@@ -443,9 +448,9 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
 <div class="overlay" id="pauseScreen">
   <div class="panel">
     <h2>Paused</h2>
-    <p>Patient ambulance me hai, jaldi wapas aao hero.</p>
+    <p>The patient is waiting in the ambulance. Back to the road, hero.</p>
     <div class="endBtns">
-      <button class="btn btn-red" id="resumeBtn">Wapas Chalao</button>
+      <button class="btn btn-red" id="resumeBtn">Resume Driving</button>
       <button class="btn btn-ghost" id="pauseMenuBtn">Menu</button>
     </div>
   </div>
@@ -453,19 +458,17 @@ h2.sec:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
 
 <div class="overlay" id="helpScreen">
   <div class="panel" style="text-align:left">
-    <h2 style="text-align:center">Kaise Khelein</h2>
-    <p><b style="color:#fff">1. Patient tak pahuncho.</b> Neela gol marker aur upar wala teer follow karo. Marker ke andar ambulance roko, hero stretcher lekar patient ko andar karega.</p>
-    <p><b style="color:#fff">2. Hospital ke andar deliver karo.</b> Laal marker bade hospital ke andar ambulance bay par hai. Emergency gate se andar jaao aur bay me ambulance roko. Timer khatm hone se pehle pahuncho.</p>
-    <p><b style="color:#fff">3. SPACE dabao, boost se bhaago.</b> Normal chalane par ambulance 130 km/h tak jayegi. SPACE dabakar rakhne se boost lagega aur speed 300 km/h tak jayegi, screen par speed effect dikhega aur neeche wala boost meter ghatega. 300 par mod lene se pehle brake lagao, seedhi sadak par boost sabse best hai. Meter khud bhar jata hai, close overtake aur signal bonus se jaldi bharta hai. Brake ab mazboot hai. S dabane se normal brake lagega jo tez speed par bhi ambulance ko jaldi slow karega, patient ko jhatka bhi nahi lagega. Turant rukna ho to B ya CTRL se hard brake lagao, 300 km/h par bhi ambulance jaldi ruk jayegi, pahiyon se dhuaan uthega aur brake ki awaaz aayegi. Siren band karna ho to L dabao.</p>
-    <p><b style="color:#fff">4. Smart camera aur chhota map.</b> SPACE boost par bhi camera upar hi rahega, neeche nahi girega, taaki sadak aur mod saaf dikhe aur control aasan rahe. Bridge ya flyover ke neeche jaate hi camera paas aa jayega, ambulance kabhi chhupegi nahi. Upar wala map ab chhota hai aur ambulance ke aas paas ki sadak badi dikhata hai, patient aur hospital door ho to unka nishan map ke kinare par disha dikhayega. C dabakar dusre camera bhi try kar sakte ho.</p>
-    <p><b style="color:#fff">5. Sheher ke raaste.</b> Upar wala peela alert aane wale khatre ko pehle batata hai. Hari shortcut gali aur flyover shortcut se samay bachta hai. Laal nishan wali sadak band hai, diversion lo. Signal par siren ke saath niklo to bonus, bina siren signal toda to score katega.</p>
-    <p><b style="color:#fff">6. Patient ko jhatka na lage.</b> Patient andar hone ke baad tez mod, 300 wali speed par hard brake, footpath par tez chalana aur takkar, sabse heartbeat bigadti hai. S wali normal brake se patient ko jhatka nahi lagta, isliye mod se pehle S se speed kam karna sabse surakshit hai. Tez chalao par saaf chalao, close overtake par bonus milega.</p>
-    <p><b style="color:#fff">7. Phase 3 ke level.</b> Har level jeetne par agla level khulta hai. Raat wale level me headlight khud jal jayegi. Baarish me sadak fisalti hai, mod aur brake pehle se sambhal kar lagao. Fog me marker aur map hi sabse bade dost hain. VIP convoy ke paas siren bajao, convoy kinare hat jayega. Double patient level me pehla patient hospital pahuncha kar dusre patient tak phir jaana hoga, samay bhi badh jayega. Star aur coin se nayi ambulance design unlock hogi.</p>
-    <p><b style="color:#fff">8. Phase 4 room race.</b> Menu se Room Race kholo, naam likho, 2 se 6 racers chuno aur code WhatsApp par doston ko bhejo. Same code se dost ke phone par bhi wahi level khulega. Race me rival ambulance sadak aur map par dikhegi, upar live position chalegi. Khatm hone par podium aur tumhara result code milega. Dost ka result code room me daalo to doston wala podium banega. Rematch ke liye end screen par Room Race, Rematch dabao.</p>
-    <p><b style="color:#fff">9. Driving sudhaar.</b> Steering ab speed ke hisaab se accurate hai. Dheere par pura mod milega, 130 par steering stable rahegi aur 300 par chhota steering dabane se bhi saaf lane badlegi, ambulance idhar udhar nahi bhaagegi. Steering chhodte hi pahiye turant seedhe honge. Mod par hard brake ke saath halka drift milega. Boost dabate hi turant zor lagega. Agar computer slow ho to game khud quality kam karke lag ghata dega, driving rukegi nahi.</p>
-    <p><b style="color:#fff">10. Asli jagah wale mission.</b> Patient kisi asli jagah par milega, jaise India Gate, Juhu Beach, Bhatta Bazar ya Dashashwamedh Ghat. Us jagah ka board sadak kinare laga hai aur map par naam bhi dikhta hai. Kuch level me pehle hare D marker par doctor ko uthana hoga, phir neele marker par patient. Har sheher ka bazaar, chowk aur flyover alag jagah par hai, isliye har baar naya raasta sochna padega. Sheher ab bahut bada hai, har sheher me 10 ilaake hain aur charo taraf ring road hai. Raaste me stadium, city mall, railway station, petrol pump, school, cinema hall, bus adda, police chowki, fire station aur sabzi mandi milenge, upar wala alert unki jaankari pehle de dega. Hospital patient se door, sheher ki dusri taraf hoga, isliye map dekh kar shortcut, flyover aur ring road ka sahi istemal karo.</p>
-    <p><b style="color:#fff">Controls:</b> W A S D ya arrow keys chalao, SPACE boost, S mazboot brake, B ya CTRL hard brake, H horn, L siren on off, C camera, R sadak par wapas, P pause, M poora sound. Phone par BOOST aur BRAKE button bhi hain.</p>
-    <button class="btn btn-red" id="helpCloseBtn" style="width:100%">Samajh Gaya, Chalao!</button>
+    <h2 style="text-align:center">How to Play</h2>
+    <p><b style="color:#fff">1. Reach the patient.</b> Follow the blue marker and the arrow at the top of the screen. Stop inside the marker and the hero will load the patient on the stretcher. On some missions you pick up a doctor at the green D marker first.</p>
+    <p><b style="color:#fff">2. Deliver to hospital.</b> The red marker sits in the ambulance bay inside the hospital campus. Drive in through the emergency gate and stop in the bay before the timer runs out.</p>
+    <p><b style="color:#fff">3. Boost and brakes.</b> Cruise speed is 130 km/h. Hold SPACE to boost to 300 km/h; the boost meter refills on its own and faster after close overtakes. Brake before corners at high speed. S is the strong, patient friendly brake. B or CTRL is the hard brake and stops the ambulance quickly even from 300 km/h.</p>
+    <p><b style="color:#fff">4. Camera and map.</b> The camera stays high during boost so the road ahead stays clear, and it drops in close under bridges and flyovers so the ambulance is never hidden. The minimap zooms to the streets around you; distant patient and hospital markers sit at its edge to show direction. Press C for other cameras.</p>
+    <p><b style="color:#fff">5. City routes.</b> The yellow alert at the top warns you about hazards ahead. Green shortcut lanes and the flyover save time. Roads marked with a red cross are closed, take the diversion. Crossing a signal with the siren on earns a bonus; running it in silence costs score.</p>
+    <p><b style="color:#fff">6. Protect the patient.</b> Once the patient is on board, sharp turns, hard braking at 300 km/h, fast driving on footpaths and crashes all hurt the heartbeat. Slow down with S before corners. Drive fast, but drive clean; close overtakes earn bonus points.</p>
+    <p><b style="color:#fff">7. Levels and weather.</b> Winning a level unlocks the next. Night levels switch the headlights on, rain makes the road slippery, fog hides the road ahead, and VIP convoys block the way until the siren moves them aside. Double patient levels send you out twice. Stars and coins unlock new ambulance designs.</p>
+    <p><b style="color:#fff">8. Room race.</b> Open Room Race from the menu, enter your name, choose 2 to 6 racers and share the code on WhatsApp. The same code opens the same mission for your friends. Rival ambulances appear on the road and map, your position updates live, and the race ends with a podium and your result code. Add a friend's result code in the room to compare, and use Room Race Rematch on the end screen to race again.</p>
+    <p><b style="color:#fff">Controls:</b> W A S D or arrow keys to drive, SPACE boost, S strong brake, B or CTRL hard brake, H horn, L siren on or off, C camera, R back on road, P pause, M all sound. On phones, on screen BOOST and BRAKE buttons appear.</p>
+    <button class="btn btn-red" id="helpCloseBtn" style="width:100%">Got It, Let's Drive</button>
   </div>
 </div>
 
@@ -479,46 +482,46 @@ window.addEventListener("error",function(e){var b=document.getElementById("error
 <script>
 /* ================= DATA: 10 SHEHER ================= */
 var CITIES=[
- {name:"Delhi",desc:"India Gate, Connaught Place, metro, chaudi sadak",hosp:"AIIMS Jaisa Bada Hospital",patient:"Ramesh Uncle, 58, dil ka dard",time:150,traffic:16,sky:0x9fd3e8,fog:0xcfe6f2,sun:0xfff2d8,ground:0x8a9a6a,bld:[0xd8c9a8,0xc7b299,0xe3d7bd,0xb9c4c9,0xd9b48f],landmark:"gate",accent:0xe8232a,feature:"India Gate aur metro wali chaudi sadak",fogN:110,fogF:500,sunI:1.95,hMin:12,hMax:42,roof:"tank",tree:"round",taxi:0x2e9e4f,bus:0x2e9e4f,baz:0.3,mix:["car","car","taxi","auto","bus","tempo","car"],shops:["Connaught Sweets","Karol Bagh Motors","Delhi Darbar","Metro Mobile","Chandni Chowk Saree","Punjabi Dhaba"]},
- {name:"Mumbai",desc:"Marine Drive samundar, Juhu, local train, Gateway",hosp:"Sea Side City Hospital",patient:"Priya Didi, 29, tez bukhar behoshi",time:145,traffic:18,sky:0xa8d8ea,fog:0xd6ecf4,sun:0xfff6e0,ground:0x7d9b76,bld:[0xcfd8dc,0xb0bec5,0xe8e0cc,0x9fb6c3,0xd7c7a5],landmark:"sea",accent:0x0e7c86,feature:"Samundar kinara, baarish aur unchi building",fogN:80,fogF:430,sunI:1.75,hMin:22,hMax:78,roof:"glass",tree:"palm",rain:true,taxi:0x22262e,bus:0xd81f26,baz:0.38,mix:["car","taxi","auto","bus","car","taxi","tempo"],shops:["Bandra Cafe","Juhu Juice","Local Train Snacks","Sea Face Hotel","Dadar Market","Film City Studio"]},
- {name:"Purnia",desc:"Line Bazar, Bhatta Bazar, Gulabbagh mela, apna sheher",hosp:"Purnia Sadar Hospital",patient:"Chotu, 9, cycle se gira",time:130,traffic:11,sky:0xbfe3f0,fog:0xe2f2e4,sun:0xfff2d8,ground:0x86a860,bld:[0xf0d9a8,0xe8b4b8,0xa8d8b9,0xf7e3c3,0xd9a05b],landmark:"mela",accent:0xf5a623,feature:"Apna bazaar, mela aur rang birangi dukaanen",fogN:170,fogF:650,sunI:2.15,hMin:6,hMax:16,roof:"awning",tree:"round",taxi:0xf7c948,bus:0x2471a3,baz:0.1,mix:["rickshaw","tempo","auto","car","rickshaw","tempo","auto"],shops:["Gulabbagh Sweets","Purnia Medical","Line Bazaar Kirana","Mela Toys","Seemanchal Dhaba","Kosi Mobile"]},
- {name:"Patna",desc:"Gandhi Maidan, Ganga pul, Patna Junction",hosp:"Ganga Kinara Hospital",patient:"Sunita Aunty, 47, saans ki takleef",time:140,traffic:15,sky:0xaed6e8,fog:0xdcefe8,sun:0xfff0d0,ground:0x7f9c66,bld:[0xe0cfa8,0xcbb59a,0xd8d3c3,0xb7a88f,0xe6d7b8],landmark:"bridge",accent:0x2e7d5b,feature:"Ganga pul aur purana sheher",fogN:130,fogF:540,sunI:2.0,hMin:8,hMax:26,roof:"tank",tree:"round",taxi:0xf7c948,bus:0xe67e22,baz:0.22,mix:["rickshaw","tempo","auto","bus","car","tempo"],shops:["Patna Sweets","Ganga Hotel","Boring Road Cafe","Maurya Motors","Kankarbagh Store","Litti Chokha House"]},
- {name:"Kolkata",desc:"Howrah pul, tram, College Street, Victoria Memorial",hosp:"Howrah City Hospital",patient:"Dada Ji, 71, gir kar chot",time:145,traffic:16,sky:0xc4d9e2,fog:0xe4e8da,sun:0xffeec9,ground:0x81936b,bld:[0xd9c6a5,0xc4a484,0xe3dcc8,0xa8b5a0,0xd8b48f],landmark:"bridge",accent:0xd97706,feature:"Tram line, peeli taxi aur purani building",fogN:95,fogF:460,sunI:1.85,hMin:9,hMax:30,roof:"parapet",tree:"round",tram:true,taxi:0xf7c948,bus:0x2471a3,baz:0.2,mix:["taxi","auto","bus","car","rickshaw","taxi"],shops:["Howrah Sweets","College Street Books","Tram Depot Cafe","Mishti Doi House","Park Street Hotel","Kumartuli Art"]},
- {name:"Jaipur",desc:"Hawa Mahal, Johari Bazar, gulabi purana sheher",hosp:"Gulabi Nagar Hospital",patient:"Kavita, 24, scooty accident",time:135,traffic:13,sky:0xaee0f2,fog:0xf2e2cc,sun:0xfff0d0,ground:0xa8986a,bld:[0xe8a798,0xdd8f7a,0xf0c0a8,0xe5b39a,0xd98c6a],landmark:"fort",accent:0xc2410c,feature:"Gulabi building, kila aur gumbad wali chhat",fogN:160,fogF:620,sunI:2.2,hMin:10,hMax:23,roof:"dome",tree:"round",taxi:0xe84393,bus:0xe67e22,baz:0.24,mix:["car","auto","tempo","car","taxi","bus"],shops:["Pink City Sweets","Johari Bazaar Jewellers","Hawa Mahal Cafe","Kila View Hotel","Bandhej Saree","Rajasthani Thali"]},
- {name:"Bengaluru",desc:"Whitefield tech park, MG Road, Silk Board flyover",hosp:"Tech Park General Hospital",patient:"Arjun, 31, office me behosh",time:150,traffic:19,sky:0x9fd8e8,fog:0xd8f0e2,sun:0xfff6e0,ground:0x6f9c5f,bld:[0xb8ccd4,0x9fb8c8,0xd4e2e8,0xa8c4b8,0xc8d8dc],landmark:"flyover",accent:0x2563eb,feature:"Tech park ki glass building aur hariyali",fogN:170,fogF:660,sunI:2.05,hMin:18,hMax:62,roof:"glass",tree:"round",taxi:0x2e9e4f,bus:0x2e7d5b,baz:0.45,mix:["car","car","car","taxi","bus","auto","car"],shops:["Tech Park Cafe","MG Road Books","Dosa Corner","Startup Hub","Cubbon Greens","Filter Coffee House"]},
- {name:"Chennai",desc:"Marina Beach, Mylapore mandir, T Nagar bazaar",hosp:"Marina Beach Hospital",patient:"Meena Amma, 63, BP bahut zyada",time:140,traffic:15,sky:0xa5dcf0,fog:0xe0f2ec,sun:0xfff2d8,ground:0x8aa870,bld:[0xf0e0b8,0xe8c898,0xd8e8e0,0xf5d7a8,0xc8dcc8],landmark:"temple",accent:0xb45309,feature:"Samundar, nariyal ped aur rang biranga mandir",fogN:175,fogF:680,sunI:2.25,hMin:8,hMax:28,roof:"gopuram",tree:"palm",auto:0xf7c948,taxi:0x22262e,bus:0x2e7d5b,baz:0.3,mix:["auto","auto","car","bus","tempo","auto"],shops:["Marina Cafe","Idli Kadai","Temple Flowers","Beach Hotel","Silk Saree Mahal","Filter Coffee"]},
- {name:"Varanasi",desc:"Dashashwamedh Ghat, Godowlia, sankri gali",hosp:"Ganga Ghat Hospital",patient:"Pandit Ji, 66, chakkar aaya",time:135,traffic:12,sky:0xf2d8a8,fog:0xf5e6c8,sun:0xffdf9e,ground:0x9a9a68,bld:[0xe8d0a0,0xd8b878,0xf0e0c0,0xc8a878,0xe3cfa8],landmark:"ghat",accent:0xea580c,feature:"Ghat, mandir shikhhar aur sunahri dhund",fogN:85,fogF:420,sunI:1.7,hMin:7,hMax:20,roof:"spire",tree:"round",taxi:0xe67e22,bus:0xd97706,baz:0.12,mix:["rickshaw","auto","tempo","rickshaw","car","auto"],shops:["Ghat Chai","Banarasi Saree","Kachori Gali","Mandir Prasad","Boat Wala Hotel","Paan Bhandar"]},
- {name:"Pahadi Sheher",desc:"Mall Road, Ridge Chowk, pine jungle, barf pahad",hosp:"Pahadi Jeevan Hospital",patient:"Trekker Rohit, 26, pair toota",time:155,traffic:9,sky:0xc8e2f0,fog:0xe8f2f8,sun:0xffffff,ground:0x9fb4a4,bld:[0xd8c8b0,0xb8a888,0xe8e0d0,0xa89880,0xcbbfa5],landmark:"mountain",accent:0x0e7490,feature:"Barf wale pahad, pine ped aur ghani fog",fogN:48,fogF:300,sunI:1.9,hMin:6,hMax:15,roof:"slope",tree:"pine",taxi:0x0e7490,bus:0x0e7490,baz:0.5,mix:["car","tempo","car","auto"],shops:["Pahadi Chai","Trek Gear","Snow View Hotel","Maggi Point","Woolen Store","Hill Cafe"]}
+ {name:"Delhi",desc:"India Gate, Connaught Place, metro, wide roads",hosp:"AIIMS City Hospital",patient:"Ramesh Uncle, 58, chest pain",time:150,traffic:16,sky:0x9fd3e8,fog:0xcfe6f2,sun:0xfff2d8,ground:0x8a9a6a,bld:[0xd8c9a8,0xc7b299,0xe3d7bd,0xb9c4c9,0xd9b48f],landmark:"gate",accent:0xe8232a,feature:"India Gate and wide metro roads",fogN:110,fogF:500,sunI:1.95,hMin:12,hMax:42,roof:"tank",tree:"round",taxi:0x2e9e4f,bus:0x2e9e4f,baz:0.3,mix:["car","car","taxi","auto","bus","tempo","car"],shops:["Connaught Sweets","Karol Bagh Motors","Delhi Darbar","Metro Mobile","Chandni Chowk Saree","Punjabi Dhaba"]},
+ {name:"Mumbai",desc:"Marine Drive seafront, Juhu, local trains, Gateway",hosp:"Seaside City Hospital",patient:"Priya, 29, high fever, unconscious",time:145,traffic:18,sky:0xa8d8ea,fog:0xd6ecf4,sun:0xfff6e0,ground:0x7d9b76,bld:[0xcfd8dc,0xb0bec5,0xe8e0cc,0x9fb6c3,0xd7c7a5],landmark:"sea",accent:0x0e7c86,feature:"Seafront, rain and tall towers",fogN:80,fogF:430,sunI:1.75,hMin:22,hMax:78,roof:"glass",tree:"palm",rain:true,taxi:0x22262e,bus:0xd81f26,baz:0.38,mix:["car","taxi","auto","bus","car","taxi","tempo"],shops:["Bandra Cafe","Juhu Juice","Local Train Snacks","Sea Face Hotel","Dadar Market","Film City Studio"]},
+ {name:"Purnia",desc:"Line Bazar, Bhatta Bazar, Gulabbagh fair",hosp:"Purnia Sadar Hospital",patient:"Chotu, 9, fell off his cycle",time:130,traffic:11,sky:0xbfe3f0,fog:0xe2f2e4,sun:0xfff2d8,ground:0x86a860,bld:[0xf0d9a8,0xe8b4b8,0xa8d8b9,0xf7e3c3,0xd9a05b],landmark:"mela",accent:0xf5a623,feature:"Home town bazaar, fair and colourful shops",fogN:170,fogF:650,sunI:2.15,hMin:6,hMax:16,roof:"awning",tree:"round",taxi:0xf7c948,bus:0x2471a3,baz:0.1,mix:["rickshaw","tempo","auto","car","rickshaw","tempo","auto"],shops:["Gulabbagh Sweets","Purnia Medical","Line Bazaar Kirana","Mela Toys","Seemanchal Dhaba","Kosi Mobile"]},
+ {name:"Patna",desc:"Gandhi Maidan, Ganga bridge, Patna Junction",hosp:"Ganga Riverside Hospital",patient:"Sunita Aunty, 47, breathing trouble",time:140,traffic:15,sky:0xaed6e8,fog:0xdcefe8,sun:0xfff0d0,ground:0x7f9c66,bld:[0xe0cfa8,0xcbb59a,0xd8d3c3,0xb7a88f,0xe6d7b8],landmark:"bridge",accent:0x2e7d5b,feature:"Ganga bridge and the old city",fogN:130,fogF:540,sunI:2.0,hMin:8,hMax:26,roof:"tank",tree:"round",taxi:0xf7c948,bus:0xe67e22,baz:0.22,mix:["rickshaw","tempo","auto","bus","car","tempo"],shops:["Patna Sweets","Ganga Hotel","Boring Road Cafe","Maurya Motors","Kankarbagh Store","Litti Chokha House"]},
+ {name:"Kolkata",desc:"Howrah Bridge, trams, College Street, Victoria Memorial",hosp:"Howrah City Hospital",patient:"Dada Ji, 71, injured in a fall",time:145,traffic:16,sky:0xc4d9e2,fog:0xe4e8da,sun:0xffeec9,ground:0x81936b,bld:[0xd9c6a5,0xc4a484,0xe3dcc8,0xa8b5a0,0xd8b48f],landmark:"bridge",accent:0xd97706,feature:"Tram lines, yellow taxis and heritage buildings",fogN:95,fogF:460,sunI:1.85,hMin:9,hMax:30,roof:"parapet",tree:"round",tram:true,taxi:0xf7c948,bus:0x2471a3,baz:0.2,mix:["taxi","auto","bus","car","rickshaw","taxi"],shops:["Howrah Sweets","College Street Books","Tram Depot Cafe","Mishti Doi House","Park Street Hotel","Kumartuli Art"]},
+ {name:"Jaipur",desc:"Hawa Mahal, Johari Bazar, the pink old city",hosp:"Pink City Hospital",patient:"Kavita, 24, scooty accident",time:135,traffic:13,sky:0xaee0f2,fog:0xf2e2cc,sun:0xfff0d0,ground:0xa8986a,bld:[0xe8a798,0xdd8f7a,0xf0c0a8,0xe5b39a,0xd98c6a],landmark:"fort",accent:0xc2410c,feature:"Pink buildings, fort walls and domed roofs",fogN:160,fogF:620,sunI:2.2,hMin:10,hMax:23,roof:"dome",tree:"round",taxi:0xe84393,bus:0xe67e22,baz:0.24,mix:["car","auto","tempo","car","taxi","bus"],shops:["Pink City Sweets","Johari Bazaar Jewellers","Hawa Mahal Cafe","Kila View Hotel","Bandhej Saree","Rajasthani Thali"]},
+ {name:"Bengaluru",desc:"Whitefield tech park, MG Road, Silk Board flyover",hosp:"Tech Park General Hospital",patient:"Arjun, 31, collapsed at office",time:150,traffic:19,sky:0x9fd8e8,fog:0xd8f0e2,sun:0xfff6e0,ground:0x6f9c5f,bld:[0xb8ccd4,0x9fb8c8,0xd4e2e8,0xa8c4b8,0xc8d8dc],landmark:"flyover",accent:0x2563eb,feature:"Glass tech parks and greenery",fogN:170,fogF:660,sunI:2.05,hMin:18,hMax:62,roof:"glass",tree:"round",taxi:0x2e9e4f,bus:0x2e7d5b,baz:0.45,mix:["car","car","car","taxi","bus","auto","car"],shops:["Tech Park Cafe","MG Road Books","Dosa Corner","Startup Hub","Cubbon Greens","Filter Coffee House"]},
+ {name:"Chennai",desc:"Marina Beach, Mylapore temple, T Nagar market",hosp:"Marina Beach Hospital",patient:"Meena Amma, 63, very high blood pressure",time:140,traffic:15,sky:0xa5dcf0,fog:0xe0f2ec,sun:0xfff2d8,ground:0x8aa870,bld:[0xf0e0b8,0xe8c898,0xd8e8e0,0xf5d7a8,0xc8dcc8],landmark:"temple",accent:0xb45309,feature:"Sea, coconut palms and a colourful temple",fogN:175,fogF:680,sunI:2.25,hMin:8,hMax:28,roof:"gopuram",tree:"palm",auto:0xf7c948,taxi:0x22262e,bus:0x2e7d5b,baz:0.3,mix:["auto","auto","car","bus","tempo","auto"],shops:["Marina Cafe","Idli Kadai","Temple Flowers","Beach Hotel","Silk Saree Mahal","Filter Coffee"]},
+ {name:"Varanasi",desc:"Dashashwamedh Ghat, Godowlia, narrow lanes",hosp:"Ganga Ghat Hospital",patient:"Pandit Ji, 66, dizzy and faint",time:135,traffic:12,sky:0xf2d8a8,fog:0xf5e6c8,sun:0xffdf9e,ground:0x9a9a68,bld:[0xe8d0a0,0xd8b878,0xf0e0c0,0xc8a878,0xe3cfa8],landmark:"ghat",accent:0xea580c,feature:"Ghats, temple spires and golden haze",fogN:85,fogF:420,sunI:1.7,hMin:7,hMax:20,roof:"spire",tree:"round",taxi:0xe67e22,bus:0xd97706,baz:0.12,mix:["rickshaw","auto","tempo","rickshaw","car","auto"],shops:["Ghat Chai","Banarasi Saree","Kachori Gali","Mandir Prasad","Boat Wala Hotel","Paan Bhandar"]},
+ {name:"Hill City",desc:"Mall Road, Ridge Chowk, pine forest, snowy peaks",hosp:"Hill Life Hospital",patient:"Trekker Rohit, 26, broken leg",time:155,traffic:9,sky:0xc8e2f0,fog:0xe8f2f8,sun:0xffffff,ground:0x9fb4a4,bld:[0xd8c8b0,0xb8a888,0xe8e0d0,0xa89880,0xcbbfa5],landmark:"mountain",accent:0x0e7490,feature:"Snowy peaks, pine trees and thick fog",fogN:48,fogF:300,sunI:1.9,hMin:6,hMax:15,roof:"slope",tree:"pine",taxi:0x0e7490,bus:0x0e7490,baz:0.5,mix:["car","tempo","car","auto"],shops:["Pahadi Chai","Trek Gear","Snow View Hotel","Maggi Point","Woolen Store","Hill Cafe"]}
 ];
 var SHOP_NAMES=["Chai Wala","Medical Store","Mobile Point","Mithaas Bhandar","Hotel Shanti","Kirana Store","Saree Mahal","Dhaba Punjabi","Book Depot","Sweet House","Garage Motors","Pharmacy Plus","Biryani House","Tea Stall","General Store","Jewellers","Cycle Repair","Pan Bhandar","Bakery Fresh","Cloth House"];
 
 /* ================= PHASE 3: 15 LEVEL ================= */
 /* weather: day, dawn, rain, storm, fog, night. special: none, closed, heavy, vip, double */
 var LEVELS=[
- {name:"Delhi Subah Mission",city:0,patient:"Ramesh Uncle, 58, dil ka dard",hosp:"AIIMS Jaisa Bada Hospital",weather:"day",special:"none",time:200,trafficAdd:0,coins:100,crit:1,desc:"Pehla mission, chaudi sadak, halka traffic"},
- {name:"Purnia Bazaar Mission",city:2,patient:"Chotu, 9, cycle se gira",hosp:"Purnia Sadar Hospital",weather:"day",special:"none",time:180,trafficAdd:0,coins:120,crit:1,desc:"Apna sheher, bazaar aur mela ke beech se niklo"},
- {name:"Mumbai Baarish Mission",city:1,patient:"Priya Didi, 29, tez bukhar behoshi",hosp:"Sea Side City Hospital",weather:"rain",special:"none",time:195,trafficAdd:2,coins:160,crit:1.1,desc:"Baarish me sadak fisalti hai, brake sambhal kar"},
- {name:"Jaipur Gulabi Mission",city:5,patient:"Kavita, 24, scooty accident",hosp:"Gulabi Nagar Hospital",weather:"day",special:"closed",time:185,trafficAdd:1,coins:180,crit:1.1,desc:"Ek aur sadak band hai, diversion pehle socho"},
- {name:"Patna Ganga Mission",city:3,patient:"Sunita Aunty, 47, saans ki takleef",hosp:"Ganga Kinara Hospital",weather:"dawn",special:"heavy",time:190,trafficAdd:5,coins:200,crit:1.15,desc:"Subah ki bheed, Ganga pul ki taraf jam"},
- {name:"Kolkata Tram Mission",city:4,patient:"Dada Ji, 71, gir kar chot",hosp:"Howrah City Hospital",weather:"fog",special:"none",time:195,trafficAdd:2,coins:220,crit:1.15,desc:"Dhund me tram aur peeli taxi, marker follow karo"},
- {name:"Chennai Samundar Mission",city:7,patient:"Meena Amma, 63, BP bahut zyada",hosp:"Marina Beach Hospital",weather:"day",special:"heavy",time:185,trafficAdd:5,coins:240,crit:1.2,desc:"Auto ki bheed, samundar kinare tez chalao"},
- {name:"Bengaluru Double Patient",city:6,patient:"Arjun, 31, office me behosh",patient2:"Neha, 27, seedhi se giri",hosp:"Tech Park General Hospital",weather:"day",special:"double",time:300,trafficAdd:3,coins:320,crit:1.15,desc:"Do patient ek ke baad ek, samay badh jayega"},
- {name:"Varanasi Dhund Mission",city:8,patient:"Pandit Ji, 66, chakkar aaya",hosp:"Ganga Ghat Hospital",weather:"fog",special:"closed",time:190,trafficAdd:2,coins:280,crit:1.25,desc:"Sunahri dhund aur band sadak, map dekho"},
- {name:"Pahadi Fog Mission",city:9,patient:"Trekker Rohit, 26, pair toota",hosp:"Pahadi Jeevan Hospital",weather:"fog",special:"none",time:200,trafficAdd:1,coins:300,crit:1.25,desc:"Ghani fog, pine ped, aage kam dikhega"},
- {name:"Delhi Raat VIP Mission",city:0,patient:"Vikram, 42, sadak accident",hosp:"Capital Night Hospital",weather:"night",special:"vip",time:190,trafficAdd:3,coins:360,crit:1.3,desc:"Raat ko VIP convoy raasta rokega, siren bajao"},
- {name:"Mumbai Toofan Mission",city:1,patient:"Sana, 22, building se giri",hosp:"Bandra Trauma Centre",weather:"storm",special:"closed",time:190,trafficAdd:3,coins:400,crit:1.35,desc:"Toofani baarish, fisalti sadak, band raasta"},
- {name:"Kolkata Raat VIP Mission",city:4,patient:"Maa Ji, 68, dil ki takleef",hosp:"Park Street Heart Hospital",weather:"night",special:"vip",time:190,trafficAdd:4,coins:440,crit:1.4,desc:"Raat, tram line aur VIP convoy ek saath"},
- {name:"Bengaluru Subah Double",city:6,patient:"Kiran, 35, factory me chot",patient2:"Deepak, 19, bike se gira",hosp:"Whitefield Care Hospital",weather:"dawn",special:"double",time:295,trafficAdd:6,coins:500,crit:1.35,desc:"Subah ka jam aur do patient, sabse tez chalao"},
- {name:"Final Hero Mission",city:0,patient:"Inspector Raj, 45, gambhir chot",patient2:"Anjali, 26, behosh mili",hosp:"Rashtriya Jeevan Hospital",weather:"night",special:"doubleVip",time:320,trafficAdd:5,coins:700,crit:1.45,desc:"Raat, do patient aur VIP convoy. Asli hero test"}
+ {name:"Delhi Morning Mission",city:0,patient:"Ramesh Uncle, 58, chest pain",hosp:"AIIMS City Hospital",weather:"day",special:"none",time:200,trafficAdd:0,coins:100,crit:1,desc:"First mission, wide roads, light traffic"},
+ {name:"Purnia Bazaar Mission",city:2,patient:"Chotu, 9, fell off his cycle",hosp:"Purnia Sadar Hospital",weather:"day",special:"none",time:180,trafficAdd:0,coins:120,crit:1,desc:"Home town streets, through the bazaar and fair"},
+ {name:"Mumbai Rain Mission",city:1,patient:"Priya, 29, high fever, unconscious",hosp:"Seaside City Hospital",weather:"rain",special:"none",time:195,trafficAdd:2,coins:160,crit:1.1,desc:"Wet roads are slippery, brake early"},
+ {name:"Jaipur Pink City Mission",city:5,patient:"Kavita, 24, scooty accident",hosp:"Pink City Hospital",weather:"day",special:"closed",time:185,trafficAdd:1,coins:180,crit:1.1,desc:"An extra road is closed, plan the diversion"},
+ {name:"Patna Ganga Mission",city:3,patient:"Sunita Aunty, 47, breathing trouble",hosp:"Ganga Riverside Hospital",weather:"dawn",special:"heavy",time:190,trafficAdd:5,coins:200,crit:1.15,desc:"Morning crowds and a jam towards the bridge"},
+ {name:"Kolkata Tram Mission",city:4,patient:"Dada Ji, 71, injured in a fall",hosp:"Howrah City Hospital",weather:"fog",special:"none",time:195,trafficAdd:2,coins:220,crit:1.15,desc:"Trams and yellow taxis in the fog, follow the marker"},
+ {name:"Chennai Seafront Mission",city:7,patient:"Meena Amma, 63, very high blood pressure",hosp:"Marina Beach Hospital",weather:"day",special:"heavy",time:185,trafficAdd:5,coins:240,crit:1.2,desc:"Crowds of autos along the seafront"},
+ {name:"Bengaluru Double Patient",city:6,patient:"Arjun, 31, collapsed at office",patient2:"Neha, 27, fell down the stairs",hosp:"Tech Park General Hospital",weather:"day",special:"double",time:300,trafficAdd:3,coins:320,crit:1.15,desc:"Two patients, one after the other"},
+ {name:"Varanasi Haze Mission",city:8,patient:"Pandit Ji, 66, dizzy and faint",hosp:"Ganga Ghat Hospital",weather:"fog",special:"closed",time:190,trafficAdd:2,coins:280,crit:1.25,desc:"Golden haze and a closed road, watch the map"},
+ {name:"Hill City Fog Mission",city:9,patient:"Trekker Rohit, 26, broken leg",hosp:"Hill Life Hospital",weather:"fog",special:"none",time:200,trafficAdd:1,coins:300,crit:1.25,desc:"Thick fog and pine trees, low visibility"},
+ {name:"Delhi Night VIP Mission",city:0,patient:"Vikram, 42, road accident",hosp:"Capital Night Hospital",weather:"night",special:"vip",time:190,trafficAdd:3,coins:360,crit:1.3,desc:"A VIP convoy blocks the road at night, use the siren"},
+ {name:"Mumbai Storm Mission",city:1,patient:"Sana, 22, fell from a building",hosp:"Bandra Trauma Centre",weather:"storm",special:"closed",time:190,trafficAdd:3,coins:400,crit:1.35,desc:"Storm rain, slippery roads, a closed route"},
+ {name:"Kolkata Night VIP Mission",city:4,patient:"Maa Ji, 68, heart trouble",hosp:"Park Street Heart Hospital",weather:"night",special:"vip",time:190,trafficAdd:4,coins:440,crit:1.4,desc:"Night, tram lines and a VIP convoy together"},
+ {name:"Bengaluru Morning Double",city:6,patient:"Kiran, 35, injured at the factory",patient2:"Deepak, 19, fell off his bike",hosp:"Whitefield Care Hospital",weather:"dawn",special:"double",time:295,trafficAdd:6,coins:500,crit:1.35,desc:"Morning jam and two patients, drive your fastest"},
+ {name:"Final Hero Mission",city:0,patient:"Inspector Raj, 45, seriously injured",patient2:"Anjali, 26, found unconscious",hosp:"National Life Hospital",weather:"night",special:"doubleVip",time:320,trafficAdd:5,coins:700,crit:1.45,desc:"Night, two patients and a VIP convoy. The real hero test"}
 ];
-var WEATHER_LABEL={day:"Din",dawn:"Subah ki roshni",rain:"Baarish",storm:"Toofani baarish",fog:"Fog, dhund",night:"Raat"};
-var SPECIAL_LABEL={none:"Seedha mission",closed:"Ek aur sadak band",heavy:"Zyada traffic",vip:"VIP convoy aayega",double:"Do patient",doubleVip:"Do patient aur VIP convoy"};
+var WEATHER_LABEL={day:"Day",dawn:"Early morning",rain:"Rain",storm:"Storm rain",fog:"Fog",night:"Night"};
+var SPECIAL_LABEL={none:"Standard mission",closed:"Extra road closed",heavy:"Heavy traffic",vip:"VIP convoy",double:"Two patients",doubleVip:"Two patients and VIP convoy"};
 var SKINS=[
  {name:"Hero Red",stars:0,main:0xd81f26,sub:0xffd23f,css:"#d81f26"},
- {name:"Neela Rakshak",stars:3,main:0x1d6fd1,sub:0xffffff,css:"#1d6fd1"},
- {name:"Sunehra Hero",stars:8,main:0xf5a623,sub:0xd81f26,css:"#f5a623"},
- {name:"Kaala Commando",stars:15,main:0x1c232c,sub:0xff2a22,css:"#1c232c"},
- {name:"Tiranga Special",stars:24,main:0xf4932a,sub:0x1a7a3a,css:"#f4932a"}
+ {name:"Blue Guardian",stars:3,main:0x1d6fd1,sub:0xffffff,css:"#1d6fd1"},
+ {name:"Golden Hero",stars:8,main:0xf5a623,sub:0xd81f26,css:"#f5a623"},
+ {name:"Black Commando",stars:15,main:0x1c232c,sub:0xff2a22,css:"#1c232c"},
+ {name:"Tricolour Special",stars:24,main:0xf4932a,sub:0x1a7a3a,css:"#f4932a"}
 ];
 function curLevel(){return LEVELS[G.level];}
 function curPatient(){var L=curLevel();return (G.patientNo===2&&L.patient2)?L.patient2:L.patient;}
@@ -571,21 +574,21 @@ var CITY_DNA=[
 ];
 /* Har level ka patient asli jagah se milta hai. doctorArea wale level me pehle doctor uthana hai. */
 var LEVEL_PLACE=[
- {area:0,from:"India Gate",story:"India Gate lawn ke paas Ramesh Uncle gir pade, bheed ne call kiya"},
- {area:1,from:"Bhatta Bazar",story:"Bhatta Bazar ki bheed me Chotu cycle se gira, dukaan walo ne ambulance bulayi"},
- {area:0,from:"Juhu Beach",story:"Juhu Beach par Priya Didi behosh mili, baarish tez hai, kinare wali sadak fisalti hai"},
- {area:0,from:"Hawa Mahal",story:"Hawa Mahal ke saamne Kavita ki scooty takra gayi, gulabi sheher ki bheed hai"},
- {area:1,from:"Patna Junction",story:"Patna Junction ke bahar Sunita Aunty ko saans ki takleef hui, subah ki bheed hai"},
- {area:0,from:"Howrah Station",story:"Howrah Station ke bahar Dada Ji gir gaye, Hooghly kinare dhund ghani hai"},
- {area:0,from:"Marina Beach",story:"Marina Beach par Meena Amma ka BP bahut badh gaya, samundar kinare bheed hai"},
- {area:0,from:"Whitefield Tech Park",story:"Whitefield tech park me Arjun office me behosh ho gaya",area2:2,from2:"Koramangala"},
- {area:0,from:"Dashashwamedh Ghat",story:"Dashashwamedh Ghat par Pandit Ji ko chakkar aaya, pehle BHU Lanka se doctor ko uthao",doctorArea:2,doctorFrom:"BHU Lanka",addTime:30},
- {area:0,from:"Snow View Point",story:"Snow View Point par trekker Rohit ka pair toota, fog me pahadi sadak dikhai kam degi"},
- {area:2,from:"Lajpat Nagar",story:"Raat ko Lajpat Nagar me Vikram ka accident hua, VIP convoy bhi niklega"},
- {area:2,from:"Dadar",story:"Dadar me Sana building se giri, toofani baarish hai, pehle Marine Drive se doctor ko uthao",doctorArea:1,doctorFrom:"Marine Drive",addTime:35},
- {area:2,from:"Park Street",story:"Park Street par Maa Ji ko dil ki takleef hui, raat me tram aur VIP convoy dono hain"},
- {area:3,from:"Electronic City",story:"Electronic City factory me Kiran ko chot lagi, subah ka jam hai",area2:1,from2:"MG Road"},
- {area:1,from:"Karol Bagh",story:"Karol Bagh me Inspector Raj gambhir ghayal hai, pehle India Gate se doctor ko uthao",doctorArea:0,doctorFrom:"India Gate",area2:4,from2:"Saket",addTime:40}
+ {area:0,from:"India Gate",story:"Ramesh Uncle collapsed near the India Gate lawns and the crowd called for help"},
+ {area:1,from:"Bhatta Bazar",story:"Chotu fell off his cycle in the Bhatta Bazar crowd and shopkeepers called an ambulance"},
+ {area:0,from:"Juhu Beach",story:"Priya was found unconscious at Juhu Beach in heavy rain, and the seafront road is slippery"},
+ {area:0,from:"Hawa Mahal",story:"Kavita's scooty crashed in front of Hawa Mahal, in the middle of the old city crowd"},
+ {area:1,from:"Patna Junction",story:"Sunita Aunty developed breathing trouble outside Patna Junction in the morning rush"},
+ {area:0,from:"Howrah Station",story:"Dada Ji fell outside Howrah Station, with thick fog along the Hooghly"},
+ {area:0,from:"Marina Beach",story:"Meena Amma's blood pressure shot up at Marina Beach, in the seafront crowd"},
+ {area:0,from:"Whitefield Tech Park",story:"Arjun collapsed at his office in the Whitefield tech park",area2:2,from2:"Koramangala"},
+ {area:0,from:"Dashashwamedh Ghat",story:"Pandit Ji felt faint at Dashashwamedh Ghat. Pick up the doctor from BHU Lanka first",doctorArea:2,doctorFrom:"BHU Lanka",addTime:30},
+ {area:0,from:"Snow View Point",story:"Trekker Rohit broke his leg at Snow View Point, and fog hides the hill road"},
+ {area:2,from:"Lajpat Nagar",story:"Vikram crashed in Lajpat Nagar at night, and a VIP convoy is on the move"},
+ {area:2,from:"Dadar",story:"Sana fell from a building in Dadar during storm rain. Pick up the doctor from Marine Drive first",doctorArea:1,doctorFrom:"Marine Drive",addTime:35},
+ {area:2,from:"Park Street",story:"Maa Ji has heart trouble on Park Street, with trams and a VIP convoy out at night"},
+ {area:3,from:"Electronic City",story:"Kiran was injured at an Electronic City factory in the morning jam",area2:1,from2:"MG Road"},
+ {area:1,from:"Karol Bagh",story:"Inspector Raj is seriously injured in Karol Bagh. Pick up the doctor from India Gate first",doctorArea:0,doctorFrom:"India Gate",area2:4,from2:"Saket",addTime:40}
 ];
 function levelPlace(){return LEVEL_PLACE[G.level]||LEVEL_PLACE[0];}
 
@@ -1112,16 +1115,16 @@ function hedgeRing(cx,cz,inner,color){
  });
 }
 var POI_INFO={
- stadium:{icon:"🏟️",name:"Cricket Stadium",tip:"match wala maidan hai, bheed kinare hai, sadak saaf hai"},
- mall:{icon:"🛍️",name:"City Mall",tip:"mall ke saamne gaadiyaan rukti hain, dhyaan se niklo"},
- station:{icon:"🚉",name:"Railway Station",tip:"station ke bahar bheed hoti hai, siren bajao"},
- petrol:{icon:"⛽",name:"Petrol Pump",tip:"pump par gaadiyaan aati jaati hain, speed sambhalo"},
- school:{icon:"🏫",name:"School",tip:"school ke paas bachche hote hain, speed kam rakho"},
- cinema:{icon:"🎬",name:"Cinema Hall",tip:"show chhuta hai, bheed sadak kinare hai"},
- busdepot:{icon:"🚌",name:"Bus Adda",tip:"bus nikalti rehti hai, side se niklo"},
- police:{icon:"🚔",name:"Police Chowki",tip:"police wale raasta saaf karne me madad karenge"},
- fire:{icon:"🚒",name:"Fire Station",tip:"fire wali gaadi kabhi bhi nikal sakti hai"},
- mandi:{icon:"🥦",name:"Sabzi Mandi",tip:"mandi me tempo aur bheed hai, horn bajao"}
+ stadium:{icon:"🏟️",name:"Cricket Stadium",tip:"match crowd at the edge, the road is clear"},
+ mall:{icon:"🛍️",name:"City Mall",tip:"cars stop outside the mall, pass carefully"},
+ station:{icon:"🚉",name:"Railway Station",tip:"crowds outside the station, use the siren"},
+ petrol:{icon:"⛽",name:"Petrol Pump",tip:"vehicles coming and going, watch your speed"},
+ school:{icon:"🏫",name:"School",tip:"children near the school, slow down"},
+ cinema:{icon:"🎬",name:"Cinema Hall",tip:"the show just ended, crowd at the roadside"},
+ busdepot:{icon:"🚌",name:"Bus Depot",tip:"buses keep pulling out, pass on the side"},
+ police:{icon:"🚔",name:"Police Station",tip:"officers will help clear your way"},
+ fire:{icon:"🚒",name:"Fire Station",tip:"a fire engine could pull out at any time"},
+ mandi:{icon:"🥦",name:"Vegetable Market",tip:"tempos and crowds in the market, use the horn"}
 };
 var POI_KINDS=["stadium","mall","station","petrol","school","cinema","busdepot","police","fire","mandi"];
 var poiList=[];
@@ -1148,7 +1151,7 @@ function buildSpecialBlock(kind,cx,cz,inner,rnd,city){
    var sack=rbox(1.5,1.0,1.1,0.32,0xd8c39a,0.95);
    sack.position.set(cx-inner/2+4.5+sk2*2.5,0.72,cz-inner/2+3.6+(sk2%2)*1.6);cityGroup.add(sack);
   }
-  var melaSign=boardSign("GULABBAGH MELA MAIDAN","#a93226",13);melaSign.position.set(cx,2.9,cz+inner/2+0.4);cityGroup.add(melaSign);
+  var melaSign=boardSign("GULABBAGH FAIR GROUND","#a93226",13);melaSign.position.set(cx,2.9,cz+inner/2+0.4);cityGroup.add(melaSign);
   stringLights(cx-inner/2+1,cz-inner/2+1,cx+inner/2-1,cz-inner/2+1,6.6,7);
   hedgeRing(cx,cz,inner,0x8a6a45);
  }else if(kind==="lake"){
@@ -1164,7 +1167,7 @@ function buildSpecialBlock(kind,cx,cz,inner,rnd,city){
    var ang=lt/6*6.283;
    cityGroup.add(tree(cx+Math.cos(ang)*(inner/2-2.4),cz+Math.sin(ang)*(inner/2-2.4),rand(0.9,1.35),rnd,city.tree));
   }
-  var lakeSign=boardSign("BENGALURU JHEEL","#14532d",10);lakeSign.position.set(cx,2.7,cz+inner/2+0.4);cityGroup.add(lakeSign);
+  var lakeSign=boardSign("BENGALURU LAKE","#14532d",10);lakeSign.position.set(cx,2.7,cz+inner/2+0.4);cityGroup.add(lakeSign);
   hedgeRing(cx,cz,inner);
  }else if(kind==="techpark"){
   var campus=box(inner-1,0.3,inner-1,0x7fae7a,1);campus.position.set(cx,0.16,cz);campus.castShadow=false;cityGroup.add(campus);
@@ -1195,7 +1198,7 @@ function buildSpecialBlock(kind,cx,cz,inner,rnd,city){
   var fin2=new THREE.Mesh(new THREE.ConeGeometry(0.8,3,10),mat(0xffd23f,0.35,0.6));
   fin2.position.set(cx,20.6,cz-2);cityGroup.add(fin2);
   addCamBox(cx,9,cz-2,8,9,5.8);
-  var tSign=boardSign("MYLAPORE MANDIR","#7c2d12",11);tSign.position.set(cx,2.8,cz+inner/2+0.4);cityGroup.add(tSign);
+  var tSign=boardSign("MYLAPORE TEMPLE","#7c2d12",11);tSign.position.set(cx,2.8,cz+inner/2+0.4);cityGroup.add(tSign);
   hedgeRing(cx,cz,inner,0xb45309);
  }else if(kind==="mandir"){
   var mcourt=box(inner-1,0.3,inner-1,0xe3d3ae,1);mcourt.position.set(cx,0.16,cz);mcourt.castShadow=false;cityGroup.add(mcourt);
@@ -1342,7 +1345,7 @@ function buildSpecialBlock(kind,cx,cz,inner,rnd,city){
   });
   var bus1=buildVehicle("bus",city.bus||0x2471a3);bus1.position.set(cx-8.5,0.25,cz-3);cityGroup.add(bus1);
   var bus2=buildVehicle("bus",pick([0xe67e22,0x2e7d5b,0xd81f26]));bus2.position.set(cx+8.5,0.25,cz-3);bus2.rotation.y=Math.PI;cityGroup.add(bus2);
-  var depotSign=boardSign("BUS ADDA","#1d3a56",12);depotSign.position.set(cx,3.4,cz+inner/2+0.4);cityGroup.add(depotSign);
+  var depotSign=boardSign("BUS DEPOT","#1d3a56",12);depotSign.position.set(cx,3.4,cz+inner/2+0.4);cityGroup.add(depotSign);
   var depotSlab=box(inner-4,0.24,10,0x39424c,0.95);depotSlab.position.set(cx,0.3,cz+inner/2-5.5);depotSlab.castShadow=false;cityGroup.add(depotSlab);
   hedgeRing(cx,cz,inner,0x46525e);
  }else if(kind==="police"||kind==="fire"){
@@ -1383,7 +1386,7 @@ function buildSpecialBlock(kind,cx,cz,inner,rnd,city){
     crate2.position.set(cx-13.5+cr2*9,1.05,rz+(cr2%2?1.8:-1.8));cityGroup.add(crate2);
    }
   }
-  var mandiSign=boardSign("SABZI MANDI","#14532d",13);mandiSign.position.set(cx,3.4,cz+inner/2+0.4);cityGroup.add(mandiSign);
+  var mandiSign=boardSign("VEGETABLE MARKET","#14532d",13);mandiSign.position.set(cx,3.4,cz+inner/2+0.4);cityGroup.add(mandiSign);
   var tempo1=buildVehicle("tempo",0xe67e22);tempo1.position.set(cx+inner/2-6,0.25,cz+inner/2-7);tempo1.rotation.y=0.5;cityGroup.add(tempo1);
   hedgeRing(cx,cz,inner,0x8a6a45);
  }
@@ -1464,14 +1467,14 @@ function buildSignature(cityIdx,rnd){
     new THREE.MeshStandardMaterial({color:0xfff2c4,emissive:0xcc9900,emissiveIntensity:1.2}));
    pb.position.set(-417,5.8,pz+18);cityGroup.add(pb);
   }
-  hazards.push({icon:"🌊",name:"Marine Drive Kinara",tip:"samundar kinare wali sadak hai, hawa tez hai, seedha chalao",x:-396,z:40,r:82});
+  hazards.push({icon:"🌊",name:"Marine Drive Seafront",tip:"seafront road with strong wind, drive straight",x:-396,z:40,r:82});
  }else if(cityIdx===2){ /* Purnia: Puran Devi mandir board, Gulabbagh anaaj */
-  var pdSign=boardSign("MAA PURAN DEVI MANDIR","#7c2d12",12);
+  var pdSign=boardSign("MAA PURAN DEVI TEMPLE","#7c2d12",12);
   pdSign.position.set(-186,3.2,-72);cityGroup.add(pdSign);
   var pdPole=cyl(0.1,0.13,3.2,0x39434e,8,0.5);pdPole.position.set(-186,1.6,-72);cityGroup.add(pdPole);
-  makeArch(216,108,0,"GULABBAGH MANDI","#14532d",24);
+  makeArch(216,108,0,"GULABBAGH MARKET","#14532d",24);
  }else if(cityIdx===3){ /* Patna: Ganga pul board */
-  makeArch(0,-288,0,"GANGA PUL KI TARAF","#14532d",26);
+  makeArch(0,-288,0,"GANGA BRIDGE AHEAD","#14532d",26);
  }else if(cityIdx===4){ /* Kolkata: Howrah pul board */
   makeArch(-288,-72,Math.PI/2,"HOWRAH BRIDGE","#7c2d12",26);
  }else if(cityIdx===5){ /* Jaipur: Hawa Mahal + gulabi deewar aur darwaze */
@@ -1521,7 +1524,7 @@ function buildSignature(cityIdx,rnd){
   beach.rotation.x=-Math.PI/2;beach.position.set(455,0.04,0);beach.receiveShadow=true;cityGroup.add(beach);
   var marinaSign=boardSign("MARINA BEACH","#0e4a5e",11);
   marinaSign.position.set(416,4.4,36);marinaSign.rotation.y=-Math.PI/2;cityGroup.add(marinaSign);
-  hazards.push({icon:"🏖️",name:"Marina Beach Road",tip:"samundar kinare ret hai, sadak par hi chalao",x:396,z:0,r:82});
+  hazards.push({icon:"🏖️",name:"Marina Beach Road",tip:"sand near the shore, stay on the road",x:396,z:0,r:82});
  }else if(cityIdx===8){ /* Varanasi: ghat aarti diye */
   for(var az=-360;az<=360;az+=36){
    var apost=cyl(0.08,0.1,4.4,0x6b4a2f,8,0.6);apost.position.set(417,2.2,az+9);apost.castShadow=false;cityGroup.add(apost);
@@ -1531,7 +1534,7 @@ function buildSignature(cityIdx,rnd){
   }
   var ghatSign=boardSign("DASHASHWAMEDH GHAT","#7c2d12",13);
   ghatSign.position.set(416,4.6,-36);ghatSign.rotation.y=-Math.PI/2;cityGroup.add(ghatSign);
-  hazards.push({icon:"🪔",name:"Ganga Ghat Road",tip:"ghat kinare bheed hai, aarti ke diye jal rahe hain, dhyaan se chalao",x:396,z:-72,r:82});
+  hazards.push({icon:"🪔",name:"Ganga Ghat Road",tip:"crowds and aarti lamps at the ghat, drive carefully",x:396,z:-72,r:82});
  }else if(cityIdx===9){ /* Pahadi: Mall Road pine + viewpoint */
   for(var mx2=-324;mx2<=324;mx2+=36){
    if(Math.abs(((mx2%CELL)+CELL)%CELL)<16||Math.abs(((mx2%CELL)+CELL)%CELL)>CELL-16)continue;
@@ -1567,7 +1570,7 @@ function buildOuter(city,rnd,dna){
   var board=boardSign("RING ROAD","#14532d",11.5);
   board.position.set(bd[0],5.9,bd[1]);board.rotation.y=bd[2];cityGroup.add(board);
  });
- hazards.push({icon:"🛣️",name:"Ring Road",tip:"ye kinare wali lambi sadak hai, sheher ke dusri taraf jaane ke liye best hai",x:0,z:-EXT,r:70});
+ hazards.push({icon:"🛣️",name:"Ring Road",tip:"the long outer road, best for crossing the city",x:0,z:-EXT,r:70});
  /* suburb: sheher ke bahar ghar, ped aur khet, bada area dikhega */
  function outerSkip(x,z){
   if(dna.water==="west"&&x<-EXT-8)return true;
@@ -2366,7 +2369,7 @@ function placeMarkers(city,rnd){
   circleObs.push({x:op.x,z:op.z,r:o[2],type:"campus"});
  });
  hazards.push({icon:"🏥",name:"Hospital Emergency Gate",
-  tip:"gate se seedha andar jaao, laal safed bay me ambulance roko",
+  tip:"drive straight in through the gate and stop in the red and white bay",
   x:hospPlace.gateX,z:hospPlace.gateZ,r:86});
 }
 </script>
@@ -2498,17 +2501,17 @@ function buildAlleyBlock(cx,cz,inner,vertical,rnd,city){
   cityGroup.add(crate);
  }
  if(vertical){
-  makeArch(cx,cz-CELL/2-1,0,"SHORTCUT GALI","#117a4d",13.5);
-  makeArch(cx,cz+CELL/2+1,0,"SHORTCUT GALI","#117a4d",13.5);
+  makeArch(cx,cz-CELL/2-1,0,"SHORTCUT LANE","#117a4d",13.5);
+  makeArch(cx,cz+CELL/2+1,0,"SHORTCUT LANE","#117a4d",13.5);
   stringLights(cx-6.4,cz-21,cx+6.4,cz-21,6.4,3);
   stringLights(cx-6.4,cz+15,cx+6.4,cz+15,6.4,3);
  }else{
-  makeArch(cx-CELL/2-1,cz,Math.PI/2,"SHORTCUT GALI","#117a4d",13.5);
-  makeArch(cx+CELL/2+1,cz,Math.PI/2,"SHORTCUT GALI","#117a4d",13.5);
+  makeArch(cx-CELL/2-1,cz,Math.PI/2,"SHORTCUT LANE","#117a4d",13.5);
+  makeArch(cx+CELL/2+1,cz,Math.PI/2,"SHORTCUT LANE","#117a4d",13.5);
   stringLights(cx-21,cz-6.4,cx-21,cz+6.4,6.4,3);
   stringLights(cx+15,cz-6.4,cx+15,cz+6.4,6.4,3);
  }
- hazards.push({icon:"🟩",name:"Shortcut Gali",tip:"is gali se samay bachega, dhyaan se niklo",x:cx,z:cz,r:74});
+ hazards.push({icon:"🟩",name:"Shortcut Lane",tip:"this lane saves time, pass carefully",x:cx,z:cz,r:74});
 }
 
 function makeStall(rnd,name){
@@ -2650,7 +2653,7 @@ function buildPhase2(city,rnd){
   cityGroup.add(person);
   crowd.push({mesh:person,phase:rnd()*6.28,amp:0.03});
  }
- hazards.push({icon:"🛍️",name:ZONE.bazName,tip:"dukaanen kinare hain, beech wali lane saaf hai, bheed se bach ke niklo",x:0,z:BAZ,r:80});
+ hazards.push({icon:"🛍️",name:ZONE.bazName,tip:"shops at the edge, the centre lane is clear, avoid the crowd",x:0,z:BAZ,r:80});
 
  /* ---------- CHOWK roundabout, jagah har sheher me alag ---------- */
  var CX=ZONE.chowkX,CZ=ZONE.chowkZ;
@@ -2689,7 +2692,7 @@ function buildPhase2(city,rnd){
  flag.position.set(CX+6.72,10.35,CZ-5);flag.name="chowkFlag";
  cityGroup.add(flag);cityGroup.userData.flag=flag;
  circleObs.push({x:CX,z:CZ,r:8.25,type:"chowk"});
- hazards.push({icon:"⭕",name:ZONE.chowkName,tip:"roundabout hai, ghum ke niklo, signal dekho",x:CX,z:CZ,r:76});
+ hazards.push({icon:"⭕",name:ZONE.chowkName,tip:"roundabout ahead, go around and watch the signal",x:CX,z:CZ,r:76});
  /* overhead signal gantries at chowk */
  [[CX,CZ-20.5,0,"vert"],[CX,CZ+20.5,Math.PI,"vert"],[CX-20.5,CZ,Math.PI/2,"horiz"],[CX+20.5,CZ,-Math.PI/2,"horiz"]].forEach(function(gd){
   var gantry=new THREE.Group();
@@ -2731,7 +2734,7 @@ function buildPhase2(city,rnd){
   barricade.position.set(bx+bb*5.05,0,bz);
   cityGroup.add(barricade);
  }
- var closedSign=boardSign("SADAK BAND: DIVERSION","#a93226",11.5);
+ var closedSign=boardSign("ROAD CLOSED: DIVERSION","#a93226",11.5);
  closedSign.position.set(bx,2.6,bz+bdir*0.8);cityGroup.add(closedSign);
  [-9.5,-4.8,0,4.8,9.5].forEach(function(off2){makeCone(bx+off2,bz-bdir*2.6);});
  var dug=new THREE.Mesh(new THREE.PlaneGeometry(20,10),mat(0x4a3728,1));
@@ -2762,7 +2765,7 @@ function buildPhase2(city,rnd){
   crowd.push({mesh:worker,phase:rnd()*6.28,amp:0.02});
  }
  blockers.push({x:bx,z:bz,hw:12.6,hd:1.15});
- hazards.push({icon:"🚧",name:"Band Sadak",tip:"ye raasta band hai, side wali sadak se diversion lo",x:bx,z:bz,r:80});
+ hazards.push({icon:"🚧",name:"Road Closed",tip:"this road is closed, take the side diversion",x:bx,z:bz,r:80});
 
  /* ---------- FLYOVER SHORTCUT (z = 88, upar chadho) ---------- */
  var conc=mat(0x9aa6b0,0.75),asphalt=mat(0x2c333b,0.95);
@@ -2813,11 +2816,11 @@ function buildPhase2(city,rnd){
   var signPole=cyl(0.12,0.14,4.4,0x39434e,8,0.5);
   signPole.position.set(dirS*340,2.2,FLY-12.8);signPole.castShadow=false;cityGroup.add(signPole);
   makeCone(dirS*326,FLY-8.8);makeCone(dirS*326,FLY+8.8);
-  hazards.push({icon:"🟪",name:ZONE.flyName,tip:"ramp se upar chadho, neeche wala jam kat jayega",x:dirS*318,z:FLY,r:84});
+  hazards.push({icon:"🟪",name:ZONE.flyName,tip:"take the ramp up and skip the jam below",x:dirS*318,z:FLY,r:84});
  });
- var flySign=boardSign(ZONE.flyName+", RAMP DONO TARAF","#4a2a8a",19);
+ var flySign=boardSign(ZONE.flyName+", RAMPS BOTH SIDES","#4a2a8a",19);
  flySign.position.set(0,4.9,FLY+8.3);cityGroup.add(flySign);
- var flySign2=boardSign(ZONE.flyName+", RAMP DONO TARAF","#4a2a8a",19);
+ var flySign2=boardSign(ZONE.flyName+", RAMPS BOTH SIDES","#4a2a8a",19);
  flySign2.position.set(0,4.9,FLY-8.3);flySign2.rotation.y=Math.PI;cityGroup.add(flySign2);
  var flyKinds=["car","auto","tempo","car","taxi","car"];
  for(var fv=0;fv<6;fv++){
@@ -2841,11 +2844,11 @@ function buildPhase2(city,rnd){
   positionTraffic(jt);
   cityGroup.add(jMesh);traffic.push(jt);
  }
- var jamSign=boardSign("AAGE JAM HAI","#a93226",9);
+ var jamSign=boardSign("TRAFFIC JAM AHEAD","#a93226",9);
  jamSign.position.set(jamStart-18,3.4,FLY-12.6);jamSign.rotation.y=-Math.PI/2;cityGroup.add(jamSign);
  var jamPole=cyl(0.11,0.13,3.4,0x39434e,8,0.5);jamPole.position.set(jamStart-18,1.7,FLY-12.6);cityGroup.add(jamPole);
  [jamStart-2,jamStart+16,jamStart+34,jamStart+52,jamStart+70].forEach(function(cx2){makeCone(cx2,FLY-0.4);});
- hazards.push({icon:"🚗",name:"Traffic Jam, "+ZONE.flyName+" ke neeche",tip:"ek lane jam hai, dusri lane ya flyover se niklo. Siren se gaadiyaan chal padengi",x:jamCenter,z:FLY,r:82});
+ hazards.push({icon:"🚗",name:"Traffic Jam, under "+ZONE.flyName,tip:"one lane is jammed, use the other lane or the flyover. The siren gets traffic moving",x:jamCenter,z:FLY,r:82});
 
  /* ---------- GAAY: ek sadak paar karti, do kinare khadi ---------- */
  var crossCow=makeCow();
@@ -2858,7 +2861,7 @@ function buildPhase2(city,rnd){
  cows.push({mesh:cow2,crossing:false,phase:rnd()*6.28});
  var cow3=makeCow();cow3.position.set(108,0,-108);cow3.rotation.y=-0.8;cityGroup.add(cow3);
  cows.push({mesh:cow3,crossing:false,phase:rnd()*6.28});
- hazards.push({icon:"🐄",name:"Gaay Sadak Par",tip:"slow karo, horn bajao, gaay side ho jayegi",dyn:"cow",r:72});
+ hazards.push({icon:"🐄",name:"Cow on the Road",tip:"slow down and sound the horn, the cow will move aside",dyn:"cow",r:72});
 
  /* ---------- BARAAT (z = -44 wali sadak) ---------- */
  var bg=new THREE.Group();
@@ -2885,7 +2888,7 @@ function buildPhase2(city,rnd){
   var coneS=new THREE.Mesh(new THREE.CircleGeometry(0.3,16),mat(0x46525e,0.6));
   coneS.position.set(sx,2.45,-2.72);coneS.rotation.y=Math.PI;bandTruck.add(coneS);
  });
- var btBanner=boardSign("BARAAT","#a93226",2.3);
+ var btBanner=boardSign("WEDDING","#a93226",2.3);
  btBanner.position.set(0,1.35,-2.56);btBanner.rotation.y=Math.PI;bandTruck.add(btBanner);
  var btLights=[];
  for(var bl=0;bl<10;bl++){
@@ -2906,7 +2909,7 @@ function buildPhase2(city,rnd){
  bg.rotation.y=bDir>0?0:Math.PI;
  cityGroup.add(bg);
  baraat={mesh:bg,x:bStart,z:BAR+5.2,baseZ:BAR+5.2,dir:bDir,shiftT:0,dancers:dancers,lights:btLights,beatT:0,horse:horse};
- hazards.push({icon:"🥁",name:"Baraat Nikli Hai",tip:"naachte log hain, horn bajao ya side wali lane se niklo",dyn:"baraat",r:84});
+ hazards.push({icon:"🥁",name:"Wedding Procession",tip:"dancing crowd ahead, sound the horn or use the side lane",dyn:"baraat",r:84});
 
  /* ---------- KOLKATA TRAM LINE (z = 156) ---------- */
  if(city.tram){
@@ -2923,7 +2926,7 @@ function buildPhase2(city,rnd){
   var tramT={mesh:tramMesh,vertical:false,road:CELL*3,dir:1,along:-330,speed:7.6,laneOff:0,kind:"tram",fixed:true};
   positionTraffic(tramT);
   cityGroup.add(tramMesh);traffic.push(tramT);
-  hazards.push({icon:"🚋",name:"Tram Line",tip:"tram apni patri par chalti hai, uske saamne mat aao",x:0,z:CELL*3,r:78});
+  hazards.push({icon:"🚋",name:"Tram Line",tip:"trams run on fixed tracks, do not cut in front",x:0,z:CELL*3,r:78});
  }
 }
 
@@ -2950,13 +2953,13 @@ function buildPhase3(city,rnd,L){
    barricade.position.set(ex+bb*5.05,0,ez);
    cityGroup.add(barricade);
   }
-  var sign=boardSign("AUR SADAK BAND","#a93226",11);
+  var sign=boardSign("ROAD CLOSED","#a93226",11);
   sign.position.set(ex,2.6,ez+(ez<0?-0.8:0.8));cityGroup.add(sign);
   [-9.5,-4.8,0,4.8,9.5].forEach(function(off){makeCone(ex+off,ez+(ez<0?2.6:-2.6));});
   var dug=new THREE.Mesh(new THREE.PlaneGeometry(20,9),mat(0x4a3728,1));
   dug.rotation.x=-Math.PI/2;dug.position.set(ex,0.06,ez+(ez<0?-6.5:6.5));dug.receiveShadow=true;cityGroup.add(dug);
   blockers.push({x:ex,z:ez,hw:12.6,hd:1.15});
-  hazards.push({icon:"🚧",name:"Aur Sadak Band",tip:"is level me do sadak band hain, map par laal nishan dekho",x:ex,z:ez,r:80});
+  hazards.push({icon:"🚧",name:"Another Road Closed",tip:"two roads are closed in this level, check the red marks on the map",x:ex,z:ez,r:80});
  }
  if(L.special==="vip"||L.special==="doubleVip"){
   /* VIP convoy z = -88 wali sadak par, police aage peeche, beech me kaali gaadiyaan */
@@ -2993,7 +2996,7 @@ function buildPhase3(city,rnd,L){
   if(dir<0)convoy.rotation.y=Math.PI;
   cityGroup.add(convoy);
   vipConvoy={mesh:convoy,x:startX,z:-CELL*2-5.2*dir,baseZ:-CELL*2-5.2*dir,dir:dir,speed:12.5,beacons:beacons,shift:0,passed:false};
-  hazards.push({icon:"🚔",name:"VIP Convoy",tip:"siren bajao, convoy kinare hat jayega. Takkar mat marna",dyn:"vip",r:88});
+  hazards.push({icon:"🚔",name:"VIP Convoy",tip:"sound the siren and the convoy will pull aside. Do not hit it",dyn:"vip",r:88});
  }
 }
 function updatePhase3(dt){
@@ -3014,7 +3017,7 @@ function updatePhase3(dt){
  vipConvoy.beacons.forEach(function(m,i){m.emissiveIntensity=(i%2===0)===blink?2.4:0.25;});
  if(G.mode==="playing"&&!vipConvoy.passed&&d<15&&Math.abs(G.speed)>14){
   vipConvoy.passed=true;G.score+=60;G.boostMeter=Math.min(100,G.boostMeter+18);
-  toast("🚔 VIP convoy ko peeche chhoda! +60 score",2400);beep(1046,0.18,"triangle",0.11);
+  toast("🚔 VIP convoy cleared! +60 score",2400);beep(1046,0.18,"triangle",0.11);
  }
 }
 
@@ -3254,9 +3257,9 @@ function buildWallet(){
   b.innerHTML='<span class="sw" style="background:'+sk.css+'"></span>'+sk.name+(unlocked?(i===G.skin?" ✓":""):" 🔒 "+sk.stars+"⭐");
   b.addEventListener("click",function(){
    initAudio();
-   if(!unlocked){levelMsg(sk.name+" design ke liye "+sk.stars+" star chahiye. Abhi tumhare paas "+totalStars()+" star hain. Level jeet kar star kamao.");beep(220,0.16,"square",0.09);return;}
+   if(!unlocked){levelMsg(sk.name+" needs "+sk.stars+" stars. You have "+totalStars()+" stars. Win levels to earn more.");beep(220,0.16,"square",0.09);return;}
    G.skin=i;applySkin();buildWallet();beep(880,0.12,"triangle",0.1);
-   levelMsg("Ambulance design badal gaya: "+sk.name+". Garage me dekho, patti aur chhat ka rang badal gaya hai.");
+   levelMsg("Ambulance design changed to "+sk.name+". See it in the garage.");
   });
   row.appendChild(b);
  });
@@ -3274,7 +3277,7 @@ function buildCityGrid(){
  CITIES.forEach(function(c,i){
   var b=document.createElement("button");
   b.className="city"+(i===G.city?" sel":"");
-  b.innerHTML='<span class="nm">'+c.name+'<span class="lv">'+c.desc.split(",")[0]+'</span></span><span class="ds">'+c.desc+'</span>';
+  b.innerHTML='<span class="nm">'+c.name+'</span><span class="ds">'+c.desc+'</span>';
   b.addEventListener("click",function(){selectCity(i);});
   grid.appendChild(b);
  });
@@ -3299,21 +3302,20 @@ function buildLevelGrid(){
 function updateMissionCard(){
  var L=curLevel(),c=CITIES[L.city],lp=levelPlace();
  var totalTime=L.time+(lp.addTime||0);
- var routeKm=(G.leg1Total&&G.leg2Total)?" Raasta lagbhag "+(((G.leg1Total+G.leg2Total)*2.2)/1000).toFixed(1)+" km lamba hai, hospital sheher ki dusri taraf hai.":"";
+ var routeKm=(G.leg1Total&&G.leg2Total)?" Route about "+(((G.leg1Total+G.leg2Total)*2.2)/1000).toFixed(1)+" km, hospital across the city.":"";
  $("missionWho").textContent="Level "+(G.level+1)+": "+L.name;
- $("missionSub").textContent=lp.story+". Patient: "+L.patient+" ("+lp.from+")"+
-  (L.patient2?" Phir dusra patient: "+L.patient2+" ("+(lp.from2||"dusri jagah")+").":"")+
-  (lp.doctorArea!=null?" Pehle "+lp.doctorFrom+" se doctor ko uthana hai.":"")+
-  " Hospital: "+L.hosp+"."+routeKm+" Samay: "+Math.floor(totalTime/60)+" min "+(totalTime%60)+" sec. "+
-  weatherIcon(L.weather)+" "+WEATHER_LABEL[L.weather]+", "+SPECIAL_LABEL[L.special]+". "+L.desc+
-  ". Jeetne par 🪙 "+L.coins+" coin aur 3 star tak milenge.";
- $("startBtn").innerHTML="▶ &nbsp;Level "+(G.level+1)+" Shuru Karo";
+ $("missionSub").textContent=lp.story+". Patient: "+L.patient+" at "+lp.from+"."+
+  (L.patient2?" Then a second patient: "+L.patient2+" at "+(lp.from2||"another location")+".":"")+
+  (lp.doctorArea!=null?" Pick up the doctor at "+lp.doctorFrom+" first.":"")+
+  " Hospital: "+L.hosp+"."+routeKm+" Time: "+Math.floor(totalTime/60)+" min "+(totalTime%60)+" sec. "+
+  weatherIcon(L.weather)+" "+WEATHER_LABEL[L.weather]+", "+SPECIAL_LABEL[L.special]+". Reward: "+L.coins+" coins and up to 3 stars.";
+ $("startBtn").innerHTML="&#9654; &nbsp;Start Level "+(G.level+1);
 }
 function selectLevel(i){
  initAudio();
  if(i>G.unlocked){
   beep(220,0.16,"square",0.09);
-  levelMsg("Level "+(i+1)+" abhi band hai. Pehle Level "+(G.unlocked+1)+" jeeto, phir ye khulega. Testing ke liye neeche wala button dabakar sab level khol sakte ho.");
+  levelMsg("Level "+(i+1)+" is locked. Win Level "+(G.unlocked+1)+" to open it, or use the testing button below to unlock all levels.");
   return;
  }
  beep(660,0.12,"triangle",0.1);
@@ -3333,7 +3335,7 @@ function selectCity(i){
  for(var k=0;k<LEVELS.length;k++){if(LEVELS[k].city===i&&k<=G.unlocked){idx=k;break;}}
  if(idx<0){
   beep(220,0.16,"square",0.09);
-  levelMsg(CITIES[i].name+" ka level abhi band hai. Level jeet kar aage badho, ya testing ke liye sab level khol do.");
+  levelMsg("The "+CITIES[i].name+" level is locked. Win levels to progress, or unlock all levels for testing.");
   return;
  }
  selectLevel(idx);
@@ -3362,7 +3364,7 @@ function activeRivals(){return RIVALS.slice(0,Math.max(1,ROOM.racers-1));}
 function renderRiders(code){
  ROOM.code=code;ROOM.seed=roomSeed(code);
  var list=$("riderList");list.innerHTML="";
- var rows=[{name:ROOM.name+" (Tum)",color:"#d81f26",st:"Host, Ready"}];
+ var rows=[{name:ROOM.name+" (You)",color:"#d81f26",st:"Host, Ready"}];
  activeRivals().forEach(function(r){rows.push({name:r.name+" (Computer)",color:r.color,st:"Ready"});});
  rows.forEach(function(r){
   var d=document.createElement("div");d.className="rider";
@@ -3382,18 +3384,18 @@ function renderRiders(code){
 }
 function inviteText(){
  var L=curLevel();
- return "Ambulance Wala Hero, Room Race me aao! Room code: "+ROOM.code+
-  ". Level "+(G.level+1)+": "+L.name+" ("+CITIES[L.city].name+"). Game kholo, Room Race me ye code daalo, same mission milega. Race khatm karke apna result code mujhe bhejo, podium par dekhte hain kaun asli hero hai!";
+ return "Join my Ambulance Wala Hero room race! Room code: "+ROOM.code+
+  ". Level "+(G.level+1)+": "+L.name+" ("+CITIES[L.city].name+"). Open the game, enter this code in Room Race for the same mission, then send me your result code. Let us see who the real hero is!";
 }
 function copyText(text,msg){
- function done(){toast(msg||"Copy ho gaya",2400);beep(880,0.12,"triangle",0.1);}
+ function done(){toast(msg||"Copied",2400);beep(880,0.12,"triangle",0.1);}
  if(navigator.clipboard&&navigator.clipboard.writeText){
   navigator.clipboard.writeText(text).then(done,function(){fallback();});
  }else fallback();
  function fallback(){
   var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
   document.body.appendChild(ta);ta.select();
-  try{document.execCommand("copy");done();}catch(e){toast("Copy nahi hua, code haath se likh lo: "+text,4200);}
+  try{document.execCommand("copy");done();}catch(e){toast("Copy failed, note the code down: "+text,4200);}
   document.body.removeChild(ta);
  }
 }
@@ -3422,19 +3424,19 @@ function fmtTime(sec){var m=Math.floor(sec/60),x=Math.round(sec%60);return m+":"
 function podiumHTML(rows){
  var medals=["🥇","🥈","🥉","4","5","6"];
  return rows.map(function(r,i){
-  return '<div class="podRow'+(r.me?" me":"")+'"><span class="medal">'+(medals[i]||(i+1))+'</span><span>'+escHtml(r.name)+(r.me?" (Tum)":"")+'</span><span class="meta">'+escHtml(r.meta)+'</span></div>';
+  return '<div class="podRow'+(r.me?" me":"")+'"><span class="medal">'+(medals[i]||(i+1))+'</span><span>'+escHtml(r.name)+(r.me?" (You)":"")+'</span><span class="meta">'+escHtml(r.meta)+'</span></div>';
  }).join("");
 }
 function renderFriendPodium(){
  var box=$("friendPodium");if(!box)return;
  if(!ROOM.friendResults.length){
-  box.innerHTML='<div class="podRow"><span class="medal">🏆</span><span>Abhi koi result code nahi aaya</span><span class="meta">Dost ka code upar daalo</span></div>';
+  box.innerHTML='<div class="podRow"><span class="medal">🏆</span><span>No result codes yet</span><span class="meta">Add a friend code above</span></div>';
   return;
  }
  var rows=ROOM.friendResults.slice().sort(function(a,b){
   return a.level-b.level||a.time-b.time||b.score-a.score;
  }).map(function(r){
-  return {name:r.name,me:!!r.me,meta:"Level "+r.level+" · "+fmtTime(r.time)+" · "+r.score+" score · "+r.stars+" star"};
+  return {name:r.name,me:!!r.me,meta:"Level "+r.level+" · "+fmtTime(r.time)+" · "+r.score+" score · "+r.stars+" stars"};
  });
  box.innerHTML=podiumHTML(rows);
 }
@@ -3531,7 +3533,7 @@ function updateRivals(dt){
    if(r.dist>=r.total){
     r.dist=r.total;r.finished=true;r.finishTime=G.elapsed;
     G.finishOrder.push(r.rival.name);
-    toast("🏁 "+r.rival.name+" hospital pahunch gaya! Tum bhi jaldi karo",3000);
+    toast("🏁 "+r.rival.name+" reached the hospital! Hurry up",3000);
     beep(740,0.18,"triangle",0.1);
    }
   }
@@ -3590,8 +3592,8 @@ function startMission(room){
   else if(n===0){cd.textContent="GO!";cd.style.color="#3ddc84";beep(880,0.4,"square",0.14);horn();}
   else{clearInterval(iv);cd.style.display="none";cd.style.color="#fff";G.mode="playing";
    var intro=G.room?
-    "🏁 Room Race shuru! "+ROOM.racers+" racers, code "+ROOM.code+". Rival ambulance sadak par hai, pehle hospital pahuncho":
-    "🚑 Level "+(G.level+1)+": "+L.name+". "+levelPlace().story+". "+(G.phase==="doctor"?"Pehle hare D marker par doctor ko uthao, phir neela marker.":"Neela marker follow karo")+" SPACE boost, S mazboot brake, B hard brake";
+    "🏁 Room race started! "+ROOM.racers+" racers, code "+ROOM.code+". Rival ambulances are on the road, reach the hospital first":
+    "🚑 Level "+(G.level+1)+": "+L.name+". "+levelPlace().story+". "+(G.phase==="doctor"?"Pick up the doctor at the green D marker, then follow the blue marker.":"Follow the blue marker.")+" SPACE boost, S strong brake, B hard brake";
    toast(intro,4200);}
  },750);
 }
@@ -3610,20 +3612,20 @@ function setObjective(){
   });
  }
  if(G.phase==="doctor"){
-  $("objective").firstChild.textContent="Pehle doctor ko uthao, "+(lp.doctorFrom||"");
-  $("objectiveSub").textContent="Doctor wahi khada hai, hare D marker par ambulance roko. Phir patient "+lp.from+" par milega";
+  $("objective").firstChild.textContent="Pick up the doctor, "+(lp.doctorFrom||"");
+  $("objectiveSub").textContent="Stop at the green D marker. The patient is at "+lp.from;
   $("patientName").textContent=curPatient().split(",")[0];
  }else if(G.phase==="pickup"){
   var fromName=G.patientNo===2?(lp.from2||lp.from):lp.from;
-  $("objective").firstChild.textContent=(L.patient2?"Patient "+G.patientNo+", "+fromName+" pahuncho":"Patient tak pahuncho, "+fromName);
+  $("objective").firstChild.textContent=(L.patient2?"Patient "+G.patientNo+", reach "+fromName:"Reach the patient, "+fromName);
   $("objectiveSub").textContent=curPatient()+". "+lp.story;
   $("patientName").textContent=curPatient().split(",")[0];
  }else if(G.phase==="loading"){
-  $("objective").firstChild.textContent="Patient load ho raha hai";
-  $("objectiveSub").textContent="Hero stretcher andar kar raha hai, ruko";
+  $("objective").firstChild.textContent="Loading the patient";
+  $("objectiveSub").textContent="The hero is loading the stretcher, please wait";
  }else{
-  $("objective").firstChild.textContent="Hospital deliver karo!";
-  $("objectiveSub").textContent=L.hosp+", emergency gate se andar bay me roko";
+  $("objective").firstChild.textContent="Deliver to hospital!";
+  $("objectiveSub").textContent=L.hosp+", enter through the emergency gate and stop in the bay";
  }
 }
 function endMission(won,reason){
@@ -3645,38 +3647,38 @@ function endMission(won,reason){
   if(stars>G.starsByLevel[G.level])G.starsByLevel[G.level]=stars;
   if(G.level===G.unlocked&&G.unlocked<LEVELS.length-1){
    G.unlocked++;
-   unlockNote=" Level "+(G.unlocked+1)+" khul gaya: "+LEVELS[G.unlocked].name+".";
+   unlockNote=" Level "+(G.unlocked+1)+" unlocked: "+LEVELS[G.unlocked].name+".";
   }
   SKINS.forEach(function(sk){
    if(starsBefore<sk.stars&&totalStars()>=sk.stars)
-    unlockNote+=" Nayi ambulance design unlock hui: "+sk.name+". Menu me design badlo.";
+    unlockNote+=" New ambulance design unlocked: "+sk.name+". Change it in the menu.";
   });
-  if(G.level===LEVELS.length-1)unlockNote+=" Tumne saare 15 level jeet liye, tum sach me Ambulance Wala Hero ho.";
+  if(G.level===LEVELS.length-1)unlockNote+=" You have won all 15 levels. You are a true Ambulance Wala Hero.";
  }
- $("endChip").textContent=won?"Level "+(G.level+1)+" Complete, "+c.name:"Level "+(G.level+1)+" Fail, "+c.name;
- $("endTitle").textContent=won?"Patient Bach Gaya!":"Samay Nikal Gaya";
+ $("endChip").textContent=won?"Level "+(G.level+1)+" Complete, "+c.name:"Level "+(G.level+1)+" Failed, "+c.name;
+ $("endTitle").textContent=won?"Patient Saved!":"Time Ran Out";
  $("endStars").innerHTML=[1,2,3].map(function(i){
   return '<span class="'+(i<=stars?"on":"")+'">★</span>';}).join("");
  var rivalNote="";
  if(G.room){
   var ahead=rivalMeshes.filter(function(r){return r.finished;}).length;
-  rivalNote=won?" Room race me tumhari position "+(ahead+1)+" / "+ROOM.racers+" rahi.":
-   " Room race me "+ahead+" rival pehle hi hospital pahunch gaye the.";
+  rivalNote=won?" Your room race position was "+(ahead+1)+" / "+ROOM.racers+".":
+   " "+ahead+" rivals reached the hospital before you.";
  }
  $("endText").textContent=(won?
-   levelPlace().from+" se "+curPatient().split(",")[0]+" ko "+L.hosp+" ke emergency bay me time par pahuncha diya. Doctor team ne turant ilaaj shuru kiya."+unlockNote:
-   reason+" Koi baat nahi hero, ek baar phir try karo. Shortcut, siren aur SPACE boost ka sahi istemal karo.")+rivalNote;
+   "You delivered "+curPatient().split(",")[0]+" from "+levelPlace().from+" to the "+L.hosp+" emergency bay in time. The doctor team started treatment at once."+unlockNote:
+   reason+" Never mind, hero. Try again, and use shortcuts, the siren and SPACE boost wisely.")+rivalNote;
  $("endReward").textContent=won?
-  "🪙 +"+coinsEarned+" coin mile. Kul coin "+G.coins+", kul star "+totalStars()+" / 45.":
-  "Coin nahi mile. Level jeeto to 🪙 "+L.coins+" coin aur star milenge.";
+  "🪙 +"+coinsEarned+" coins earned. Total coins "+G.coins+", total stars "+totalStars()+" / 45.":
+  "No coins earned. Win the level to earn 🪙 "+L.coins+" coins and stars.";
  /* Phase 4 podium aur result code */
  var pod=$("endPodium");
  if(G.room){
   var rows=[{name:ROOM.name,me:true,prog:won?100:G.playerProg,
-   meta:won?"Finish "+fmtTime(G.elapsed):Math.round(G.playerProg)+"% pahunche"}];
+   meta:won?"Finish "+fmtTime(G.elapsed):Math.round(G.playerProg)+"% of the route"}];
   rivalMeshes.forEach(function(r){
    rows.push({name:r.rival.name+" (Computer)",me:false,prog:r.prog,
-    meta:r.finished?"Finish "+fmtTime(r.finishTime):Math.round(r.prog)+"% pahunche"});
+    meta:r.finished?"Finish "+fmtTime(r.finishTime):Math.round(r.prog)+"% of the route"});
   });
   rows.sort(function(a,b){return b.prog-a.prog;});
   pod.style.display="grid";
@@ -3695,8 +3697,8 @@ function endMission(won,reason){
  $("stScore").textContent=Math.round(G.score);
  $("stTime").textContent=won?Math.round(G.timeLeft)+"s":"0s";
  $("stCrash").textContent=G.crashes;
- $("nextBtn").textContent=!won?"Phir Try Karo ▶":
-   (G.level<LEVELS.length-1?"Agla Level: "+LEVELS[G.level+1].name+" ▶":"Level 1 Phir Se ▶");
+ $("nextBtn").textContent=!won?"Try Again ▶":
+   (G.level<LEVELS.length-1?"Next Level: "+LEVELS[G.level+1].name+" ▶":"Play Level 1 Again ▶");
  buildLevelGrid();buildWallet();updateMissionCard();
  setTimeout(function(){$("endScreen").style.display="grid";},650);
  if(won)successSound();else failSound();
@@ -3724,7 +3726,7 @@ function wireUI(){
  $("startBtn").addEventListener("click",function(){startMission(false);});
  $("unlockAllBtn").addEventListener("click",function(){
   initAudio();G.unlocked=LEVELS.length-1;buildLevelGrid();beep(880,0.14,"triangle",0.11);
-  levelMsg("Sab 15 level khul gaye, testing ke liye. Raat, VIP convoy aur double patient wale level aakhir me hain, seedha wahan se try karo.");
+  levelMsg("All 15 levels unlocked for testing. Night, VIP convoy and double patient levels are at the end.");
  });
  $("roomBtn").addEventListener("click",openRoom);
  $("endRoomBtn").addEventListener("click",function(){$("endScreen").style.display="none";openRoom();});
@@ -3738,8 +3740,8 @@ function wireUI(){
    buildCity(G.city);resetAmbulanceToStart();
    buildCityGrid();buildLevelGrid();buildWallet();updateMissionCard();
    renderRiders(v);beep(784,0.15,"triangle",0.12);
-   toast("Room "+v+" join ho gaya, Level "+(li+1)+" set ho gaya",2800);
-  }else{beep(220,0.2,"square",0.1);toast("Code 6 akshar ka hoga, dost se sahi code maango",2800);$("joinInput").focus();}
+   toast("Joined room "+v+", Level "+(li+1)+" is set",2800);
+  }else{beep(220,0.2,"square",0.1);toast("The code has 6 characters. Ask your friend for the correct code",2800);$("joinInput").focus();}
  });
  $("playerName").addEventListener("input",function(){
   ROOM.name=this.value.replace(/[^A-Za-z0-9 ]/g,"").trim().slice(0,14)||"Hero";
@@ -3753,23 +3755,23 @@ function wireUI(){
    if(ROOM.code)renderRiders(ROOM.code);
   });
  });
- $("copyInviteBtn").addEventListener("click",function(){copyText(inviteText(),"Invite copy ho gaya, doston ko bhej do");});
+ $("copyInviteBtn").addEventListener("click",function(){copyText(inviteText(),"Invite copied, send it to your friends");});
  $("waInviteBtn").addEventListener("click",function(){
   window.open("https://wa.me/?text="+encodeURIComponent(inviteText()),"_blank");
  });
  $("addResultBtn").addEventListener("click",function(){
   var r=parseResultCode($("resultInput").value);
-  if(!r){beep(220,0.2,"square",0.1);toast("Result code sahi nahi hai, poora code daalo",3000);return;}
+  if(!r){beep(220,0.2,"square",0.1);toast("That result code is not valid. Enter the full code",3000);return;}
   ROOM.friendResults=ROOM.friendResults.filter(function(x){return !(x.name===r.name&&x.level===r.level);});
   ROOM.friendResults.push(r);$("resultInput").value="";
   renderFriendPodium();beep(880,0.14,"triangle",0.11);
-  toast(r.name+" ka result podium me jud gaya",2600);
+  toast(r.name+"'s result added to the podium",2600);
  });
- $("copyResultBtn").addEventListener("click",function(){if(ROOM.myResult)copyText(ROOM.myResult,"Result code copy ho gaya");});
+ $("copyResultBtn").addEventListener("click",function(){if(ROOM.myResult)copyText(ROOM.myResult,"Result code copied");});
  $("waResultBtn").addEventListener("click",function(){
   if(!ROOM.myResult)return;
   var L=curLevel();
-  var txt="Ambulance Wala Hero me maine Level "+(G.level+1)+", "+L.name+" "+fmtTime(G.elapsed)+" me khatm kiya, score "+Math.round(G.score)+". Mera result code: "+ROOM.myResult+". Room code "+ROOM.code+" se same mission khelo aur apna code bhejo!";
+  var txt="I finished Level "+(G.level+1)+", "+L.name+" in Ambulance Wala Hero in "+fmtTime(G.elapsed)+", score "+Math.round(G.score)+". My result code: "+ROOM.myResult+". Play the same mission with room code "+ROOM.code+" and send me your code!";
   window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
  });
  $("roomStartBtn").addEventListener("click",function(){startMission(true);});
@@ -3836,14 +3838,14 @@ function wireUI(){
 }
 function cycleCam(){
  G.camMode=(G.camMode+1)%3;beep(520,0.09,"triangle",0.09);
- toast(["Camera: Smart chase, bridge ke neeche khud neeche aata hai","Camera: Upar se city view","Camera: Driver seat view"][G.camMode],1800);
+ toast(["Camera: Smart chase, drops in under bridges","Camera: High city view","Camera: Driver seat view"][G.camMode],1800);
 }
 function updateSirenUI(){
  var b=$("sirenBtn"),mb=$("menuSirenBtn");
  if(b){b.textContent=G.sirenOn?"🚨 SIREN ON":"🔕 SIREN OFF";
   b.setAttribute("aria-pressed",G.sirenOn?"true":"false");
   b.classList.toggle("off",!G.sirenOn);}
- if(mb){mb.textContent=G.sirenOn?"🚨 Siren Sound: ON, band karne ke liye dabao":"🔕 Siren Sound: OFF, on karne ke liye dabao";
+ if(mb){mb.textContent=G.sirenOn?"🚨 Siren Sound: ON":"🔕 Siren Sound: OFF";
   mb.setAttribute("aria-pressed",G.sirenOn?"true":"false");}
 }
 function toggleSiren(){
@@ -3852,7 +3854,7 @@ function toggleSiren(){
  updateSirenUI();
  if(!G.sirenOn&&sirenGain)sirenGain.gain.value=0;
  if(G.mode==="playing"||G.mode==="countdown")
-  toast(G.sirenOn?"🚨 Siren ON, gaadiyaan raasta dengi":"🔕 Siren OFF, ab sirf horn aur boost kaam karega",2200);
+  toast(G.sirenOn?"🚨 Siren ON, traffic will make way":"🔕 Siren OFF, only horn and boost will help now",2200);
  if(G.sirenOn)beep(880,0.14,"triangle",0.1);
 }
 function toggleSound(){
@@ -3869,7 +3871,7 @@ function resetToRoad(){
  else{p.z=rz-5.2;G.heading=p.x>0?-Math.PI/2:Math.PI/2;}
  camYaw=G.heading;
  camera.position.set(p.x-Math.sin(G.heading)*18,9.5,p.z-Math.cos(G.heading)*18);
- G.speed=0;toast("Ambulance sadak par wapas aa gayi",1600);
+ G.speed=0;toast("Ambulance back on the road",1600);
 }
 function scatterTraffic(radius){
  var p=ambulance.position;
@@ -3879,7 +3881,7 @@ function scatterTraffic(radius){
   if(d<reach)t.scatter=1.6;
   if(t.jam&&!t.released&&!t.releaseSet&&Math.hypot(p.x-jamCenter,p.z-ZONE.flyZ)<62){
    t.releaseSet=true;t.releaseT=0.25+(idx%6)*0.55;
-   toast("📢 Horn suna! Jam ki gaadiyaan chal padi",2200);
+   toast("📢 Horn heard! Jammed traffic is moving",2200);
   }
  });
  cows.forEach(function(cow){
@@ -3995,7 +3997,7 @@ function updateDriving(dt){
  G.boosting=wantBoost&&G.boostMeter>0.5&&!G.boostEmpty;
  if(G.boosting){
   G.boostMeter=Math.max(0,G.boostMeter-dt*13);G.boostCd=0.7;
-  if(G.boostMeter<=0.5){G.boostEmpty=true;toast("Boost khatm, meter bhar raha hai",1500);}
+  if(G.boostMeter<=0.5){G.boostEmpty=true;toast("Boost empty, meter refilling",1500);}
  }else if(G.boostCd<=0){
   G.boostMeter=Math.min(100,G.boostMeter+dt*8.5);
  }
@@ -4087,7 +4089,7 @@ function updateDriving(dt){
   if(Math.abs(nx)>342)G.onFlyover=false;
  }else if(corridor&&horizHead&&Math.abs(nx)>306&&Math.abs(nx)<350){
   G.onFlyover=true;
-  toast("🟪 Flyover par chadh gaye, neeche wala jam kat gaya",2400);
+  toast("🟪 On the flyover, you skipped the jam below",2400);
  }else if(corridor&&horizHead&&Math.abs(nx)>246&&Math.abs(nx)<320&&Math.abs(prevX)<=246){
   nx=nx>0?246:-246;hitWedge=true;
  }
@@ -4156,7 +4158,7 @@ function updateDriving(dt){
   if(G.phase==="deliver")G.health=clamp(G.health-dmg*0.8,0,100);
   G.score=Math.max(0,G.score-60);
   crashSound();
-  toast(vipHit?"🚔 VIP convoy se takkar! Siren baja kar side se niklo":cowHit?"🐄 Gaay ke paas slow karo, horn bajao":G.phase==="deliver"?"💥 Takkar! Patient ki halat bigdi, dhyaan se chalao":"💥 Takkar! Ambulance damage badha",2000);
+  toast(vipHit?"🚔 You hit the VIP convoy! Use the siren and pass on the side":cowHit?"🐄 Slow down near the cow and sound the horn":G.phase==="deliver"?"💥 Crash! The patient got worse, drive carefully":"💥 Crash! Ambulance damage increased",2000);
   G.speed*=(Math.abs(G.speed)>55?0.16:Math.abs(G.speed)>26?-0.08:0.32); /* 300 wali takkar par speed khatm, ulta jhatka nahi */
  }else if(hit){G.speed*=0.72;}
  p.x=nx;p.z=nz;p.y=G.flyY;
@@ -4174,11 +4176,11 @@ function updateDriving(dt){
  G.jhatkaCd-=dt;G.signalCd-=dt;G.nearMissCd-=dt;
  if(G.phase==="deliver"&&Math.abs(G.speed)>6){
   var jhatka=0,jMsg="";
-  if(Math.abs(G.steer)>0.92&&Math.abs(G.speed)>48){jhatka=1.7;jMsg="⚠️ Tez mod par patient ko jhatka laga, heartbeat bigdi";}
-  else if(keys.hardBrake&&G.speed>52){jhatka=1.5;jMsg="⚠️ Tez speed par hard brake se patient ko jhatka laga, pehle S brake se slow karo";}
+  if(Math.abs(G.steer)>0.92&&Math.abs(G.speed)>48){jhatka=1.7;jMsg="⚠️ Sharp turn jolted the patient, heartbeat worsened";}
+  else if(keys.hardBrake&&G.speed>52){jhatka=1.5;jMsg="⚠️ Hard braking at high speed jolted the patient. Slow down with S first";}
   var dxr=Math.abs(p.x-Math.round(p.x/CELL)*CELL),dzr=Math.abs(p.z-Math.round(p.z/CELL)*CELL);
   var onRoad=dxr<ROAD/2+1.2||dzr<ROAD/2+1.2||G.flyY>1||inAlley(p.x,p.z)||Math.hypot(p.x-hospPos.x,p.z-hospPos.z)<62;
-  if(!onRoad&&Math.abs(G.speed)>9){jhatka=Math.max(jhatka,1.15);jMsg="⚠️ Footpath ke jhatke patient ke liye bure hain, sadak par chalao";}
+  if(!onRoad&&Math.abs(G.speed)>9){jhatka=Math.max(jhatka,1.15);jMsg="⚠️ Footpath bumps hurt the patient. Stay on the road";}
   if(jhatka>0){
    G.health=clamp(G.health-jhatka*dt,0,100);
    if(G.jhatkaCd<=0){G.jhatkaCd=4.5;toast(jMsg,2300);beep(196,0.22,"square",0.08);}
@@ -4194,11 +4196,11 @@ function updateDriving(dt){
    var greenNow=vertHead?G.sigVert:G.sigHoriz;
    if(!greenNow&&!G.sigYellow){
     G.signalCd=6;
-    if(G.sirenOn||G.boost){G.score+=15;G.boostMeter=Math.min(100,G.boostMeter+10);toast("🚨 Siren se signal clear, traffic ne raasta diya +15",2000);}
+    if(G.sirenOn||G.boost){G.score+=15;G.boostMeter=Math.min(100,G.boostMeter+10);toast("🚨 Siren cleared the signal, traffic made way +15",2000);}
     else{
      G.score=Math.max(0,G.score-30);
      if(G.phase==="deliver")G.health=clamp(G.health-1.5,0,100);
-     toast("🚦 Siren band tha, signal toda, score kata. L dabakar siren on karo",2400);
+     toast("🚦 Siren was off and you ran the signal, score deducted. Press L for siren",2400);
      beep(220,0.25,"square",0.1);
     }
    }
@@ -4326,9 +4328,9 @@ function updateMission(dt){
    G.phase="pickup";G.score+=200;G.boostMeter=100;
    setObjective();horn();
    beep(784,0.2,"triangle",0.12);beep(1046,0.3,"triangle",0.12,0.18);
-   toast("🩺 Doctor ambulance me baith gaya! +200 score. Ab patient "+levelPlace().from+" par hai, neela marker follow karo",4200);
+   toast("🩺 Doctor on board! +200 score. The patient is at "+levelPlace().from+", follow the blue marker",4200);
   }else if(dist<7&&Math.abs(G.speed)>=2.2){
-   toast("Doctor ke paas ambulance roko!",1200);
+   toast("Stop the ambulance near the doctor!",1200);
   }
  }else if(G.phase==="pickup"){
   G.health=clamp(G.health-dt*0.27*curLevel().crit,0,100);
@@ -4337,9 +4339,9 @@ function updateMission(dt){
    setObjective();
    if(ambulance.userData.stretcher)ambulance.userData.stretcher.visible=true;
    beep(660,0.2,"triangle",0.12);beep(880,0.25,"triangle",0.12,0.18);
-   toast("🛏️ Patient mil gaya! Hero stretcher andar kar raha hai",2800);
+   toast("🛏️ Patient found! The hero is loading the stretcher",2800);
   }else if(dist<7&&Math.abs(G.speed)>=2.2){
-   toast("Patient ke paas ambulance roko!",1200);
+   toast("Stop the ambulance near the patient!",1200);
   }
  }else if(G.phase==="loading"){
   G.loadT+=dt;G.speed=0;
@@ -4355,13 +4357,13 @@ function updateMission(dt){
    if(cityGroup&&cityGroup.userData.pickupScene)cityGroup.userData.pickupScene.visible=false;
    G.score+=400;G.boostMeter=100;
    horn();
-   toast("✅ Patient andar hai! Ab "+curLevel().hosp+" ke emergency gate tak bhaago",3400);
+   toast("✅ Patient on board! Race to the "+curLevel().hosp+" emergency gate",3400);
   }
  }else if(G.phase==="deliver"){
   G.health=clamp(G.health-dt*(0.44+(100-G.health)*0.004)*curLevel().crit,0,100);
   if(!G.hospNear&&dist<115){
    G.hospNear=true;
-   toast("🏥 Bada hospital dikh gaya! Emergency gate se andar jaao, doctor team bay par khadi hai",3400);
+   toast("🏥 Hospital in sight! Enter through the emergency gate, the doctor team is at the bay",3400);
    beep(784,0.2,"triangle",0.12);beep(1046,0.3,"triangle",0.12,0.18);
   }
   if(dist<8.5&&Math.abs(G.speed)<8){
@@ -4390,16 +4392,16 @@ function updateMission(dt){
     }
     setObjective();
     beep(784,0.2,"triangle",0.12);beep(1046,0.3,"triangle",0.12,0.18);
-    toast("🏥 Pehla patient hospital me hai! +800 score, 70 sec aur mile. Ab dusra patient "+(levelPlace().from2||"dusri jagah")+" par hai: "+curPatient(),4600);
+    toast("🏥 First patient delivered! +800 score and 70 extra seconds. Second patient at "+(levelPlace().from2||"the next location")+": "+curPatient(),4600);
     return;
    }
    endMission(true);return;
   }else if(dist<11&&Math.abs(G.speed)>=8){
-   toast("Ambulance bay aa gaya, speed kam karo aur roko!",1300);
+   toast("Ambulance bay reached, slow down and stop!",1300);
   }
  }
- if(G.timeLeft<=0){G.timeLeft=0;endMission(false,"Timer khatm ho gaya, patient hospital nahi pahunch paya.");return;}
- if(G.health<=0){endMission(false,"Patient ki halat bahut bigad gayi. Takkar kam karo aur tez pahuncho.");return;}
+ if(G.timeLeft<=0){G.timeLeft=0;endMission(false,"The timer ran out and the patient did not reach hospital.");return;}
+ if(G.health<=0){endMission(false,"The patient's condition became critical. Crash less and drive faster.");return;}
 
  /* player progress raaste ke hisaab se, rival asal me sadak par chalte hain */
  if(G.phase==="doctor"){
@@ -4431,7 +4433,7 @@ function updateHUD(dist){
    Math.round(96+(100-G.health)*0.75+Math.abs(G.speed)*0.25);
  $("bpm").textContent="♥ "+bpm+" BPM";
  var kmh=Math.round(Math.abs(G.speed)*3.6);var sn=$("speedNum");sn.textContent=kmh;sn.className=kmh>200?"boostSpeed":kmh>130?"fast":"";
- $("gear").textContent=keys.hardBrake&&Math.abs(G.speed)>0.5?"🛑 HARD BRAKE":(keys.down&&G.speed>0.5?"🛑 BRAKE MAZBOOT":G.boosting?"🔥 BOOST 300!":(G.speed<-0.5?"REVERSE":Math.abs(G.speed)<0.5?"RUKI HAI, W YA SPACE DABAO":G.sirenOn?"SIREN ON, SPACE BOOST":"SIREN OFF, L DABAO"));
+ $("gear").textContent=keys.hardBrake&&Math.abs(G.speed)>0.5?"🛑 HARD BRAKE":(keys.down&&G.speed>0.5?"🛑 STRONG BRAKE":G.boosting?"🔥 BOOST 300!":(G.speed<-0.5?"REVERSE":Math.abs(G.speed)<0.5?"STOPPED, PRESS W OR SPACE":G.sirenOn?"SIREN ON, SPACE BOOST":"SIREN OFF, PRESS L"));
  var bf=$("boostFill");
  if(bf){bf.style.width=G.boostMeter+"%";bf.className=G.boostMeter<24?"low":"";}
  $("scoreVal").textContent=Math.round(G.score);
@@ -4449,12 +4451,12 @@ function drawRivals(){
  rows.sort(function(a,b){return b.prog-a.prog;});
  var myPos=rows.findIndex(function(r){return r.me;})+1;
  $("posBig").textContent=myPos+" / "+rows.length;
- var gapTxt="Sabse aage ho, aise hi bhaago";
+ var gapTxt="You are leading, keep going";
  if(myPos>1){
   var ahead=rows[myPos-2];
-  gapTxt=ahead.name+" tumse "+Math.max(1,Math.round(ahead.prog-(G.playerProg||0)))+"% aage hai";
+  gapTxt=ahead.name+" is "+Math.max(1,Math.round(ahead.prog-(G.playerProg||0)))+"% ahead of you";
  }else if(rows.length>1){
-  gapTxt="Peeche wala "+Math.max(1,Math.round((G.playerProg||0)-rows[1].prog))+"% peeche hai";
+  gapTxt="Next racer is "+Math.max(1,Math.round((G.playerProg||0)-rows[1].prog))+"% behind you";
  }
  $("posGap").textContent=gapTxt;
  $("rivalRows").innerHTML=rows.map(function(r,i){
