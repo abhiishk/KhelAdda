@@ -726,7 +726,11 @@ function cyl(rt,rb,h,color,seg,rough){
 function canvasTex(w,h,draw){
  var c=document.createElement("canvas");c.width=w;c.height=h;
  draw(c.getContext("2d"),w,h);
- var t=new THREE.CanvasTexture(c);t.anisotropy=2;return t;
+ var t=new THREE.CanvasTexture(c);
+ /* sign board, sadak ki line aur building ke board tedhe angle par bhi saaf padhe jayein */
+ t.anisotropy=renderer?Math.min(8,renderer.capabilities.getMaxAnisotropy()):8;
+ if(THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;
+ return t;
 }
 
 /* building facade texture with windows */
@@ -1244,6 +1248,7 @@ function loadAmbulanceModel(){
      o.material.roughness=0.42;
      o.material.metalness=0.06;
      o.material.envMapIntensity=0.85;
+     if(o.material.map)o.material.map.anisotropy=renderer?Math.min(8,renderer.capabilities.getMaxAnisotropy()):8;
      if(o.material.normalScale)o.material.normalScale.set(0.65,0.65);
     }
    }
@@ -3786,15 +3791,17 @@ function updateAlert(){
 
 /* ================= INIT ================= */
 function init(){
- renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,0.85));
+ renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
+ /* Screen ki asli resolution par render hoga. Isse kam par chalane se
+    browser tasveer ko bada karke dikhata hai aur sab dhundhla lagta hai. */
+ renderer.setPixelRatio(pixelRatioFor(0));
  renderer.setSize(window.innerWidth,window.innerHeight);
  renderer.shadowMap.enabled=true;
- renderer.shadowMap.type=THREE.PCFShadowMap;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=0.9;
+ renderer.toneMappingExposure=1.02;
  $("scene").appendChild(renderer.domElement);
 
  scene=new THREE.Scene();
@@ -3804,10 +3811,11 @@ function init(){
  hemi=new THREE.HemisphereLight(0xbfe3f5,0x4a5b3a,0.5);scene.add(hemi);
  sunLight=new THREE.DirectionalLight(0xfff2d8,2.1);
  sunLight.position.set(90,140,60);sunLight.castShadow=true;
- sunLight.shadow.mapSize.set(512,512);
- sunLight.shadow.camera.left=-175;sunLight.shadow.camera.right=175;
- sunLight.shadow.camera.top=175;sunLight.shadow.camera.bottom=-175;
- sunLight.shadow.camera.far=470;sunLight.shadow.bias=-0.0006;
+ sunLight.shadow.mapSize.set(2048,2048);
+ sunLight.shadow.camera.left=-120;sunLight.shadow.camera.right=120;
+ sunLight.shadow.camera.top=120;sunLight.shadow.camera.bottom=-120;
+ sunLight.shadow.camera.far=470;sunLight.shadow.bias=-0.0004;
+ sunLight.shadow.normalBias=0.5;
  scene.add(sunLight);scene.add(sunLight.target);
  var fill=new THREE.DirectionalLight(0xcfe6ff,0.5);fill.position.set(-70,50,-80);scene.add(fill);
  try{
@@ -3843,6 +3851,7 @@ function init(){
  buildCityGrid();buildLevelGrid();buildWallet();updateMissionCard();wireUI();
  window.addEventListener("resize",function(){
   camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();
+  applyQuality(); /* dusri screen par le jane se resolution bhi sahi ho jaye */
   renderer.setSize(window.innerWidth,window.innerHeight);
  });
  requestAnimationFrame(loop);
@@ -5733,13 +5742,27 @@ function updateFX(dt){
 /* ================= MAIN LOOP ================= */
 var lastT=performance.now(),frameNo=0;
 var qualityLevel=0,frameAvg=16,qualityTimer=0;
-var qualityFrames=0,qualityTime=0;
+var qualityFrames=0,qualityTime=0,qualityGoodWindows=0;
+/* Sharpness sabse pehle. Resolution screen se neeche sirf aakhri level par
+   jayegi, wo bhi sirf 0.85 tak. Pehle ye 0.52 tak gir jati thi, isiliye
+   poori tasveer dhundhli ho jati thi. Lag aane par pehle shadow halki hogi. */
+function pixelRatioFor(level){
+ var dpr=window.devicePixelRatio||1;
+ if(level===0)return Math.min(dpr,1.75);
+ if(level===1)return Math.min(dpr,1.35);
+ if(level===2)return Math.min(dpr,1);
+ return 0.85;
+}
 function applyQuality(){
- if(qualityLevel===0)renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.1));
- if(qualityLevel===1)renderer.setPixelRatio(0.8);
- if(qualityLevel===2)renderer.setPixelRatio(0.65);
- if(qualityLevel>=3)renderer.setPixelRatio(0.52);
+ renderer.setPixelRatio(pixelRatioFor(qualityLevel));
  var wantShadow=qualityLevel<3;
+ if(sunLight){
+  var wantMap=qualityLevel===0?2048:1024;
+  if(sunLight.shadow.mapSize.x!==wantMap){
+   sunLight.shadow.mapSize.set(wantMap,wantMap);
+   if(sunLight.shadow.map){sunLight.shadow.map.dispose();sunLight.shadow.map=null;}
+  }
+ }
  if(renderer.shadowMap.enabled!==wantShadow){
   renderer.shadowMap.enabled=wantShadow;
   if(scene)scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});
@@ -5748,18 +5771,29 @@ function applyQuality(){
 }
 function adaptQuality(rawDt){
  /* Asli frame time naapo. Lag ho to quality turant kam hogi taaki game
-    slow motion me na jaye. Tez computer par quality wapas badhegi. */
+    slow motion me na jaye. Computer tez chale to quality wapas badhegi.
+    60Hz screen par ek frame 16.7ms ka hota hai, isliye wapas badhne ki
+    shart 18ms hai. Pehle ye 16ms thi, jo 60Hz par kabhi poori hi nahi
+    hoti thi, isliye ek baar giri hui quality hamesha giri reh jati thi. */
  if(!(rawDt>0)||frameNo<4)return; /* pehla frame sheher banne ka samay hai, use naapo mat */
  qualityFrames++;qualityTime+=Math.min(rawDt,5);
- if(qualityTime<1.2)return;
+ if(qualityTime<1)return;
  frameAvg=qualityTime/qualityFrames*1000;
  qualityFrames=0;qualityTime=0;
- if(frameAvg>30&&qualityLevel<3){qualityLevel=Math.min(3,qualityLevel+(frameAvg>90?2:1));applyQuality();cullFar();}
- else if(frameAvg<16&&qualityLevel>0){qualityLevel--;applyQuality();}
+ if(frameAvg>30&&qualityLevel<3){
+  qualityGoodWindows=0;
+  qualityLevel=Math.min(3,qualityLevel+(frameAvg>50?2:1));
+  applyQuality();cullFar();
+ }else if(frameAvg<18&&qualityLevel>0){
+  /* teen baar lagatar tez chale tabhi upar jao, taaki resolution
+     baar baar upar neeche na ho */
+  qualityGoodWindows++;
+  if(qualityGoodWindows>=3){qualityGoodWindows=0;qualityLevel--;applyQuality();}
+ }else qualityGoodWindows=0;
 }
 function loop(now){
  requestAnimationFrame(loop);
- frameNo++;if(frameNo%24===0&&renderer.shadowMap.enabled&&G.mode!=="menu")renderer.shadowMap.needsUpdate=true;
+ frameNo++;if(frameNo%(qualityLevel>=2?24:8)===0&&renderer.shadowMap.enabled&&G.mode!=="menu")renderer.shadowMap.needsUpdate=true;
  if(frameNo%15===1)cullFar();
  var rawDt=(now-lastT)/1000;
  var dt=Math.min(0.08,rawDt);lastT=now;
