@@ -698,18 +698,29 @@ var highwayVehicles=[],icePatches=[]; /* bada sheher: 864x864 area, lambe raaste
 var clockT=0;
 
 function mat(color,rough,metal){return new THREE.MeshStandardMaterial({color:color,roughness:rough==null?0.75:rough,metalness:metal||0});}
+/* geometry cache: ek hi size ki geometry baar baar GPU par nahi jayegi, game halka chalega */
+var _geoCache={};
+function cachedGeo(key,make){
+ var g=_geoCache[key];
+ if(!g){g=make();_geoCache[key]=g;}
+ return g;
+}
+function geoKey(parts){return parts.map(function(v){return Math.round(v*100)/100;}).join(",");}
 function box(w,h,d,color,rough,metal){
- var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color,rough,metal));
+ var geo=cachedGeo("b"+geoKey([w,h,d]),function(){return new THREE.BoxGeometry(w,h,d);});
+ var m=new THREE.Mesh(geo,mat(color,rough,metal));
  m.castShadow=true;m.receiveShadow=true;return m;
 }
 function rbox(w,h,d,r,color,rough,metal){
- var geo;
- try{geo=new THREE.RoundedBoxGeometry(w,h,d,3,r);}catch(e){geo=new THREE.BoxGeometry(w,h,d);}
+ var geo=cachedGeo("r"+geoKey([w,h,d,r]),function(){
+  try{return new THREE.RoundedBoxGeometry(w,h,d,3,r);}catch(e){return new THREE.BoxGeometry(w,h,d);}
+ });
  var m=new THREE.Mesh(geo,mat(color,rough,metal));
  m.castShadow=true;m.receiveShadow=true;return m;
 }
 function cyl(rt,rb,h,color,seg,rough){
- var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||18),mat(color,rough==null?0.7:rough));
+ var geo=cachedGeo("c"+geoKey([rt,rb,h,seg||18]),function(){return new THREE.CylinderGeometry(rt,rb,h,seg||18);});
+ var m=new THREE.Mesh(geo,mat(color,rough==null?0.7:rough));
  m.castShadow=true;m.receiveShadow=true;return m;
 }
 function canvasTex(w,h,draw){
@@ -2509,6 +2520,50 @@ function buildCity(cityIdx){
    if(o.geometry.boundingSphere&&o.geometry.boundingSphere.radius<1.35)o.castShadow=false;
   }
  });
+ buildCullIndex();
+}
+
+/* ================= DOOR CULLING: door ki cheezein render nahi hongi =================
+   Sheher bahut bada hai. Har cheez har frame draw karne se game slow motion
+   me chala jata tha. Ab ambulance se bahut door ki sthir cheezein chhup
+   jati hain, paas aate hi wapas dikhti hain. Chalti cheezein (traffic,
+   log, gaay, baraat, VIP) aur badi cheezein (sadak, pahad, hospital,
+   marker) kabhi nahi chhupti. */
+var cullList=[];
+function buildCullIndex(){
+ cullList=[];
+ if(!cityGroup)return;
+ var dynamic=new Set();
+ [traffic,peds,highwayVehicles,flyVehicles,cows,crowd].forEach(function(list){
+  (list||[]).forEach(function(it){if(it&&it.mesh)dynamic.add(it.mesh);});
+ });
+ if(baraat&&baraat.mesh)dynamic.add(baraat.mesh);
+ if(vipConvoy&&vipConvoy.mesh)dynamic.add(vipConvoy.mesh);
+ var keep=new Set([pickupMarker,hospMarker,cityGroup.userData.hospital,
+  cityGroup.userData.pickupScene,cityGroup.userData.rain]);
+ (cityGroup.userData.clouds||[]).forEach(function(c){keep.add(c);});
+ cityGroup.updateMatrixWorld(true);
+ var bb=new THREE.Box3(),center=new THREE.Vector3(),size=new THREE.Vector3();
+ cityGroup.children.forEach(function(o){
+  if(dynamic.has(o)||keep.has(o)||o.name==="cloud")return;
+  bb.setFromObject(o);
+  if(bb.isEmpty())return;
+  bb.getCenter(center);bb.getSize(size);
+  var r=Math.hypot(size.x,size.z)/2;
+  if(r>240)return; /* sadak, zameen, pahad jaisi badi cheezein hamesha dikhengi */
+  cullList.push({o:o,x:center.x,z:center.z,r:r,shown:true});
+ });
+}
+function cullFar(){
+ if(!ambulance||!cullList.length)return;
+ var px=ambulance.position.x,pz=ambulance.position.z;
+ var limit=(G.mode==="menu"?430:400)-(typeof qualityLevel!=="undefined"?qualityLevel*55:0);
+ for(var i=0;i<cullList.length;i++){
+  var c=cullList[i];
+  var dx=c.x-px,dz=c.z-pz;
+  var near=(dx*dx+dz*dz)<(limit+c.r)*(limit+c.r);
+  if(near!==c.shown){c.shown=near;c.o.visible=near;}
+ }
 }
 
 /* ================= TRAFFIC VEHICLES ================= */
@@ -2668,12 +2723,12 @@ function spawnPeds(rnd){
   var legs=[];
   [-0.11,0.11].forEach(function(x){
    var leg=cyl(0.085,0.075,0.72,pick([0x24344d,0x4a3728,0x37474f]),8,0.85);
-   leg.geometry.translate(0,-0.36,0);leg.position.set(x,0.72,0);p.add(leg);legs.push(leg);
+   leg.geometry=leg.geometry.clone();leg.geometry.translate(0,-0.36,0);leg.position.set(x,0.72,0);p.add(leg);legs.push(leg);
   });
   var arms=[];
   [-0.3,0.3].forEach(function(x){
    var arm=cyl(0.065,0.06,0.6,pick(shirtCols),8,0.8);
-   arm.geometry.translate(0,-0.3,0);arm.position.set(x,1.36,0);p.add(arm);arms.push(arm);
+   arm.geometry=arm.geometry.clone();arm.geometry.translate(0,-0.3,0);arm.position.set(x,1.36,0);p.add(arm);arms.push(arm);
   });
   var vertical=rnd()>0.5;
   var road=(Math.floor(rnd()*(GRID*2+1))-GRID)*CELL;
@@ -2956,11 +3011,11 @@ function makePerson(shirt,skinTone,helmet){
  var legs=[],arms=[];
  [-0.11,0.11].forEach(function(x){
   var leg=cyl(0.085,0.075,0.74,pick([0x24344d,0x4a3728,0x37474f,0x5d4037]),8,0.85);
-  leg.geometry.translate(0,-0.37,0);leg.position.set(x,0.74,0);g.add(leg);legs.push(leg);
+  leg.geometry=leg.geometry.clone();leg.geometry.translate(0,-0.37,0);leg.position.set(x,0.74,0);g.add(leg);legs.push(leg);
  });
  [-0.3,0.3].forEach(function(x){
   var armG=new THREE.Group();armG.position.set(x,1.4,0);
-  var arm=cyl(0.065,0.058,0.62,shirt,8,0.8);arm.geometry.translate(0,-0.31,0);armG.add(arm);
+  var arm=cyl(0.065,0.058,0.62,shirt,8,0.8);arm.geometry=arm.geometry.clone();arm.geometry.translate(0,-0.31,0);armG.add(arm);
   var hand=new THREE.Mesh(new THREE.SphereGeometry(0.075,10,8),mat(skinTone||0xb5764a,0.65));
   hand.position.y=-0.66;armG.add(hand);
   armG.rotation.z=x<0?0.16:-0.16;g.add(armG);arms.push(armG);
@@ -3813,6 +3868,7 @@ function resetAmbulanceToStart(){
   ambulance.rotation.set(0,Math.PI,0);
   if(heroStand)heroStand.visible=false;
  }
+ if(typeof cullFar==="function")cullFar();
 }
 
 
@@ -5677,30 +5733,37 @@ function updateFX(dt){
 /* ================= MAIN LOOP ================= */
 var lastT=performance.now(),frameNo=0;
 var qualityLevel=0,frameAvg=16,qualityTimer=0;
-function adaptQuality(rawDt){
- /* Lag ho to quality khud kam, driving smooth rahegi. Tez computer par quality wapas badhegi */
- frameAvg=lerp(frameAvg,rawDt*1000,0.04);
- qualityTimer+=rawDt;
- if(qualityTimer<2.5)return;
- qualityTimer=0;
- if(frameAvg>27&&qualityLevel<3){
-  qualityLevel++;
-  if(qualityLevel===1)renderer.setPixelRatio(0.85);
-  if(qualityLevel===2){renderer.setPixelRatio(0.72);renderer.shadowMap.autoUpdate=false;}
-  if(qualityLevel===3){renderer.shadowMap.enabled=false;if(scene)scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});}
- }else if(frameAvg<15&&qualityLevel>0){
-  qualityLevel--;
-  if(qualityLevel===0)renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
-  if(qualityLevel===1)renderer.setPixelRatio(0.85);
-  if(qualityLevel===2&&!renderer.shadowMap.enabled){renderer.shadowMap.enabled=true;scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});}
+var qualityFrames=0,qualityTime=0;
+function applyQuality(){
+ if(qualityLevel===0)renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.1));
+ if(qualityLevel===1)renderer.setPixelRatio(0.8);
+ if(qualityLevel===2)renderer.setPixelRatio(0.65);
+ if(qualityLevel>=3)renderer.setPixelRatio(0.52);
+ var wantShadow=qualityLevel<3;
+ if(renderer.shadowMap.enabled!==wantShadow){
+  renderer.shadowMap.enabled=wantShadow;
+  if(scene)scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});
  }
+ if(wantShadow)renderer.shadowMap.needsUpdate=true;
+}
+function adaptQuality(rawDt){
+ /* Asli frame time naapo. Lag ho to quality turant kam hogi taaki game
+    slow motion me na jaye. Tez computer par quality wapas badhegi. */
+ if(!(rawDt>0)||frameNo<4)return; /* pehla frame sheher banne ka samay hai, use naapo mat */
+ qualityFrames++;qualityTime+=Math.min(rawDt,5);
+ if(qualityTime<1.2)return;
+ frameAvg=qualityTime/qualityFrames*1000;
+ qualityFrames=0;qualityTime=0;
+ if(frameAvg>30&&qualityLevel<3){qualityLevel=Math.min(3,qualityLevel+(frameAvg>90?2:1));applyQuality();cullFar();}
+ else if(frameAvg<16&&qualityLevel>0){qualityLevel--;applyQuality();}
 }
 function loop(now){
  requestAnimationFrame(loop);
- frameNo++;if(frameNo%18===0&&renderer.shadowMap.enabled&&G.mode!=="menu")renderer.shadowMap.needsUpdate=true;
+ frameNo++;if(frameNo%24===0&&renderer.shadowMap.enabled&&G.mode!=="menu")renderer.shadowMap.needsUpdate=true;
+ if(frameNo%15===1)cullFar();
  var rawDt=(now-lastT)/1000;
- var dt=Math.min(0.05,rawDt);lastT=now;
- adaptQuality(Math.min(rawDt,0.1));
+ var dt=Math.min(0.08,rawDt);lastT=now;
+ adaptQuality(rawDt);
  try{
   if(!G.paused){
    clockT+=dt;
@@ -5709,7 +5772,7 @@ function loop(now){
    if(G.mode==="playing"){
     if(G.phase!=="loading"){
      /* physics chhote step me, kam FPS par bhi steering aur takkar sahi rahegi */
-     var steps=clamp(Math.ceil(Math.max(dt*60,Math.abs(G.speed)*dt/1.05)),1,6);
+     var steps=clamp(Math.ceil(Math.max(dt*60,Math.abs(G.speed)*dt/1.05)),1,8);
      for(var si=0;si<steps;si++)updateDriving(dt/steps);
     }
     else{ambulance.rotation.y=G.heading;}
@@ -5720,7 +5783,8 @@ function loop(now){
    updateFX(dt);
    updateCamera(dt);
   }
-  renderer.render(scene,camera);
+  /* bahut slow computer par menu aadhi rate par render hoga, atakega nahi */
+  if(!(G.mode==="menu"&&qualityLevel>=2&&frameNo%2===0))renderer.render(scene,camera);
  }catch(err){
   var b=$("errorBox");b.style.display="block";b.textContent="Game error: "+err.message;
  }
