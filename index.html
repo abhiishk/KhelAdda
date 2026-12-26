@@ -1780,7 +1780,7 @@ document.addEventListener('click',function(e){
       function hideShareButtons(){
         doc.querySelectorAll('button,a,[role="button"]').forEach(function(el){
           var label=((el.getAttribute&&el.getAttribute('aria-label'))||'')+' '+(el.textContent||'');
-          if(label.trim().length<60&&/share|शेयर/i.test(label)){
+          if(label.trim().length<60&&/share|/i.test(label)){
             el.style.setProperty('display','none','important');
           }
         });
