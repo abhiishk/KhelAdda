@@ -864,6 +864,15 @@ body.preStart #rotateHint,body.filmOn #rotateHint{display:none!important}
  #startOverlay h1{font-size:29px}
  #startBtn{min-height:56px}
 }
+
+/* ===== FIX: Laptop par screen aakar chali jaati thi =====
+   Poori screen par filter aur card ke peeche blur wala asar
+   laptop ke graphics par bhaari padta tha, screen jhatka khaati
+   thi. Ab ye dono band hain, card thoda zyada ghana hai taaki
+   likha saaf padhe. Game ka rang tone mapping se waisa hi hai. */
+canvas.webgl{filter:none}
+#missionBox,#locBar,#speedo,#startOverlay .card,body.touch .cbtn,.steerBtn{backdrop-filter:none;-webkit-backdrop-filter:none}
+#startOverlay .card{background:rgba(8,15,24,.84)}
 </style>
 </head>
 <body class="preStart onFoot">
@@ -1218,9 +1227,14 @@ function rr(a,b){return a+rnd()*(b-a);}
 function pick(arr){return arr[Math.floor(rnd()*arr.length)];}
 function angLerp(a,b,t){var d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a+d*t;}
 /* Phone pehchan: asli touch screen. Touch laptop par keyboard hi chalega,
-   isliye sirf coarse pointer ya chhoti touch screen ko mobile mana hai. */
-var IS_TOUCH=!!((window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)||
- (("ontouchstart" in window)&&Math.min(window.innerWidth,window.innerHeight)<=560));
+   isliye sirf coarse pointer ya chhoti touch screen ko mobile mana hai.
+   Laptop par mouse ya trackpad hota hai, isliye fine pointer milte hi
+   mobile mode band rahega. Pehle touch laptop phone samajh kar
+   fullscreen me ghusne ki koshish karta tha, screen aakar chali
+   jaati thi. Ab laptop par aisa kabhi nahi hoga. */
+var HAS_FINE_POINTER=!!(window.matchMedia&&window.matchMedia("(any-pointer:fine)").matches);
+var IS_TOUCH=!!(!HAS_FINE_POINTER&&((window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)||
+ (("ontouchstart" in window)&&Math.min(window.innerWidth,window.innerHeight)<=560)));
 /* Phone par keyboard ke naam nahi dikhenge. Jo button screen par hai,
    mission me wahi naam aayega, taaki task bina confuse hue ho jaye. */
 function touchText(text){
@@ -1259,7 +1273,9 @@ function touchText(text){
   .replace(/SPACE DABAO, BOOST 400/g,"BOOST 400");
 }
 function syncOrientationClass(){
- document.body.classList.toggle("touch",IS_TOUCH||window.innerWidth<=640);
+ /* Sirf asli phone par touch wala layout. Laptop ki khidki chhoti
+    karne par bhi keyboard wala layout hi rahega. */
+ document.body.classList.toggle("touch",IS_TOUCH);
  document.body.classList.toggle("portrait",window.innerHeight>=window.innerWidth);
  document.body.classList.toggle("landscape",window.innerWidth>window.innerHeight);
 }
@@ -1275,8 +1291,12 @@ function syncControlMode(){
    isliye pehle fullscreen, phir landscape lock. Jahan browser ijazat
    nahi dega, wahan bade button portrait me bhi chalenge aur ghumane
    ka saaf ishara dikhega. Game kabhi atke ga nahi. */
+var mobileModeEntered=false;
 function enterMobileGameMode(){
- if(!IS_TOUCH)return;
+ /* Dusri suraksha: badi screen par fullscreen aur orientation lock
+    kabhi nahi chalega, chahe pehchan me galti ho jaye. */
+ if(!IS_TOUCH||Math.min(window.innerWidth,window.innerHeight)>600)return;
+ mobileModeEntered=true;
  document.body.classList.remove("rotateDismissed");
  syncControlMode();
  function lockLandscape(){
@@ -1299,6 +1319,10 @@ function enterMobileGameMode(){
  }catch(e){lockLandscape();}
 }
 function leaveMobileGameMode(){
+ /* Jo fullscreen humne khola hi nahi, use band bhi nahi karenge.
+    Laptop par khud fullscreen kiya ho to woh waisa hi rahega. */
+ if(!mobileModeEntered)return;
+ mobileModeEntered=false;
  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
  try{
   if(document.fullscreenElement&&document.exitFullscreen){
@@ -1660,7 +1684,23 @@ function pushOffRoad(x,z,clear,roads){
 
 /* ---------- Renderer, scene, light ---------- */
 var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+/* Laptop ki badi screen par resolution ki seema. Pehle 1.6 guna
+   resolution par poora sheher banta tha, kamzor graphics par
+   screen rukti aur gayab hoti thi. Ab kul pixel seema me rahenge,
+   tasveer phir bhi saaf rahegi. Quality girne par ye aur kam hoga
+   aur resize par wapas nahi badhega. */
+function targetPixelRatio(){
+ if(typeof isSoftwareGL!=="undefined"&&isSoftwareGL)return 0.55;
+ var cap=IS_TOUCH?1.35:1.25;
+ if(typeof qualityTier!=="undefined"&&qualityTier>=2)cap=Math.min(cap,0.9);
+ else if(typeof qualityTier!=="undefined"&&qualityTier===1)cap=Math.min(cap,1.1);
+ var dpr=Math.min(window.devicePixelRatio||1,cap);
+ var pixels=window.innerWidth*window.innerHeight*dpr*dpr;
+ var maxPixels=IS_TOUCH?1900000:2400000;
+ if(pixels>maxPixels)dpr*=Math.sqrt(maxPixels/pixels);
+ return Math.max(0.6,dpr);
+}
+renderer.setPixelRatio(targetPixelRatio());
 renderer.setSize(window.innerWidth,window.innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -1669,6 +1709,18 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.16;
 renderer.domElement.className="webgl";
 $("game").appendChild(renderer.domElement);
+/* Graphics ek pal ruk jaye to browser ko wapas laane do. Pehle
+   screen gayab hokar wapas nahi aati thi. Ab sandesh dikhega aur
+   screen apne aap wapas aa jayegi. */
+renderer.domElement.addEventListener("webglcontextlost",function(e){
+ e.preventDefault();
+ var b=$("errBox");b.style.display="block";
+ b.textContent="Screen ek pal ke liye ruk gayi hai. Game wapas aa raha hai, page band mat karo.";
+});
+renderer.domElement.addEventListener("webglcontextrestored",function(){
+ var b=$("errBox");b.style.display="none";
+ lastResizeW=0;lastResizeH=0;handleResize();
+});
 
 var isSoftwareGL=false;
 try{
@@ -1687,7 +1739,9 @@ if(isSoftwareGL){renderer.setPixelRatio(0.55);scene.fog.far=1250;camera.far=1450
 var hemi=new THREE.HemisphereLight(0xd6ecff,0x8a7a5c,0.9);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xffe3b3,2.7);
 sun.castShadow=!isSoftwareGL;
-var shadowRes=window.innerWidth>900?2048:1536;
+/* Laptop par bhi 1536 hi rakha hai. 2048 wali parchaai kamzor
+   graphics par bhaari padti thi, fark dikhne me na ke barabar hai. */
+var shadowRes=1536;
 sun.shadow.mapSize.set(shadowRes,shadowRes);
 sun.shadow.camera.left=-300;sun.shadow.camera.right=300;
 sun.shadow.camera.top=300;sun.shadow.camera.bottom=-300;
@@ -1696,13 +1750,22 @@ sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.7;sun.shadow.radius=5;
 scene.add(sun);scene.add(sun.target);
 var fill=new THREE.DirectionalLight(0xbcd8ff,0.5);fill.position.set(-400,300,-500);scene.add(fill);
 var rim=new THREE.DirectionalLight(0xffd9a0,0.45);rim.position.set(300,220,600);scene.add(rim);
+var lastResizeW=0,lastResizeH=0,lastResizeDpr=0;
 function handleResize(){
  var w=window.innerWidth,h=window.innerHeight;
  camera.aspect=w/Math.max(1,h);
  camera.fov=camera.aspect<0.75?80:(camera.aspect<1.1?72:64);
  camera.updateProjectionMatrix();
- renderer.setSize(w,h);
- renderer.setPixelRatio(isSoftwareGL?0.55:Math.min(window.devicePixelRatio||1,IS_TOUCH?1.35:1.5));
+ /* Size asal me badla ho tabhi canvas badlo. Har chhote resize
+    ishare par canvas saaf ho jata tha, screen aakar chali jaati
+    thi. Quality gir chuki ho to resolution wapas nahi badhega,
+    warna kam zyada ka chakkar chalta rehta tha. */
+ var dpr=targetPixelRatio();
+ if(w!==lastResizeW||h!==lastResizeH||Math.abs(dpr-lastResizeDpr)>0.01){
+  lastResizeW=w;lastResizeH=h;lastResizeDpr=dpr;
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(w,h);
+ }
  syncControlMode();
 }
 window.addEventListener("resize",handleResize);
@@ -10770,25 +10833,36 @@ var last=performance.now(),elapsed=0;
 var qualityTier=0,frameAcc=0,frameCount=0;
 function adaptQuality(rawDt){
  frameAcc+=rawDt;frameCount++;
- if(frameAcc<1.4)return;
+ if(frameAcc<1.0)return;
  var avg=frameAcc/Math.max(1,frameCount);frameAcc=0;frameCount=0;
- if(avg>0.034&&qualityTier===0){
-  qualityTier=1;sun.castShadow=false;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
-  renderer.setSize(window.innerWidth,window.innerHeight);
- }else if(avg>0.045&&qualityTier===1){
-  qualityTier=2;
+ /* Screen bahut dheere chal rahi ho to seedha halki quality par
+    jao, taaki laptop par game atke nahi aur gayab na ho. Ek baar
+    quality giri to wapas nahi badhegi, isliye jhatka nahi lagega. */
+ var changed=false;
+ if(avg>0.065&&qualityTier<2){
+  qualityTier=2;sun.castShadow=false;changed=true;
   clouds.forEach(function(c){c.visible=false;});
   pedestrians.forEach(function(p,i){if(i%2)p.mesh.visible=false;});
   devotees.forEach(function(d,i){if(i%2)d.mesh.visible=false;});
-  renderer.setPixelRatio(1);
+ }else if(avg>0.03&&qualityTier===0){
+  qualityTier=1;sun.castShadow=false;changed=true;
+ }else if(avg>0.04&&qualityTier===1){
+  qualityTier=2;changed=true;
+  clouds.forEach(function(c){c.visible=false;});
+  pedestrians.forEach(function(p,i){if(i%2)p.mesh.visible=false;});
+  devotees.forEach(function(d,i){if(i%2)d.mesh.visible=false;});
+ }
+ if(changed){
+  var dpr=targetPixelRatio();
+  lastResizeW=window.innerWidth;lastResizeH=window.innerHeight;lastResizeDpr=dpr;
+  renderer.setPixelRatio(dpr);
   renderer.setSize(window.innerWidth,window.innerHeight);
  }
 }
 function loop(now){
  requestAnimationFrame(loop);
  try{
-  var rawDt=(now-last)/1000;var dt=clamp(rawDt,0,0.05);last=now;elapsed+=dt;adaptQuality(Math.max(0,rawDt));
+  var rawDt=(now-last)/1000;var dt=clamp(rawDt,0,0.05);last=now;elapsed+=dt;adaptQuality(clamp(rawDt,0,0.1));
   updateFilm(Math.min(rawDt,0.5));
   if(FILM.active){
    /* Film me sheher zinda rahega, traffic aur log chalte rahenge,
@@ -10902,9 +10976,12 @@ for(i=0;i<btns.length;i++)btns[i].addEventListener("click",copyLink);
 var sb=document.getElementById("shareBtn");
 if(sb)sb.addEventListener("click",shareGame);
 
-/* Phone par keyboard wale naam hata kar chhote saaf naam */
-var isTouch=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
-if(isTouch||window.innerWidth<=640){
+/* Phone par keyboard wale naam hata kar chhote saaf naam.
+   Mouse ya trackpad wala laptop phone nahi mana jayega,
+   wahan keyboard wale naam hi rahenge. */
+var hasFinePointer=window.matchMedia&&window.matchMedia("(any-pointer:fine)").matches;
+var isTouch=!hasFinePointer&&window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
+if(isTouch){
  document.body.classList.add("touch");
  var labels={
   exitBtn:"EXIT",missionBtn:"MISSION",mapBtn:"MAP",camBtn:"CAMERA",pauseBtn:"PAUSE",
