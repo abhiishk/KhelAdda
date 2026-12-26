@@ -379,7 +379,7 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
   var banner=document.createElement('div'); banner.className='xmas-banner';
   var xmas=new Date('2026-12-25T00:00:00+05:30'); var ny=new Date('2027-01-01T00:00:00+05:30');
   var days=Math.max(0,Math.ceil(((now<xmas?xmas:ny)-now)/86400000));
-  banner.innerHTML=(now<xmas?'🎄 Happy New Year 2027! Naye saal ke games khelo, doston ke saath room banao! 🎉':'🎉 Happy New Year! Naye saal ke games khelo, doston ke saath room banao! ✨')+'<small>'+(now<xmas?'Christmas me sirf '+days+' din baki! Scroll karo, New Year jashn header se footer tak jayega!':'New Year ka jashn chal raha hai! Scroll karo, New Year jashn header se footer tak jayega!')+' KhelAdda, Made in India, Doston Ke Saath Kahin Se Bhi</small>';
+  banner.innerHTML=(now<xmas?'🎄 Happy New Year 2027! New year, new games, play with friends, doston ke saath room banao! 🎉':'🎉 Happy New Year! Naye saal ke games khelo, doston ke saath room banao! ✨')+'<small>'+(now<xmas?'Christmas me sirf '+days+' din baki! Scroll karo, New Year jashn header se footer tak jayega!':'New Year ka jashn chal raha hai! Scroll karo, New Year jashn header se footer tak jayega!')+' KhelAdda, Made in India, Doston Ke Saath Kahin Se Bhi</small>';
   document.body.insertBefore(banner,document.body.firstChild);
   var flakeCount=innerWidth<680?12:28; for(var i=0;i<flakeCount;i++){var s=document.createElement('div');s.className='snowflake';s.textContent=['❄','✦','•'][i%3];s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*10)+'px';s.style.animationDuration=(6+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.opacity=.35+Math.random()*.35;document.body.appendChild(s);}
   var santa=document.createElement('div'); santa.id='santaSleigh'; santa.setAttribute('aria-hidden','true');
@@ -703,7 +703,7 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
         <p class="pc-note">Phone par bhi khulega,<br>laptop par best chalega.</p>
       </div>
     </article>
-  </div><article class="pc-card"><a class="pc-thumb gamelink" href="https://kheladda.pages.dev/games/purnia-free-roam/"><img src="games/purnia-free-roam/banner.svg" alt="Purnia Free Roam" style="width:100%;height:100%;object-fit:cover"></a><div class="pc-body"><h3>Purnia Free Roam</h3><p>Zero Mile se Madhubani tak pura sheher ghumo. Auto, bike, car, mission aur fighting.</p><a class="pc-play gamelink" href="https://kheladda.pages.dev/games/purnia-free-roam/">Play on Computer ▶</a></div></article></section>
+  </div><article class="pc-card"><a class="pc-thumb gamelink" href="https://kheladda.pages.dev/games/purnia-free-roam/"><img src="https://kheladda.pages.dev/games/purnia-free-roam/banner.jpg" alt="Purnia Free Roam" style="width:100%;height:100%;object-fit:cover"></a><div class="pc-body"><h3>Purnia Free Roam</h3><p>Zero Mile se Madhubani tak pura sheher ghumo. Auto, bike, car, mission aur fighting.</p><a class="pc-play gamelink" href="https://kheladda.pages.dev/games/purnia-free-roam/">Play on Computer ▶</a></div></article></section>
 
   <!-- AAJ KA DHAMAKA -->
   <section id="dhamaka"><div class="wrap">
