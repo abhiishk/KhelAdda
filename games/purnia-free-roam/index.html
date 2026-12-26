@@ -313,6 +313,89 @@ body.filmOn #topbar,body.filmOn #minimapWrap,body.filmOn #locBar,body.filmOn #to
  #filmHint{display:none}
 }
 @media (prefers-reduced-motion:reduce){#filmTitleWrap.pop #filmKicker,#filmTitleWrap.pop #filmTitle{animation:none}}
+
+/* ===== Exit option aur asal map jaisa bada map ===== */
+#minimapWrap{width:148px;height:148px;top:146px;border-radius:20px;border:3px solid #fff;background:#edf2e4;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#minimap{display:block;width:100%;height:100%}
+#north{top:6px;left:6px;transform:none;width:24px;height:24px;border-radius:50%;background:#fff;color:#d93025;display:flex;align-items:center;justify-content:center;font-size:12px;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#minimapChip{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#1a73e8;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.08em;padding:4px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.4);white-space:nowrap}
+#locBar{top:304px}
+#exitBtn{background:rgba(198,40,40,.92);border-color:#ffb4ab;color:#fff}
+#exitBtn:active{background:#fff;color:#b71c1c}
+.ghostBtn.danger{border-color:rgba(255,120,110,.85);color:#ffc9c4;background:rgba(198,40,40,.18)}
+.ghostBtn.danger:active{background:#c62828;color:#fff}
+#exitOverlay{z-index:90;background:rgba(5,9,14,.72)}
+#exitOverlay .card{width:min(460px,94vw);border-color:rgba(255,120,110,.7)}
+#exitYesBtn{background:#d93025;color:#fff;box-shadow:0 12px 30px rgba(217,48,37,.35)}
+#mapOverlay{background:#dfe8d8;padding:10px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:#202124}
+.mapHead{width:min(100%,1420px);background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 4px 18px rgba(60,64,67,.28);margin-bottom:8px}
+.mapHead h2{color:#202124;font-size:21px;display:flex;align-items:center;gap:9px}
+.mapHead h2 .pinDot{display:inline-flex;width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#d93025;align-items:center;justify-content:center;flex:0 0 auto}
+.mapHead h2 .pinDot i{width:12px;height:12px;border-radius:50%;background:#fff;display:block}
+.mapHead p{color:#5f6368;font-size:12.5px}
+.mapHeadBtns{display:flex;gap:8px;flex:0 0 auto}
+#closeMapBtn{background:#1a73e8;border-color:#1a73e8;color:#fff;min-height:46px;padding:0 16px;font-size:13px}
+#mapExitBtn{background:#fff;border:2px solid #d93025;color:#d93025;min-height:46px;padding:0 14px;font-size:13px}
+#mapExitBtn:active{background:#d93025;color:#fff}
+#routeBar{width:min(100%,1420px);background:#fff;border:0;border-radius:14px;box-shadow:0 4px 18px rgba(60,64,67,.25);color:#202124;padding:9px 12px;margin-bottom:8px}
+#routeIcon{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#1a73e8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900}
+#routeInfo{color:#202124;font-size:14px}
+#clearRouteBtn{border:1.5px solid #dadce0;color:#1a73e8;background:#fff;min-height:42px}
+#clearRouteBtn:active{background:#e8f0fe;color:#174ea6}
+.mapWrap{width:min(100%,1420px);gap:10px}
+#mapCanvasWrap{position:relative;flex:1;min-width:0;min-height:0;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(60,64,67,.35);background:#edf2e4}
+#bigMap{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:18px;background:#edf2e4;cursor:grab;touch-action:none}
+#bigMap:active{cursor:grabbing}
+.mapCtl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.mapCtl button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#3c4043;font-size:22px;font-weight:900;box-shadow:0 3px 12px rgba(60,64,67,.4);display:flex;align-items:center;justify-content:center;padding:0}
+.mapCtl button:active{background:#e8f0fe;color:#1a73e8}
+.mapCtl button.small{font-size:10px;letter-spacing:.02em;line-height:1.05;text-align:center}
+#mapCompass{position:absolute;left:12px;top:12px;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 3px 12px rgba(60,64,67,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;color:#d93025;font-weight:900;font-size:13px;line-height:1}
+#mapCompass span{color:#80868b;font-size:9px;letter-spacing:.1em;margin-top:1px}
+#mapHint{position:absolute;left:66px;top:16px;z-index:3;background:rgba(255,255,255,.94);color:#3c4043;font-size:12px;font-weight:800;border-radius:999px;padding:8px 13px;box-shadow:0 3px 12px rgba(60,64,67,.3);max-width:calc(100% - 140px)}
+#mapLegend{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;gap:5px;max-width:72%}
+#mapLegend span{background:rgba(255,255,255,.94);color:#3c4043;font-size:11px;font-weight:800;border-radius:999px;padding:5px 9px;box-shadow:0 2px 8px rgba(60,64,67,.28);display:inline-flex;align-items:center;gap:6px}
+#mapLegend i{width:16px;height:5px;border-radius:99px;display:inline-block}
+#mapLegend i.dot{width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #dadce0}
+#mapScale{position:absolute;right:14px;bottom:12px;z-index:3;color:#3c4043;font-size:11px;font-weight:800;text-align:center}
+#mapScaleBar{height:6px;border:2px solid #5f6368;border-top:0;margin-top:2px;background:rgba(255,255,255,.55)}
+#mapCredit{position:absolute;right:12px;bottom:40px;z-index:3;background:rgba(255,255,255,.85);color:#5f6368;font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 7px}
+#placePanel{background:#fff;border:0;border-radius:18px;box-shadow:0 6px 24px rgba(60,64,67,.3);color:#202124;width:320px}
+#placePanel h3{color:#202124;font-size:17px}
+#placeSearch{border:1.5px solid #dadce0;background:#f8f9fa;color:#202124;border-radius:999px;padding:12px 16px}
+#placeSearch::placeholder{color:#80868b}
+.placeBtn{background:#fff;border:1px solid #e8eaed;color:#202124;border-radius:13px}
+.placeBtn small{color:#5f6368}
+.placeBtn .pdist{color:#1a73e8}
+.placeBtn.sel{background:#e8f0fe;border-color:#1a73e8}
+.placeBtn.kbSel{outline:3px solid #1a73e8;background:#e8f0fe}
+@media (max-width:820px){
+ .mapWrap{flex-direction:column}
+ #mapCanvasWrap{flex:1.25 1 0;width:100%;min-height:240px}
+ #placePanel{width:100%;flex:1 1 0;min-height:0}
+ #placeList{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+ .mapHead p{display:none}
+ .mapHead h2{font-size:18px}
+ #mapHint{display:none}
+ #mapLegend{max-width:64%}
+ #mapLegend span:nth-child(n+4){display:none}
+}
+@media (max-width:640px){
+ #minimapWrap{width:94px;height:94px;top:186px;border-radius:16px}
+ #locBar{top:288px}
+ #topBtns{top:148px;gap:5px}
+ #topBtns .tbtn{min-height:31px;height:31px;font-size:10px;padding:0 7px}
+ #mapOverlay{padding:7px 7px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .mapHead{padding:8px 10px;border-radius:13px}
+ #closeMapBtn,#mapExitBtn{min-height:42px;padding:0 10px;font-size:12px}
+ #routeInfo{font-size:12.5px}
+ #routeIcon{width:32px;height:32px}
+ .mapCtl button{width:42px;height:42px}
+ #mapCompass{width:42px;height:42px}
+ #placeList{grid-template-columns:1fr 1fr}
+ .placeBtn{font-size:12px;min-height:48px;padding:8px 9px}
+}
+
 </style>
 </head>
 <body class="preStart">
@@ -335,7 +418,7 @@ body.filmOn #topbar,body.filmOn #minimapWrap,body.filmOn #locBar,body.filmOn #to
   </div>
 </div>
 
-<div id="minimapWrap" title="Map kholo"><div id="north">N</div><canvas id="minimap" width="296" height="296"></canvas></div>
+<div id="minimapWrap" title="Map kholo"><div id="north">N</div><canvas id="minimap"></canvas><div id="minimapChip">MAP KHOLO</div></div>
 
 <div id="locBar">
   <canvas id="compass" width="440" height="64"></canvas>
@@ -346,6 +429,7 @@ body.filmOn #topbar,body.filmOn #minimapWrap,body.filmOn #locBar,body.filmOn #to
 </div>
 
 <div id="topBtns">
+  <button class="tbtn" id="exitBtn" type="button">EXIT (Esc)</button>
   <button class="tbtn" id="missionBtn" type="button">MISSION (Q)</button>
   <button class="tbtn" id="mapBtn" type="button">MAP (M)</button>
   <button class="tbtn" id="camBtn" type="button">CAMERA (C)</button>
@@ -376,7 +460,7 @@ body.filmOn #topbar,body.filmOn #minimapWrap,body.filmOn #locBar,body.filmOn #to
 </div>
 
 <div id="keyBar" aria-hidden="true">
-  <span><b>W A S D</b> Chalo / Gaadi</span><span><b>SPACE</b> Daudo / Boost</span><span><b>U</b> Koodo</span><span><b>E</b> Action, Jaankari</span><span><b>F</b> Goli, Fighting Mission</span><span><b>H</b> Horn</span><span><b>Q</b> Mission Samjho</span><span><b>M</b> Map</span><span><b>T</b> Room</span><span><b>J L I K</b> Camera</span><span><b>P</b> Pause</span><span><b>?</b> Saare Keyboard Control</span>
+  <span><b>W A S D</b> Chalo / Gaadi</span><span><b>SPACE</b> Daudo / Boost</span><span><b>U</b> Koodo</span><span><b>E</b> Action, Jaankari</span><span><b>F</b> Goli, Fighting Mission</span><span><b>H</b> Horn</span><span><b>Q</b> Mission Samjho</span><span><b>M</b> Map</span><span><b>T</b> Room</span><span><b>J L I K</b> Camera</span><span><b>ESC</b> Menu, Bahar Niklo</span><span><b>P</b> Pause</span><span><b>?</b> Saare Keyboard Control</span>
 </div>
 
 <audio id="filmAudio" preload="auto"></audio>
@@ -406,8 +490,9 @@ body.filmOn #topbar,body.filmOn #minimapWrap,body.filmOn #locBar,body.filmOn #to
       <button class="filmBtn" id="filmPauseBtn" type="button">&#10073;&#10073; Roko</button>
       <button class="filmBtn" id="filmNextBtn" type="button">Agla &#9654;</button>
       <button class="filmBtn main" id="filmSkipBtn" type="button">Film Chhodo, Game Shuru Karo (Esc)</button>
+      <button class="filmBtn" id="filmExitBtn" type="button" style="border-color:#ff8a80;color:#ffc9c4">Game Se Bahar Niklo</button>
     </div>
-    <div id="filmHint">Studio awaaz chal rahi hai. Keyboard: Dahine teer agla scene, Baayein teer pichla scene, Space roko ya chalao, N awaaz band ya chalu, Esc film chhod kar game</div>
+    <div id="filmHint">Studio awaaz chal rahi hai. Keyboard: Dahine teer agla scene, Baayein teer pichla scene, Space roko ya chalao, N awaaz band ya chalu, Esc film chhod kar game, Bahar Niklo button se main menu</div>
   </div>
 </div>
 
@@ -458,10 +543,11 @@ body.filmOn #topbar,body.filmOn #minimapWrap,body.filmOn #locBar,body.filmOn #to
     <button class="ghostBtn" id="mission2PauseBtn" type="button" style="display:none">&#9654; Dusra Mission Shuru Karo, Panorama Project (8)</button>
     <button class="ghostBtn" id="filmBtn" type="button">&#9654; Mission Film Dobara Dekho, Studio Awaaz Ke Saath (V)</button>
     <button class="ghostBtn" id="restartBtn" type="button">Mission Dobara Shuru Karo (R)</button>
+    <button class="ghostBtn danger" id="exitPauseBtn" type="button">Game Se Bahar Niklo, Main Menu (Esc)</button>
     <div class="keys">
       <span>W A S D Chalo / Gaadi</span><span>Space Daudo / Boost</span><span>U Koodo</span><span>E Action, Petrol Bharo</span><span>Shift Daudo</span>
       <span>H Horn</span><span>B Hand Brake</span><span>M Map</span><span>J L I K Camera</span><span>C Camera Badlo</span>
-      <span>Q Mission Samjho</span><span>G Mission Rasta</span><span>X Rasta Hatao</span><span>R Sadak Par Wapas</span><span>N Awaaz</span><span>? Madad</span>
+      <span>Q Mission Samjho</span><span>G Mission Rasta</span><span>X Rasta Hatao</span><span>R Sadak Par Wapas</span><span>N Awaaz</span><span>? Madad</span><span>Esc Bahar Niklo</span>
     </div>
   </div>
 </div>
@@ -475,6 +561,7 @@ body.filmOn #topbar,body.filmOn #minimapWrap,body.filmOn #locBar,body.filmOn #to
     <button class="bigBtn" id="mission2Btn" type="button">&#9654; Dusra Mission Shuru Karo, Panorama Project (Enter)</button>
     <button class="ghostBtn" id="continueBtn" type="button">Pehle Sheher Ghumo, Sawari Uthao</button>
     <button class="ghostBtn" id="againBtn" type="button">Mission Dobara Khelo (R)</button>
+    <button class="ghostBtn danger" id="endExitBtn" type="button">Game Se Bahar Niklo, Main Menu (Esc)</button>
     <div class="credit">Design and development by GMT World, Abhishek Sharma</div>
   </div>
 </div>
@@ -541,7 +628,8 @@ body.filmOn #topbar,body.filmOn #minimapWrap,body.filmOn #locBar,body.filmOn #to
       <div><h3>Game</h3><table>
         <tr><td>Enter ya 1</td><td>Mission shuru karo</td></tr>
         <tr><td>2 ya F</td><td>Sirf sheher ghumo, shuru screen par</td></tr>
-        <tr><td>P ya Esc</td><td>Pause, phir wapas khelo</td></tr>
+        <tr><td>Esc</td><td>Menu kholo, wahan se Game Se Bahar Niklo ya wapas khelo. Pause me dobara Esc dabane se bahar nikalne ka option aayega</td></tr>
+        <tr><td>P</td><td>Pause, phir wapas khelo</td></tr>
         <tr><td>T ya 3</td><td>8 player room kholo</td></tr>
         <tr><td>N</td><td>Awaaz band ya chalu</td></tr>
         <tr><td>? ya F1</td><td>Ye madad screen</td></tr>
@@ -554,20 +642,54 @@ body.filmOn #topbar,body.filmOn #minimapWrap,body.filmOn #locBar,body.filmOn #to
 
 <div class="overlay hidden" id="mapOverlay">
   <div class="mapHead">
-    <div><h2>Purnia Map</h2><p>Jahan jana hai, map par us jagah ko tap karo, ya list se chuno. Keyboard par Upar Neeche arrow se jagah chuno, Enter dabao to rasta milega, / dabao to naam khojo, X se rasta hatao, Esc se map band karo. Neeli line sadak se rasta dikhayegi.</p></div>
-    <button class="tbtn" id="closeMapBtn" type="button" style="min-height:48px">BAND KARO (Esc)</button>
+    <div><h2><span class="pinDot"><i></i></span>Purnia Map</h2><p>Map ko ungli ya mouse se ghaseeto, + aur - se bada chhota karo. Jahan jana hai wahan tap karo ya list se chuno, neeli line sadak se rasta dikhayegi. Keyboard: Upar Neeche jagah chuno, Enter rasta lo, + - zoom, 0 poora sheher, C meri jagah, / naam khojo, X rasta hatao, Esc map band karo.</p></div>
+    <div class="mapHeadBtns">
+      <button class="tbtn" id="mapExitBtn" type="button">EXIT</button>
+      <button class="tbtn" id="closeMapBtn" type="button">BAND KARO (Esc)</button>
+    </div>
   </div>
   <div id="routeBar">
+    <div id="routeIcon">&#10148;</div>
     <div id="routeInfo">Abhi koi jagah nahi chuni hai. Map par tap karo, rasta yahi dikhega.</div>
     <button id="clearRouteBtn" type="button">RASTA HATAO (X)</button>
   </div>
   <div class="mapWrap">
-    <canvas id="bigMap" width="980" height="1180"></canvas>
+    <div id="mapCanvasWrap">
+      <canvas id="bigMap"></canvas>
+      <div id="mapCompass">&#9650;<span>UTTAR</span></div>
+      <div id="mapHint">Ghaseet kar map ghumao, scroll ya pinch se zoom karo, jagah par tap karo to rasta milega</div>
+      <div class="mapCtl">
+        <button id="mapZoomIn" type="button" aria-label="Map bada karo">+</button>
+        <button id="mapZoomOut" type="button" aria-label="Map chhota karo">&minus;</button>
+        <button id="mapMyLoc" type="button" aria-label="Meri jagah par jao" title="Meri jagah">&#9673;</button>
+        <button class="small" id="mapFitCity" type="button" aria-label="Poora sheher dikhao">POORA<br>SHEHER</button>
+      </div>
+      <div id="mapLegend">
+        <span><i style="background:#f7b267"></i>Highway</span>
+        <span><i style="background:#ffd970"></i>Badi Sadak</span>
+        <span><i style="background:#1a73e8"></i>Rasta</span>
+        <span><i class="dot" style="background:#d93025"></i>Manzil</span>
+        <span><i class="dot" style="background:#1a73e8"></i>Tum</span>
+        <span><i class="dot" style="background:#f9ab00"></i>Mission</span>
+      </div>
+      <div id="mapCredit">Purnia Free Roam Map, GMT World</div>
+      <div id="mapScale"><span id="mapScaleText">500 m</span><div id="mapScaleBar" style="width:80px"></div></div>
+    </div>
     <div id="placePanel">
       <h3>Kahan jana hai</h3>
       <input id="placeSearch" type="text" placeholder="Jagah khojo, jaise Fatma, Bazar, College ( / dabao )" autocomplete="off">
       <div id="placeList"></div>
     </div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="exitOverlay" role="dialog" aria-label="Game se bahar niklo">
+  <div class="card">
+    <div class="kicker" style="color:#ff8a80">Game Se Bahar</div>
+    <h1 style="font-size:36px">BAHAR <span style="color:#ff8a80">NIKLEIN?</span></h1>
+    <p class="sub">Tum main menu par wapas chale jaoge. Abhi wala mission aur paise reset ho jayenge, phir Zero Mile se naya game shuru kar sakte ho.</p>
+    <button class="bigBtn" id="exitYesBtn" type="button">Haan, Bahar Niklo, Main Menu (Enter)</button>
+    <button class="ghostBtn" id="exitNoBtn" type="button">Nahi, Khelte Raho (Esc)</button>
   </div>
 </div>
 
@@ -3938,7 +4060,7 @@ function updateFight(dt,t){
 }
 
 /* ---------- Game state ---------- */
-var G={started:false,paused:false,mapOpen:false,helpOpen:false,roomOpen:false,roomRace:false,muted:false,missionActive:false,missionDone:false,
+var G={started:false,paused:false,mapOpen:false,helpOpen:false,roomOpen:false,roomRace:false,muted:false,missionActive:false,missionDone:false,exitOpen:false,
  stage:0,money:200,clues:0,coinsGot:0,found:{},foundCount:0,time:0,
  timer:0,loseTimer:0,passenger:null,passengerStage:0,dusk:0,duskTarget:0,boosting:false,hitToast:0,
  arrivedStage:-1,arrivedNow:false,mission1Done:false,mission2Done:false,mission3Done:false,clueText:"0/11"};
@@ -5309,8 +5431,55 @@ function renderMissionList(){
   list.appendChild(li);
  }
 }
+
+/* ---------- Game se bahar nikalna ----------
+   Esc dabao to menu khulta hai, wahan bada EXIT option hai.
+   Phone par upar laal EXIT button hai. Confirm karke main menu. */
+var exitFrom="game",exitFilmWasPaused=false;
+function openExitConfirm(from){
+ if(G.exitOpen)return;
+ if(!G.started&&!FILM.active)return;
+ exitFrom=from||"game";
+ G.exitOpen=true;
+ clearKeys();
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ if(FILM.active){
+  exitFilmWasPaused=FILM.paused;
+  FILM.paused=true;
+  try{filmAudio.pause();}catch(e){}
+  $("filmPauseBtn").innerHTML="&#9654; Chalao";
+ }
+ stopNarration();
+ $("exitOverlay").classList.remove("hidden");
+}
+function closeExitConfirm(){
+ if(!G.exitOpen)return;
+ G.exitOpen=false;
+ $("exitOverlay").classList.add("hidden");
+ clearKeys();
+ if(FILM.active&&!exitFilmWasPaused){
+  FILM.paused=false;
+  $("filmPauseBtn").innerHTML="&#10073;&#10073; Roko";
+  if(FILM.trackOn){try{var pr=filmAudio.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
+ }
+}
+function exitToMenu(){
+ G.exitOpen=false;
+ $("exitOverlay").classList.add("hidden");
+ stopNarration();
+ if(FILM.active){
+  FILM.active=false;FILM.paused=false;FILM.trackOn=false;FILM.scenes=null;
+  if(FILM.musicTimer){clearInterval(FILM.musicTimer);FILM.musicTimer=null;}
+  $("filmOverlay").classList.remove("show");
+  document.body.classList.remove("filmOn");
+  try{camera.clearViewOffset();}catch(e){}
+  markerLabel.scale.set(46,11.5,1);
+  hideFightActors();
+ }
+ resetGame(true,true);
+}
 function togglePause(force){
- if(!G.started||G.mapOpen||G.helpOpen||G.roomOpen)return;
+ if(!G.started||G.mapOpen||G.helpOpen||G.roomOpen||G.exitOpen)return;
  var pause=(typeof force==="boolean")?force:!G.paused;
  G.paused=pause;
  clearKeys();
@@ -5409,7 +5578,7 @@ function movePlaceSelection(delta){
 }
 function selectKbPlace(){
  var place=kbPlaces[kbPlaceIdx];
- if(place)setDestination(place.n,place.x,place.z,true);
+ if(place){setDestination(place.n,place.x,place.z,true);fitRouteOnMap();}
 }
 function updateKeyboardCamera(dt){
  var turn=0;
@@ -5427,6 +5596,12 @@ window.addEventListener("keydown",function(e){
  var prevent=["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Tab","F1","PageUp","PageDown"];
  if(prevent.indexOf(code)>=0)e.preventDefault();
  if(e.metaKey||e.ctrlKey||e.altKey)return;
+ /* Bahar nikalne wala confirm sabse upar */
+ if(G.exitOpen){
+  if(code==="Enter"||code==="NumpadEnter"||code==="KeyY")exitToMenu();
+  else if(code==="Escape"||code==="KeyN")closeExitConfirm();
+  return;
+ }
  /* Map search box: typing goes to the box, only navigation keys act */
  if(typing){
   if(G.roomOpen){
@@ -5485,13 +5660,17 @@ window.addEventListener("keydown",function(e){
   if(code==="Enter"||code==="NumpadEnter"){
    if(endMode==="mission1"||endMode==="mission2")$("mission2Btn").click();else $("continueBtn").click();
   }
-  else if(code==="Escape")$("continueBtn").click();
+  else if(code==="Escape")openExitConfirm("end");
   else if(code==="KeyR")$("againBtn").click();
   return;
  }
  /* Map khula hai, jagah keyboard se chuno */
  if(G.mapOpen){
   if(code==="Escape"||code==="KeyM")toggleMap();
+  else if(code==="Equal"||code==="NumpadAdd")zoomMapCenter(1.35);
+  else if(code==="Minus"||code==="NumpadSubtract")zoomMapCenter(1/1.35);
+  else if(code==="Digit0"||code==="Numpad0")fitCityMap();
+  else if(code==="KeyC")centerMapOnPlayer();
   else if(code==="ArrowDown"||code==="KeyS"||code==="Tab"&&!e.shiftKey)movePlaceSelection(1);
   else if(code==="ArrowUp"||code==="KeyW"||code==="Tab"&&e.shiftKey)movePlaceSelection(-1);
   else if(code==="PageDown")movePlaceSelection(8);
@@ -5505,7 +5684,8 @@ window.addEventListener("keydown",function(e){
  }
  /* Pause screen */
  if(G.paused){
-  if(code==="KeyP"||code==="Escape"||code==="Enter"||code==="NumpadEnter")togglePause(false);
+  if(code==="Escape")openExitConfirm("pause");
+  else if(code==="KeyP"||code==="Enter"||code==="NumpadEnter")togglePause(false);
   else if(code==="KeyV")startFilm("pause");
   else if(code==="Digit8"&&G.mission1Done&&!G.mission3Done&&!G.missionActive){if(G.mission2Done)startMission3();else startMission2();}
   else if(code==="KeyR"){$("pauseOverlay").classList.add("hidden");G.paused=false;resetGame(true);}
@@ -5592,6 +5772,13 @@ $("mapBtn").addEventListener("click",toggleMap);
 $("closeMapBtn").addEventListener("click",toggleMap);
 $("camBtn").addEventListener("click",cycleCam);
 $("pauseBtn").addEventListener("click",function(){togglePause(true);});
+$("exitBtn").addEventListener("click",function(){openExitConfirm("game");});
+$("exitPauseBtn").addEventListener("click",function(){openExitConfirm("pause");});
+$("endExitBtn").addEventListener("click",function(){openExitConfirm("end");});
+$("mapExitBtn").addEventListener("click",function(){openExitConfirm("map");});
+$("filmExitBtn").addEventListener("click",function(){openExitConfirm("film");});
+$("exitYesBtn").addEventListener("click",exitToMenu);
+$("exitNoBtn").addEventListener("click",closeExitConfirm);
 $("resumeBtn").addEventListener("click",function(){togglePause(false);});
 $("helpBtn").addEventListener("click",function(){toggleHelp(true);});
 $("closeHelpBtn").addEventListener("click",function(){toggleHelp(false);});
@@ -5631,14 +5818,17 @@ function cycleCam(){
  toast(cam.mode===0?"Camera normal":(cam.mode===1?"Camera door se":"Camera paas se"),1600);
 }
 function toggleMap(){
- if(!G.started||G.helpOpen||G.roomOpen)return;
+ if(!G.started||G.helpOpen||G.roomOpen||G.exitOpen)return;
  G.mapOpen=!G.mapOpen;
  clearKeys();
  $("mapOverlay").classList.toggle("hidden",!G.mapOpen);
  if(G.mapOpen){
   kbPlaceIdx=0;
   buildPlaceList();updateRouteInfo();
-  drawMap($("bigMap"),0,BIGMAP_CZ,BIGMAP_SCALE,true);
+  /* Map tumhari jagah se khulega, paas se saaf dikhega, asal map ki
+     tarah. Rasta chuna hai to poora rasta ek saath dikhega. */
+  if(NAV.dest)fitRouteOnMap();else centerMapOnPlayer();
+  drawMap($("bigMap"),MAPVIEW.cx,MAPVIEW.cz,MAPVIEW.scale,true);
  }else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 }
 function doJump(){
@@ -5916,7 +6106,7 @@ function startGame(withMission){
  }
  toast(withMission?"Task 1, peele gole me ghus kar neeli file uthao":"Free roam shuru. Zero Mile se sheher tumhara hai",4200);
 }
-function resetGame(withMission){
+function resetGame(withMission,toMenu){
  if(player.mode==="vehicle")exitVehicle();
  player.x=14;player.z=-1762;player.y=0;player.vy=0;player.heading=0;cam.yaw=Math.PI;
  G.money=200;G.clues=0;G.coinsGot=0;G.time=0;G.missionDone=false;G.passenger=null;
@@ -5940,7 +6130,34 @@ function resetGame(withMission){
  $("taskBanner").classList.remove("show");
  $("missionBox").classList.remove("arrived");
  G.arrivedStage=-1;G.arrivedNow=false;
- updateHUD();startGame(withMission);
+ updateHUD();
+ if(toMenu){
+  /* Main menu par wapas: saare screen band, HUD chhupa, sheher
+     peeche ghumta rahega aur Play wala pehla screen dikhega */
+  G.started=false;G.paused=false;G.mapOpen=false;G.helpOpen=false;G.roomOpen=false;
+  G.missionActive=false;G.missionDone=false;G.passenger=null;G.boosting=false;
+  ["pauseOverlay","mapOverlay","helpOverlay","endOverlay","roomOverlay","exitOverlay"].forEach(function(id){
+   $(id).classList.add("hidden");
+  });
+  $("filmOverlay").classList.remove("show");
+  document.body.classList.remove("filmOn");
+  document.body.classList.add("preStart");
+  $("startOverlay").classList.remove("hidden");
+  $("speedo").style.display="none";
+  $("toast").classList.remove("show");
+  roomRivals.forEach(function(r){r.mesh.visible=false;});
+  Object.keys(playerVehicles).forEach(function(k){
+   playerVehicles[k].hiddenChoice=false;playerVehicles[k].mesh.visible=true;
+  });
+  playerMesh.visible=true;backpack.visible=true;
+  playerMesh.position.set(player.x,0,player.z);playerMesh.rotation.set(0,0,0);
+  setStage(0,true);
+  marker.visible=true;
+  clearKeys();
+  btnHold.gas=false;btnHold.brake=false;btnHold.run=false;btnHold.boost=false;
+  return;
+ }
+ startGame(withMission);
 }
 /* ---------- Collision ---------- */
 function resolveCollisions(obj,radius){
@@ -6899,7 +7116,8 @@ function updateAtmosphere(dt,t){
 }
 
 /* ---------- Navigation: choose a place, get the road route ---------- */
-var BIGMAP_SCALE=0.20;var BIGMAP_CZ=490;
+var MAPVIEW={cx:0,cz:-1650,scale:0.34};
+var BIGMAP_SCALE=0.34;var BIGMAP_CZ=-1650;
 var NAV={dest:null,route:[],cum:[],routeLen:0,remaining:0,instruction:"",timer:0,fromX:0,fromZ:0,arrived:false};
 function bearingOf(dx,dz){return (Math.atan2(dx,-dz)*180/Math.PI+360)%360;}
 function cardinalHindi(deg){
@@ -7323,7 +7541,7 @@ function buildPlaceList(){
   var d=Math.round(dist2(player.x,player.z,p.x,p.z));
   btn.innerHTML="<span>"+p.n+"<small>"+(TYPE_LABEL[p.t]||"Jagah")+
    (HINDI[p.n]?" , "+HINDI[p.n]:"")+"</small></span><span class='pdist'>"+d+" m</span>";
-  btn.addEventListener("click",function(){setDestination(p.n,p.x,p.z,true);});
+  btn.addEventListener("click",function(){setDestination(p.n,p.x,p.z,true);fitRouteOnMap();});
   list.appendChild(btn);
  });
  if(kbPlaceIdx>=shown)kbPlaceIdx=Math.max(0,shown-1);
@@ -7333,137 +7551,549 @@ $("placeSearch").addEventListener("input",function(){kbPlaceIdx=0;buildPlaceList
 $("clearRouteBtn").addEventListener("click",function(){clearDestination(false);});
 $("locMapBtn").addEventListener("click",toggleMap);
 $("minimapWrap").addEventListener("click",toggleMap);
-$("bigMap").addEventListener("click",function(e){
- var canvas=$("bigMap"),rect=canvas.getBoundingClientRect();
- var px=(e.clientX-rect.left)*canvas.width/rect.width;
- var py=(e.clientY-rect.top)*canvas.height/rect.height;
- var wx=(px-canvas.width/2)/BIGMAP_SCALE;
- var wz=(py-canvas.height/2)/BIGMAP_SCALE+BIGMAP_CZ;
+/* ---------- Bada map: asal map jaisa, ghaseeto, zoom karo, tap karo ---------- */
+function mapCanvasSize(canvas){
+ var r=canvas.getBoundingClientRect();
+ if(r.width<40||r.height<40)return null;
+ var dpr=Math.min(window.devicePixelRatio||1,2);
+ var w=Math.round(r.width),h=Math.round(r.height);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ }
+ var g=canvas.getContext("2d");
+ g.setTransform(dpr,0,0,dpr,0,0);
+ return{g:g,W:w,H:h};
+}
+function fitCityScale(){
+ var c=$("bigMap"),r=c.getBoundingClientRect();
+ var W=Math.max(300,r.width),H=Math.max(240,r.height);
+ return Math.min(W/2920,H/4720)*0.98;
+}
+function clampMapView(){
+ MAPVIEW.cx=clamp(MAPVIEW.cx,-1520,1520);
+ MAPVIEW.cz=clamp(MAPVIEW.cz,-2020,2820);
+ MAPVIEW.scale=clamp(MAPVIEW.scale,fitCityScale()*0.9,0.92);
+ BIGMAP_SCALE=MAPVIEW.scale;BIGMAP_CZ=MAPVIEW.cz;
+}
+function redrawBigMap(){
+ if(G.mapOpen)drawMap($("bigMap"),MAPVIEW.cx,MAPVIEW.cz,MAPVIEW.scale,true);
+}
+function centerMapOnPlayer(){
+ var c=$("bigMap"),r=c.getBoundingClientRect();
+ MAPVIEW.cx=player.x;MAPVIEW.cz=player.z;
+ MAPVIEW.scale=clamp(Math.max(300,r.width)/1120,0.27,0.46);
+ clampMapView();redrawBigMap();
+}
+function fitCityMap(){
+ MAPVIEW.cx=0;MAPVIEW.cz=400;MAPVIEW.scale=fitCityScale();
+ clampMapView();redrawBigMap();
+}
+function fitRouteOnMap(){
+ if(!NAV.dest){centerMapOnPlayer();return;}
+ var c=$("bigMap"),r=c.getBoundingClientRect();
+ var W=Math.max(300,r.width),H=Math.max(240,r.height);
+ var minX=Math.min(player.x,NAV.dest.x),maxX=Math.max(player.x,NAV.dest.x);
+ var minZ=Math.min(player.z,NAV.dest.z),maxZ=Math.max(player.z,NAV.dest.z);
+ NAV.route.forEach(function(p){
+  minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);
+  minZ=Math.min(minZ,p.z);maxZ=Math.max(maxZ,p.z);
+ });
+ var bw=Math.max(420,(maxX-minX)+380),bh=Math.max(420,(maxZ-minZ)+380);
+ MAPVIEW.cx=(minX+maxX)/2;MAPVIEW.cz=(minZ+maxZ)/2;
+ MAPVIEW.scale=clamp(Math.min(W/bw,H/bh),fitCityScale(),0.5);
+ clampMapView();redrawBigMap();
+}
+function zoomMapAt(factor,px,py){
+ var c=$("bigMap"),r=c.getBoundingClientRect();
+ var W=r.width,H=r.height;
+ if(px==null){px=W/2;py=H/2;}
+ var wx=MAPVIEW.cx+(px-W/2)/MAPVIEW.scale;
+ var wz=MAPVIEW.cz+(py-H/2)/MAPVIEW.scale;
+ MAPVIEW.scale=clamp(MAPVIEW.scale*factor,fitCityScale()*0.9,0.92);
+ MAPVIEW.cx=wx-(px-W/2)/MAPVIEW.scale;
+ MAPVIEW.cz=wz-(py-H/2)/MAPVIEW.scale;
+ clampMapView();redrawBigMap();
+}
+function zoomMapCenter(factor){zoomMapAt(factor,null,null);}
+var lastScaleText="";
+function updateMapChrome(scale){
+ var opts=[50,100,200,500,1000,2000],best=500,bestPx=90,bestErr=1e9;
+ opts.forEach(function(d){
+  var px=d*scale,err=Math.abs(px-90);
+  if(px>42&&px<150&&err<bestErr){bestErr=err;best=d;bestPx=px;}
+ });
+ var txt=best>=1000?(best/1000)+" km":best+" m";
+ var key=txt+"|"+Math.round(bestPx);
+ if(key===lastScaleText)return;
+ lastScaleText=key;
+ var t=$("mapScaleText"),b=$("mapScaleBar");
+ if(t)t.textContent=txt;
+ if(b)b.style.width=Math.round(bestPx)+"px";
+}
+function mapTapSelect(px,py){
+ var c=$("bigMap"),r=c.getBoundingClientRect();
+ var wx=MAPVIEW.cx+(px-r.width/2)/MAPVIEW.scale;
+ var wz=MAPVIEW.cz+(py-r.height/2)/MAPVIEW.scale;
  var np=nearestPlaceInfo(wx,wz);
- if(np.dist<78)setDestination(np.place.n,np.place.x,np.place.z,true);
+ var thresh=clamp(32/MAPVIEW.scale,62,150);
+ if(np.dist<thresh)setDestination(np.place.n,np.place.x,np.place.z,true);
  else setDestination("Chuna Hua Sthan",clamp(wx,-WORLD.x+30,WORLD.x-30),clamp(wz,-WORLD.z+30,WORLD.z-30),false);
-});
+ redrawBigMap();
+}
+(function(){
+ var c=$("bigMap"),pointers={},downX=0,downY=0,downT=0,moved=0,pinchD=0,pinchMid=null;
+ function pos(e){var r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+ c.addEventListener("pointerdown",function(e){
+  c.setPointerCapture(e.pointerId);
+  var p=pos(e);pointers[e.pointerId]=p;
+  if(Object.keys(pointers).length===1){downX=p.x;downY=p.y;downT=Date.now();moved=0;}
+  if(Object.keys(pointers).length===2){
+   var ps=Object.keys(pointers).map(function(k){return pointers[k];});
+   pinchD=dist2(ps[0].x,ps[0].y,ps[1].x,ps[1].y);
+   pinchMid={x:(ps[0].x+ps[1].x)/2,y:(ps[0].y+ps[1].y)/2};
+   moved=99;
+  }
+  e.preventDefault();
+ });
+ c.addEventListener("pointermove",function(e){
+  if(!pointers[e.pointerId])return;
+  var p=pos(e),old=pointers[e.pointerId];
+  pointers[e.pointerId]=p;
+  var keys2=Object.keys(pointers);
+  if(keys2.length===2){
+   var ps=keys2.map(function(k){return pointers[k];});
+   var d=dist2(ps[0].x,ps[0].y,ps[1].x,ps[1].y);
+   var mid={x:(ps[0].x+ps[1].x)/2,y:(ps[0].y+ps[1].y)/2};
+   if(pinchD>0&&d>0){
+    MAPVIEW.cx-=(mid.x-pinchMid.x)/MAPVIEW.scale;
+    MAPVIEW.cz-=(mid.y-pinchMid.y)/MAPVIEW.scale;
+    zoomMapAt(d/pinchD,mid.x,mid.y);
+   }
+   pinchD=d;pinchMid=mid;moved=99;
+  }else if(keys2.length===1){
+   var dx=p.x-old.x,dy=p.y-old.y;
+   moved+=Math.abs(dx)+Math.abs(dy);
+   if(moved>4){
+    MAPVIEW.cx-=dx/MAPVIEW.scale;
+    MAPVIEW.cz-=dy/MAPVIEW.scale;
+    clampMapView();redrawBigMap();
+   }
+  }
+  e.preventDefault();
+ });
+ function up(e){
+  var wasSingle=Object.keys(pointers).length===1&&!!pointers[e.pointerId];
+  var p=pos(e);
+  delete pointers[e.pointerId];
+  if(Object.keys(pointers).length<2){pinchD=0;pinchMid=null;}
+  if(wasSingle&&moved<8&&Date.now()-downT<700)mapTapSelect(p.x,p.y);
+ }
+ c.addEventListener("pointerup",up);
+ c.addEventListener("pointercancel",function(e){delete pointers[e.pointerId];pinchD=0;});
+ c.addEventListener("wheel",function(e){
+  e.preventDefault();
+  var p=pos(e);
+  zoomMapAt(Math.exp(-e.deltaY*0.0016),p.x,p.y);
+ },{passive:false});
+ c.addEventListener("dblclick",function(e){
+  var p=pos(e);zoomMapAt(1.55,p.x,p.y);
+ });
+ $("mapZoomIn").addEventListener("click",function(){zoomMapCenter(1.4);});
+ $("mapZoomOut").addEventListener("click",function(){zoomMapCenter(1/1.4);});
+ $("mapMyLoc").addEventListener("click",centerMapOnPlayer);
+ $("mapFitCity").addEventListener("click",fitCityMap);
+})();
 
 /* ---------- Maps ---------- */
+var MAP_BLOCKS=null;
+function buildMapBlocks(){
+ MAP_BLOCKS=[];
+ var cols=["#e9e1cf","#ded4bf","#e4dcc9","#dfe3d2","#e7dfd8"];
+ for(var gx=-1380;gx<=1380;gx+=104){
+  for(var gz=-1820;gz<=2620;gz+=104){
+   var h=Math.abs(Math.sin(gx*12.9898+gz*78.233)*43758.5453)%1;
+   if(h<0.3)continue;
+   var x=gx+(h-0.5)*36,z=gz+(((h*7)%1)-0.5)*36;
+   if(roadDist(x,z,ALLROADS)<15)continue;
+   if(riverDist(x,z)<60||railDist(x,z)<27||inPark(x,z,4))continue;
+   if(inPoiFootprint(x,z,5))continue;
+   MAP_BLOCKS.push({x:x,z:z,w:50+h*42,d:42+((h*7)%1)*40,c:cols[Math.floor(h*cols.length)%cols.length]});
+  }
+ }
+}
+var POI_GLYPH={hospital:"+",hotel:"H",college:"C",temple:"\u0950",market:"M",mall:"M",
+ station:"S",junction:"S",food:"F",cafe:"F",park:"P",pump:"P",office:"O",bank:"B",
+ academy:"A",yard:"Y",project:"\u2605",zero:"0",chowk:"\u25ce",golambar:"\u25ce",
+ area:"\u2022",flats:"\u2302",decor:"D",showroom:"D",ford:"F",gumti:"S"};
+function poiScore(p){
+ var sc=p.big?60:10;
+ var hot=["Zero Mile Chowk","GMT World","PMCH","Madhubani","Katihar Mor","Ford Company Chowk",
+  "Golambar","Panorama","Purnea Junction","Line Bazar","Sonauli Chowk","Kaptan Pul",
+  "Khuskibagh Pul","Marketing Yard","Girja Mor","Bus Stand","Lakripatty"];
+ for(var i=0;i<hot.length;i++)if(p.n.indexOf(hot[i])>=0){sc+=70-i;break;}
+ var tw={junction:34,hospital:28,station:26,market:24,mall:24,office:24,project:30,
+  pump:20,temple:18,college:18,yard:26,zero:40,chowk:24,golambar:30,area:16};
+ sc+=tw[p.t]||8;
+ return sc;
+}
+function rrPath(g,x,y,w,h,r){
+ r=Math.min(r,w/2,h/2);
+ g.beginPath();
+ g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.arcTo(x+w,y,x+w,y+r,r);
+ g.lineTo(x+w,y+h-r);g.arcTo(x+w,y+h,x+w-r,y+h,r);
+ g.lineTo(x+r,y+h);g.arcTo(x,y+h,x,y+h-r,r);
+ g.lineTo(x,y+r);g.arcTo(x,y,x+r,y,r);g.closePath();
+}
 function drawMap(canvas,centerX,centerZ,scale,labels){
- var g=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+ var fit=mapCanvasSize(canvas);
+ if(!fit)return;
+ var g=fit.g,W=fit.W,H=fit.H;
  function X(x){return W/2+(x-centerX)*scale;}
  function Y(z){return H/2+(z-centerZ)*scale;}
- g.fillStyle="#31402a";g.fillRect(0,0,W,H);
- g.fillStyle="#8a7f63";
- g.fillRect(X(-WORLD.x),Y(-WORLD.z),WORLD.x*2*scale,WORLD.z*2*scale);
+ var view={x0:centerX-W/2/scale-160,x1:centerX+W/2/scale+160,
+           z0:centerZ-H/2/scale-160,z1:centerZ+H/2/scale+160};
+ function segInView(ax,az,bx,bz){
+  return Math.max(ax,bx)>=view.x0&&Math.min(ax,bx)<=view.x1&&
+         Math.max(az,bz)>=view.z0&&Math.min(az,bz)<=view.z1;
+ }
+ function pathInView(pts){
+  for(var i=0;i<pts.length-1;i++)
+   if(segInView(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]))return true;
+  return false;
+ }
+ /* Zameen, asal map ki tarah halki hari aur safed */
+ g.fillStyle="#e3ecd9";g.fillRect(0,0,W,H);
+ g.fillStyle="#f3efe3";
+ g.fillRect(X(-WORLD.x-140),Y(-2050),(WORLD.x*2+280)*scale,4920*scale);
+ if(!MAP_BLOCKS)buildMapBlocks();
+ if(scale>0.13){
+  g.globalAlpha=labels?0.85:0.6;
+  MAP_BLOCKS.forEach(function(b){
+   if(b.x<view.x0||b.x>view.x1||b.z<view.z0||b.z>view.z1)return;
+   g.fillStyle=b.c;
+   rrPath(g,X(b.x-b.w/2),Y(b.z-b.d/2),b.w*scale,b.d*scale,3);g.fill();
+  });
+  g.globalAlpha=1;
+ }
+ /* Park aur hara maidan */
  PARKS.forEach(function(p){
-  g.fillStyle="#4d7c3a";g.beginPath();
-  g.arc(X(p.x),Y(p.z),p.r*scale,0,6.29);g.fill();
+  if(p.x<view.x0-p.r||p.x>view.x1+p.r||p.z<view.z0-p.r||p.z>view.z1+p.r)return;
+  g.fillStyle="#b7dfae";g.beginPath();
+  g.arc(X(p.x),Y(p.z),Math.max(4,p.r*scale),0,6.29);g.fill();
+  g.fillStyle="#a3d69a";g.beginPath();
+  g.arc(X(p.x-p.r*0.25),Y(p.z-p.r*0.2),Math.max(3,p.r*0.55*scale),0,6.29);g.fill();
  });
- g.strokeStyle="#3d8bc2";g.lineCap="round";g.lineJoin="round";
+ /* Nadi */
+ g.lineCap="round";g.lineJoin="round";
  RIVERS.forEach(function(r){
-  g.lineWidth=Math.max(3,58*scale);g.beginPath();
-  r.forEach(function(p,i){if(i===0)g.moveTo(X(p[0]),Y(p[1]));else g.lineTo(X(p[0]),Y(p[1]));});
-  g.stroke();
+  if(!pathInView(r))return;
+  [["#8fc3ee",Math.max(7,62*scale)],["#aad3f5",Math.max(5,52*scale)]].forEach(function(st){
+   g.strokeStyle=st[0];g.lineWidth=st[1];g.beginPath();
+   r.forEach(function(p,i){if(i===0)g.moveTo(X(p[0]),Y(p[1]));else g.lineTo(X(p[0]),Y(p[1]));});
+   g.stroke();
+  });
  });
- function drawRoads(roads,color,widthScale){
-  g.strokeStyle=color;
-  roads.forEach(function(road){
-   g.lineWidth=Math.max(1.4,road.w*scale*widthScale);g.beginPath();
+ /* Railway line */
+ if(pathInView(RAIL_PTS)){
+  g.strokeStyle="#9aa0a6";g.lineWidth=labels?3:2.4;g.beginPath();
+  RAIL_PTS.forEach(function(p,i){if(i===0)g.moveTo(X(p[0]),Y(p[1]));else g.lineTo(X(p[0]),Y(p[1]));});
+  g.stroke();
+  g.strokeStyle="#ffffff";g.lineWidth=labels?1.6:1.2;g.setLineDash([7,7]);g.beginPath();
+  RAIL_PTS.forEach(function(p,i){if(i===0)g.moveTo(X(p[0]),Y(p[1]));else g.lineTo(X(p[0]),Y(p[1]));});
+  g.stroke();g.setLineDash([]);
+ }
+ function roadClass(road){
+  if(/Highway|^NH /.test(road.name))return"highway";
+  if(road.w>=50)return"arterial";
+  if(road.w>=36)return"collector";
+  return"local";
+ }
+ function roadPx(road){
+  var w=road.w*scale*(labels?0.92:0.78);
+  return clamp(w,labels?2.6:2.2,labels?30:16);
+ }
+ var ROAD_STYLE={
+  highway:{casing:"#d98a3d",fill:"#f7b267"},
+  arterial:{casing:"#d9b45b",fill:"#ffd970"},
+  collector:{casing:"#cfc8b8",fill:"#fff0b3"},
+  local:{casing:"#d6d0c2",fill:"#ffffff"},
+  minor:{casing:"#ddd8cc",fill:"#ffffff"}
+ };
+ function strokeRoad(road,style,width){
+  g.strokeStyle=style;g.lineWidth=width;g.beginPath();
+  road.pts.forEach(function(p,i){if(i===0)g.moveTo(X(p[0]),Y(p[1]));else g.lineTo(X(p[0]),Y(p[1]));});
+  g.stroke();
+ }
+ /* Gali pehle, phir badi sadak kinare ke saath, phir bhari hui */
+ MINOR.forEach(function(road){
+  if(!pathInView(road.pts))return;
+  var w=clamp(road.w*scale*0.72,1.6,labels?11:8);
+  strokeRoad(road,ROAD_STYLE.minor.casing,w+2);
+ });
+ MINOR.forEach(function(road){
+  if(!pathInView(road.pts))return;
+  var w=clamp(road.w*scale*0.72,1.6,labels?11:8);
+  strokeRoad(road,ROAD_STYLE.minor.fill,w);
+ });
+ ROADS.forEach(function(road){
+  if(!pathInView(road.pts))return;
+  strokeRoad(road,ROAD_STYLE[roadClass(road)].casing,roadPx(road)+3);
+ });
+ ROADS.forEach(function(road){
+  if(!pathInView(road.pts))return;
+  strokeRoad(road,ROAD_STYLE[roadClass(road)].fill,roadPx(road));
+ });
+ if(scale>0.2){
+  g.strokeStyle="rgba(255,255,255,.8)";g.lineWidth=1.6;g.setLineDash([10,9]);
+  ROADS.forEach(function(road){
+   var cl=roadClass(road);
+   if(cl!=="highway"&&cl!=="arterial")return;
+   if(!pathInView(road.pts))return;
+   g.beginPath();
    road.pts.forEach(function(p,i){if(i===0)g.moveTo(X(p[0]),Y(p[1]));else g.lineTo(X(p[0]),Y(p[1]));});
    g.stroke();
   });
+  g.setLineDash([]);
  }
- drawRoads(MINOR,"#6d675a",0.75);
- drawRoads(ROADS,"#f2ead2",1.05);
- drawRoads(ROADS,"#4a4f55",0.78);
- /* Chosen route, blue line along the roads */
+ /* Pul, nadi ke upar saaf dikhega */
+ [[0,-211],[0,650]].forEach(function(b){
+  if(b[0]<view.x0||b[0]>view.x1||b[1]<view.z0||b[1]>view.z1)return;
+  var w=clamp(76*scale*0.92,6,30);
+  g.strokeStyle="#80868b";g.lineWidth=w+5;g.beginPath();
+  g.moveTo(X(b[0]),Y(b[1]-72));g.lineTo(X(b[0]),Y(b[1]+72));g.stroke();
+  g.strokeStyle="#fff3c4";g.lineWidth=w;g.beginPath();
+  g.moveTo(X(b[0]),Y(b[1]-72));g.lineTo(X(b[0]),Y(b[1]+72));g.stroke();
+ });
+ var labelBoxes=[];
+ function boxFree(x,y,w,h){
+  if(x<2||y<2||x+w>W-2||y+h>H-2)return false;
+  for(var i=0;i<labelBoxes.length;i++){
+   var b=labelBoxes[i];
+   if(x<b.x+b.w+3&&x+w+3>b.x&&y<b.y+b.h+2&&y+h+2>b.y)return false;
+  }
+  return true;
+ }
+ function drawLabelText(text,x,y,font,color,align){
+  g.font=font;g.textAlign=align||"left";g.textBaseline="middle";
+  g.lineJoin="round";g.strokeStyle="rgba(255,255,255,.94)";g.lineWidth=3.6;
+  g.strokeText(text,x,y);
+  g.fillStyle=color;g.fillText(text,x,y);
+ }
+ function placeLabel(text,px,py,r,font,color,centerOnly){
+  g.font=font;
+  var tw=g.measureText(text).width,th=15;
+  var tries=centerOnly?[[px-tw/2,py-th/2]]:
+   [[px+r+6,py-th/2],[px-r-6-tw,py-th/2],[px-tw/2,py-r-th-5],[px-tw/2,py+r+5]];
+  for(var i=0;i<tries.length;i++){
+   var bx=tries[i][0],by=tries[i][1];
+   if(boxFree(bx,by,tw,th)){
+    labelBoxes.push({x:bx,y:by,w:tw,h:th});
+    drawLabelText(text,bx,by+th/2,font,color,"left");
+    return true;
+   }
+  }
+  return false;
+ }
+ /* Chuna hua rasta, neeli line teer ke saath */
  if(NAV.dest&&NAV.route.length>1){
-  [["#ffffff",labels?13:10],["#0284c7",labels?8.5:6.5]].forEach(function(style){
-   g.strokeStyle=style[0];g.lineWidth=style[1];g.lineJoin="round";g.lineCap="round";
+  [["#ffffff",labels?11:8.5],["#1a73e8",labels?7:5.5]].forEach(function(st){
+   g.strokeStyle=st[0];g.lineWidth=st[1];g.lineJoin="round";g.lineCap="round";
    g.beginPath();
    NAV.route.forEach(function(p,i){
-    var px=clamp(X(p.x),-30,W+30),py=clamp(Y(p.z),-30,H+30);
-    if(i===0)g.moveTo(px,py);else g.lineTo(px,py);
+    if(i===0)g.moveTo(X(p.x),Y(p.z));else g.lineTo(X(p.x),Y(p.z));
    });
    g.stroke();
   });
-  var ddx=clamp(X(NAV.dest.x),18,W-18),ddy=clamp(Y(NAV.dest.z),18,H-18);
-  g.fillStyle="#38bdf8";g.strokeStyle="#ffffff";g.lineWidth=3;
-  g.beginPath();g.arc(ddx,ddy,labels?12:9,0,6.29);g.fill();g.stroke();
-  g.fillStyle="#ffffff";g.beginPath();
-  g.moveTo(ddx,ddy-6);g.lineTo(ddx+5,ddy+4);g.lineTo(ddx-5,ddy+4);g.closePath();g.fill();
-  if(labels){
-   g.font="900 27px 'Segoe UI',Arial,sans-serif";g.textAlign="left";
-   g.strokeStyle="rgba(0,0,0,.8)";g.lineWidth=5;g.fillStyle="#bae6fd";
-   g.strokeText(NAV.dest.name,ddx+16,ddy-12);g.fillText(NAV.dest.name,ddx+16,ddy-12);
+  var acc=0,nextAt=70;
+  for(var ri=1;ri<NAV.route.length;ri++){
+   var ax=X(NAV.route[ri-1].x),ay=Y(NAV.route[ri-1].z);
+   var bx2=X(NAV.route[ri].x),by2=Y(NAV.route[ri].z);
+   var segLen=dist2(ax,ay,bx2,by2);
+   while(acc+segLen>=nextAt&&segLen>1){
+    var t=(nextAt-acc)/segLen;
+    var cx2=ax+(bx2-ax)*t,cy2=ay+(by2-ay)*t;
+    var ang=Math.atan2(by2-ay,bx2-ax);
+    g.save();g.translate(cx2,cy2);g.rotate(ang);
+    g.fillStyle="#ffffff";g.beginPath();
+    g.moveTo(5,0);g.lineTo(-4,-4.2);g.lineTo(-4,4.2);g.closePath();g.fill();
+    g.restore();
+    nextAt+=95;
+   }
+   acc+=segLen;
   }
  }
- /* Road names written along the main roads on the big map */
- if(labels){
-  var drawnNames={};
-  ROADS.forEach(function(road){
-   if(drawnNames[road.name])return;
-   if(!/Main Road|Highway|Single Road|Belauri Road|Bhatta Bazar Road|Race Highway/.test(road.name))return;
-   var bestSeg=null,bestLen=0;
-   for(var i=0;i<road.pts.length-1;i++){
-    var len=dist2(road.pts[i][0],road.pts[i][1],road.pts[i+1][0],road.pts[i+1][1]);
-    if(len>bestLen){bestLen=len;bestSeg=i;}
-   }
-   if(bestSeg==null||bestLen<150)return;
-   drawnNames[road.name]=true;
-   var ax=road.pts[bestSeg][0],az=road.pts[bestSeg][1];
-   var bx=road.pts[bestSeg+1][0],bz=road.pts[bestSeg+1][1];
-   var mx=X((ax+bx)/2),my=Y((az+bz)/2);
-   var ang=Math.atan2(Y(bz)-Y(az),X(bx)-X(ax));
-   if(ang>Math.PI/2)ang-=Math.PI;
-   if(ang<-Math.PI/2)ang+=Math.PI;
-   g.save();g.translate(mx,my);g.rotate(ang);
-   g.font="900 23px 'Segoe UI',Arial,sans-serif";g.textAlign="center";
-   g.strokeStyle="rgba(0,0,0,.85)";g.lineWidth=5;g.fillStyle="#ffe9a8";
-   g.strokeText(road.name.toUpperCase(),0,-9);
-   g.fillText(road.name.toUpperCase(),0,-9);
-   g.restore();
-  });
- }
- var labelCount=0;
- POIS.forEach(function(p){
-  g.fillStyle=hexCss(p.c);
-  g.beginPath();g.arc(X(p.x),Y(p.z),labels?6:4,0,6.29);g.fill();
-  g.strokeStyle="#fff";g.lineWidth=1.6;g.stroke();
-  if(labels&&(p.big||p.t==="junction")){
-   g.font="800 25px 'Segoe UI',Arial,sans-serif";g.textAlign="left";
-   g.fillStyle="#ffffff";g.strokeStyle="rgba(0,0,0,.75)";g.lineWidth=4;
-   var tx=X(p.x)+9,ty=Y(p.z)+6;
-   g.strokeText(p.n,tx,ty);g.fillText(p.n,tx,ty);
-  }else if(labelCount<5&&dist2(player.x,player.z,p.x,p.z)<400&&dist2(player.x,player.z,p.x,p.z)>55){
-   /* Nearby place names on the small map, so you know where you are */
-   labelCount++;
-   g.font="800 19px 'Segoe UI',Arial,sans-serif";g.textAlign="left";
-   g.fillStyle="#ffffff";g.strokeStyle="rgba(0,0,0,.8)";g.lineWidth=4;
-   var nx=clamp(X(p.x)+7,4,W-90),ny=clamp(Y(p.z)+5,16,H-8);
-   g.strokeText(p.n,nx,ny);g.fillText(p.n,nx,ny);
+ /* Jagah ke pin, zoom ke hisaab se kam ya zyada */
+ var visiblePois=POIS.filter(function(p){
+  if(p.x<view.x0||p.x>view.x1||p.z<view.z0||p.z>view.z1)return false;
+  if(labels){
+   if(scale<0.19)return !!p.big;
+   if(scale<0.3)return !!p.big||["hospital","junction","station","market","mall","pump","office","project","yard"].indexOf(p.t)>=0;
+   return true;
+  }
+  return !!p.big||dist2(player.x,player.z,p.x,p.z)<620;
+ });
+ visiblePois.sort(function(a,b){return poiScore(b)-poiScore(a);});
+ visiblePois.forEach(function(p){
+  var px=X(p.x),py=Y(p.z);
+  if(px<-24||px>W+24||py<-24||py>H+24)return;
+  if(p.t==="area"){
+   g.fillStyle="#00838f";g.strokeStyle="#fff";g.lineWidth=1.6;
+   g.beginPath();g.arc(px,py,labels?4:3,0,6.29);g.fill();g.stroke();
+   return;
+  }
+  var r=labels?(p.big?11:9):5.5;
+  g.save();
+  g.shadowColor="rgba(60,64,67,.45)";g.shadowBlur=labels?5:3;g.shadowOffsetY=2;
+  g.fillStyle=hexCss(p.c);g.strokeStyle="#ffffff";g.lineWidth=2;
+  g.beginPath();g.arc(px,py,r,0,6.29);g.fill();g.stroke();
+  g.restore();
+  if(labels||r>5){
+   g.fillStyle="#ffffff";
+   g.font="900 "+Math.round(r*1.12)+"px 'Segoe UI',Arial,sans-serif";
+   g.textAlign="center";g.textBaseline="middle";
+   g.fillText(POI_GLYPH[p.t]||"\u2022",px,py+0.5);
   }
  });
+ if(labels){
+  /* Sadak ke naam sadak ke saath saath */
+  var drawnNames={};
+  var roadByWidth=ROADS.slice().sort(function(a,b){return b.w-a.w;});
+  roadByWidth.forEach(function(road){
+   if(drawnNames[road.name]||road.name==="Gali Road")return;
+   if(scale<0.16&&road.w<50)return;
+   var label=road.name.toUpperCase();
+   var font="700 11px 'Segoe UI',Arial,sans-serif";
+   g.font=font;
+   var tw=g.measureText(label).width;
+   var best=null,bestLen=0;
+   for(var i=0;i<road.pts.length-1;i++){
+    var ax=road.pts[i][0],az=road.pts[i][1],bx=road.pts[i+1][0],bz=road.pts[i+1][1];
+    var mx=X((ax+bx)/2),my=Y((az+bz)/2);
+    if(mx<50||mx>W-50||my<24||my>H-24)continue;
+    var lenPx=dist2(X(ax),Y(az),X(bx),Y(bz));
+    if(lenPx>tw+26&&lenPx>bestLen){bestLen=lenPx;best={mx:mx,my:my,ax:ax,az:az,bx:bx,bz:bz};}
+   }
+   if(!best)return;
+   if(!boxFree(best.mx-tw/2,best.my-8,tw,16))return;
+   drawnNames[road.name]=true;
+   labelBoxes.push({x:best.mx-tw/2,y:best.my-8,w:tw,h:16});
+   var ang=Math.atan2(Y(best.bz)-Y(best.az),X(best.bx)-X(best.ax));
+   if(ang>Math.PI/2)ang-=Math.PI;
+   if(ang<-Math.PI/2)ang+=Math.PI;
+   g.save();g.translate(best.mx,best.my);g.rotate(ang);
+   drawLabelText(label,0,0,font,roadClass(road)==="highway"?"#8a5a1d":"#6b5d33","center");
+   g.restore();
+  });
+  /* NH wala hara board */
+  ROADS.forEach(function(road){
+   if(!/^NH /.test(road.name)||drawnNames["shield"+road.name])return;
+   for(var i=0;i<road.pts.length-1;i++){
+    var mx=X((road.pts[i][0]+road.pts[i+1][0])/2);
+    var my=Y((road.pts[i][1]+road.pts[i+1][1])/2);
+    if(mx<44||mx>W-44||my<30||my>H-30)continue;
+    if(!boxFree(mx-27,my-11,54,22))continue;
+    drawnNames["shield"+road.name]=true;
+    labelBoxes.push({x:mx-27,y:my-11,w:54,h:22});
+    g.save();g.shadowColor="rgba(60,64,67,.4)";g.shadowBlur=4;g.shadowOffsetY=1;
+    g.fillStyle="#188038";rrPath(g,mx-27,my-11,54,22,6);g.fill();g.restore();
+    g.fillStyle="#fff";g.font="900 12px 'Segoe UI',Arial,sans-serif";
+    g.textAlign="center";g.textBaseline="middle";g.fillText(road.name,mx,my+0.5);
+    break;
+   }
+  });
+  /* Park ke naam */
+  if(scale>0.2)PARKS.forEach(function(p){
+   var px=X(p.x),py=Y(p.z);
+   if(px<40||px>W-40||py<20||py>H-20)return;
+   placeLabel(p.name,px,py,4,"italic 700 11.5px 'Segoe UI',Arial,sans-serif","#38761d",true);
+  });
+ }
+ /* Jagah ke naam, takraaye bina, badi jagah pehle */
+ var labelBudget=labels?90:4,labelDone=0;
+ visiblePois.forEach(function(p){
+  if(labelDone>=labelBudget)return;
+  if(NAV.dest&&NAV.dest.name===p.n)return;
+  var px=X(p.x),py=Y(p.z);
+  if(px<6||px>W-6||py<10||py>H-10)return;
+  if(!labels&&dist2(player.x,player.z,p.x,p.z)>560)return;
+  var text=p.n;
+  if(!labels&&text.length>19)text=text.split(" ").slice(0,2).join(" ");
+  var isArea=p.t==="area";
+  var font=labels
+   ?((p.big?"800 13.5px":"700 12px")+" 'Segoe UI',Arial,sans-serif")
+   :"800 10.5px 'Segoe UI',Arial,sans-serif";
+  if(isArea&&labels){text=text.toUpperCase();font="800 11.5px 'Segoe UI',Arial,sans-serif";}
+  var r=p.t==="area"?5:(labels?(p.big?11:9):5.5);
+  if(placeLabel(text,px,py,r,font,isArea?"#5f6368":"#3c4043",isArea&&labels))labelDone++;
+ });
+ /* Mission wala peela nishaan */
  if(G.started&&(G.missionActive||G.missionDone)){
-  var mt=missionTarget();
-  var pulse=labels?13:10+Math.sin(performance.now()*0.006)*2.5;
-  g.fillStyle="#ffc440";g.strokeStyle="#1a1405";g.lineWidth=2.5;
-  g.beginPath();g.arc(clamp(X(mt.x),16,W-16),clamp(Y(mt.z),16,H-16),pulse,0,6.29);g.fill();g.stroke();
+  var mt=missionTarget(),mx2=X(mt.x),my2=Y(mt.z);
+  if(mx2>-30&&mx2<W+30&&my2>-30&&my2<H+30){
+   var pulse=(labels?15:11)+Math.sin(performance.now()*0.006)*3;
+   g.strokeStyle="rgba(249,171,0,.75)";g.lineWidth=3;
+   g.beginPath();g.arc(mx2,my2,pulse,0,6.29);g.stroke();
+   g.save();g.shadowColor="rgba(60,64,67,.5)";g.shadowBlur=6;g.shadowOffsetY=2;
+   g.fillStyle="#f9ab00";g.strokeStyle="#ffffff";g.lineWidth=2.4;
+   g.beginPath();g.arc(mx2,my2,labels?12:9,0,6.29);g.fill();g.stroke();g.restore();
+   g.fillStyle="#ffffff";g.font="900 "+(labels?14:11)+"px 'Segoe UI',Arial,sans-serif";
+   g.textAlign="center";g.textBaseline="middle";g.fillText("\u2605",mx2,my2+0.5);
+   if(labels)placeLabel("MISSION",mx2,my2,13,"900 11px 'Segoe UI',Arial,sans-serif","#b06000",false);
+  }
  }
  if(suspect.active){
-  g.fillStyle="#ff3333";g.beginPath();
-  g.arc(X(suspect.x),Y(suspect.z),8,0,6.29);g.fill();
+  g.fillStyle="#d93025";g.strokeStyle="#fff";g.lineWidth=2;
+  g.beginPath();g.arc(X(suspect.x),Y(suspect.z),labels?8:6,0,6.29);g.fill();g.stroke();
  }
- g.save();
- g.translate(X(player.x),Y(player.z));
- g.rotate(Math.atan2(Math.sin(player.heading),-Math.cos(player.heading)));
- g.fillStyle="#ffffff";g.strokeStyle="#111";g.lineWidth=2;
- g.beginPath();g.moveTo(0,-15);g.lineTo(10,11);g.lineTo(0,5);g.lineTo(-10,11);g.closePath();
- g.fill();g.stroke();g.restore();
- if(labels){
-  g.font="900 26px 'Segoe UI',Arial,sans-serif";g.textAlign="left";
-  g.strokeStyle="rgba(0,0,0,.85)";g.lineWidth=5;g.fillStyle="#ffffff";
-  var plx=clamp(X(player.x)+16,6,W-170),ply=clamp(Y(player.z)-14,22,H-10);
-  g.strokeText("TUM YAHAN HO",plx,ply);g.fillText("TUM YAHAN HO",plx,ply);
+ /* Manzil wala laal pin aur naam ki patti */
+ if(NAV.dest){
+  var dxp=X(NAV.dest.x),dyp=Y(NAV.dest.z);
+  if(dxp>-40&&dxp<W+40&&dyp>-50&&dyp<H+40){
+   g.save();g.shadowColor="rgba(60,64,67,.55)";g.shadowBlur=7;g.shadowOffsetY=3;
+   g.fillStyle="#d93025";
+   g.beginPath();
+   g.moveTo(dxp,dyp);
+   g.quadraticCurveTo(dxp-13,dyp-16,dxp-13,dyp-25);
+   g.arc(dxp,dyp-25,13,Math.PI,0);
+   g.quadraticCurveTo(dxp+13,dyp-16,dxp,dyp);
+   g.fill();g.restore();
+   g.fillStyle="#ffffff";g.beginPath();g.arc(dxp,dyp-25,5.2,0,6.29);g.fill();
+   if(labels){
+    g.font="800 13px 'Segoe UI',Arial,sans-serif";
+    var dt=NAV.dest.name,dtw=g.measureText(dt).width+22;
+    var chipX=clamp(dxp-dtw/2,6,W-dtw-6),chipY=Math.max(6,dyp-72);
+    g.save();g.shadowColor="rgba(60,64,67,.45)";g.shadowBlur=8;g.shadowOffsetY=2;
+    g.fillStyle="#ffffff";rrPath(g,chipX,chipY,dtw,28,9);g.fill();g.restore();
+    g.fillStyle="#202124";g.textAlign="center";g.textBaseline="middle";
+    g.fillText(dt,chipX+dtw/2,chipY+14.5);
+   }
+  }
  }
+ /* Tum, neela gola aur disha */
+ var ppx=X(player.x),ppy=Y(player.z);
+ if(ppx>-40&&ppx<W+40&&ppy>-40&&ppy<H+40){
+  var dirAng=Math.atan2(Math.cos(player.heading),Math.sin(player.heading));
+  g.fillStyle="rgba(26,115,232,.18)";
+  g.beginPath();g.moveTo(ppx,ppy);
+  g.arc(ppx,ppy,labels?34:24,dirAng-0.52,dirAng+0.52);
+  g.closePath();g.fill();
+  g.save();g.shadowColor="rgba(60,64,67,.55)";g.shadowBlur=7;g.shadowOffsetY=2;
+  g.fillStyle="#1a73e8";g.strokeStyle="#ffffff";g.lineWidth=3.2;
+  g.beginPath();g.arc(ppx,ppy,labels?10:8,0,6.29);g.fill();g.stroke();g.restore();
+  if(labels){
+   g.font="900 11.5px 'Segoe UI',Arial,sans-serif";
+   var pt="TUM YAHAN HO",ptw=g.measureText(pt).width+20;
+   var pchipX=clamp(ppx+16,6,W-ptw-6),pchipY=clamp(ppy-34,6,H-34);
+   if(ppx+16+ptw>W-6)pchipX=clamp(ppx-16-ptw,6,W-ptw-6);
+   g.save();g.shadowColor="rgba(60,64,67,.45)";g.shadowBlur=8;g.shadowOffsetY=2;
+   g.fillStyle="#1a73e8";rrPath(g,pchipX,pchipY,ptw,26,8);g.fill();g.restore();
+   g.fillStyle="#ffffff";g.textAlign="center";g.textBaseline="middle";
+   g.fillText(pt,pchipX+ptw/2,pchipY+13.5);
+  }
+ }
+ if(labels)updateMapChrome(scale);
 }
+
 var minimapTimer=0,cullTimer=0;
 function updateCulling(){
  /* Film me camera sheher ghumta hai, isliye jagah camera ke aas paas
@@ -7605,7 +8235,7 @@ function loop(now){
     updatePedestrians(dt,elapsed);
     updateCrashParticles(dt);
    }
-  }else if(!G.paused&&!G.mapOpen&&!G.helpOpen&&!G.roomOpen){
+  }else if(!G.paused&&!G.mapOpen&&!G.helpOpen&&!G.roomOpen&&!G.exitOpen){
    if(G.started)updateKeyboardCamera(dt);
    if(G.started){
     G.time+=dt;
@@ -7630,8 +8260,8 @@ function loop(now){
   minimapTimer-=dt;
   if(minimapTimer<=0){
    minimapTimer=0.12;
-   drawMap($("minimap"),player.x,player.z,0.27,false);
-   if(G.mapOpen)drawMap($("bigMap"),0,BIGMAP_CZ,BIGMAP_SCALE,true);
+   drawMap($("minimap"),player.x,player.z,0.32,false);
+   if(G.mapOpen)drawMap($("bigMap"),MAPVIEW.cx,MAPVIEW.cz,MAPVIEW.scale,true);
   }
   renderer.render(scene,camera);
  }catch(err){
