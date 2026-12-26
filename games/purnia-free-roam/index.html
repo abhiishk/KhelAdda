@@ -421,9 +421,9 @@ html,body{height:100dvh}
 .overlay{padding:max(10px,env(safe-area-inset-top,0px)) 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .card{width:min(620px,calc(100vw - 20px));max-height:calc(100dvh - 20px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
 #placeList,#filmBottom{touch-action:pan-y;-webkit-overflow-scrolling:touch}
-.shareBox{margin-top:12px;background:rgba(37,211,102,.1);border:1.5px solid rgba(37,211,102,.55);border-radius:16px;padding:12px;text-align:left}
+.shareBox{width:100%;margin-top:12px;background:rgba(37,211,102,.1);border:1.5px solid rgba(37,211,102,.55);border-radius:16px;padding:12px;text-align:left}
 .shareBox b{color:#4ade80;font-size:14px}
-.shareBanner{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.35);margin-bottom:10px}
+.shareBanner{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;object-position:center center;border-radius:12px;border:1px solid rgba(255,255,255,.35);margin:0 auto 10px}
 .shareBox p{margin:3px 0 9px;color:#d7e6f2;font-size:12.5px;line-height:1.45}
 .shareLink{display:block;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:9px 11px;color:#7dd3fc;font-size:13px;font-weight:800;word-break:break-all;user-select:text;-webkit-user-select:text;text-decoration:none}
 .shareRow{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:9px}
@@ -607,7 +607,7 @@ body.menuOpen #topBtns .tbtn.extra{display:block}
 #boostLbl,#fuelLbl{font-size:8.5px;margin-top:3px}
 .cbtn{background:rgba(10,16,24,.52)}
 #joyBase{background:rgba(10,16,24,.38)}
-#actionBtn.ready{background:#22c55e;border-color:#bbf7d0;color:#04150a;animation:actionReady .9s ease-in-out infinite}
+#actionBtn.ready,#hornBtn.ready{background:#22c55e;border-color:#bbf7d0;color:#04150a;animation:actionReady .9s ease-in-out infinite}
 @keyframes actionReady{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}50%{box-shadow:0 0 0 9px rgba(74,222,128,0)}}
 #keyBar{opacity:0;transition:opacity .5s;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.showKeys #keyBar{opacity:1}
@@ -675,9 +675,164 @@ body.preStart #warnSign,body.filmOn #warnSign{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){#warnSign.danger,#speedo.fuel-empty #fuelIcon{animation:none}}
 
+/* ===== Mobile Game Mode: horizontal landscape, asal driving control =====
+   Phone par gaadi me baithte hi left me bade LEFT RIGHT steering button,
+   right me bade RACE, BRAKE aur BOOST pedal aayenge. Paidal hone par
+   joystick aur DAUDO, KOODO, ACTION button aayenge. Computer wala
+   purana layout waisa hi rahega. */
+#steerPad{display:none}
+.pedalSub{display:none}
+#mobileModeNote{display:none}
+#rotateHint{display:none}
+body.touch #mobileModeNote{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(2,132,199,.2);border:1.5px solid rgba(56,189,248,.75);border-radius:15px;padding:11px 13px;margin:12px 0 2px}
+#mobileModeNote .phoneIcon{flex:0 0 auto;width:52px;height:34px;border:3px solid #7dd3fc;border-radius:8px;position:relative;background:rgba(8,14,22,.65)}
+#mobileModeNote .phoneIcon:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:13px;border-radius:5px;background:#ffc440}
+#mobileModeNote .phoneIcon:after{content:"";position:absolute;right:6px;top:6px;bottom:6px;width:13px;border-radius:5px;background:#22c55e}
+#mobileModeNote b{display:block;color:#7dd3fc;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+#mobileModeNote span{display:block;color:#eef4fa;font-size:13px;line-height:1.42;margin-top:2px}
+#landscapeStartBtn{flex:0 0 auto;min-height:52px;padding:10px 14px;border:0;border-radius:12px;background:#0284c7;color:#fff;font-size:13.5px;font-weight:900;line-height:1.25}
+#landscapeStartBtn:active{background:#ffc440;color:#1a1405}
+body.touch .howGrid{display:none}
+body.touch #filmKeys{display:none!important}
+body.touch #controls{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+body.touch #btns{position:relative}
+body.touch .cbtn{border-width:2px;box-shadow:0 8px 22px rgba(0,0,0,.42);backdrop-filter:blur(5px);-webkit-user-select:none;user-select:none}
+body.touch .cbtn.on,body.touch .cbtn:active{transform:translateY(2px) scale(.98)}
+body.touch .pedalSub{display:block;font-size:8.5px;font-weight:900;letter-spacing:.08em;opacity:.86;line-height:1}
+body.touch.driving #joyBase{display:none}
+body.touch.driving #steerPad{display:flex;gap:10px;align-items:flex-end;pointer-events:auto}
+.steerBtn{width:82px;height:92px;border-radius:22px;border:2px solid rgba(255,255,255,.55);background:rgba(8,14,22,.66);color:#fff;font-size:12px;font-weight:900;letter-spacing:.07em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;touch-action:none;padding:0;box-shadow:0 10px 26px rgba(0,0,0,.46);backdrop-filter:blur(5px);-webkit-user-select:none;user-select:none}
+.steerBtn .steerArrow{font-size:44px;line-height:.82;font-weight:900;color:#ffc440}
+.steerBtn.on,.steerBtn:active{background:#ffc440;color:#1a1405;border-color:#fff3c4;transform:translateY(2px) scale(.98)}
+.steerBtn.on .steerArrow,.steerBtn:active .steerArrow{color:#1a1405}
+body.touch.driving #btns{grid-template-columns:62px 62px 88px;grid-template-rows:52px 88px;grid-template-areas:"horn action boost" "brake brake race";gap:8px}
+body.touch.driving #hornBtn{grid-area:horn}
+body.touch.driving #actionBtn{grid-area:action}
+body.touch.driving #boostBtn{grid-area:boost}
+body.touch.driving #brakeBtn{grid-area:brake}
+body.touch.driving #gasBtn{grid-area:race}
+body.touch.driving #runBtn,body.touch.driving #jumpBtn,body.touch.driving #fightBtn{display:none!important}
+body.touch.driving .cbtn{width:auto;height:auto;border-radius:18px;font-size:11.5px}
+body.touch.driving #gasBtn{background:linear-gradient(180deg,rgba(34,197,94,.96),rgba(21,128,61,.96));border-color:#bbf7d0;color:#04150a;font-size:16px;border-radius:22px}
+body.touch.driving #gasBtn .ic{font-size:24px}
+body.touch.driving #gasBtn.on,body.touch.driving #gasBtn:active{background:#ffc440;border-color:#fff3c4}
+body.touch.driving #brakeBtn{background:linear-gradient(180deg,rgba(220,38,38,.94),rgba(153,27,27,.94));border-color:#fecaca;color:#fff;font-size:15px;border-radius:22px}
+body.touch.driving #brakeBtn .ic{font-size:20px}
+body.touch.driving #brakeBtn.on,body.touch.driving #brakeBtn:active{background:#fff;color:#991b1b;border-color:#fff}
+body.touch.driving #boostBtn{background:linear-gradient(180deg,rgba(249,115,22,.96),rgba(194,65,12,.96));border-color:#fed7aa;color:#fff;font-size:13px}
+body.touch.driving #boostBtn.on{background:#38bdf8;color:#082f49;border-color:#e0f2fe}
+body.touch.driving #actionBtn{background:rgba(8,14,22,.78);border-color:rgba(255,196,64,.85);color:#fff;font-size:11px}
+body.touch.driving #actionBtn.ready{background:#22c55e;color:#04150a}
+body.touch.onFoot #steerPad{display:none}
+body.touch.onFoot #joyBase{width:122px;height:122px;border-width:2.5px;background:rgba(8,14,22,.5);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+body.touch.onFoot #joyKnob{width:54px;height:54px;background:rgba(255,255,255,.94)}
+body.touch.onFoot #joyBase:before{content:"CHALO";position:absolute;left:50%;top:7px;transform:translateX(-50%);font-size:9px;font-weight:900;letter-spacing:.14em;color:#cfe3f5}
+body.touch.onFoot #btns{grid-template-columns:66px 82px;grid-template-rows:58px 58px;grid-template-areas:"horn jump" "run action";gap:8px}
+body.touch.onFoot #hornBtn{grid-area:horn}
+body.touch.onFoot #jumpBtn{grid-area:jump}
+body.touch.onFoot #runBtn{grid-area:run}
+body.touch.onFoot #actionBtn{grid-area:action}
+body.touch.onFoot #gasBtn,body.touch.onFoot #brakeBtn,body.touch.onFoot #boostBtn{display:none!important}
+body.touch.onFoot .cbtn{width:auto;height:auto;border-radius:18px;font-size:11.5px}
+body.touch.onFoot #actionBtn{background:rgba(255,196,64,.96);color:#1a1405;border-color:#fff3c4;font-size:12.5px}
+body.touch.onFoot #actionBtn.ready{background:#22c55e;color:#04150a}
+body.touch.onFoot #runBtn.on{background:#38bdf8;color:#082f49;border-color:#e0f2fe}
+body.touch #fightBtn{position:absolute;right:0;bottom:calc(100% + 9px);width:82px;height:62px;border-radius:18px;background:rgba(198,40,40,.94);border-color:#fecaca;color:#fff;font-size:13px;z-index:3}
+body.touch #topBtns .tbtn.extra#missionBtn{display:block}
+body.touch #missionBox{cursor:pointer}
+body.touch.driving #speedo{width:122px;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:7px 9px 8px}
+body.touch.driving #warnSign{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(316px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.touch.driving #prompt{bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:13px;padding:8px 16px}
+body.touch.driving #toast{bottom:calc(212px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.touch.driving #dialogue{bottom:calc(252px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.touch.onFoot #prompt{bottom:calc(154px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:13px;padding:8px 16px}
+body.touch.onFoot #toast{bottom:calc(202px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#rotateHint{position:fixed;z-index:26;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(430px,calc(100vw - 24px));align-items:center;gap:10px;background:rgba(7,47,84,.96);border:2px solid #38bdf8;border-radius:16px;padding:10px 12px;box-shadow:0 14px 36px rgba(0,0,0,.55);pointer-events:auto}
+body.touch.portrait.gameOn:not(.rotateDismissed) #rotateHint{display:flex}
+body.preStart #rotateHint,body.filmOn #rotateHint{display:none!important}
+#rotateHint .rotatePhone{flex:0 0 auto;width:44px;height:28px;border:3px solid #7dd3fc;border-radius:7px;position:relative}
+#rotateHint .rotatePhone:before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:10px;border-radius:4px;background:#ffc440}
+#rotateHint .rotatePhone:after{content:"";position:absolute;right:5px;top:4px;bottom:4px;width:10px;border-radius:4px;background:#22c55e}
+#rotateHintText{flex:1;min-width:0;font-size:12.5px;font-weight:800;line-height:1.35;color:#e0f2fe}
+#rotateHintText b{display:block;color:#fff;font-size:13.5px}
+#rotateNowBtn{flex:0 0 auto;min-height:48px;padding:9px 11px;border:0;border-radius:11px;background:#ffc440;color:#1a1405;font-size:12px;font-weight:900;line-height:1.2}
+#rotateCloseBtn{flex:0 0 auto;width:38px;height:48px;border:1.5px solid rgba(255,255,255,.5);border-radius:11px;background:transparent;color:#fff;font-size:18px;font-weight:900;padding:0}
+@media (max-width:640px) and (orientation:portrait){
+ body.touch #startOverlay .routeStrip{display:none}
+ body.touch #mobileModeNote{gap:9px;padding:9px 10px;margin-top:10px;flex-wrap:nowrap;align-items:center}
+ body.touch #mobileModeNote .phoneIcon{width:42px;height:28px}
+ body.touch #mobileModeNote span{font-size:12px;line-height:1.35}
+ body.touch #landscapeStartBtn{width:auto;min-height:48px;padding:8px 10px;font-size:12px}
+ body.touch #startBtn{position:static;margin-top:10px}
+ body.touch.driving #btns{grid-template-columns:54px 58px 78px;grid-template-rows:52px 92px;gap:7px}
+ .steerBtn{width:68px;height:92px;border-radius:20px}
+ .steerBtn .steerArrow{font-size:38px}
+ body.touch.driving #steerPad{gap:8px}
+ body.touch #mobileModeNote{align-items:stretch;flex-wrap:wrap}
+ #landscapeStartBtn{width:100%}
+ #rotateHint{top:calc(110px + env(safe-area-inset-top,0px));padding:8px 10px;gap:8px;border-radius:14px}
+ #rotateHint .rotatePhone{width:36px;height:24px}
+ #rotateHintText{font-size:11.5px;line-height:1.3}
+ #rotateHintText b{font-size:13px}
+ #rotateNowBtn{min-height:44px;padding:7px 9px;font-size:11px}
+ #rotateCloseBtn{width:34px;height:44px}
+ body.touch.portrait.gameOn:not(.rotateDismissed) #topBtns{top:198px}
+ body.touch.portrait.gameOn:not(.rotateDismissed) #minimapWrap{top:198px}
+ body.touch.portrait.gameOn:not(.rotateDismissed) #locBar{top:270px}
+}
+@media (max-width:380px) and (orientation:portrait){
+ body.touch.driving #btns{grid-template-columns:48px 52px 68px;grid-template-rows:50px 86px;gap:6px}
+ .steerBtn{width:58px;height:86px;font-size:10.5px}
+ body.touch.driving #steerPad{gap:6px}
+ body.touch.onFoot #joyBase{width:108px;height:108px}
+ body.touch.onFoot #btns{grid-template-columns:58px 74px}
+}
+@media (orientation:landscape) and (max-height:560px){
+ body.touch #topbar{padding:5px max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px))}
+ body.touch #missionBox{width:min(258px,36vw);padding:5px 8px 6px}
+ body.touch #missionText{font-size:12px}
+ body.touch #missionDo{font-size:10px;line-height:1.25}
+ body.touch #missionProgress{display:none}
+ body.touch #stats{flex-direction:row;align-items:center}
+ body.touch #stats .pill:nth-child(3){display:none}
+ body.touch #minimapWrap{width:58px;height:58px;top:88px;left:max(8px,env(safe-area-inset-left,0px))}
+ body.touch #locBar{display:none}
+ body.touch #topBtns{top:42px;right:max(8px,env(safe-area-inset-right,0px));flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:58vw;gap:4px}
+ body.touch #topBtns .tbtn{min-height:32px;height:32px;font-size:9.5px;padding:0 8px}
+ body.touch #controls{padding-top:6px;padding-bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.touch.driving #btns{grid-template-columns:58px 62px 86px;grid-template-rows:46px 76px;gap:7px}
+ .steerBtn{width:76px;height:76px;border-radius:20px}
+ .steerBtn .steerArrow{font-size:38px}
+ body.touch.onFoot #joyBase{width:104px;height:104px}
+ body.touch.onFoot #joyKnob{width:46px;height:46px}
+ body.touch.onFoot #btns{grid-template-columns:60px 78px;grid-template-rows:50px 50px;gap:7px}
+ body.touch #fightBtn{width:78px;height:54px}
+ body.touch.driving #speedo{width:112px;bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 8px 7px}
+ body.touch.driving #speedNum{font-size:19px}
+ body.touch.driving #fuelRange{display:none}
+ body.touch.driving #warnSign{bottom:calc(268px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.touch.driving #prompt{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.touch.driving #toast{bottom:calc(184px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.touch.driving #dialogue{bottom:calc(218px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.touch.onFoot #prompt{bottom:calc(126px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.touch #taskBanner{top:48px;width:min(360px,52vw)}
+ body.touch #turnBanner{top:104px}
+ body.touch #raceHud{top:48px}
+ body.touch #mobileModeNote{padding:8px 10px;margin-top:8px}
+ body.touch #mobileModeNote span{font-size:12px}
+ #landscapeStartBtn{min-height:44px}
+ .mapWrap{flex-direction:row}
+ #mapCanvasWrap{flex:1.6 1 0;width:auto;min-height:0}
+ #placePanel{width:262px;flex:0 0 262px;min-height:0}
+ #placeList{grid-template-columns:1fr}
+ .mapHead p{display:none}
+ #routeBar{padding:6px 9px}
+}
+@media (prefers-reduced-motion:reduce){body.touch .cbtn,body.touch .steerBtn{transition:none}}
+
 </style>
 </head>
-<body class="preStart">
+<body class="preStart onFoot">
 <div id="game"></div>
 <div id="errBox"></div>
 
@@ -715,6 +870,8 @@ body.preStart #warnSign,body.filmOn #warnSign{display:none!important}
   <button class="tbtn extra" id="missionBtn" type="button">MISSION (Q)</button>
   <button class="tbtn extra" id="camBtn" type="button">CAMERA (C)</button>
   <button class="tbtn extra" id="shareBtn" type="button">SHARE KARO</button>
+  <button class="tbtn extra" id="landscapeBtn" type="button">LANDSCAPE MODE</button>
+  <button class="tbtn extra" id="roadBtn" type="button">SADAK PAR WAPAS (R)</button>
   <button class="tbtn extra" id="helpBtn" type="button">KEYBOARD (?)</button>
 </div>
 
@@ -728,17 +885,28 @@ body.preStart #warnSign,body.filmOn #warnSign{display:none!important}
 <div id="speedo"><div id="speedNum">0</div><div id="speedUnit">KM/H</div><div id="boostWrap"><div id="boostFill"></div></div><div id="boostLbl">SPACE DABAO, BOOST 400</div><div id="fuelRow"><svg id="fuelIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M14 9h2a2 2 0 0 1 2 2v4a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L19 6"/><path d="M7 7h4v4H7z"/></svg><div id="fuelLbl">PETROL 65%</div></div><div id="fuelWrap"><div id="fuelFill"></div></div><div id="fuelRange">&#8776; 15 KM CHALEGI</div><div id="halatRow"><div id="halatLbl">GAADI HALAT 100%</div></div><div id="halatWrap"><div id="halatFill"></div></div></div>
 
 <div id="controls">
+  <div id="steerPad" aria-label="Steering">
+    <button class="steerBtn" id="steerLeftBtn" type="button" aria-label="Baayein steering"><span class="steerArrow">&#8249;</span>LEFT</button>
+    <button class="steerBtn" id="steerRightBtn" type="button" aria-label="Daahine steering"><span class="steerArrow">&#8250;</span>RIGHT</button>
+  </div>
   <div id="joyBase"><div id="joyKnob"></div></div>
   <div id="btns">
-    <button class="cbtn" id="hornBtn" type="button"><span class="ic">&#128266;</span>HORN<span class="keyHint">H</span></button>
+    <button class="cbtn" id="hornBtn" type="button"><span class="ic">&#9834;</span>HORN<span class="keyHint">H</span></button>
     <button class="cbtn" id="runBtn" type="button"><span class="ic">&#9889;</span>DAUDO<span class="keyHint">SPACE</span></button>
     <button class="cbtn" id="jumpBtn" type="button"><span class="ic">&#11014;</span>KOODO<span class="keyHint">U</span></button>
-    <button class="cbtn boost" id="boostBtn" type="button"><span class="ic">&#128640;</span>BOOST<span class="keyHint">SPACE</span></button>
-    <button class="cbtn" id="brakeBtn" type="button"><span class="ic">&#9632;</span>BRAKE<span class="keyHint">S / B</span></button>
-    <button class="cbtn" id="gasBtn" type="button"><span class="ic">&#9650;</span>RACE<span class="keyHint">W</span></button>
-    <button class="cbtn" id="fightBtn" type="button" style="display:none"><span class="ic">&#127919;</span>GOLI<span class="keyHint">F</span></button>
+    <button class="cbtn boost" id="boostBtn" type="button"><span class="ic">&#187;</span>BOOST<span class="pedalSub">SPEED 400</span><span class="keyHint">SPACE</span></button>
+    <button class="cbtn" id="brakeBtn" type="button"><span class="ic">&#9632;</span>BRAKE<span class="pedalSub">ROKO, PEECHE</span><span class="keyHint">S / B</span></button>
+    <button class="cbtn" id="gasBtn" type="button"><span class="ic">&#9650;</span>RACE<span class="pedalSub">SPEED BADHAO</span><span class="keyHint">W</span></button>
+    <button class="cbtn" id="fightBtn" type="button" style="display:none"><span class="ic">&#9673;</span>GOLI<span class="keyHint">F</span></button>
     <button class="cbtn big" id="actionBtn" type="button"><span class="ic">&#9995;</span><span id="actionLbl">ACTION</span><span class="keyHint">E</span></button>
   </div>
+</div>
+
+<div id="rotateHint" role="status">
+  <div class="rotatePhone" aria-hidden="true"></div>
+  <div id="rotateHintText"><b>Phone horizontal ghumao</b>Landscape me steering aur pedal aaram se chalenge.</div>
+  <button id="rotateNowBtn" type="button">LANDSCAPE<br>MODE</button>
+  <button id="rotateCloseBtn" type="button" aria-label="Portrait me khelo">&#215;</button>
 </div>
 
 <div id="keyBar" aria-hidden="true">
@@ -780,7 +948,7 @@ body.preStart #warnSign,body.filmOn #warnSign{display:none!important}
 
 <div class="overlay" id="startOverlay">
   <div class="card">
-    <div class="kicker">KhelAdda Computer Game, Single Player</div>
+    <div class="kicker">KhelAdda Game, Single Player</div>
     <h1>PURNIA <span class="y">FREE ROAM</span></h1>
     <p class="sub">Game <b>Zero Mile Chowk</b> se shuru hoga. Dahine <b>bada mandir</b> aur <b>Patna four lane highway</b>, baayein <b>Khagaria single road</b>, seedha saamne <b>six lane road</b> se Gulabbagh Marketing Yard, Sonauli Chowk, petrol pump, Lakripatty aur poora sheher. Aur <b>bypass road</b> pakdo to Maranga Mor, Chunapur gaon hote hue karib <b>9 km door bada Purnea Airport</b>, neela welcome gate, police checking, military camp aur Bihar Bengal ka bada runway, jahan bade jet udte utarte rehte hain. Peeche camera sheher dikha raha hai, neeche Play dabao aur chal padho.</p>
     <div class="routeStrip" aria-label="Zero Mile se Madhubani tak ka rasta">
@@ -793,6 +961,11 @@ body.preStart #warnSign,body.filmOn #warnSign{display:none!important}
       <div><b>1. Mission Kya Hai</b>Zero Mile par ek <b>neeli file</b> giri hai. Us par likha hai PakkiRegistry, Madhubani. Tumhe file poore sheher se hote hue <b>Madhubani pahunchaani hai</b>. Kul 11 chhote task hain, inaam 6000 rupaye. Uske baad <b>dusra mission</b> khulega, Katihar Mor se baayein <b>Golambar</b>, upar <b>highway</b>, phir baayein <b>Panorama Group project</b>, inaam 8000 rupaye. Phir <b>teesra fighting mission</b>, Ford Company stall se <b>banduk</b> uthao, <b>F dabakar goli</b> chalao, gundo ko harao, samaan drop karo, <b>hurray</b> aur sikke credit, phir bandhe logo ko bachao.</div>
       <div><b>2. Har Task Me Kya Karna Hai</b>Screen ke upar chhota peela card hamesha batayega, <b>kahan jana hai</b> aur <b>wahan kya karna hai</b>. Peela nishaan mission ki jagah hai, neeli line sadak ka rasta dikhayegi.</div>
       <div><b>3. Jagah Par Pahunch Kar</b>Card <b>hara ho jayega</b> aur chhota sa likha aayega, <b>E dabao</b> ya <b>H horn bajao</b> ya <b>peele gole me ghuso</b>. Bas wahi karo, task poora ho jayega. Samajh na aaye to <b>Q dabao</b>, wahi task studio awaaz me phir samjhaya jayega.</div>
+    </div>
+    <div id="mobileModeNote">
+      <div class="phoneIcon" aria-hidden="true"></div>
+      <div><b>Mobile Game Mode</b><span>Play dabate hi phone horizontal hoga. LEFT RIGHT steering, RACE, BRAKE aur BOOST pedal milenge.</span></div>
+      <button id="landscapeStartBtn" type="button">Landscape Mode</button>
     </div>
     <button class="bigBtn" id="startBtn" type="button">&#9654; MISSION FILM DEKHO, STUDIO AWAAZ KE SAATH (Enter)</button>
     <div class="filmNote">Pehle 42 second ki mission film chalegi, studio awaaz ke saath. Camera asli game ke sheher me har mission jagah par jayega, awaaz saaf batayegi kahan jana hai aur wahan kya karna hai, dusre mission Panorama Project aur teesre fighting mission ki jhalak bhi dikhegi. Teesra mission shuru hone par uski alag chhoti film chalegi, banduk, gunde, samaan drop aur bachao ke saath. Film khatm hote hi game Zero Mile se apne aap shuru ho jayega. Game me har naya task wahi studio awaaz tafseel se samjhayegi.</div>
@@ -901,12 +1074,12 @@ body.preStart #warnSign,body.filmOn #warnSign{display:none!important}
         <tr><td>Enter</td><td>Baat aage padho, ya Action</td></tr>
       </table></div>
       <div><h3>Gaadi</h3><table>
-        <tr><td>W / Upar Arrow</td><td>Race, aage badho</td></tr>
-        <tr><td>S / Neeche Arrow</td><td>Brake, phir peeche</td></tr>
-        <tr><td>A D / Baayein Dahine</td><td>Steering ghumao</td></tr>
-        <tr><td>Space ya Shift</td><td>Boost 400 tak, petrol zyada khayega</td></tr>
+        <tr><td>W / Upar Arrow</td><td>Race, aage badho. W chhodne par gaadi ekdum nahi rukegi, glide karke dheere slow hogi</td></tr>
+        <tr><td>S / Neeche Arrow</td><td>Strong brake, rukne ke baad peeche</td></tr>
+        <tr><td>A D / Baayein Dahine</td><td>Steering ghumao, dheere pura mod, tez speed par stable lane change</td></tr>
+        <tr><td>Space ya Shift</td><td>Boost 400 tak, petrol zyada khayega. Space chhodne par speed ekdum nahi giregi, gaadi glide karke dheere normal speed par aayegi</td></tr>
         <tr><td>E pump par</td><td>Petrol kilometre ke hisaab se katega, display par kitne kilometre bacha hai dikhega. Pump par ruk kar E dabao, petrol bhar jayega aur gaadi theek ho jayegi</td></tr>
-        <tr><td>B</td><td>Hand brake, turant roko</td></tr>
+        <tr><td>B</td><td>Hard brake, bahut jaldi roko</td></tr>
         <tr><td>H</td><td>Horn</td></tr>
         <tr><td>E</td><td>Gaadi se utro</td></tr>
         <tr><td>R</td><td>Atak jao to sadak par wapas</td></tr>
@@ -1009,6 +1182,95 @@ function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
 function rr(a,b){return a+rnd()*(b-a);}
 function pick(arr){return arr[Math.floor(rnd()*arr.length)];}
 function angLerp(a,b,t){var d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a+d*t;}
+/* Phone pehchan: asli touch screen. Touch laptop par keyboard hi chalega,
+   isliye sirf coarse pointer ya chhoti touch screen ko mobile mana hai. */
+var IS_TOUCH=!!((window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)||
+ (("ontouchstart" in window)&&Math.min(window.innerWidth,window.innerHeight)<=560));
+/* Phone par keyboard ke naam nahi dikhenge. Jo button screen par hai,
+   mission me wahi naam aayega, taaki task bina confuse hue ho jaye. */
+function touchText(text){
+ if(!IS_TOUCH||text==null)return text;
+ return String(text)
+  .replace(/SPACE boost dabao/g,"BOOST dabao")
+  .replace(/SPACE dabane se boost milega/g,"BOOST dabane se speed milegi")
+  .replace(/SPACE dabaye rakho/g,"DAUDO dabaye rakho")
+  .replace(/SPACE boost/g,"BOOST")
+  .replace(/\bSPACE dabao/g,"BOOST dabao")
+  .replace(/\bSpace dabao/g,"BOOST dabao")
+  .replace(/\bE dabakar/g,"ACTION dabakar")
+  .replace(/\bE dabao/g,"ACTION dabao")
+  .replace(/\bE dabana/g,"ACTION dabana")
+  .replace(/\bE pump par/g,"PETROL BHARO button se")
+  .replace(/\bH horn bajao/g,"HORN dabao")
+  .replace(/\bH horn bajana/g,"HORN dabana")
+  .replace(/\bH dabakar/g,"HORN dabakar")
+  .replace(/\bH dabao/g,"HORN dabao")
+  .replace(/\bF dabakar/g,"GOLI dabakar")
+  .replace(/\bF dabao/g,"GOLI dabao")
+  .replace(/\bF goli chalao/g,"GOLI dabao")
+  .replace(/\bW chalao/g,"RACE dabao, chalao")
+  .replace(/\bW dabao/g,"RACE dabao")
+  .replace(/\bS dabao/g,"BRAKE dabao")
+  .replace(/A D se ghumao/g,"LEFT RIGHT steering se ghumao")
+  .replace(/\bQ dabane par/g,"MISSION card tap karne par")
+  .replace(/\bQ dabao/g,"MISSION card tap karo")
+  .replace(/\bM dabakar/g,"MAP dabakar")
+  .replace(/\bM dabao/g,"MAP dabao")
+  .replace(/\bM map/g,"MAP button")
+  .replace(/\bR dabao/g,"MENU me SADAK PAR dabao")
+  .replace(/\bP dabao/g,"PAUSE dabao")
+  .replace(/\bP pause karke/g,"PAUSE karke")
+  .replace(/Enter dabao ya is box ko tap karo/g,"Is box ko tap karo")
+  .replace(/SPACE DABAO, BOOST 400/g,"BOOST 400");
+}
+function syncOrientationClass(){
+ document.body.classList.toggle("touch",IS_TOUCH||window.innerWidth<=640);
+ document.body.classList.toggle("portrait",window.innerHeight>=window.innerWidth);
+ document.body.classList.toggle("landscape",window.innerWidth>window.innerHeight);
+}
+function syncControlMode(){
+ syncOrientationClass();
+ var driving=typeof player!=="undefined"&&player&&player.mode==="vehicle";
+ document.body.classList.toggle("driving",!!driving);
+ document.body.classList.toggle("onFoot",!driving);
+ document.body.classList.toggle("gameOn",typeof G!=="undefined"&&!!G&&!!G.started);
+}
+/* Play dabane par phone apne aap horizontal landscape game mode me
+   jayega. Browser fullscreen ke baad hi orientation lock deta hai,
+   isliye pehle fullscreen, phir landscape lock. Jahan browser ijazat
+   nahi dega, wahan bade button portrait me bhi chalenge aur ghumane
+   ka saaf ishara dikhega. Game kabhi atke ga nahi. */
+function enterMobileGameMode(){
+ if(!IS_TOUCH)return;
+ document.body.classList.remove("rotateDismissed");
+ syncControlMode();
+ function lockLandscape(){
+  try{
+   if(screen.orientation&&screen.orientation.lock){
+    var lp=screen.orientation.lock("landscape");
+    if(lp&&lp.catch)lp.catch(function(){});
+   }
+  }catch(e){}
+ }
+ try{
+  var el=document.documentElement;
+  if(document.fullscreenElement){lockLandscape();return;}
+  var req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(req){
+   var fp=req.call(el);
+   if(fp&&fp.then)fp.then(lockLandscape,lockLandscape);
+   else setTimeout(lockLandscape,120);
+  }else lockLandscape();
+ }catch(e){lockLandscape();}
+}
+function leaveMobileGameMode(){
+ try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
+ try{
+  if(document.fullscreenElement&&document.exitFullscreen){
+   var xp=document.exitFullscreen();if(xp&&xp.catch)xp.catch(function(){});
+  }
+ }catch(e){}
+}
 
 /* ---------- World data, layout from the Purnia map ---------- */
 var WORLD={x:1450,z:2825};
@@ -1399,13 +1661,22 @@ sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.7;sun.shadow.radius=5;
 scene.add(sun);scene.add(sun.target);
 var fill=new THREE.DirectionalLight(0xbcd8ff,0.5);fill.position.set(-400,300,-500);scene.add(fill);
 var rim=new THREE.DirectionalLight(0xffd9a0,0.45);rim.position.set(300,220,600);scene.add(rim);
-window.addEventListener("resize",function(){
- camera.aspect=window.innerWidth/window.innerHeight;
- camera.fov=camera.aspect<0.75?82:(camera.aspect<1.1?74:64);
+function handleResize(){
+ var w=window.innerWidth,h=window.innerHeight;
+ camera.aspect=w/Math.max(1,h);
+ camera.fov=camera.aspect<0.75?80:(camera.aspect<1.1?72:64);
  camera.updateProjectionMatrix();
- renderer.setSize(window.innerWidth,window.innerHeight);
- renderer.setPixelRatio(isSoftwareGL?0.55:Math.min(window.devicePixelRatio||1,1.5));
+ renderer.setSize(w,h);
+ renderer.setPixelRatio(isSoftwareGL?0.55:Math.min(window.devicePixelRatio||1,IS_TOUCH?1.35:1.5));
+ syncControlMode();
+}
+window.addEventListener("resize",handleResize);
+window.addEventListener("orientationchange",function(){
+ setTimeout(handleResize,60);setTimeout(handleResize,320);
 });
+document.addEventListener("fullscreenchange",function(){setTimeout(handleResize,60);});
+if(window.visualViewport)window.visualViewport.addEventListener("resize",handleResize);
+syncOrientationClass();
 
 /* ---------- Canvas textures ---------- */
 function canvasTex(w,h,draw){
@@ -5486,7 +5757,8 @@ markerLabel.renderOrder=20;
 marker.add(markerLabel);
 var lastMarkerLabel={main:"FILE UTHAO",sub:"Peele gole me ghuso",green:false};
 function setMarkerLabel(main,sub,green){
- lastMarkerLabel={main:main,sub:sub||"",green:!!green};
+ main=touchText(main);sub=touchText(sub||"");
+ lastMarkerLabel={main:main,sub:sub,green:!!green};
  var g=markerLabelCanvas.getContext("2d"),w=640,h=160;
  g.clearRect(0,0,w,h);
  g.fillStyle=green?"#16a34a":"#ffc440";
@@ -5614,7 +5886,7 @@ function resetFight(){
 function updateFightHUD(){
  var pill=$("fightPill"),btn=$("fightBtn");
  if(pill)pill.style.display=FIGHT.gun?"block":"none";
- if(btn)btn.style.display=FIGHT.gun?"block":"none";
+ if(btn)btn.style.display=FIGHT.gun?"flex":"none";
  if(FIGHT.gun){
   $("healthNum").textContent=Math.max(0,Math.round(FIGHT.health));
   $("ammoNum").textContent=FIGHT.ammo;
@@ -5768,7 +6040,7 @@ playerMesh.position.set(player.x,0,player.z);
 
 var toastTimer=null;
 function toast(text,ms){
- var el=$("toast");el.textContent=text;el.classList.add("show");
+ var el=$("toast");el.textContent=touchText(text);el.classList.add("show");
  clearTimeout(toastTimer);
  /* Chhota likha aayega, phir chala jayega. Lamba sandesh bhi
     screen par chipka nahi rahega. */
@@ -5779,7 +6051,7 @@ function dialogue(lines){dlgQueue=dlgQueue.concat(lines);showNextDlg();}
 function showNextDlg(){
  if(!dlgQueue.length){$("dialogue").classList.remove("show");return;}
  var d=dlgQueue.shift();
- $("dlgName").textContent=d[0];$("dlgText").textContent=d[1];
+ $("dlgName").textContent=d[0];$("dlgText").textContent=touchText(d[1]);
  $("dialogue").classList.add("show");dlgTimer=5.5;
 }
 $("dialogue").addEventListener("click",showNextDlg);
@@ -5792,8 +6064,8 @@ function updateHUD(){
 var taskBannerTimer=null;
 function showTaskBanner(title,sub,green,ms){
  var el=$("taskBanner");
- $("taskBannerTitle").textContent=title;
- $("taskBannerSub").textContent=sub||"";
+ $("taskBannerTitle").textContent=touchText(title);
+ $("taskBannerSub").textContent=touchText(sub||"");
  el.classList.toggle("green",!!green);
  el.classList.add("show");
  clearTimeout(taskBannerTimer);
@@ -5811,9 +6083,9 @@ function expandMissionCard(ms){
 }
 function setMissionCard(title,goal,doHtml,stageIdx,totalTasks){
  expandMissionCard(8000);
- $("missionTitle").textContent=title;
- $("missionText").textContent=goal;
- $("missionDo").innerHTML=doHtml||"";
+ $("missionTitle").textContent=touchText(title);
+ $("missionText").textContent=touchText(goal);
+ $("missionDo").innerHTML=touchText(doHtml||"");
  $("missionBox").classList.remove("arrived");
  G.arrivedNow=false;
  var bar=$("missionProgress");
@@ -6076,6 +6348,10 @@ var STAGES=[
 ];
 var CLOCKS=["Subah 8:10","Subah 8:32","Subah 8:55","Subah 9:18","Subah 9:42","Subah 10:05","Subah 10:28","Subah 10:46","Subah 11:02","Subah 11:18","Subah 11:35","Dopahar 12:20","Dopahar 12:45","Dopahar 1:10","Dopahar 1:35","Dopahar 2:00","Dopahar 2:25","Dopahar 2:50","Shaam 4:10","Shaam 4:35","Shaam 5:00","Shaam 5:25","Shaam 5:50","Shaam 6:15","Shaam 6:40","Shaam 7:05","Shaam 7:30"];
 function stageDoHtml(s){
+ if(IS_TOUCH)return s.doText
+  .replace("{E}",keyChip("ACTION dabao"))
+  .replace("{H}",keyChip("HORN dabao"))
+  .replace("{F}",keyChip("GOLI dabao"));
  return s.doText.replace("{E}",keyChip("E dabao")).replace("{H}",keyChip("H dabao")).replace("{F}",keyChip("F dabao"));
 }
 function setStage(n,quiet){
@@ -6574,9 +6850,9 @@ function showFilmScene(idx,seek){
  else bag.visible=false;
  $("filmKicker").textContent=sc.kicker;
  $("filmTitle").innerHTML=sc.title;
- $("filmPlace").textContent=sc.place;
- $("filmAction").innerHTML=sc.action;
- $("filmSay").textContent=sc.short||sc.say;
+ $("filmPlace").textContent=touchText(sc.place);
+ $("filmAction").innerHTML=touchText(sc.action);
+ $("filmSay").textContent=touchText(sc.short||sc.say);
  $("filmKeys").classList.toggle("show",!!sc.keys);
  $("filmSceneCount").textContent="Scene "+(idx+1)+" / "+filmScenes().length;
  $("filmPrevBtn").disabled=idx===0;
@@ -6773,9 +7049,9 @@ function filmCamera(dt,t){
 $("filmNextBtn").addEventListener("click",filmNext);
 $("filmPrevBtn").addEventListener("click",function(){showFilmScene(FILM.idx-1);});
 $("filmPauseBtn").addEventListener("click",filmTogglePause);
-$("filmSkipBtn").addEventListener("click",endFilm);
+$("filmSkipBtn").addEventListener("click",function(){enterMobileGameMode();endFilm();});
 $("filmSoundBtn").addEventListener("click",filmToggleSound);
-$("directBtn").addEventListener("click",function(){startGame(true);});
+$("directBtn").addEventListener("click",function(){enterMobileGameMode();startGame(true);});
 $("filmBtn").addEventListener("click",function(){startFilm("pause");});
 $("mission2PauseBtn").addEventListener("click",function(){initAudio();if(G.mission2Done&&!G.mission3Done)startMission3();else startMission2();});
 
@@ -6988,6 +7264,7 @@ function startRoomRace(){
  $("roomCode").value=code;
  G.roomOpen=false;$("roomOverlay").classList.add("hidden");
  $("startOverlay").classList.add("hidden");document.body.classList.remove("preStart");
+ syncControlMode();
  G.started=true;G.paused=false;G.missionActive=false;G.missionDone=false;G.roomRace=true;
  roomRivals.forEach(function(r){r.mesh.visible=true;});
  Object.keys(playerVehicles).forEach(function(k){playerVehicles[k].hiddenChoice=false;});
@@ -7085,26 +7362,50 @@ function updateGumtiTrain(dt){
 }
 
 /* ---------- Input ---------- */
-var keys={},joy={x:0,y:0,active:false},btnHold={gas:false,brake:false,run:false,boost:false};
+var keys={},joy={x:0,y:0,active:false},
+ btnHold={gas:false,brake:false,run:false,boost:false,steerLeft:false,steerRight:false};
+/* Phone pedal aur steering ka dabav. Button dabate hi jhatka nahi,
+   dabav naram tareeke se badhega aur chhodte hi naram tareeke se
+   ghatega. Isi se gaadi balance me rahegi. */
+var touchInput={steer:0,gas:0,brake:0};
+var currentMissionBtnKind=null;
+function moveToward(value,target,maxStep){
+ if(value<target)return Math.min(target,value+maxStep);
+ return Math.max(target,value-maxStep);
+}
+function resetTouchInput(){
+ btnHold.gas=false;btnHold.brake=false;btnHold.boost=false;
+ btnHold.steerLeft=false;btnHold.steerRight=false;
+ touchInput.steer=0;touchInput.gas=0;touchInput.brake=0;
+ joy.x=0;joy.y=0;joy.active=false;
+ var knob=$("joyKnob");
+ if(knob)knob.style.transform="translate(-50%,-50%)";
+ ["gasBtn","brakeBtn","boostBtn","steerLeftBtn","steerRightBtn"].forEach(function(id){
+  var el=$(id);if(el)el.classList.remove("on");
+ });
+}
 /* ---------- Laptop keyboard, total control ----------
    Every game action has a key, so the whole game can be played
    without mouse or touch. Phone joystick and buttons still work. */
 function clearKeys(){
  keys={};
- ["gasBtn","brakeBtn","boostBtn","jumpBtn","hornBtn","actionBtn"].forEach(function(id){
+ resetTouchInput();
+ ["jumpBtn","hornBtn","actionBtn"].forEach(function(id){
   var el=$(id);if(el)el.classList.remove("on");
  });
  if(!btnHold.run)$("runBtn").classList.remove("on");
 }
 function syncKeyButtons(){
  var foot=player.mode!=="vehicle";
- $("gasBtn").classList.toggle("on",!!(keys.KeyW||keys.ArrowUp||keys.Numpad8));
- $("brakeBtn").classList.toggle("on",!!(keys.KeyS||keys.ArrowDown||keys.Numpad2||keys.KeyB));
+ $("gasBtn").classList.toggle("on",btnHold.gas||!!(keys.KeyW||keys.ArrowUp||keys.Numpad8));
+ $("brakeBtn").classList.toggle("on",btnHold.brake||!!(keys.KeyS||keys.ArrowDown||keys.Numpad2||keys.KeyB));
  $("jumpBtn").classList.toggle("on",foot&&!!keys.KeyU);
- $("boostBtn").classList.toggle("on",!foot&&!!(keys.Space||keys.ShiftLeft||keys.ShiftRight||keys.Numpad0));
+ $("boostBtn").classList.toggle("on",btnHold.boost||(!foot&&!!(keys.Space||keys.ShiftLeft||keys.ShiftRight||keys.Numpad0)));
  $("runBtn").classList.toggle("on",btnHold.run||(foot&&!!(keys.Space||keys.ShiftLeft||keys.ShiftRight||keys.Numpad0)));
  $("hornBtn").classList.toggle("on",!!keys.KeyH);
  $("actionBtn").classList.toggle("on",!!keys.KeyE);
+ $("steerLeftBtn").classList.toggle("on",btnHold.steerLeft||!!(keys.KeyA||keys.ArrowLeft||keys.Numpad4));
+ $("steerRightBtn").classList.toggle("on",btnHold.steerRight||!!(keys.KeyD||keys.ArrowRight||keys.Numpad6));
  var fb=$("fightBtn");if(fb)fb.classList.toggle("on",!!keys.KeyF);
 }
 function toggleHelp(force){
@@ -7142,9 +7443,9 @@ function renderMissionList(){
   var done=G.mission3Done||i<G.stage||(G.mission1Done&&i<=M1_LAST&&!G.missionActive)||(G.mission2Done&&i<M3_FIRST&&!G.missionActive);
   if(done){li.className="done";mark="Ho gaya. ";}
   else if(G.missionActive&&i===G.stage){li.className="now";mark="Abhi ye karna hai. ";}
-  li.textContent=mark+"Mission "+ml.mission+" Task "+ml.task+": "+
+  li.textContent=touchText(mark+"Mission "+ml.mission+" Task "+ml.task+": "+
    st.goal.replace(/^[0-9]+\. /,"")+", "+st.place+". "+
-   st.doText.replace("{E}","E dabao").replace("{H}","H dabao").replace("{F}","F dabao");
+   st.doText.replace("{E}","E dabao").replace("{H}","H dabao").replace("{F}","F dabao"));
   list.appendChild(li);
  }
 }
@@ -7181,6 +7482,7 @@ function closeExitConfirm(){
  }
 }
 function exitToMenu(){
+ leaveMobileGameMode();
  G.exitOpen=false;
  $("exitOverlay").classList.add("hidden");
  stopNarration();
@@ -7453,10 +7755,20 @@ window.addEventListener("wheel",function(e){
 (function(){
  var base=$("joyBase"),knob=$("joyKnob"),pid=null;
  function setKnob(dx,dy){knob.style.transform="translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))";}
- base.addEventListener("pointerdown",function(e){pid=e.pointerId;base.setPointerCapture(pid);move(e);e.preventDefault();});
+ base.addEventListener("pointerdown",function(e){
+  if(pid!==null)return;
+  pid=e.pointerId;
+  try{base.setPointerCapture(pid);}catch(err){}
+  move(e);e.preventDefault();
+ });
  base.addEventListener("pointermove",function(e){if(e.pointerId===pid)move(e);});
- function end(e){if(e.pointerId!==pid)return;pid=null;joy.x=0;joy.y=0;joy.active=false;setKnob(0,0);}
- base.addEventListener("pointerup",end);base.addEventListener("pointercancel",end);
+ function end(e){
+  if(e.pointerId!==pid)return;
+  pid=null;joy.x=0;joy.y=0;joy.active=false;setKnob(0,0);
+ }
+ base.addEventListener("pointerup",end);
+ base.addEventListener("pointercancel",end);
+ base.addEventListener("lostpointercapture",end);
  function move(e){
   var r=base.getBoundingClientRect();
   var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
@@ -7465,29 +7777,75 @@ window.addEventListener("wheel",function(e){
   setKnob(dx,dy);joy.x=dx/max;joy.y=dy/max;joy.active=true;
  }
 })();
+/* Dabaye rakhne wale button: ungli thoda fisal jaye tab bhi button
+   chhoote ga nahi. Har button apni ungli ko pakad kar rakhega, isliye
+   LEFT steering aur RACE ek saath dab sakte hain. */
 function holdBtn(id,name){
- var el=$(id);
- el.addEventListener("pointerdown",function(e){btnHold[name]=true;el.classList.add("on");e.preventDefault();});
- ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-  el.addEventListener(ev,function(){btnHold[name]=false;el.classList.remove("on");});
+ var el=$(id),pid=null;
+ el.addEventListener("pointerdown",function(e){
+  if(pid!==null)return;
+  pid=e.pointerId;
+  try{el.setPointerCapture(pid);}catch(err){}
+  btnHold[name]=true;el.classList.add("on");
+  if(navigator.vibrate&&IS_TOUCH){try{navigator.vibrate(8);}catch(err){}}
+  e.preventDefault();
  });
+ function end(e){
+  if(e.pointerId!==pid)return;
+  pid=null;btnHold[name]=false;el.classList.remove("on");
+ }
+ el.addEventListener("pointerup",end);
+ el.addEventListener("pointercancel",end);
+ el.addEventListener("lostpointercapture",end);
+ el.addEventListener("click",function(e){e.preventDefault();});
 }
 holdBtn("gasBtn","gas");holdBtn("brakeBtn","brake");holdBtn("boostBtn","boost");
-$("runBtn").addEventListener("click",function(){
+holdBtn("steerLeftBtn","steerLeft");holdBtn("steerRightBtn","steerRight");
+/* Tap wale button dabte hi chalenge, click ka intezaar nahi hoga.
+   Click ko roka hai taaki ek tap par kaam do baar na ho jaye. */
+function tapBtn(id,fn){
+ var el=$(id);
+ el.addEventListener("pointerdown",function(e){
+  e.preventDefault();
+  if(navigator.vibrate&&IS_TOUCH){try{navigator.vibrate(8);}catch(err){}}
+  fn();
+ });
+ el.addEventListener("click",function(e){e.preventDefault();});
+}
+function pressActionButton(){
+ if(currentMissionBtnKind==="horn"){doHorn();return;}
+ if(currentMissionBtnKind==="fight"){initAudio();doShoot();return;}
+ doAction();
+}
+tapBtn("runBtn",function(){
  btnHold.run=!btnHold.run;$("runBtn").classList.toggle("on",btnHold.run);
 });
-$("jumpBtn").addEventListener("click",doJump);
-$("jumpBtn").addEventListener("pointerdown",function(){if(player.mode==="vehicle")btnHold.boost=true;});
-["pointerup","pointerleave","pointercancel"].forEach(function(ev){
- $("jumpBtn").addEventListener(ev,function(){btnHold.boost=false;});
-});
-$("actionBtn").addEventListener("click",doAction);
-$("fightBtn").addEventListener("click",function(){initAudio();doShoot();});
-$("hornBtn").addEventListener("click",doHorn);
+tapBtn("jumpBtn",doJump);
+tapBtn("actionBtn",pressActionButton);
+tapBtn("fightBtn",function(){initAudio();doShoot();});
+tapBtn("hornBtn",doHorn);
 $("missionBtn").addEventListener("click",explainMission);
-$("missionBox").addEventListener("click",function(){expandMissionCard(9000);});
+$("missionBox").addEventListener("click",function(){
+ if(IS_TOUCH&&G.started)explainMission();
+ else expandMissionCard(9000);
+});
 $("menuBtn").addEventListener("click",function(){var open=document.body.classList.toggle("menuOpen");$("menuBtn").setAttribute("aria-expanded",open?"true":"false");});
-$("prompt").addEventListener("click",function(){if(lastContext&&lastContext.kind!=="exit")doAction();});
+$("landscapeBtn").addEventListener("click",function(){enterMobileGameMode();});
+$("roadBtn").addEventListener("click",function(){
+ document.body.classList.remove("menuOpen");resetToRoad();
+});
+$("landscapeStartBtn").addEventListener("click",function(){enterMobileGameMode();});
+$("rotateNowBtn").addEventListener("click",function(){enterMobileGameMode();});
+$("rotateCloseBtn").addEventListener("click",function(){
+ document.body.classList.add("rotateDismissed");
+});
+$("prompt").addEventListener("click",function(){
+ if(currentMissionBtnKind==="horn"||currentMissionBtnKind==="fight")pressActionButton();
+ else if(lastContext&&lastContext.kind!=="exit")doAction();
+});
+["controls","topBtns","rotateHint"].forEach(function(id){
+ $(id).addEventListener("contextmenu",function(e){e.preventDefault();});
+});
 $("mapBtn").addEventListener("click",toggleMap);
 $("closeMapBtn").addEventListener("click",toggleMap);
 $("camBtn").addEventListener("click",cycleCam);
@@ -7499,23 +7857,23 @@ $("mapExitBtn").addEventListener("click",function(){openExitConfirm("map");});
 $("filmExitBtn").addEventListener("click",function(){openExitConfirm("film");});
 $("exitYesBtn").addEventListener("click",exitToMenu);
 $("exitNoBtn").addEventListener("click",closeExitConfirm);
-$("resumeBtn").addEventListener("click",function(){togglePause(false);});
+$("resumeBtn").addEventListener("click",function(){enterMobileGameMode();togglePause(false);});
 $("helpBtn").addEventListener("click",function(){toggleHelp(true);});
 $("closeHelpBtn").addEventListener("click",function(){toggleHelp(false);});
 $("restartBtn").addEventListener("click",function(){$("pauseOverlay").classList.add("hidden");resetGame(true);});
 $("againBtn").addEventListener("click",function(){$("endOverlay").classList.add("hidden");resetGame(true);});
-$("mission2Btn").addEventListener("click",function(){initAudio();if(endMode==="mission2")startMission3();else startMission2();});
+$("mission2Btn").addEventListener("click",function(){enterMobileGameMode();initAudio();if(endMode==="mission2")startMission3();else startMission2();});
 $("continueBtn").addEventListener("click",function(){
  stopNarration();
  $("endOverlay").classList.add("hidden");
  spawnPassenger();
  toast("Sawari peele nishaan par khadi hai. Agla mission chahiye to P pause karke agla mission dabao",4600);
 });
-$("startBtn").addEventListener("click",function(){startFilm("start");});
-$("freeBtn").addEventListener("click",function(){startGame(false);});
+$("startBtn").addEventListener("click",function(){enterMobileGameMode();startFilm("start");});
+$("freeBtn").addEventListener("click",function(){enterMobileGameMode();startGame(false);});
 $("roomBtn").addEventListener("click",function(){toggleRoom(true);});
 $("closeRoomBtn").addEventListener("click",function(){toggleRoom(false);});
-$("startRoomBtn").addEventListener("click",startRoomRace);
+$("startRoomBtn").addEventListener("click",function(){enterMobileGameMode();startRoomRace();});
 $("newRoomCodeBtn").addEventListener("click",function(){
  var words=["PURNIA","GULAB","ZERO","RAMBAGH","KASBA","JUNCTION"];
  $("roomCode").value=words[Math.floor(Math.random()*words.length)]+Math.floor(10+Math.random()*90);
@@ -7523,15 +7881,24 @@ $("newRoomCodeBtn").addEventListener("click",function(){
 });
 buildPickers();
 (function(){
- var dragging=false,lx=0,ly=0;
- renderer.domElement.addEventListener("pointerdown",function(e){dragging=true;lx=e.clientX;ly=e.clientY;});
+ var dragging=false,lx=0,ly=0,dragPid=null;
+ renderer.domElement.addEventListener("pointerdown",function(e){
+  if(dragging)return;
+  dragging=true;dragPid=e.pointerId;lx=e.clientX;ly=e.clientY;
+ });
  window.addEventListener("pointermove",function(e){
-  if(!dragging)return;
-  cam.yaw-=(e.clientX-lx)*0.0052;
-  cam.pitch=clamp(cam.pitch+(e.clientY-ly)*0.004,0.08,1.15);
+  if(!dragging||e.pointerId!==dragPid)return;
+  var sens=IS_TOUCH?0.0042:0.0052;
+  cam.yaw-=(e.clientX-lx)*sens;
+  cam.pitch=clamp(cam.pitch+(e.clientY-ly)*0.0034,IS_TOUCH?0.16:0.08,IS_TOUCH?0.82:1.15);
   lx=e.clientX;ly=e.clientY;
  });
- window.addEventListener("pointerup",function(){dragging=false;});
+ function endDrag(e){
+  if(e.pointerId!==dragPid)return;
+  dragging=false;dragPid=null;
+ }
+ window.addEventListener("pointerup",endDrag);
+ window.addEventListener("pointercancel",endDrag);
 })();
 function cycleCam(){
  cam.mode=(cam.mode+1)%CAM_DISTS.length;
@@ -7736,8 +8103,9 @@ function contextAction(){
   if(pump.place&&pump.dist<72)
    return{kind:"refill",label:"PETROL BHARO",
     prompt:"E dabao, petrol bharo. Tank "+Math.round(player.vehicle.fuel||0)+" percent"};
-  var slow=!player.vehicle||Math.abs(player.vehicle.speed)<4;
-  return{kind:"exit",label:"UTARO",prompt:slow?"E dabao, gaadi se utro":null};
+  /* UTARO button screen par saaf dikhta hai, isliye gaadi chalate
+     time beech me baar baar prompt nahi aayega. */
+  return{kind:"exit",label:"UTARO",prompt:null};
  }
  var v=nearestVehicle(),tv=nearestTrafficVehicle();
  var vd=v?dist2(v.x,v.z,player.x,player.z):1e9;
@@ -7781,7 +8149,9 @@ function doAction(){
  }else if(ctx.kind==="refill"){
   refillFuel();
  }else if(ctx.kind==="exit"){
-  exitVehicle();
+  if(player.vehicle&&Math.abs(player.vehicle.speed)>14){
+   toast("Pehle brake dabakar gaadi slow karo, phir gaadi se utro",2600);sfx("thud");
+  }else exitVehicle();
  }else if(ctx.kind==="burnt"){
   toast("Ye gaadi jal gayi hai, chalegi nahi. Dusri gaadi ke paas jao, E dabao",3400);sfx("thud");
  }else if(ctx.kind==="traffic"){
@@ -7809,8 +8179,11 @@ function doAction(){
  }
 }
 function enterVehicle(v,tookFromRoad){
+ resetTouchInput();btnHold.run=false;$("runBtn").classList.remove("on");
  player.mode="vehicle";player.vehicle=v;v.parked=false;
+ syncControlMode();
  v.slideX=0;v.slideZ=0;v.spin=0;v.shock=0;v.y=0;v.vy=0;v.airT=0;v.flipX=0;v.flipZ=0;v.tumbleDur=0;v.mesh.rotation.x=0;v.mesh.rotation.z=0;
+ v.throttleSm=0;v.steerSm=0;v.prevSpeed=v.speed;
  resolveCollisions(v,v.radius*0.6);
  player.x=v.x;player.z=v.z;player.heading=v.heading;
  cam.yaw=v.heading+Math.PI;
@@ -7820,7 +8193,8 @@ function enterVehicle(v,tookFromRoad){
  backpack.visible=false;
  dlgQueue=[];$("dialogue").classList.remove("show");
  toast((tookFromRoad?"Driver utar gaya, ":"")+v.label+
-  " tumhari hai. W chalao, SPACE boost, E utro",2800);
+  (IS_TOUCH?" tumhari hai. RACE dabao, LEFT RIGHT steering, BOOST se speed, BRAKE se roko"
+          :" tumhari hai. W chalao, SPACE boost, E utro"),3200);
  $("speedo").style.display="block";
  updateVehicleHUD(v);
 }
@@ -7833,8 +8207,10 @@ function exitVehicle(){
  }
  var holder={x:player.x,z:player.z};resolveCollisions(holder,1.7);
  player.x=holder.x;player.z=holder.z;
+ resetTouchInput();
  player.heading=v.heading;player.mode="foot";player.vehicle=null;
- v.speed=0;v.parked=true;
+ syncControlMode();
+ v.speed=0;v.parked=true;v.throttleSm=0;v.steerSm=0;v.prevSpeed=0;
  playerMesh.visible=true;backpack.visible=true;player.amp=0;G.boosting=false;
  (v.mesh.userData.flames||[]).forEach(function(f){f.visible=false;});
  playerMesh.rotation.z=0;
@@ -7842,7 +8218,8 @@ function exitVehicle(){
  sfx("door");
  $("speedo").style.display="none";
  $("warnSign").classList.remove("show");
- toast("Gaadi se utar gaye. E dabao, phir baith jao",2000);
+ toast(IS_TOUCH?"Gaadi se utar gaye. BAITHO dabao, phir baith jao"
+  :"Gaadi se utar gaye. E dabao, phir baith jao",2200);
 }
 function startGame(withMission){
  initAudio();applyCharacter();
@@ -7884,9 +8261,12 @@ function startGame(withMission){
   setMissionCard("Free Roam, Koi Mission Nahi","Zero Mile se Madhubani tak ghumo",
    "M dabakar map se jagah chuno, neeli line rasta dikhayegi. Mission chahiye to P pause karke Mission Dobara Shuru Karo dabao",null);
  }
- /* Keyboard wale naam kuch der dikhenge, phir screen saaf ho jayegi */
- document.body.classList.add("showKeys");
- setTimeout(function(){document.body.classList.remove("showKeys");},6500);
+ /* Keyboard wale naam kuch der dikhenge, phir screen saaf ho jayegi.
+    Phone par ye nahi dikhenge, wahan bade button hi kaafi hain. */
+ if(!IS_TOUCH){
+  document.body.classList.add("showKeys");
+  setTimeout(function(){document.body.classList.remove("showKeys");},6500);
+ }
 }
 function resetGame(withMission,toMenu){
  if(player.mode==="vehicle")exitVehicle();
@@ -7938,7 +8318,8 @@ function resetGame(withMission,toMenu){
   setStage(0,true);
   marker.visible=true;
   clearKeys();
-  btnHold.gas=false;btnHold.brake=false;btnHold.run=false;btnHold.boost=false;
+  resetTouchInput();btnHold.run=false;
+  syncControlMode();
   return;
  }
  startGame(withMission);
@@ -8217,7 +8598,15 @@ function inputVector(){
  if(keys.KeyS||keys.ArrowDown||keys.Numpad5||keys.Numpad2)iz+=1;
  if(keys.KeyA||keys.ArrowLeft||keys.Numpad4)ix-=1;
  if(keys.KeyD||keys.ArrowRight||keys.Numpad6)ix+=1;
- if(joy.active&&(Math.abs(joy.x)>0.12||Math.abs(joy.y)>0.12)){ix+=joy.x;iz+=joy.y;}
+ if(joy.active){
+  var joyLen=Math.sqrt(joy.x*joy.x+joy.y*joy.y);
+  if(joyLen>0.14){
+   /* Beech ka khaali hissa, phir naram shuruaat. Halka dhakka
+      halki chaal, pura dhakka puri chaal. */
+   var shaped=Math.pow(Math.min(1,(joyLen-0.14)/0.86),1.25);
+   ix+=joy.x/joyLen*shaped;iz+=joy.y/joyLen*shaped;
+  }
+ }
  if(btnHold.gas&&player.mode==="foot")iz-=1;
  var len=Math.sqrt(ix*ix+iz*iz);
  if(len>1){ix/=len;iz/=len;}
@@ -8271,37 +8660,104 @@ function updateFoot(dt){
 function updateVehicle(dt){
  var v=player.vehicle;
  var throttle=0,steer=0;
- if(keys.KeyW||keys.ArrowUp||keys.Numpad8||btnHold.gas)throttle+=1;
- if(keys.KeyS||keys.ArrowDown||keys.Numpad5||keys.Numpad2||btnHold.brake)throttle-=1;
+ if(keys.KeyW||keys.ArrowUp||keys.Numpad8)throttle+=1;
+ if(keys.KeyS||keys.ArrowDown||keys.Numpad5||keys.Numpad2)throttle-=1;
  if(keys.KeyA||keys.ArrowLeft||keys.Numpad4)steer+=1;
  if(keys.KeyD||keys.ArrowRight||keys.Numpad6)steer-=1;
- if(joy.active){steer-=joy.x;throttle+=-joy.y;}
+ /* Phone pedal ka dabav: RACE dabane par speed naram tareeke se
+    badhegi, BRAKE dabane par zor naram tareeke se pakdega. Dono
+    ek saath dab jayein to BRAKE jeetega, gaadi surakshit rukegi. */
+ touchInput.gas=moveToward(touchInput.gas,btnHold.gas?1:0,dt*(btnHold.gas?4.6:7.5));
+ touchInput.brake=moveToward(touchInput.brake,btnHold.brake?1:0,dt*(btnHold.brake?6.5:8.5));
+ if(touchInput.brake>0.04)throttle=-touchInput.brake;
+ else if(touchInput.gas>0.02)throttle=Math.max(throttle,touchInput.gas);
+ /* Phone steering: LEFT RIGHT button dabav se ghumega, chhodte hi
+    seedha hoga. Ulti disha dabane par turant counter steer milega.
+    Joystick gaadi me sirf steering hai, upar neeche dhakka speed
+    nahi badlega, isliye mod par galti se brake nahi lagega. */
+ var steerTarget=(btnHold.steerLeft?1:0)-(btnHold.steerRight?1:0);
+ var steerStep=dt*(steerTarget===0?8.5:
+  ((touchInput.steer!==0&&(steerTarget>0)!==(touchInput.steer>0))?10:6.2));
+ touchInput.steer=moveToward(touchInput.steer,steerTarget,steerStep);
+ var joySteer=0;
+ if(joy.active&&Math.abs(joy.x)>0.14){
+  var joyShaped=Math.pow((Math.abs(joy.x)-0.14)/0.86,1.3);
+  joySteer=(joy.x>0?-1:1)*Math.min(1,joyShaped);
+ }
+ var touchSteer=clamp(touchInput.steer+joySteer,-1,1);
+ if(steer===0&&touchSteer!==0){
+  /* Tez speed par steering apne aap halka ho jayega, gaadi lane me
+     stable rahegi. Dheere speed par pura mod milega. */
+  var speedNow=Math.abs(v.speed);
+  var steerCap=1-0.46*clamp((speedNow-16)/72,0,1);
+  if(btnHold.boost)steerCap=Math.min(steerCap,0.52);
+  steer=touchSteer*steerCap;
+ }
  throttle=clamp(throttle,-1,1);steer=clamp(steer,-1,1);
- /* SPACE boost: normal auto 100 km/h, boost 400 km/h. Works in every vehicle. */
+ /* Real driving control, Ambulance Wala Hero jaisa.
+    SPACE boost 400 tak jayega. SPACE chhodne par speed ekdum nahi
+    giregi, gaadi momentum se aage badhegi aur speed naram tareeke se
+    normal top speed par wapas aayegi. W chhodne par bhi gaadi glide
+    karegi, S strong brake hai, B hard brake hai. */
  var handbrake=!!keys.KeyB;
  var fuelEmpty=(v.fuel||0)<=0;
  if(v.burning||v.burnt)throttle=0;
- var wantBoost=!fuelEmpty&&!v.burning&&(keys.Space||keys.ShiftLeft||keys.ShiftRight||keys.Numpad0||btnHold.boost)&&throttle>=0&&!handbrake;
+ var braking=throttle<0||handbrake;
+ var wantBoost=!fuelEmpty&&!v.burning&&!v.burnt&&v.speed>-2&&(keys.Space||keys.ShiftLeft||keys.ShiftRight||keys.Numpad0||btnHold.boost)&&throttle>=0&&!handbrake;
  if(wantBoost&&throttle<1)throttle=1;
  if(handbrake)throttle=0;
  G.boosting=!!wantBoost;
  var halatNow=v.halat==null?100:v.halat;
- var maxNow=G.boosting?160:(fuelEmpty?7:v.maxSpeed*(halatNow<=30?0.72:1));
- if(handbrake){
-  var hb=78*dt;
-  v.speed=Math.abs(v.speed)<=hb?0:v.speed-(v.speed>0?hb:-hb);
- }
- else if(throttle>0)v.speed+=(G.boosting?96:v.accel)*throttle*dt;
- else if(throttle<0){
-  if(v.speed>1.5)v.speed-=52*dt;
-  else v.speed=Math.max(-13,v.speed-16*dt);
- }
+ var normalTop=fuelEmpty?7:v.maxSpeed*(halatNow<=30?0.72:1);
+ var boostTop=160;
  var offRoad=roadDist(v.x,v.z,ALLROADS)>4;
  var inWater=riverDist(v.x,v.z)<34&&roadDist(v.x,v.z,ROADS)>1;
- var drag=G.boosting?0.1:(offRoad?0.34:0.3);
- if(inWater&&!G.boosting)drag=0.62;
- v.speed-=v.speed*drag*dt;
- if(!G.boosting&&v.speed>maxNow)v.speed=Math.max(maxNow,v.speed-58*dt);
+ var coastMult=inWater?1.9:(offRoad?1.3:1);
+ /* Throttle naram ramp, jhatka nahi, par boost turant zor pakdega */
+ var gasTarget=throttle>0?throttle:0;
+ var gasRate=gasTarget>(v.throttleSm||0)?(G.boosting?11:8):12;
+ v.throttleSm=lerp(v.throttleSm||0,gasTarget,1-Math.exp(-gasRate*dt));
+ if(Math.abs(v.throttleSm)<0.003&&gasTarget===0)v.throttleSm=0;
+ /* Steering bhi smooth, chhodte hi seedha, ulti disha par tez counter steer */
+ var counterSteer=steer!==0&&(v.steerSm||0)!==0&&(steer>0)!==((v.steerSm||0)>0);
+ var steerRate=steer===0?17:(counterSteer?23:15);
+ v.steerSm=lerp(v.steerSm||0,steer,1-Math.exp(-steerRate*dt));
+ if(Math.abs(v.steerSm)<0.003&&steer===0)v.steerSm=0;
+ steer=v.steerSm;
+ var spd=Math.abs(v.speed);
+ if(handbrake){
+  /* B hard brake, 400 par bhi jaldi rokega, par ek frame me zero nahi hoga */
+  var hb=(68+spd*0.55)*dt;
+  v.speed=Math.abs(v.speed)<=hb?0:v.speed-(v.speed>0?hb:-hb);
+ }else if(throttle<0&&v.speed>0.6){
+  /* S strong brake, speed zyada to brake aur zor se pakdega */
+  var brakeDecel=(44+spd*0.42)*clamp(-throttle,0.12,1);
+  v.speed=Math.max(0,v.speed-brakeDecel*dt);
+ }else if(throttle<0){
+  /* Poori rukne ke baad S se reverse chalegi, naram shuruaat ke saath */
+  var reverseTop=-13*clamp(-throttle,0.25,1);
+  v.speed=Math.max(reverseTop,v.speed+clamp((reverseTop-v.speed)*0.8,-14,-3)*clamp(-throttle,0.3,1)*dt);
+ }else if(G.boosting&&v.speed<boostTop){
+  /* Upar tak zor banta rahega, top ke paas aakar naram pad jayega */
+  v.speed+=clamp((boostTop-v.speed)*0.85,9,46)*Math.max(v.throttleSm,0.55)*dt;
+ }else if(v.throttleSm>0.02&&v.speed<normalTop){
+  /* Normal race, top speed ke paas acceleration apne aap kam hoga */
+  v.speed+=v.throttleSm*clamp((normalTop-v.speed)*0.55,2.6,v.accel*0.75)*dt;
+ }
+ /* Mod par halki speed ghategi, gaadi chipki hui aur control me rahegi */
+ if(!G.boosting&&!braking&&v.speed>18)v.speed-=steer*steer*v.speed*0.045*dt;
+ if(!G.boosting&&!braking){
+  if(v.speed>normalTop){
+   /* SPACE chhoda, speed naram tareeke se normal par wapas, jhatka nahi.
+      Yahi Ambulance wala glide hai, gaadi instant nahi rukegi. */
+   v.speed=Math.max(normalTop,v.speed-(5+(v.speed-normalTop)*0.42)*coastMult*dt);
+  }else if(throttle<=0.02&&v.speed>0){
+   /* W chhoda, engine braking ke saath gaadi dheere glide karke rukegi */
+   v.speed=Math.max(0,v.speed-(3.2+v.speed*0.055)*coastMult*dt);
+  }else if(v.speed<0&&throttle>=0){
+   v.speed=Math.min(0,v.speed+(3.2+Math.abs(v.speed)*0.08)*coastMult*dt);
+  }
+ }
  /* Petrol kilometre ke hisaab se katega, time ke hisaab se nahi.
     Full tank gaadi ke hisaab se 17 se 34 kilometre chalega.
     Boost me petrol dedh guna katega, kachhi sadak par thoda zyada.
@@ -8314,11 +8770,18 @@ function updateVehicle(dt){
   if(v.fuel<=10&&v.fuel>0&&v.fuelWarn<2){v.fuelWarn=2;toast("Petrol khatm hone wala hai, "+fuelKmText(v).toLowerCase()+". Sabse paas wala pump neeli line se dikha raha hoon",4200);sfx("ring");routeToNearestPump();}
   if(v.fuel<=0&&v.fuelWarn<3){v.fuelWarn=3;toast("Petrol khatm ho gaya. Gaadi dheere chalegi, pump tak jao aur E dabakar petrol bharo",4600);sfx("thud");routeToNearestPump();}
  }
- if(Math.abs(v.speed)<0.08&&throttle===0)v.speed=0;
- v.speed=clamp(v.speed,-13,maxNow);
- var steerPower=((v.kind==="bike"||v.kind==="scooter")?1.55:(v.kind==="thela"?0.95:1.25))*clamp(42/(Math.abs(v.speed)+20),0.3,1)*(handbrake?1.45:1);
- if(Math.abs(v.speed)>0.4){
-  v.heading+=steer*steerPower*dt*clamp(Math.abs(v.speed)/13,0.25,1)*(v.speed<0?-1:1);
+ if(Math.abs(v.speed)<0.08&&throttle===0&&!G.boosting)v.speed=0;
+ /* Clamp hamesha boost top par rahega, normal top par nahi. Normal top
+    par clamp karne se SPACE chhodte hi speed ek frame me gir jaati thi,
+    gaadi instant rukti hui lagti thi. Ab speed glide karke giregi. */
+ v.speed=clamp(v.speed,-13,boostTop);
+ /* Mod ki taakat speed ke hisaab se pakki hai. Dheere pura mod,
+    normal speed par stable, boost par chhota aur saaf lane change. */
+ var kindSteer=(v.kind==="bike"||v.kind==="scooter")?1.18:(v.kind==="thela"?0.82:((v.kind==="bus"||v.kind==="truck")?0.8:1));
+ var spdNow=Math.abs(v.speed);
+ var yawMax=(0.38+1.5*Math.exp(-spdNow/26))*(spdNow/(spdNow+3))*kindSteer*(handbrake?1.38:((throttle<0&&spdNow>20)?1.14:1));
+ if(spdNow>0.4){
+  v.heading+=steer*yawMax*dt*(v.speed<0?-1:1);
  }else if(steer!==0&&throttle!==0){
   /* Creeping turn, so a vehicle nose against a wall can always wriggle free */
   v.heading+=steer*0.85*dt*(throttle<0?-1:1);
@@ -8464,10 +8927,11 @@ function updateVehicle(dt){
  }else{playerMesh.visible=false;playerMesh.rotation.z=0;}
  var kmh=Math.round(Math.abs(v.speed)*2.5);
  $("speedNum").textContent=kmh;
- $("speedNum").style.color=G.boosting?"#7dd3fc":"#ffffff";
+ var gliding=!G.boosting&&v.speed>v.maxSpeed+2;
+ $("speedNum").style.color=(G.boosting||gliding)?"#7dd3fc":"#ffffff";
  $("boostFill").style.width=clamp(kmh/4,0,100)+"%";
- $("boostLbl").textContent=G.boosting?"BOOST ON":"BOOST 400";
- $("boostLbl").style.color=G.boosting?"#7dd3fc":"#fdba74";
+ $("boostLbl").textContent=G.boosting?"BOOST ON":(gliding?"GLIDING DOWN":"BOOST 400");
+ $("boostLbl").style.color=(G.boosting||gliding)?"#7dd3fc":"#fdba74";
  $("boostBtn").classList.toggle("on",G.boosting);
  updateVehicleHUD(v);
  updateVehicleFire(v,dt);
@@ -8862,7 +9326,7 @@ function updateWorld(dt,t){
   prompt.classList.remove("missionPrompt");
   var ctx=contextAction();
   lastContext=ctx;
-  var missionPrompt=null,arrived=false,missionBtn=null;
+  var missionPrompt=null,arrived=false,missionBtn=null,missionBtnKind=null;
   if(G.started&&G.missionActive&&!G.missionDone){
    var st=STAGES[G.stage];
    var md=dist2(player.x,player.z,
@@ -8870,15 +9334,15 @@ function updateWorld(dt,t){
    if(st.fight){
     var leftNow=fightRemaining();
     arrived=leftNow>0&&md<175;
-    missionBtn="GOLI";
+    missionBtn="GOLI";missionBtnKind=player.mode==="vehicle"?null:"fight";
     missionPrompt=player.mode==="vehicle"
      ?"Gunde saamne hain. E dabakar utro, F goli chalao. "+leftNow+" bache hain"
      :"F dabao, goli chalao. "+leftNow+" gunde bache hain, jaan "+Math.max(0,Math.round(FIGHT.health));
    }else if(st.action&&md<58){
-    arrived=true;missionBtn="E DABAO";
+    arrived=true;missionBtn=IS_TOUCH?"ACTION":"E DABAO";missionBtnKind="action";
     missionPrompt="Pahunch gaye. E dabao, "+st.action;
    }else if(st.horn&&md<78){
-    arrived=true;missionBtn="HORN";
+    arrived=true;missionBtn="HORN";missionBtnKind="horn";
     missionPrompt="Pahunch gaye. H dabao, horn bajao";
    }else if(G.stage===CHASE_STAGE&&md<150){
     arrived=md<55;
@@ -8921,30 +9385,35 @@ function updateWorld(dt,t){
    }
   }
   var vehicleCtx=ctx&&(ctx.kind==="vehicle"||ctx.kind==="traffic"||ctx.kind==="locked");
+  currentMissionBtnKind=null;
   if(ctx&&ctx.kind==="mission"){
-   label.textContent=ctx.label;
-   prompt.textContent=ctx.prompt;
+   label.textContent=IS_TOUCH?"ACTION":ctx.label;
+   prompt.textContent=touchText(ctx.prompt);
    prompt.classList.add("show","missionPrompt");
   }else if(vehicleCtx){
    label.textContent=ctx.label;
-   prompt.textContent=ctx.prompt;
+   prompt.textContent=touchText(ctx.prompt);
    prompt.classList.add("show");
    if(arrived)prompt.classList.add("missionPrompt");
   }else if(missionPrompt){
    label.textContent=missionBtn||(ctx?ctx.label:"ACTION");
-   prompt.textContent=missionPrompt;
+   prompt.textContent=touchText(missionPrompt);
    prompt.classList.add("show","missionPrompt");
+   currentMissionBtnKind=missionBtnKind;
   }else if(ctx&&ctx.prompt){
    label.textContent=ctx.label;
-   prompt.textContent=ctx.prompt;
+   prompt.textContent=touchText(ctx.prompt);
    prompt.classList.add("show");
   }else{
    label.textContent=ctx?ctx.label:"ACTION";
    prompt.classList.remove("show");
   }
   $("actionBtn").classList.toggle("ready",
-   !!(ctx&&(vehicleCtx||ctx.kind==="mission"||ctx.kind==="refill"||ctx.kind==="cafe")));
-  prompt.classList.toggle("clickable",!!(ctx&&ctx.kind!=="exit"));
+   !!(currentMissionBtnKind||(ctx&&(vehicleCtx||ctx.kind==="mission"||ctx.kind==="refill"||ctx.kind==="cafe"))));
+  $("hornBtn").classList.toggle("ready",currentMissionBtnKind==="horn");
+  prompt.classList.toggle("clickable",
+   !!(currentMissionBtnKind||(ctx&&ctx.kind!=="exit")));
+  syncControlMode();
   var mt=missionTarget();
   if(G.started&&G.roomRace&&ROOM_CHECKPOINTS[ROOM.checkpoint]){
    var rcp=ROOM_CHECKPOINTS[ROOM.checkpoint];
@@ -8957,8 +9426,8 @@ function updateWorld(dt,t){
    if(G.missionActive&&G.stage===CHASE_STAGE)
     extra=d>340?"SPACE boost dabao":"Auto paas hai";
    if(G.arrivedNow)extra="Yahi jagah hai";
-   $("missionDist").textContent=d+" meter. "+extra;
-  }else if(G.started)$("missionDist").textContent="M map, Q mission";
+   $("missionDist").textContent=touchText(d+" meter. "+extra);
+  }else if(G.started)$("missionDist").textContent=IS_TOUCH?"MAP button, MISSION card tap karo":"M map, Q mission";
   updateLocationHUD();
  }
  if(dlgTimer>0){dlgTimer-=dt;if(dlgTimer<=0)showNextDlg();}
@@ -10197,15 +10666,23 @@ function updateCamera(dt,t){
  var camKeysHeld=keys.KeyJ||keys.KeyL||keys.Comma||keys.Period||keys.BracketLeft||keys.BracketRight;
  if(player.mode==="vehicle"&&Math.abs(player.vehicle.speed)>4&&!camKeysHeld){
   var behind=player.vehicle.heading+Math.PI;
-  cam.yaw=angLerp(cam.yaw,behind,Math.min(1,dt*2.7));
+  /* Phone par camera gaadi ke peeche thoda jaldi seedha hoga,
+     taaki mod ke baad rasta turant saamne dikhe. */
+  cam.yaw=angLerp(cam.yaw,behind,Math.min(1,dt*(IS_TOUCH?3.5:2.7)));
  }
  var boostK=(player.mode==="vehicle")?clamp(Math.abs(player.vehicle.speed)/160,0,1):0;
- var targetFov=64+boostK*13;
+ var aspect=window.innerWidth/Math.max(1,window.innerHeight);
+ var baseFov=aspect<0.75?80:(aspect<1.1?72:64);
+ var targetFov=baseFov+boostK*(aspect<1.1?8:13);
  if(Math.abs(camera.fov-targetFov)>0.15){
   camera.fov=lerp(camera.fov,targetFov,Math.min(1,dt*4.5));
   camera.updateProjectionMatrix();
  }
- var dist=CAM_DISTS[cam.mode]*(cam.zoom||1)*(player.mode==="vehicle"?1.22+boostK*0.55:1);
+ /* Portrait me camera thoda door, taaki sadak aur mission nishaan
+    dono dikhen. Landscape phone me thoda paas, gaadi badi dikhegi. */
+ var aspectDist=aspect<0.75?1.24:(aspect<1.1?1.1:(IS_TOUCH&&window.innerHeight<=560?0.92:1));
+ var dist=CAM_DISTS[cam.mode]*(cam.zoom||1)*aspectDist*
+  (player.mode==="vehicle"?1.22+boostK*0.55:1);
  var height=Math.sin(cam.pitch)*dist+7+(player.mode==="vehicle"?6:0);
  var flat=Math.cos(cam.pitch)*dist;
  var tx=player.x+Math.sin(cam.yaw)*flat;
@@ -10244,8 +10721,9 @@ function updateCamera(dt,t){
   camera.position.y=Math.max(camera.position.y,headY+6);
  }
  if(camera.position.y<4.5)camera.position.y=4.5;
- var lookX=player.x-Math.sin(cam.yaw)*18;
- var lookZ=player.z-Math.cos(cam.yaw)*18;
+ var lookAhead=player.mode==="vehicle"?18+boostK*22:18;
+ var lookX=player.x-Math.sin(cam.yaw)*lookAhead;
+ var lookZ=player.z-Math.cos(cam.yaw)*lookAhead;
  if(G.shake>0.01){
   camera.position.x+=(Math.random()-0.5)*G.shake*3.2;
   camera.position.y+=(Math.random()-0.5)*G.shake*2.2;
@@ -10323,6 +10801,7 @@ function loop(now){
 setStage(0,true);
 marker.visible=true;
 updateHUD();
+syncControlMode();
 requestAnimationFrame(loop);
 }
 /* Pehle screen dikhegi, phir sheher banega, khulne me der nahi lagegi */
