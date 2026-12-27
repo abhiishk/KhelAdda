@@ -2070,6 +2070,12 @@ function noiseTexture(base,spread,repeat){
 }
 var noiseFine=noiseTexture(150,90,10);
 var noiseCoarse=noiseTexture(140,110,5);
+/* Sadak aur zameen ke liye khurdurapan wali texture. Iske ank
+   230 se 255 ke beech rehte hain, isliye sadak hamesha matte
+   rahegi. Pehle aam noise texture lagti thi, uske ank kam hone
+   se sadak par geeli sadak jaisi chamak aa jati thi aur gaadi
+   chalte samay woh chamak thartharati thi. */
+var roughGround=noiseTexture(244,22,5);
 var asphaltTex=canvasTex(512,512,function(g,w,h){
  var seed2=112233;function lr(){seed2=(seed2*1103515245+12345)%2147483648;return seed2/2147483648;}
  g.fillStyle="#3f444b";g.fillRect(0,0,w,h);
@@ -2212,26 +2218,32 @@ function std(color,rough,metal){
  return stdCache[key];
 }
 var MAT={
- asphalt:new THREE.MeshStandardMaterial({map:asphaltTex,bumpMap:noiseFine,bumpScale:0.55,roughnessMap:noiseCoarse,roughness:0.97}),
- asphaltMinor:new THREE.MeshStandardMaterial({map:asphaltTex,color:0xb8bcc2,bumpMap:noiseFine,bumpScale:0.5,roughnessMap:noiseCoarse,roughness:0.97}),
- sidewalk:new THREE.MeshStandardMaterial({map:concreteTex,color:0xcfc8ba,bumpMap:noiseCoarse,bumpScale:0.35,roughnessMap:noiseFine,roughness:0.95}),
- lineWhite:std(0xf5f2e6,0.7),
- lineYellow:std(0xf7c948,0.7),
- grass:new THREE.MeshStandardMaterial({map:grassTex,bumpMap:noiseCoarse,bumpScale:0.8,roughnessMap:noiseFine,roughness:1}),
- cityGround:new THREE.MeshStandardMaterial({map:groundTex,bumpMap:noiseCoarse,bumpScale:0.7,roughnessMap:noiseFine,roughness:1}),
+ asphalt:new THREE.MeshStandardMaterial({map:asphaltTex,bumpMap:noiseFine,bumpScale:0.14,roughnessMap:roughGround,roughness:0.97,envMapIntensity:0.3}),
+ asphaltMinor:new THREE.MeshStandardMaterial({map:asphaltTex,color:0xb8bcc2,bumpMap:noiseFine,bumpScale:0.12,roughnessMap:roughGround,roughness:0.97,envMapIntensity:0.3}),
+ sidewalk:new THREE.MeshStandardMaterial({map:concreteTex,color:0xcfc8ba,bumpMap:noiseCoarse,bumpScale:0.12,roughnessMap:roughGround,roughness:0.95,envMapIntensity:0.35}),
+ lineWhite:std(0xf5f2e6,0.88),
+ lineYellow:std(0xf7c948,0.88),
+ grass:new THREE.MeshStandardMaterial({map:grassTex,bumpMap:noiseCoarse,bumpScale:0.3,roughnessMap:roughGround,roughness:1,envMapIntensity:0.25}),
+ cityGround:new THREE.MeshStandardMaterial({map:groundTex,bumpMap:noiseCoarse,bumpScale:0.25,roughnessMap:roughGround,roughness:1,envMapIntensity:0.25}),
  water:new THREE.MeshPhysicalMaterial({color:0x2e86c4,roughness:0.08,metalness:0.05,transparent:true,opacity:0.88,
   bumpMap:noiseFine,bumpScale:1.4,clearcoat:0.85,clearcoatRoughness:0.18,
   emissive:0x0a3a55,emissiveIntensity:0.35}),
- sand:new THREE.MeshStandardMaterial({color:0xd9c69a,bumpMap:noiseFine,bumpScale:0.6,roughness:1}),
+ sand:new THREE.MeshStandardMaterial({color:0xd9c69a,bumpMap:noiseFine,bumpScale:0.25,roughness:1,envMapIntensity:0.3}),
  trunk:new THREE.MeshStandardMaterial({color:0x6b4a2f,bumpMap:noiseCoarse,bumpScale:0.9,roughness:0.95}),
  leaf:new THREE.MeshStandardMaterial({map:leafTex,color:0xb9d8a8,bumpMap:noiseFine,bumpScale:0.55,roughness:0.95,flatShading:true}),
  leaf2:new THREE.MeshStandardMaterial({map:leafTex,color:0xd6efc2,bumpMap:noiseFine,bumpScale:0.55,roughness:0.95,flatShading:true}),
  glass:new THREE.MeshPhysicalMaterial({color:0xa9d8ea,roughness:0.06,metalness:0.1,transparent:true,opacity:0.58,clearcoat:1,clearcoatRoughness:0.06,envMapIntensity:1.25}),
  darkGlass:new THREE.MeshPhysicalMaterial({color:0x22384a,roughness:0.1,metalness:0.25,transparent:true,opacity:0.86,clearcoat:1,clearcoatRoughness:0.08,envMapIntensity:1.2}),
  chrome:std(0xd9dee2,0.2,0.95),
- tyre:new THREE.MeshStandardMaterial({color:0x1b1d1f,bumpMap:noiseFine,bumpScale:0.8,roughnessMap:noiseCoarse,roughness:0.96}),
+ tyre:new THREE.MeshStandardMaterial({color:0x1b1d1f,bumpMap:noiseFine,bumpScale:0.3,roughnessMap:roughGround,roughness:0.96,envMapIntensity:0.35}),
  white:std(0xf7f4ec,0.7),red:std(0xc62828,0.6),black:std(0x20242a,0.7)
 };
+MAT.lineWhite.envMapIntensity=0.35;MAT.lineYellow.envMapIntensity=0.35;
+/* Sadak ki line aur patch hamesha sadak ke upar saaf dikhenge,
+   door se bhi dono parat aapas me ladengi nahi. */
+[MAT.lineWhite,MAT.lineYellow].forEach(function(m){
+ m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-2;
+});
 MAT.water.bumpMap=noiseFine.clone();
 MAT.water.bumpMap.needsUpdate=true;
 var paintCache={};
@@ -2337,14 +2349,17 @@ PARKS.forEach(function(p){
  path.rotation.x=-Math.PI/2;path.rotation.z=rr(0,3);path.position.set(p.x,0.07,p.z);path.receiveShadow=true;scene.add(path);
  var path2=path.clone();path2.rotation.z+=Math.PI/2;scene.add(path2);
 });
-function ribbon(pts,width,mat,y){
+function ribbon(pts,width,mat,y,stepY){
  var group=new THREE.Group();
  for(var i=0;i<pts.length-1;i++){
   var ax=pts[i][0],az=pts[i][1],bx=pts[i+1][0],bz=pts[i+1][1];
   var len=dist2(ax,az,bx,bz);
   var m=new THREE.Mesh(new THREE.PlaneGeometry(width,len+width*0.7),mat);
   m.rotation.x=-Math.PI/2;m.rotation.z=Math.atan2(bx-ax,bz-az);
-  m.position.set((ax+bx)/2,y,(az+bz)/2);m.receiveShadow=true;
+  /* Har tukda pichle se zara si alag unchai par hai. Mod par tukde
+     ek dusre ke upar chadhte hain, ek hi unchai par woh parat
+     chalte samay aapas me ladti aur thartharati thi. */
+  m.position.set((ax+bx)/2,y+(stepY?(i%4)*stepY:0),(az+bz)/2);m.receiveShadow=true;
   group.add(m);
  }
  scene.add(group);return group;
@@ -2360,16 +2375,22 @@ function discGeo(r){
  if(!discGeoCache[k])discGeoCache[k]=new THREE.CircleGeometry(r,24);
  return discGeoCache[k];
 }
-function buildRoad(road,minor){
- if(!minor)ribbon(road.pts,road.w+9,MAT.sidewalk,0.05);
- ribbon(road.pts,road.w,minor?MAT.asphaltMinor:MAT.asphalt,0.09);
+function buildRoad(road,minor,idx){
+ /* Har sadak ki unchai dusri sadak se zara si alag hai. Chowk par
+    do sadak ek dusre ke upar chadhti hain, ek hi unchai par woh
+    jagah gaadi chalte samay thartharati thi. Gali sadak hamesha
+    badi sadak ke neeche rahegi, footpath sabse neeche. */
+ var lane=(idx||0)%5;
+ var baseY=minor?0.082+lane*0.0051:0.108+lane*0.0061;
+ if(!minor)ribbon(road.pts,road.w+9,MAT.sidewalk,0.045+lane*0.0031,0.0027);
+ ribbon(road.pts,road.w,minor?MAT.asphaltMinor:MAT.asphalt,baseY,0.0037);
  /* Round joints at every bend and chowk, so the road surface is one clean
     sheet with no gaps or sharp spikes at the corners */
  if(!minor)road.pts.forEach(function(p){
   var sw=new THREE.Mesh(discGeo(road.w/2+4.5),MAT.sidewalk);
-  sw.rotation.x=-Math.PI/2;sw.position.set(p[0],0.055,p[1]);sw.receiveShadow=true;scene.add(sw);
+  sw.rotation.x=-Math.PI/2;sw.position.set(p[0],0.07+lane*0.0021,p[1]);sw.receiveShadow=true;scene.add(sw);
   var disc=new THREE.Mesh(discGeo(road.w/2),MAT.asphalt);
-  disc.rotation.x=-Math.PI/2;disc.position.set(p[0],0.095,p[1]);disc.receiveShadow=true;scene.add(disc);
+  disc.rotation.x=-Math.PI/2;disc.position.set(p[0],baseY+0.0213,p[1]);disc.receiveShadow=true;scene.add(disc);
  });
  var pts=road.pts;
  for(var i=0;i<pts.length-1;i++){
@@ -2396,8 +2417,8 @@ function buildRoad(road,minor){
   }
  }
 }
-MINOR.forEach(function(r){buildRoad(r,true);});
-ROADS.forEach(function(r){buildRoad(r,false);});
+MINOR.forEach(function(r,i){buildRoad(r,true,i);});
+ROADS.forEach(function(r,i){buildRoad(r,false,i);});
 (function(){
  var geo=new THREE.PlaneGeometry(0.7,6);
  var inst=new THREE.InstancedMesh(geo,MAT.lineYellow,dashTransforms.length);
@@ -2405,37 +2426,37 @@ ROADS.forEach(function(r){buildRoad(r,false);});
  dashTransforms.forEach(function(d,i){
   e.set(-Math.PI/2,0,d.ang);q.setFromEuler(e);
   s.set(d.minor?0.7:1,d.minor?0.6:1,1);
-  m4.compose(new V3(d.x,0.14,d.z),q,s);inst.setMatrixAt(i,m4);
+  m4.compose(new V3(d.x,0.2,d.z),q,s);inst.setMatrixAt(i,m4);
  });
  inst.receiveShadow=true;scene.add(inst);
  var edgeInst=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.55,1),MAT.lineWhite,edgeTransforms.length);
  edgeTransforms.forEach(function(d,i){
   e.set(-Math.PI/2,0,d.ang);q.setFromEuler(e);
-  m4.compose(new V3(d.x,0.13,d.z),q,new V3(1,d.len,1));edgeInst.setMatrixAt(i,m4);
+  m4.compose(new V3(d.x,0.18,d.z),q,new V3(1,d.len,1));edgeInst.setMatrixAt(i,m4);
  });
  edgeInst.receiveShadow=true;scene.add(edgeInst);
  var laneInst=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.5,4.6),MAT.lineWhite,laneTransforms.length);
  laneTransforms.forEach(function(d,i){
   e.set(-Math.PI/2,0,d.ang);q.setFromEuler(e);
-  m4.compose(new V3(d.x,0.135,d.z),q,new V3(1,1,1));laneInst.setMatrixAt(i,m4);
+  m4.compose(new V3(d.x,0.19,d.z),q,new V3(1,1,1));laneInst.setMatrixAt(i,m4);
  });
  laneInst.receiveShadow=true;scene.add(laneInst);
  /* Sadak par marammat ke patch aur manhole, asal sadak jaisa */
  var patchList=dashTransforms.filter(function(d,i){return !d.minor&&i%17===5;});
  var patchInst=new THREE.InstancedMesh(new THREE.PlaneGeometry(7,11),
-  new THREE.MeshStandardMaterial({color:0x2e333a,roughness:0.98,bumpMap:noiseFine,bumpScale:0.4}),patchList.length);
+  new THREE.MeshStandardMaterial({color:0x2e333a,roughness:0.98,bumpMap:noiseFine,bumpScale:0.12,envMapIntensity:0.3,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),patchList.length);
  patchList.forEach(function(d,i){
   e.set(-Math.PI/2,0,d.ang+((i%5)-2)*0.03);q.setFromEuler(e);
-  m4.compose(new V3(d.x+((i%7)-3)*2.2,0.125,d.z+((i%5)-2)*3),q,new V3(1,1,1));
+  m4.compose(new V3(d.x+((i%7)-3)*2.2,0.165,d.z+((i%5)-2)*3),q,new V3(1,1,1));
   patchInst.setMatrixAt(i,m4);
  });
  patchInst.receiveShadow=true;scene.add(patchInst);
  var manList=dashTransforms.filter(function(d,i){return !d.minor&&i%29===11;});
  var manInst=new THREE.InstancedMesh(new THREE.CircleGeometry(1.9,20),
-  new THREE.MeshStandardMaterial({color:0x4a5058,roughness:0.75,metalness:0.45,bumpMap:noiseCoarse,bumpScale:0.5}),manList.length);
+  new THREE.MeshStandardMaterial({color:0x4a5058,roughness:0.85,metalness:0.2,bumpMap:noiseCoarse,bumpScale:0.15,envMapIntensity:0.4,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),manList.length);
  manList.forEach(function(d,i){
   e.set(-Math.PI/2,0,d.ang);q.setFromEuler(e);
-  m4.compose(new V3(d.x+((i%5)-2)*4.5,0.145,d.z),q,new V3(1,1,1));
+  m4.compose(new V3(d.x+((i%5)-2)*4.5,0.21,d.z),q,new V3(1,1,1));
   manInst.setMatrixAt(i,m4);
  });
  manInst.receiveShadow=true;scene.add(manInst);
@@ -2445,7 +2466,7 @@ ROADS.forEach(function(r){buildRoad(r,false);});
  for(var zi=-4;zi<=4;zi++){
   var stripe=new THREE.Mesh(new THREE.PlaneGeometry(3.6,17),MAT.lineWhite);
   stripe.rotation.x=-Math.PI/2;
-  stripe.position.set(c[0]+zi*8,0.15,c[1]+30);
+  stripe.position.set(c[0]+zi*8,0.22,c[1]+30);
   stripe.receiveShadow=true;scene.add(stripe);
  }
 });
@@ -11355,9 +11376,11 @@ function updateAtmosphere(dt,t){
  rim.intensity=lerp(0.3,0.55,k);
  sun.color.copy(sunDay).lerp(sunDusk,k);
  var sunAng=lerp(0.85,0.22,k);
- /* Suraj ek meter ke khano me khisakega, har chhote kadam par
-    parchaai kaanpegi nahi aur wahi saaf parchaai milegi. */
- var sunSnapX=Math.round(player.x),sunSnapZ=Math.round(player.z);
+ /* Suraj parchaai ke ek khane ke hisab se khiskega, har chhote
+    kadam par parchaai kaanpegi nahi aur wahi saaf parchaai milegi. */
+ var shadowTexel=600/shadowRes;
+ var sunSnapX=Math.round(player.x/shadowTexel)*shadowTexel;
+ var sunSnapZ=Math.round(player.z/shadowTexel)*shadowTexel;
  sun.position.set(sunSnapX+Math.cos(sunAng)*620,Math.sin(sunAng)*620+90,sunSnapZ+330);
  sun.target.position.set(sunSnapX,0,sunSnapZ);
  lampHeads.forEach(function(m){m.emissiveIntensity=lerp(0.35,2.9,k);});
@@ -13133,8 +13156,11 @@ function applyRealTextures(root){
     allPersons.forEach(convertPerson);
     var rows=buildRealRows();
     applyRealTextures(root);
+    var matteGround=[MAT.asphalt,MAT.asphaltMinor,MAT.sidewalk,MAT.grass,
+     MAT.cityGround,MAT.sand,MAT.lineWhite,MAT.lineYellow,MAT.tyre];
     scene.traverse(function(o){
-     if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial){
+     if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial&&
+      matteGround.indexOf(o.material)<0){
       o.material.envMapIntensity=1.05;
      }
     });
