@@ -1846,12 +1846,12 @@ var renderer=new THREE.WebGLRenderer({antialias:true,stencil:false,powerPreferen
    aur resize par wapas nahi badhega. */
 function targetPixelRatio(){
  if(typeof isSoftwareGL!=="undefined"&&isSoftwareGL)return 0.55;
- var cap=IS_TOUCH?1.35:1.25;
+ var cap=2;
  var dpr=Math.min(window.devicePixelRatio||1,cap);
  var pixels=window.innerWidth*window.innerHeight*dpr*dpr;
- var maxPixels=IS_TOUCH?1900000:2400000;
+ var maxPixels=IS_TOUCH?2600000:3400000;
  if(pixels>maxPixels)dpr*=Math.sqrt(maxPixels/pixels);
- return Math.max(0.6,dpr);
+ return Math.max(0.75,dpr);
 }
 renderer.setPixelRatio(targetPixelRatio());
 renderer.setSize(window.innerWidth,window.innerHeight);
@@ -1865,7 +1865,7 @@ renderer.shadowMap.autoUpdate=false;
 renderer.shadowMap.needsUpdate=true;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.09;
+renderer.toneMappingExposure=0.92;
 renderer.domElement.className="webgl";
 $("game").appendChild(renderer.domElement);
 /* Graphics ek pal ruk jaye to browser ko wapas laane do. Pehle
@@ -1889,12 +1889,12 @@ try{
  isSoftwareGL=/swiftshader|software|llvmpipe/i.test(rname);
 }catch(e){}
 var scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9fd3ee);
-scene.fog=new THREE.Fog(0xc3ddef,520,1500);
+scene.background=new THREE.Color(0x8fc3e6);
+scene.fog=new THREE.Fog(0xa8cbe8,700,1900);
 /* Aasmaan ek rang ka nahi hai. Upar gehra neela, beech me halka,
    kinare par garam safed, bilkul asal din jaisa. Shaam ko yahi
    aasmaan narangi aur gehra ho jata hai. */
-var skyUniforms={top:{value:new THREE.Color(0x3f83c4)},mid:{value:new THREE.Color(0x9ec9e8)},low:{value:new THREE.Color(0xe9e4d2)}};
+var skyUniforms={top:{value:new THREE.Color(0x3574b8)},mid:{value:new THREE.Color(0x8fbde0)},low:{value:new THREE.Color(0xe2ddc8)}};
 var skyDome=new THREE.Mesh(new THREE.SphereGeometry(2600,28,18),new THREE.ShaderMaterial({
  side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyUniforms,
  vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
@@ -1911,15 +1911,15 @@ setTimeout(function(){
  try{
   var pmrem=new THREE.PMREMGenerator(renderer);
   scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
-  if("environmentIntensity" in scene)scene.environmentIntensity=0.38;
+  if("environmentIntensity" in scene)scene.environmentIntensity=0.25;
  }catch(e){}
 },900);
 var camera=new THREE.PerspectiveCamera(window.innerHeight>window.innerWidth?78:58,window.innerWidth/window.innerHeight,0.5,3450);
 camera.position.set(0,90,-1900);
 if(isSoftwareGL){renderer.setPixelRatio(0.55);renderer.shadowMap.enabled=false;scene.fog.far=1250;camera.far=1450;camera.updateProjectionMatrix();}
 
-var hemi=new THREE.HemisphereLight(0xd6ecff,0x8a7a5c,0.9);scene.add(hemi);
-var sun=new THREE.DirectionalLight(0xffe3b3,2.7);
+var hemi=new THREE.HemisphereLight(0xd6ecff,0x8a7a5c,0.55);scene.add(hemi);
+var sun=new THREE.DirectionalLight(0xffe3b3,2.35);
 sun.castShadow=!isSoftwareGL;
 /* Laptop par bhi 1536 hi rakha hai. 2048 wali parchaai kamzor
    graphics par bhaari padti thi, fark dikhne me na ke barabar hai. */
@@ -1928,10 +1928,10 @@ sun.shadow.mapSize.set(shadowRes,shadowRes);
 sun.shadow.camera.left=-300;sun.shadow.camera.right=300;
 sun.shadow.camera.top=300;sun.shadow.camera.bottom=-300;
 sun.shadow.camera.near=10;sun.shadow.camera.far=1500;
-sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.7;sun.shadow.radius=5;
+sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.35;sun.shadow.radius=1;
 scene.add(sun);scene.add(sun.target);
-var fill=new THREE.DirectionalLight(0xbcd8ff,0.5);fill.position.set(-400,300,-500);scene.add(fill);
-var rim=new THREE.DirectionalLight(0xffd9a0,0.45);rim.position.set(300,220,600);scene.add(rim);
+var fill=new THREE.DirectionalLight(0xbcd8ff,0.22);fill.position.set(-400,300,-500);scene.add(fill);
+var rim=new THREE.DirectionalLight(0xffd9a0,0.3);rim.position.set(300,220,600);scene.add(rim);
 var lastResizeW=0,lastResizeH=0,lastResizeDpr=0;
 function handleResize(){
  var w=window.innerWidth,h=window.innerHeight;
@@ -1963,7 +1963,7 @@ function canvasTex(w,h,draw){
  var c=document.createElement("canvas");c.width=w;c.height=h;
  draw(c.getContext("2d"),w,h);
  var t=new THREE.CanvasTexture(c);
- t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=(isSoftwareGL?1:Math.min(8,renderer.capabilities.getMaxAnisotropy()));
+ t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=(isSoftwareGL?1:Math.min(16,renderer.capabilities.getMaxAnisotropy()));
  return t;
 }
 var facadeTex=canvasTex(512,512,function(g,w,h){
@@ -2531,7 +2531,7 @@ junctionBoards.forEach(function(b){
  cyl(0.44,0.44,27,MAT.chrome,-w/2+3,13.5,0,g,10);
  cyl(0.44,0.44,27,MAT.chrome,w/2-3,13.5,0,g,10);
  var mat=new THREE.MeshStandardMaterial({map:tex,roughness:0.55,
-  emissive:0xffffff,emissiveMap:tex,emissiveIntensity:0.42});
+  emissive:0xffffff,emissiveMap:tex,emissiveIntensity:0.18});
  var front=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
  front.position.set(0,27+h/2,0.12);front.castShadow=true;g.add(front);
  var back=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
@@ -2999,7 +2999,7 @@ function makeSignPlane(text,bg,fg,w,sub){
  var g=new THREE.Group();
  var tex=signTexture(text,bg,fg,sub);
  var mat=new THREE.MeshStandardMaterial({map:tex,roughness:0.55,
-  emissive:0xffffff,emissiveMap:tex,emissiveIntensity:0.42,
+  emissive:0xffffff,emissiveMap:tex,emissiveIntensity:0.18,
   polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
  var h=w*0.1875;
  if(w>=9){
@@ -11270,9 +11270,9 @@ function updateWorld(dt,t){
 }
 
 /* ---------- Dusk, sky, sound bed ---------- */
-var skyDay=new THREE.Color(0x9fd3ee),skyDusk=new THREE.Color(0x27355e);
+var skyDay=new THREE.Color(0x8fc3e6),skyDusk=new THREE.Color(0x27355e);
 var skyTopDusk=new THREE.Color(0x27355e),skyMidDusk=new THREE.Color(0xd98a5a),skyLowDusk=new THREE.Color(0xf2a65e);
-var fogDay=new THREE.Color(0xbfe0f2),fogDusk=new THREE.Color(0x2c3a5e);
+var fogDay=new THREE.Color(0xa8cbe8),fogDusk=new THREE.Color(0x2c3a5e);
 var sunDay=new THREE.Color(0xffe3b3),sunDusk=new THREE.Color(0xff9a5c);
 /* Practical lights: player ke paas wale lamp asal roshni denge.
    Shaam ko zyada, din me halki. Sirf paanch light, game halka rahega. */
@@ -11296,7 +11296,7 @@ function updatePracticalLights(dt){
  practicalLights.forEach(function(pl,i){
   if(near[i]){
    pl.position.set(near[i].s.x,14.5,near[i].s.z);
-   pl.intensity=lerp(140,900,G.dusk);
+   pl.intensity=lerp(0,900,G.dusk);
   }else pl.intensity=0;
  });
 }
@@ -11336,7 +11336,7 @@ function updateSteam(t){
 }
 /* Badi jagah par glow, bloom jaisa asar, kuch blur nahi hoga */
 [[-190,22,-715],[200,22,-1455],[-200,22,1681],[-300,34,-200],[198,54,-500],[150,30,-1230],[0,40,-900],[0,48,-1650]].forEach(function(gl){
- addGlow(scene,gl[0],gl[1],gl[2],46,0.16);
+ addGlow(scene,gl[0],gl[1],gl[2],46,0.1);
 });
 function updateAtmosphere(dt,t){
  G.dusk=lerp(G.dusk,G.duskTarget,Math.min(1,dt*0.55));
@@ -11344,15 +11344,15 @@ function updateAtmosphere(dt,t){
  scene.background.copy(skyDay).lerp(skyDusk,k);
  scene.fog.color.copy(fogDay).lerp(fogDusk,k);
  skyDome.position.copy(camera.position);
- skyUniforms.top.value.setHex(0x3f83c4).lerp(skyTopDusk,k);
- skyUniforms.mid.value.setHex(0x9ec9e8).lerp(skyMidDusk,k);
- skyUniforms.low.value.setHex(0xe9e4d2).lerp(skyLowDusk,k);
- renderer.toneMappingExposure=lerp(1.09,1.0,k);
- scene.fog.near=lerp(520,340,k);scene.fog.far=lerp(1500,1100,k);
- hemi.intensity=lerp(0.9,0.5,k);
- sun.intensity=lerp(2.7,1.2,k);
- fill.intensity=lerp(0.5,0.28,k);
- rim.intensity=lerp(0.45,0.7,k);
+ skyUniforms.top.value.setHex(0x3574b8).lerp(skyTopDusk,k);
+ skyUniforms.mid.value.setHex(0x8fbde0).lerp(skyMidDusk,k);
+ skyUniforms.low.value.setHex(0xe2ddc8).lerp(skyLowDusk,k);
+ renderer.toneMappingExposure=lerp(0.92,0.9,k);
+ scene.fog.near=lerp(700,460,k);scene.fog.far=lerp(1900,1400,k);
+ hemi.intensity=lerp(0.55,0.38,k);
+ sun.intensity=lerp(2.35,1.05,k);
+ fill.intensity=lerp(0.22,0.18,k);
+ rim.intensity=lerp(0.3,0.55,k);
  sun.color.copy(sunDay).lerp(sunDusk,k);
  var sunAng=lerp(0.85,0.22,k);
  /* Suraj ek meter ke khano me khisakega, har chhote kadam par
@@ -12824,7 +12824,7 @@ function realTintClone(root,tintMap){
   o.castShadow=true;o.receiveShadow=true;
   var m=o.material;
   if(!m)return;
-  if(m.map)m.map.anisotropy=(isSoftwareGL?1:Math.min(8,renderer.capabilities.getMaxAnisotropy()));
+  if(m.map)m.map.anisotropy=(isSoftwareGL?1:Math.min(16,renderer.capabilities.getMaxAnisotropy()));
   if(m.name==="glass"){m=m.clone();m.transparent=true;m.opacity=0.42;m.depthWrite=false;o.castShadow=false;o.material=m;return;}
   if(tintMap&&tintMap[m.name]!=null){
    m=m.clone();m.color.setHex(tintMap[m.name]);o.material=m;return;
@@ -12948,7 +12948,7 @@ function buildRealRows(){
  realStatic.traverse(function(o){
   if(!o.isMesh||!o.material||exclude[o.material.name])return;
   var mat=o.material;
-  if(mat.map)mat.map.anisotropy=(isSoftwareGL?1:Math.min(8,renderer.capabilities.getMaxAnisotropy()));
+  if(mat.map)mat.map.anisotropy=(isSoftwareGL?1:Math.min(16,renderer.capabilities.getMaxAnisotropy()));
   if(mat.name==="headlamp"||mat.name==="winLit"){
    mat.emissive=new THREE.Color(0xffd98a);mat.emissiveIntensity=0.35;
    lampHeads.push(mat);
@@ -13070,7 +13070,7 @@ function applyRealTextures(root){
   t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;
   t.repeat.set(rx,ry);t.offset.set(0,0);
   t.colorSpace=THREE.SRGBColorSpace;
-  t.anisotropy=(isSoftwareGL?1:Math.min(8,renderer.capabilities.getMaxAnisotropy()));
+  t.anisotropy=(isSoftwareGL?1:Math.min(16,renderer.capabilities.getMaxAnisotropy()));
   t.needsUpdate=true;return t;
  }
  var asphalt=cloneTex(found.asphalt,4,26);
