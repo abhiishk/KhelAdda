@@ -986,6 +986,40 @@ body.preStart #jetHud,body.preStart #jetCross,body.preStart #jetLock,body.filmOn
 .plateBadge i{font-style:normal;background:#1a3a8f;color:#fff;font-size:10px;letter-spacing:.08em;border-radius:4px;padding:4px 5px;line-height:1.15;text-align:center}
 #speedo .plateBadge{margin:0 0 7px;padding:3px 9px 3px 5px;font-size:13px;border-width:2px;border-radius:6px;letter-spacing:.1em}
 #speedo .plateBadge i{font-size:7.5px;padding:3px 4px}
+
+/* Race aur task ki jaankari: bada board nahi, upar chhoti si line.
+   Shabd typing ki tarah aayenge, jaankari milegi, phir line chali
+   jayegi. Camera aur car dono saaf dikhenge. */
+#taskBanner{top:64px;width:auto;max-width:min(470px,88vw);padding:5px 14px 6px;border-width:1px;border-radius:999px;background:rgba(8,14,22,.78);box-shadow:0 6px 18px rgba(0,0,0,.4);display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:0;row-gap:0;text-align:center}
+#taskBannerTitle{font-size:12.5px;line-height:1.3;white-space:nowrap}
+#taskBannerSub{font-size:11.5px;line-height:1.3;margin-top:0;color:#e8f2fa}
+#taskBannerSub:not(:empty):before{content:"\00b7";margin:0 7px;color:#ffc440;font-weight:900}
+#taskBanner.typing #taskBannerSub:after{content:"\258d";margin-left:2px;color:#ffc440;animation:typeCaret .7s steps(2,start) infinite}
+@keyframes typeCaret{50%{opacity:0}}
+#raceHud{top:98px;padding:4px 13px 5px;border-width:1px;border-radius:999px;background:rgba(8,12,20,.74);align-items:baseline;gap:8px;justify-content:center;max-width:min(470px,92vw);box-shadow:0 6px 18px rgba(0,0,0,.38)}
+#raceHud .big{font-size:15px;line-height:1.25;color:#ffc440;white-space:nowrap}
+#raceHud .small{font-size:11px;line-height:1.3;text-align:left}
+@media (max-width:640px){
+ #taskBanner{top:116px;max-width:92vw;padding:5px 12px 6px}
+ #taskBannerTitle{font-size:12px}
+ #taskBannerSub{font-size:11px}
+ #raceHud{top:150px;max-width:92vw;padding:4px 11px 5px}
+ #raceHud .big{font-size:14px}
+ #raceHud .small{font-size:10.5px}
+}
+@media (orientation:landscape) and (max-height:560px){
+ body.touch #taskBanner,#taskBanner{top:42px;max-width:min(520px,62vw)}
+ body.touch #raceHud,#raceHud{top:74px;max-width:min(520px,62vw)}
+}
+@media (prefers-reduced-motion:reduce){#taskBanner.typing #taskBannerSub:after{animation:none}}
+@media (max-width:640px) and (orientation:portrait){
+ /* Portrait me upar rotate wala box hai, race ki chhoti line uske
+    peeche nahi chhupegi, uske neeche saaf dikhegi. */
+ body.touch.portrait.gameOn:not(.rotateDismissed) #taskBanner{top:198px;max-width:min(320px,74vw)}
+ body.touch.portrait.gameOn:not(.rotateDismissed) #raceHud{top:246px;max-width:min(320px,74vw)}
+ body.touch.portrait.gameOn:not(.rotateDismissed) #turnBanner{top:292px;max-width:min(320px,74vw)}
+ body.touch.portrait.gameOn:not(.rotateDismissed) #turnMain,body.touch.portrait.gameOn:not(.rotateDismissed) #turnSub{white-space:normal}
+}
 </style>
 </head>
 <body class="preStart onFoot">
@@ -5543,8 +5577,8 @@ var roomRivals=[
  var v=addVehicle(r.kind,pos.x,pos.z,ROOM_GRID.heading,r.color,
   {roomRival:true,roomName:r.name,cruise:20});
  v.roomSkill=r.skill;v.roomShirt=r.shirt;v.finished=false;
- var label=makeSignPlane(r.name,"#111827","#ffffff",15,"COMPUTER DOST");
- label.position.y=9.5;v.mesh.add(label);v.nameLabel=label;
+ var label=makeSignPlane(r.name,"#111827","#ffffff",8.5,"COMPUTER DOST");
+ label.position.y=7.4;v.mesh.add(label);v.nameLabel=label;
  return v;
 });
 /* Race rivals wait at the Race Highway start line */
@@ -5567,16 +5601,16 @@ var cityRivals=[
  var v=addVehicle(r.kind,px,pz,0,r.color,
   {rival:true,sport:!!r.sport,cruise:r.base,laneOff:5+i*1.8});
  v.cityName=r.name;v.cityBase=r.base;v.cityShirt=r.shirt;v.finished=false;v.wpReach=26;
- var label=makeSignPlane(r.name,"#111827","#ffffff",21,"CITY RACER");
- label.position.y=10.5;v.mesh.add(label);v.nameLabel=label;
+ var label=makeSignPlane(r.name,"#111827","#ffffff",8.5,"CITY RACER");
+ label.position.y=7.6;v.mesh.add(label);v.nameLabel=label;
  return v;
 });
 /* Paidal aao to arena wali sports car milegi, race barabar ki hogi */
 var arenaCar=addVehicle("car",CITY_ARENA.triggerX,CITY_ARENA.triggerZ+2,0,0xf7c948,
  {rival:true,sport:true,cruise:30,laneOff:13});
 arenaCar.cityName="Tumhari Race Car";
-var arenaCarLabel=makeSignPlane("TUMHARI RACE CAR","#c62828","#ffffff",24,"E DABAO, RACE SHURU");
-arenaCarLabel.position.y=10.5;arenaCar.mesh.add(arenaCarLabel);
+var arenaCarLabel=makeSignPlane("TUMHARI RACE CAR","#c62828","#ffffff",9.5,"E DABAO, RACE SHURU");
+arenaCarLabel.position.y=7.6;arenaCar.mesh.add(arenaCarLabel);
 
 /* Traffic on real road loops */
 var TRAFFIC_ROUTES=[
@@ -6755,8 +6789,8 @@ var markerLabelTex=new THREE.CanvasTexture(markerLabelCanvas);
 markerLabelTex.colorSpace=THREE.SRGBColorSpace;
 var markerLabel=new THREE.Sprite(new THREE.SpriteMaterial({
  map:markerLabelTex,transparent:true,depthTest:false,depthWrite:false}));
-markerLabel.scale.set(46,11.5,1);
-markerLabel.position.y=35;
+markerLabel.scale.set(31,7.8,1);
+markerLabel.position.y=27;
 markerLabel.renderOrder=20;
 marker.add(markerLabel);
 var lastMarkerLabel={main:"FILE UTHAO",sub:"Peele gole me ghuso",green:false};
@@ -7065,15 +7099,35 @@ function updateHUD(){
  $("found").textContent=G.foundCount;
 }
 /* Bada beech wala signal, task poora ya jagah par pahunchne par */
-var taskBannerTimer=null;
+var taskBannerTimer=null,taskTypeTimer=null;
 function showTaskBanner(title,sub,green,ms){
- var el=$("taskBanner");
- $("taskBannerTitle").textContent=touchText(title);
- $("taskBannerSub").textContent=touchText(sub||"");
+ /* Bada board nahi. Upar chhoti line typing ki tarah aayegi,
+    jaankari degi, phir chali jayegi. Camera block nahi hoga. */
+ var el=$("taskBanner"),tEl=$("taskBannerTitle"),sEl=$("taskBannerSub");
+ title=touchText(title);sub=touchText(sub||"");
  el.classList.toggle("green",!!green);
  el.classList.add("show");
- clearTimeout(taskBannerTimer);
- taskBannerTimer=setTimeout(function(){el.classList.remove("show");},Math.min(ms||3000,4600));
+ clearTimeout(taskBannerTimer);clearInterval(taskTypeTimer);
+ var hold=Math.min(Math.max((ms||3000)-900,1500),3000);
+ var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced){
+  tEl.textContent=title;sEl.textContent=sub;el.classList.remove("typing");
+  taskBannerTimer=setTimeout(function(){el.classList.remove("show");},hold+600);
+  return;
+ }
+ tEl.textContent="";sEl.textContent="";el.classList.add("typing");
+ var full=title+(sub?"\n"+sub:""),i=0;
+ var step=Math.max(1,Math.round(full.length/48));
+ taskTypeTimer=setInterval(function(){
+  i=Math.min(full.length,i+step);
+  var part=full.slice(0,i),cut=part.indexOf("\n");
+  if(cut<0){tEl.textContent=part;sEl.textContent="";}
+  else{tEl.textContent=title;sEl.textContent=part.slice(cut+1);}
+  if(i>=full.length){
+   clearInterval(taskTypeTimer);el.classList.remove("typing");
+   taskBannerTimer=setTimeout(function(){el.classList.remove("show");},hold);
+  }
+ },16);
 }
 /* Upar wala mission card, hamesha teen baatein saaf batata hai:
    task number, kahan jana hai, wahan kya karna hai */
@@ -8068,7 +8122,7 @@ var RACE={state:"idle",count:0,time:0,best:null,showTimer:0,lastBeep:9};
 function raceHud(big,small){
  var hud=$("raceHud");
  if(big==null){hud.style.display="none";return;}
- hud.style.display="block";
+ hud.style.display="flex";
  $("raceBig").textContent=big;
  $("raceSmall").textContent=small||"";
 }
@@ -8109,7 +8163,7 @@ function updateRace(dt){
   if(inStart){
    RACE.state="count";RACE.count=3.4;RACE.lastBeep=9;
    resetRivals();
-   toast("Race taiyaar hai. 3 rival gaadiyan saath hain. GO par bhago, FINISH 2300 meter door hai",4200);
+   showTaskBanner("Race taiyaar hai","3 rival saath hain. GO par bhago, FINISH 2300 meter door hai",false,4200);
   }else if(RACE.showTimer>0){
    RACE.showTimer-=dt;
    if(RACE.showTimer<=0)raceHud(null);
@@ -8153,10 +8207,11 @@ function updateRace(dt){
    G.money+=reward;updateHUD();sfx("success");
    var bestTxt="";
    if(RACE.best==null||RACE.time<RACE.best){RACE.best=RACE.time;bestTxt=" Naya best time.";}
-   RACE.state="done";RACE.showTimer=7;
+   RACE.state="done";RACE.showTimer=6;
    raceHud("Position "+pos+" / 4",
     "Time "+fmtTime(RACE.time)+", Inaam "+reward+" rupaye"+bestTxt);
-   toast("Race poori. Position "+pos+", time "+fmtTime(RACE.time)+", inaam "+reward+" rupaye. Phir race karni ho to START line par wapas jao",6200);
+   showTaskBanner("Race poori, position "+pos+" / 4",
+    "Time "+fmtTime(RACE.time)+", inaam "+reward+" rupaye. Phir race ke liye START line par wapas jao",true,4600);
   }
   return;
  }
@@ -8298,9 +8353,9 @@ function startRoomRace(){
  marker.visible=true;
  setDestination("Checkpoint, "+ROOM_CHECKPOINTS[0].name,ROOM_CHECKPOINTS[0].x,ROOM_CHECKPOINTS[0].z,false,true);
  enterVehicle(v);
- dialogue([["Room Race","Code "+code+". Tum "+CHARACTERS[selChar].name+", "+VEHICLE_CHOICES[selVeh].label+" par ho. Saath me 7 computer dost hain."],
-           ["Room Race","Rasta, Sonauli Chowk, Khuskibagh pul, Katihar Mor, Kaptan Pul, Line Bazar, Ford Company, Girja Mor, Madhubani."]]);
- toast("Room race taiyaar hai. GO par bhago, pehla checkpoint Sonauli Chowk",4600);
+ expandMissionCard(2600);
+ showTaskBanner("Room Race taiyaar hai, code "+code,
+  "Tum "+CHARACTERS[selChar].name+", "+VEHICLE_CHOICES[selVeh].label+" par ho. 7 computer dost saath hain, GO par bhago",false,4600);
 }
 function roomProgressPlayer(){
  var cp=ROOM_CHECKPOINTS[Math.min(ROOM.checkpoint,ROOM_CHECKPOINTS.length-1)];
@@ -8343,7 +8398,8 @@ function updateRoomRace(dt){
    raceHud("Position "+pos+" / 8","Room race poori, time "+fmtTime(ROOM.time)+", inaam "+reward+" rupaye");
    setMissionCard("Room Race Poori","Position "+pos+" / 8",
     "T dabao, phir room race karo, ya sheher ghumo",null);
-   toast("Room race poori. Position "+pos+" / 8, time "+fmtTime(ROOM.time)+", inaam "+reward+" rupaye",6500);
+   showTaskBanner("Room Race poori, position "+pos+" / 8",
+    "Time "+fmtTime(ROOM.time)+", inaam "+reward+" rupaye",true,4600);
    return;
   }
   cp=ROOM_CHECKPOINTS[ROOM.checkpoint];
@@ -8351,8 +8407,9 @@ function updateRoomRace(dt){
   setDestination("Checkpoint, "+cp.name,cp.x,cp.z,false,true);
   setMissionCard("Room Race","Checkpoint "+(ROOM.checkpoint+1)+" / 8, "+cp.name+" jao",
    "Peele gole me se guzro, agla checkpoint apne aap milega",null);
+  expandMissionCard(2400);
   setMarkerLabel("CHECKPOINT",cp.name,false);
-  toast("Checkpoint ho gaya. Ab "+cp.name+" jao",3200);
+  toast("Checkpoint ho gaya. Ab "+cp.name+" jao",3000);
  }
  var myProgress=roomProgressPlayer(),aheadCount=0;
  roomRivals.forEach(function(r){
@@ -8414,6 +8471,7 @@ function restoreCardAfterSpecial(){
   "City Race Arena Zero Mile par hai. Jet Fight Base Purnea Airport Military Camp me hai. M dabakar map se jagah chuno",null);
 }
 function resetCityRivalsToPad(){
+ if(typeof arenaCarLabel!=="undefined")arenaCarLabel.visible=true;
  cityRivals.forEach(function(r,i){
   r.x=CITY_ARENA.x-44+i*22;r.z=CITY_ARENA.z-12;r.heading=0;r.speed=0;
   r.route=null;r.wp=0;r.finished=false;r.slideX=0;r.slideZ=0;r.spin=0;
@@ -8469,10 +8527,10 @@ function startCityRace(){
  setMarkerLabel("CHECKPOINT 1",cp.name,false);
  marker.position.set(cp.x,0,cp.z);marker.visible=true;
  setDestination("City Race Checkpoint, "+cp.name,cp.x,cp.z,false,true);
- showTaskBanner("CITY RACE TAIYAAR HAI",
-  "Vikram, Rohit, Sneha, Ayush aur Ritik tumhare saath hain. GO par bhago, poora sheher ghum kar Zero Mile finish karo",false,5200);
- dialogue([["City Race Arena","5 racer taiyaar hain. Vikram Patna se, Rohit Katihar se, Sneha Araria se, Ayush Bhagalpur se aur Ritik Darbhanga se aaya hai."],
-           ["City Race Arena","Rasta Sonauli, Katihar Mor, Golambar, Ford Company, Bus Stand road, Bhatta Bazar aur Line Bazar hote hue wapas Zero Mile finish hai. Jeet par 5000 rupaye milenge."]]);
+ arenaCarLabel.visible=false;
+ expandMissionCard(2600);
+ showTaskBanner("City Race taiyaar hai",
+  "Vikram, Rohit, Sneha, Ayush, Ritik saath hain. GO par bhago, peela checkpoint follow karo, jeet par 5000 rupaye",false,4600);
  sfx("clue");
 }
 function cancelCityRace(silent,msg){
@@ -8486,7 +8544,7 @@ function finishCityRace(){
  var pos=cityPosition();
  var reward=pos===1?5000:(pos===2?3000:(pos===3?2000:1000));
  G.money+=reward;updateHUD();
- CITY.state="done";CITY.showTimer=11;
+ CITY.state="done";CITY.showTimer=6;
  var bestTxt="";
  if(CITY.best==null||CITY.time<CITY.best){CITY.best=CITY.time;bestTxt=" Naya best time.";}
  raceHud("Position "+pos+" / 6","City race poori, time "+fmtTime(CITY.time)+", inaam "+reward+" rupaye"+bestTxt);
@@ -8496,11 +8554,10 @@ function finishCityRace(){
  if(pos===1){
   hurray(player.x,player.z,"Tum jeet gaye. 5 racer ko haraya, 5000 rupaye inaam mila. Time "+fmtTime(CITY.time));
  }else{
-  showTaskBanner("CITY RACE POORI, POSITION "+pos,
-   "Time "+fmtTime(CITY.time)+", inaam "+reward+" rupaye."+bestTxt+" Arena par E dabakar phir race karo aur pehle aao",false,5600);
+  showTaskBanner("City Race poori, position "+pos,
+   "Time "+fmtTime(CITY.time)+", inaam "+reward+" rupaye."+bestTxt+" Arena par E dabakar phir race karo",false,4600);
   sfx("success");
  }
- toast("City race poori. Position "+pos+" / 6, time "+fmtTime(CITY.time)+", inaam "+reward+" rupaye",6200);
 }
 function updateCityRace(dt){
  if(cityArenaRing){
@@ -8547,8 +8604,7 @@ function updateCityRace(dt){
   if(CITY.count>0.4)raceHud(String(Math.max(1,n)),"6 racer taiyaar, poore sheher ki race");
   else{
    CITY.state="running";CITY.time=0;sfx("go");
-   raceHud("GO","Sonauli Chowk checkpoint ki taraf bhago");
-   toast("GO. Sonauli Chowk ki taraf bhago, SPACE boost dabao",3400);
+   raceHud("GO","Sonauli Chowk ki taraf bhago, SPACE boost");
   }
   return;
  }
@@ -8575,7 +8631,8 @@ function updateCityRace(dt){
    "Checkpoint "+(CITY.checkpoint+1)+" / "+CITY_CHECKPOINTS.length+", "+cp.name+" jao",
    "Peele gole me se guzro. Neeli line rasta dikhayegi. SPACE boost se aage niklo",
    CITY.checkpoint,CITY_CHECKPOINTS.length);
-  toast("Checkpoint ho gaya. Ab "+cp.name+" jao. Position "+cityPosition()+" / 6",3400);
+  expandMissionCard(2400);
+  toast("Checkpoint ho gaya. Ab "+cp.name+" jao. Position "+cityPosition()+" / 6",3000);
  }
  raceHud(fmtTime(CITY.time),
   "Position "+cityPosition()+" / 6, Checkpoint "+Math.min(CITY.checkpoint+1,CITY_CHECKPOINTS.length)+
