@@ -202,6 +202,9 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px 8p
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
 .readyTag{margin-left:auto;font-size:13px;color:var(--muted)}
 .readyTag.ok{color:#8ff0bb}
+.roomStatus{text-align:center;font-weight:900;border-radius:999px;padding:9px 14px;margin:12px 0 0;background:rgba(47,191,113,.16);border:1px solid rgba(47,191,113,.55);color:#8ff0bb;line-height:1.45}
+.roomStatus.warn{background:rgba(245,185,66,.15);border-color:rgba(245,185,66,.65);color:var(--gold2)}
+.roomStatus.hidden{display:none}
 .chitCard.big{width:min(350px,88vw);aspect-ratio:.92}
 .chitCard.big .word{font-size:clamp(38px,10vw,54px)}
 #playPanel .btn,#roomPanel .btn{min-height:58px;font-size:17px}
@@ -332,8 +335,8 @@ body.inGame .wrap{padding-bottom:26px}
       <label class="f" for="myName">Tumhara naam</label>
       <input type="text" id="myName" maxlength="16" placeholder="Jaise Aarav">
       <div id="joinCodeWrap" class="hidden">
-        <label class="f" for="joinCode">Room code</label>
-        <input type="text" id="joinCode" maxlength="5" placeholder="Jaise K7PX2" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.2em">
+        <label class="f" for="joinCode">Room code, ya poora join link paste karo</label>
+        <input type="text" id="joinCode" maxlength="80" placeholder="Jaise K7PX2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.14em">
       </div>
       <div id="hostSettings">
         <label class="f" for="roomCat">Shabd kis type ke hon?</label>
@@ -349,6 +352,7 @@ body.inGame .wrap{padding-bottom:26px}
           <button class="switch on" id="roomWhiteSwitch" type="button" aria-label="Room me Mr White on ya off"></button>
         </div>
       </div>
+      <div class="roomStatus hidden" id="joinStatus" role="status"></div>
       <div class="roomError" id="roomError" role="alert"></div>
       <div class="rowBtns">
         <button class="btn teal" id="roomGoBtn" type="button">Room Banao</button>
@@ -359,6 +363,7 @@ body.inGame .wrap{padding-bottom:26px}
       <p class="waitBig" id="lobbyWaitTitle"><span class="pulseDot"></span>Dost jud rahe hain</p>
       <p class="waitSub" id="lobbyWaitSub">Code ya QR doston ko bhej do. Sab aa jayein to neeche wala bada KHELO button dabao, har phone par apni chit khul jayegi.</p>
       <div class="roomCode" id="roomCodeTxt">-----</div>
+      <p class="roomStatus" id="roomStatus" role="status">Room live hai</p>
       <div class="qrBox" id="qrBox" aria-label="Room join karne ka QR code"></div>
       <p class="sub" style="text-align:center">Dost QR scan karein ya code daalein. Kam se kam 4 dost chahiye.</p>
       <div class="rowBtns">
@@ -1259,13 +1264,20 @@ function finishGame(side, text, sub){
 /* ===== Room, PeerJS. Host ke paas poori jaankari, baakiyon ko sirf public haal
    aur apni chit alag private message se. Public state me shabd ya role kabhi nahi. ===== */
 var room = { peer: null, code: null, conns: {}, hostConn: null, isHost: false, joining: false,
-  myName: "", welcomed: false, intentional: false, reconnects: 0, heartbeat: null, opened: false };
+  myName: "", welcomed: false, intentional: false, reconnects: 0, heartbeat: null, opened: false,
+  joinGen: 0, joinTimer: null, reregistering: false, reconnectToken: "" };
+/* Mobile data par dono phone aksar CGNAT ke peeche hote hain, seedha
+   connection banta hi nahi aur sahi code par bhi room nahi mila aata tha.
+   Isiliye ek se zyada STUN aur TURN relay rakhe hain, ek fail ho to dusra
+   raasta ban jayega. */
 var PEER_ICE = { iceServers: [
   { urls: "stun:stun.l.google.com:19302" },
   { urls: "stun:stun1.l.google.com:19302" },
   { urls: "stun:stun2.l.google.com:19302" },
-  { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" }
-], sdpSemantics: "unified-plan" };
+  { urls: "stun:stun.cloudflare.com:3478" },
+  { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" },
+  { urls: ["turn:openrelay.metered.ca:80", "turn:openrelay.metered.ca:443", "turn:openrelay.metered.ca:443?transport=tcp"], username: "openrelayproject", credential: "openrelayproject" }
+], sdpSemantics: "unified-plan", iceCandidatePoolSize: 4 };
 function roomError(msg){
   var box = $("roomError");
   if(!box){ if(msg) toast(msg); return; }
@@ -1296,23 +1308,71 @@ function ensurePeer(cb){
     "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"
   ], cb);
 }
+function setRoomStatus(text, live){
+  var el = $("roomStatus");
+  if(!el) return;
+  if(el.textContent !== text) el.textContent = text;
+  el.classList.toggle("warn", !live);
+}
+function hostLiveText(){ return "Room live hai, dost code daal kar jud sakte hain"; }
+function setJoinStatus(text){
+  var el = $("joinStatus");
+  if(!el) return;
+  el.textContent = text || "";
+  el.classList.toggle("hidden", !text);
+}
+/* Screen band hote hi phone connection kaat deta hai, yahi room nahi mila
+   ki sabse badi wajah hai. Room me rehte hue screen jaagti rakho. */
+var wakeLock = null;
+function keepScreenAwake(){
+  try{
+    if(!navigator.wakeLock || wakeLock || document.hidden) return;
+    navigator.wakeLock.request("screen").then(function(w){
+      wakeLock = w;
+      w.addEventListener("release", function(){ wakeLock = null; });
+    }).catch(function(){});
+  }catch(e){}
+}
+function releaseWakeLock(){
+  try{ if(wakeLock) wakeLock.release(); }catch(e){}
+  wakeLock = null;
+}
 function startHeartbeat(){
   stopHeartbeat();
   room.heartbeat = setInterval(function(){
     try{
+      if(room.code && !room.intentional) keepScreenAwake();
       if(G.mode === "host"){
         Object.keys(room.conns).forEach(function(pid){ try{ room.conns[pid].send({ t: "ping" }); }catch(e){} });
-        if(room.peer && room.peer.disconnected && !room.peer.destroyed) room.peer.reconnect();
+        if(room.peer && room.peer.destroyed && room.code && !room.intentional && !room.reregistering){
+          /* Broker se room gir gaya. Wahi purana code phir live karo,
+             taaki doston ke paas gaya code bekaar na ho. */
+          setRoomStatus("Connection kata tha, room wahi code par wapas live kar rahe hain…", false);
+          createRoom(room.myName, 0, true);
+        } else if(room.peer && room.peer.disconnected && !room.peer.destroyed){
+          setRoomStatus("Connection kata hai, wapas jud rahe hain. Isi page par ruko…", false);
+          room.peer.reconnect();
+        } else if(room.peer && room.opened){
+          setRoomStatus(hostLiveText(), true);
+        }
       } else if(G.mode === "guest" && room.hostConn && room.hostConn.open){
         room.hostConn.send({ t: "ping" });
       }
     }catch(e){}
-  }, 15000);
+  }, 5000);
 }
 function stopHeartbeat(){ if(room.heartbeat){ clearInterval(room.heartbeat); room.heartbeat = null; } }
 function roomPeerId(code){ return "kheladda-undercover-" + code.toLowerCase(); }
+function cleanCode(raw){
+  var s = String(raw || "").trim();
+  var m = s.match(/[?&]room=([A-Za-z0-9-]+)/i);
+  if(m) s = m[1];
+  return s.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+}
 function makeCode(){
-  var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", out = "";
+  /* B, S, Z, 2, 5, 8 jaise milte julte akshar nahi rakhe, code padh kar
+     bolne par galti nahi hogi. Purane code join par waise hi chalenge. */
+  var chars = "ACDEFGHJKMNPQRTUVWXY34679", out = "";
   for(var i = 0; i < 5; i++) out += chars[Math.floor(Math.random() * chars.length)];
   return out;
 }
@@ -1347,7 +1407,7 @@ function sendSecrets(){
 function sendToHost(msg){
   if(room.hostConn && room.hostConn.open){
     try{ room.hostConn.send(msg); }catch(e){}
-  } else toast("Host se connection toota hai, page phir kholo");
+  } else { toast("Host se connection toota hai, khud wapas jud rahe hain…"); if(room.welcomed) scheduleReconnect(); }
 }
 function applyPublic(state){
   var keepPhase = G.phase;
@@ -1377,7 +1437,8 @@ function applyPublic(state){
 function openRoomForm(joining){
   room.joining = joining;
   room.intentional = false; room.welcomed = false; room.reconnects = 0;
-  roomError("");
+  room.joinGen++; clearTimeout(room.joinTimer); room.reconnectToken = "";
+  roomError(""); setJoinStatus("");
   G.mode = joining ? "guest" : "host";
   G.phase = "lobby";
   $("roomTitle").innerHTML = joining ? 'Room <span class="hl">join karo</span>' : 'Room <span class="hl">banao</span>';
@@ -1394,7 +1455,12 @@ function openRoomForm(joining){
 }
 $("createRoomBtn").addEventListener("click", function(){ openRoomForm(false); sfx("tap"); });
 $("joinRoomBtn").addEventListener("click", function(){ openRoomForm(true); sfx("tap"); });
-$("roomBackBtn").addEventListener("click", function(){ room.intentional = true; G.mode = null; G.phase = "home"; showPanel("homePanel"); phaseLabel(); });
+$("roomBackBtn").addEventListener("click", function(){
+  room.intentional = true; room.joinGen++; clearTimeout(room.joinTimer); setJoinStatus("");
+  try{ if(room.peer) room.peer.destroy(); }catch(e){}
+  room.peer = null; releaseWakeLock();
+  G.mode = null; G.phase = "home"; showPanel("homePanel"); phaseLabel();
+});
 $("roomGoBtn").addEventListener("click", function(){
   var name = ($("myName").value || "").trim();
   if(!name){ toast("Pehle apna naam likho"); $("myName").focus(); return; }
@@ -1411,42 +1477,73 @@ $("roomGoBtn").addEventListener("click", function(){
       return;
     }
     if(room.joining){
-      var code = ($("joinCode").value || "").trim().toUpperCase();
-      if(code.length !== 5){ toast("5 akshar wala room code daalo"); $("joinCode").focus(); return; }
+      var code = cleanCode($("joinCode").value);
+      $("joinCode").value = code;
+      if(code.length !== 5){ toast("5 akshar wala room code daalo, jaise K7PX2"); $("joinCode").focus(); return; }
       joinRoom(name, code, 0);
     } else {
       createRoom(name, 0);
     }
   });
 });
+$("joinCode").addEventListener("blur", function(){ this.value = cleanCode(this.value); });
 ["myName","joinCode"].forEach(function(id){
   $(id).addEventListener("keydown", function(e){
     if(e.key === "Enter"){ e.preventDefault(); $("roomGoBtn").click(); }
   });
 });
-function createRoom(name, attempt){
+function createRoom(name, attempt, keepState){
   attempt = attempt || 0;
   try{ if(room.peer) room.peer.destroy(); }catch(e){}
-  room.code = makeCode(); room.isHost = true; room.conns = {}; room.myName = name;
-  room.opened = false; room.welcomed = true;
-  G.mode = "host"; G.myId = "p0"; G.mySecret = null;
-  G.players = [{ id: "p0", name: name, color: COLORS[0], alive: true, score: 0, role: null, word: null, peerId: null }];
-  G.phase = "lobby"; G.round = 1; G.clues = {}; G.votedIds = []; G.readyIds = []; G.lastElim = null; G.winner = null; G.finalReveal = null;
-  $("roomGoBtn").disabled = true;
-  $("roomGoBtn").textContent = attempt ? "Phir try kar rahe hain…" : "Room ban raha hai…";
+  if(!keepState){ room.code = makeCode(); room.conns = {}; }
+  room.isHost = true; room.myName = name;
+  room.opened = false; room.welcomed = true; room.reregistering = !!keepState;
+  G.mode = "host";
+  if(!keepState){
+    G.myId = "p0"; G.mySecret = null;
+    G.players = [{ id: "p0", name: name, color: COLORS[0], alive: true, score: 0, role: null, word: null, peerId: null }];
+    G.phase = "lobby"; G.round = 1; G.clues = {}; G.votedIds = []; G.readyIds = []; G.lastElim = null; G.winner = null; G.finalReveal = null;
+    $("roomGoBtn").disabled = true;
+    $("roomGoBtn").textContent = attempt ? "Phir try kar rahe hain…" : "Room ban raha hai…";
+  } else {
+    setRoomStatus("Room wahi code " + room.code + " par wapas live kar rahe hain…", false);
+  }
   var peer = new Peer(roomPeerId(room.code), { debug: 0, config: PEER_ICE });
   room.peer = peer;
   var openTimer = setTimeout(function(){
     if(room.opened || room.peer !== peer) return;
     try{ peer.destroy(); }catch(e){}
-    if(attempt < 2){ createRoom(name, attempt + 1); return; }
+    if(attempt < (keepState ? 8 : 2)){ createRoom(name, attempt + 1, keepState); return; }
+    if(keepState){
+      room.reregistering = false;
+      setRoomStatus("Room wapas live nahi ho paya. Net check karo, phir page refresh karke naya room banao aur naya code bhejo.", false);
+      toast("Room live nahi ho paya, naya room banana padega");
+      return;
+    }
     $("roomGoBtn").disabled = false;
     $("roomGoBtn").textContent = "Room Banao";
     roomError("Room nahi ban paya. Net check karo aur phir Room Banao dabao. Tab tak ek phone par bhi khel sakte ho, woh hamesha chalega.");
   }, 15000);
   peer.on("open", function(){
     clearTimeout(openTimer);
-    room.opened = true;
+    if(peer._openedOnce){
+      /* Broker se wapas jude, khel wahi chal raha hai, screen mat badlo */
+      room.opened = true;
+      setRoomStatus(hostLiveText(), true);
+      startHeartbeat();
+      return;
+    }
+    peer._openedOnce = true;
+    var wasReregister = room.reregistering;
+    room.opened = true; room.reregistering = false;
+    keepScreenAwake();
+    setRoomStatus(hostLiveText(), true);
+    if(keepState){
+      startHeartbeat();
+      if(G.phase === "lobby") renderLobby();
+      if(wasReregister && attempt > 0) toast("Room phir live hai, wahi code " + room.code + " chalega");
+      return;
+    }
     roomError("");
     $("roomGoBtn").disabled = false;
     $("roomGoBtn").textContent = "Room Banao";
@@ -1466,12 +1563,30 @@ function createRoom(name, attempt){
     conn.on("error", function(){});
   });
   peer.on("disconnected", function(){
+    if(room.peer !== peer) return;
+    room.opened = false;
+    setRoomStatus("Connection kata hai, wapas jud rahe hain. Isi page par ruko, doston ko bhi ruko bolo…", false);
     try{ if(!peer.destroyed) peer.reconnect(); }catch(e){}
   });
   peer.on("error", function(err){
-    if(room.opened) return;
-    clearTimeout(openTimer);
+    if(room.peer !== peer || peer._errorHandled) return;
+    peer._errorHandled = true;
     var type = err && err.type;
+    if(keepState){
+      clearTimeout(openTimer);
+      if(attempt < 10 && !room.intentional){
+        setTimeout(function(){ if(!room.intentional && G.mode === "host") createRoom(name, attempt + 1, true); }, 2000);
+      } else {
+        room.reregistering = false;
+        setRoomStatus("Room wapas live nahi ho paya. Page refresh karke naya room banao aur naya code bhejo.", false);
+      }
+      return;
+    }
+    if(room.opened){
+      setRoomStatus("Connection me dikkat hai, khud theek kar rahe hain. Isi page par ruko…", false);
+      return;
+    }
+    clearTimeout(openTimer);
     if((type === "unavailable-id" || type === "network" || type === "server-error" || type === "socket-error" || type === "socket-closed") && attempt < 3){
       setTimeout(function(){ if(!room.intentional) createRoom(name, attempt + 1); }, 900);
       return;
@@ -1499,9 +1614,11 @@ function renderLobby(){
       '<span class="hostTag">' + (i === 0 ? "HOST" : "AA GAYA ✓") + "</span></div>";
   }).join("");
   var startBtn = $("startRoomBtn");
+  if(G.mode === "host") setRoomStatus(room.opened ? hostLiveText() : "Room live ho raha hai, ek second ruko…", !!room.opened);
+  else setRoomStatus("Tum host se jude ho, room live hai", true);
   if(G.mode === "host"){
     $("lobbyWaitTitle").innerHTML = '<span class="pulseDot"></span>Dost jud rahe hain';
-    $("lobbyWaitSub").textContent = "Code ya QR doston ko bhej do. Sab aa jayein to neeche wala bada KHELO button dabao, har phone par apni chit khul jayegi.";
+    $("lobbyWaitSub").textContent = "Code ya QR doston ko bhej do. Code bhejne ke baad isi page par wapas aao aur page khula rakho, screen band mat karo. Page band hua to doston ko room nahi milega. Sab aa jayein to KHELO dabao, har phone par apni chit khul jayegi.";
     startBtn.classList.remove("hidden");
     startBtn.disabled = G.players.length < 4;
     startBtn.textContent = G.players.length < 4
@@ -1543,14 +1660,25 @@ function hostOnData(conn, msg){
   if(msg.t === "hello"){
     var name = String(msg.name || "Dost").slice(0, 16);
     /* Wapas aaya dost, naam se pehchano, uski chit phir bhejo */
+    if(name.toLowerCase() === String(room.myName || "").toLowerCase()){
+      conn.send({ t: "reject", why: "Ye host ka naam hai. Apna naam thoda badal kar phir join karo." });
+      return;
+    }
     var existing = null;
     G.players.forEach(function(p){ if(p.name.toLowerCase() === name.toLowerCase() && p.id !== G.myId) existing = p; });
-    var oldConn = existing && existing.peerId ? room.conns[existing.peerId] : null;
-    if(existing && !(oldConn && oldConn.open && existing.peerId !== conn.peer)){
+    if(existing && G.phase !== "lobby" && !(msg.token && existing.token && msg.token === existing.token)){
+      conn.send({ t: "reject", why: "Is naam ka dost khel me pehle se hai. Wahi phone aur wahi page se wapas aao, ya host se naya khel shuru karwao." });
+      return;
+    }
+    if(existing){
+      /* Wahi dost phir jud raha hai, chahe purani connection atki hi kyun
+         na dikhe. Purani band karke nayi lagao, warna woh bahar reh jata tha. */
+      var oldConn = existing.peerId ? room.conns[existing.peerId] : null;
+      if(oldConn && existing.peerId !== conn.peer){ try{ oldConn.close(); }catch(e){} delete room.conns[existing.peerId]; }
       /* Wapas aaya dost, chahe lobby ho ya khel chal raha ho. Uski jagah aur chit wapas do. */
       existing.peerId = conn.peer;
       room.conns[conn.peer] = conn;
-      conn.send({ t: "welcome", yourId: existing.id, code: room.code });
+      conn.send({ t: "welcome", yourId: existing.id, code: room.code, token: existing.token || "" });
       if(G.phase !== "lobby") conn.send({ t: "secret", word: existing.word });
       conn.send({ t: "public", state: publicState() });
       if(G.phase === "lobby"){ broadcastPublic(); renderLobby(); refreshStage(); }
@@ -1565,15 +1693,12 @@ function hostOnData(conn, msg){
       conn.send({ t: "reject", why: "Room bhar gaya hai, 12 dost ho gaye." });
       return;
     }
-    if(existing){
-      conn.send({ t: "reject", why: "Is naam ka dost pehle se room me hai, naam thoda badal kar aao." });
-      return;
-    }
     var idx = G.players.length;
-    var np = { id: "p" + idx + "_" + Math.floor(Math.random() * 9999), name: name, color: COLORS[idx % COLORS.length], alive: true, score: 0, role: null, word: null, peerId: conn.peer };
+    var np = { id: "p" + idx + "_" + Math.floor(Math.random() * 9999), name: name, color: COLORS[idx % COLORS.length], alive: true, score: 0, role: null, word: null, peerId: conn.peer,
+      token: Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10) };
     G.players.push(np);
     room.conns[conn.peer] = conn;
-    conn.send({ t: "welcome", yourId: np.id, code: room.code });
+    conn.send({ t: "welcome", yourId: np.id, code: room.code, token: np.token });
     broadcastPublic();
     renderLobby(); refreshStage(); phaseLabel();
     toast(name + " room me aa gaya");
@@ -1611,42 +1736,66 @@ function hostOnClose(conn){
 }
 function joinRoom(name, code, attempt){
   attempt = attempt || 0;
+  var MAX_TRIES = 7;
+  var gen = ++room.joinGen;
+  clearTimeout(room.joinTimer);
   try{ if(room.peer) room.peer.destroy(); }catch(e){}
   room.code = code; room.isHost = false; room.myName = name; room.opened = false;
   G.mode = "guest"; G.mySecret = null;
   if(!room.welcomed) G.players = [];
   $("roomGoBtn").disabled = true;
-  $("roomGoBtn").textContent = attempt ? "Phir jud rahe hain…" : "Room me ghus rahe hain…";
+  $("roomGoBtn").textContent = attempt ? ("Jud rahe hain… try " + (attempt + 1) + " / " + MAX_TRIES) : "Room me ghus rahe hain…";
+  if(!room.welcomed){
+    setJoinStatus(attempt
+      ? "Host abhi nahi mila, khud phir try kar rahe hain (" + (attempt + 1) + " / " + MAX_TRIES + "). Host ko bolo game page khula rakhe, screen band na kare."
+      : "Room " + code + " ko dhoondh rahe hain. Host ka game page khula hona chahiye.");
+  }
   var peer = new Peer({ debug: 0, config: PEER_ICE });
   room.peer = peer;
   var settled = false;
-  function fail(msg){
-    if(settled) return;
+  function stale(){ return gen !== room.joinGen || room.intentional; }
+  function fail(retryable){
+    if(settled || stale()) return;
     settled = true;
+    clearTimeout(room.joinTimer);
     try{ peer.destroy(); }catch(e){}
-    if(room.welcomed && !room.intentional && room.reconnects < 6){
-      scheduleReconnect();
+    if(retryable && attempt + 1 < MAX_TRIES){
+      /* Ek baar room nahi mila matlab room khatam nahi. Host WhatsApp se
+         wapas aa raha ho sakta hai ya uska connection jud raha ho sakta
+         hai. Khud phir try karo, dost ko baar baar button nahi dabana. */
+      var wait = 2200 + attempt * 900;
+      room.joinTimer = setTimeout(function(){
+        if(!room.intentional && G.mode === "guest") joinRoom(name, code, attempt + 1);
+      }, wait);
       return;
     }
+    setJoinStatus("");
+    if(room.welcomed){ scheduleReconnect(); return; }
     $("roomGoBtn").disabled = false;
     $("roomGoBtn").textContent = "Room Me Ghuso";
     $("roomForm").classList.remove("hidden");
     $("lobbyBox").classList.add("hidden");
-    roomError(msg);
+    roomError("Room nahi mila. Teen cheezein check karo. 1, code sahi hai, " + code + ". 2, host ne room banaya hai aur uska game page abhi khula hai, screen band nahi hai. 3, dono ka net chal raha hai. Host ko bolo page khula rakhe, phir Room Me Ghuso dabao.");
   }
+  var connMade = false;
   peer.on("open", function(){
+    if(stale() || connMade) return;
+    connMade = true;
     room.opened = true;
     var conn = peer.connect(roomPeerId(code), { reliable: true });
     room.hostConn = conn;
-    conn.on("open", function(){ conn.send({ t: "hello", name: name }); });
+    conn.on("open", function(){ try{ conn.send({ t: "hello", name: name, token: room.reconnectToken || "" }); }catch(e){} });
     conn.on("data", function(msg){
-      if(!msg || !msg.t) return;
+      if(stale() || !msg || !msg.t) return;
       if(msg.t === "ping") return;
       if(msg.t === "welcome"){
         settled = true;
+        clearTimeout(room.joinTimer);
         room.welcomed = true; room.reconnects = 0;
+        if(msg.token) room.reconnectToken = msg.token;
         G.myId = msg.yourId;
-        roomError("");
+        roomError(""); setJoinStatus("");
+        keepScreenAwake();
         $("roomGoBtn").disabled = false;
         $("roomGoBtn").textContent = "Room Me Ghuso";
         $("roomForm").classList.add("hidden");
@@ -1670,7 +1819,9 @@ function joinRoom(name, code, attempt){
       else if(msg.t === "public"){ applyPublic(msg.state); }
       else if(msg.t === "reject"){
         settled = true;
+        clearTimeout(room.joinTimer);
         room.welcomed = false;
+        setJoinStatus("");
         $("roomGoBtn").disabled = false;
         $("roomGoBtn").textContent = "Room Me Ghuso";
         $("roomForm").classList.remove("hidden");
@@ -1679,29 +1830,22 @@ function joinRoom(name, code, attempt){
       }
     });
     conn.on("close", function(){
-      if(room.intentional || G.mode !== "guest") return;
-      if(room.welcomed) scheduleReconnect();
-      else fail("Host se connection nahi bana. Code check karo, host ka page khula hona chahiye, phir Room Me Ghuso dabao.");
+      if(stale()) return;
+      if(room.welcomed && settled) scheduleReconnect();
+      else fail(true);
     });
     conn.on("error", function(){});
-    setTimeout(function(){
-      if(!settled) fail("Room nahi mila. Code check karo, host ne room banaya ho aur uska page khula ho, phir Room Me Ghuso dabao.");
-    }, 14000);
+    room.joinTimer = setTimeout(function(){ fail(true); }, 11000);
   });
   peer.on("disconnected", function(){
+    if(stale()) return;
     try{ if(!peer.destroyed) peer.reconnect(); }catch(e){}
   });
   peer.on("error", function(err){
-    var type = err && err.type;
-    if(type === "peer-unavailable"){
-      fail("Room nahi mila. Code galat hai ya host ka page band ho gaya hai. Host se naya code lekar phir try karo.");
-    } else if(!settled && attempt < 2 && !room.welcomed){
-      settled = true;
-      try{ peer.destroy(); }catch(e){}
-      setTimeout(function(){ if(!room.intentional) joinRoom(name, code, attempt + 1); }, 1000);
-    } else {
-      fail("Connection nahi bana. Net check karke phir Room Me Ghuso dabao.");
-    }
+    if(stale() || settled) return;
+    /* peer-unavailable ka matlab aksar ye hota hai ki host ka page us
+       pal band ya background me tha. Turant haar mat mano, phir try karo. */
+    fail(true);
   });
 }
 function scheduleReconnect(){
@@ -1724,15 +1868,22 @@ function scheduleReconnect(){
 }
 document.addEventListener("visibilitychange", function(){
   if(document.hidden) return;
+  if(room.code && !room.intentional) keepScreenAwake();
   try{
     if(room.peer && room.peer.disconnected && !room.peer.destroyed) room.peer.reconnect();
   }catch(e){}
+  if(G.mode === "host" && room.code && !room.intentional && !room.reregistering &&
+     (!room.peer || room.peer.destroyed)){
+    /* WhatsApp se wapas aaye aur room gir chuka hai, wahi code live karo */
+    createRoom(room.myName, 0, true);
+  }
   if(G.mode === "guest" && room.welcomed && !room.intentional &&
      (!room.hostConn || !room.hostConn.open)) scheduleReconnect();
 });
 function leaveRoom(silent){
-  room.intentional = true; room.welcomed = false;
-  stopHeartbeat();
+  room.intentional = true; room.welcomed = false; room.reregistering = false;
+  room.joinGen++; clearTimeout(room.joinTimer); setJoinStatus("");
+  stopHeartbeat(); releaseWakeLock();
   try{ if(room.hostConn) room.hostConn.close(); }catch(e){}
   Object.keys(room.conns).forEach(function(pid){ try{ room.conns[pid].close(); }catch(e){} });
   try{ if(room.peer) room.peer.destroy(); }catch(e){}
@@ -2214,7 +2365,7 @@ setView("2d");
     var code = params.get("room");
     if(code){
       openRoomForm(true);
-      $("joinCode").value = code.toUpperCase().slice(0, 5);
+      $("joinCode").value = cleanCode(code).slice(0, 5);
       toast("Room code mil gaya, naam likh kar ghus jao");
     }
   }catch(e){}
