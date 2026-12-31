@@ -70,7 +70,7 @@ a{color:var(--gold2)}
 .phaseTag{font-family:"Baloo 2",cursive;font-size:18px;color:var(--gold2)}
 .roundTag{margin-left:auto;font-weight:900;color:var(--muted);font-size:13px}
 #stage2d,#stage3d{width:100%;height:360px;position:relative}
-#stage2d canvas,#stage3d canvas{display:block;width:100%;height:100%}
+#stage2d canvas,#stage3d canvas{display:block;width:100%!important;height:100%!important}
 .stageFallback{padding:26px 16px;text-align:center;color:var(--muted);font-weight:800}
 .viewToggle{display:flex;gap:6px}
 .viewToggle button{border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--muted);border-radius:999px;padding:7px 16px;font-weight:900;min-height:38px}
@@ -190,7 +190,38 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px 8p
   .topbarIn{gap:5px;padding:8px 10px}
   .tbtn{padding:7px 9px;font-size:12px;white-space:nowrap}
 }
+.stepBar{display:flex;gap:6px;margin:0 0 14px}
+.stepBar span{flex:1;text-align:center;font-weight:900;font-size:13px;color:var(--muted);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:999px;padding:8px 2px}
+.stepBar span.on{background:var(--gold);color:#3a2100;border-color:var(--gold)}
+.stepBar span.done{color:var(--gold2);border-color:rgba(245,185,66,.55)}
+.roomError{display:none;background:rgba(229,72,77,.16);border:1px solid rgba(229,72,77,.6);color:#ffd7d8;border-radius:14px;padding:12px 14px;font-weight:800;margin-top:14px;line-height:1.5}
+.roomError.show{display:block}
+.waitBig{text-align:center;font-family:"Baloo 2",cursive;font-size:clamp(21px,5.4vw,27px);color:var(--gold2);margin:14px 0 4px;line-height:1.25}
+.waitSub{text-align:center;color:var(--muted);font-weight:800;margin:0 0 6px;line-height:1.55}
+.pulseDot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--green);margin-right:8px;animation:pulse 1.2s ease-in-out infinite;vertical-align:middle}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+.readyTag{margin-left:auto;font-size:13px;color:var(--muted)}
+.readyTag.ok{color:#8ff0bb}
+.chitCard.big{width:min(350px,88vw);aspect-ratio:.92}
+.chitCard.big .word{font-size:clamp(38px,10vw,54px)}
+#playPanel .btn,#roomPanel .btn{min-height:58px;font-size:17px}
+section.panel,section.stageWrap{scroll-margin-top:66px}
+body.inGame .hero,body.inGame #guide,body.inGame #recoPanel,body.inGame #footSec,body.inGame #guideLink{display:none}
+body.inGame .wrap{padding-bottom:26px}
+@media (max-width:720px){
+  body.inGame #stage2d,body.inGame #stage3d{height:185px}
+  .tbtnTxt{display:none}
+  .voteGrid{grid-template-columns:1fr 1fr;gap:9px}
+  .nameGrid{grid-template-columns:1fr 1fr}
+  .clueRow{flex-wrap:wrap}
+  .clueRow .who{min-width:0}
+  .panel{padding:15px 13px}
+  .roomCode{letter-spacing:.12em}
+  .stepBar span{font-size:12px;padding:7px 1px}
+  .scoreTable th,.scoreTable td{padding:8px 5px;font-size:14px}
+}
 @media (prefers-reduced-motion:reduce){
+  .pulseDot{animation:none}
   .chitCard{transition:none}
   html{scroll-behavior:auto}
 }
@@ -200,15 +231,15 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px 8p
 <header class="topbar">
   <div class="topbarIn">
     <a class="brand" href="https://kheladda.pages.dev/"><span class="dot">K</span><span>KhelAdda<small>INDIA KA DOST WALA GAMING ADDA</small></span></a>
-    <a class="tbtn" href="https://kheladda.pages.dev/">🏠 Home</a>
-    <button class="tbtn" id="shareBtn" type="button">↗ Share</button>
-    <a class="tbtn" href="#guide" aria-label="Kaise khelein, guide dekho">? Guide</a>
+    <a class="tbtn" href="https://kheladda.pages.dev/" aria-label="KhelAdda home">🏠<span class="tbtnTxt"> Home</span></a>
+    <button class="tbtn" id="shareBtn" type="button" aria-label="Game share karo">↗<span class="tbtnTxt"> Share</span></button>
+    <a class="tbtn" id="guideLink" href="#guide" aria-label="Kaise khelein, guide dekho">? Guide</a>
     <button class="tbtn" id="soundBtn" type="button" aria-label="Awaaz on ya off">🔊</button>
   </div>
 </header>
 
 <div class="wrap">
-  <section class="hero">
+  <section class="hero" id="heroSec">
     <img src="assets/hero.webp" width="2048" height="1152" fetchpriority="high" decoding="async" onerror="if(this.dataset.fb){this.onerror=null;this.src='https://kheladda.pages.dev/games/undercover-chit-game/banner.jpg';}else{this.dataset.fb=1;this.src='banner.jpg';}" alt="Dost gol mez ke chaaron or baithe chit pakde hain, beech wala kaale chashme me khaali chit dikha raha hai, baaki has has kar ungli utha rahe hain">
     <div class="heroShade"></div>
     <div class="heroTxt">
@@ -302,7 +333,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px 8p
       <input type="text" id="myName" maxlength="16" placeholder="Jaise Aarav">
       <div id="joinCodeWrap" class="hidden">
         <label class="f" for="joinCode">Room code</label>
-        <input type="text" id="joinCode" maxlength="5" placeholder="Jaise K7PX2" style="text-transform:uppercase;letter-spacing:.2em">
+        <input type="text" id="joinCode" maxlength="5" placeholder="Jaise K7PX2" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.2em">
       </div>
       <div id="hostSettings">
         <label class="f" for="roomCat">Shabd kis type ke hon?</label>
@@ -318,12 +349,15 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px 8p
           <button class="switch on" id="roomWhiteSwitch" type="button" aria-label="Room me Mr White on ya off"></button>
         </div>
       </div>
+      <div class="roomError" id="roomError" role="alert"></div>
       <div class="rowBtns">
         <button class="btn teal" id="roomGoBtn" type="button">Room Banao</button>
         <button class="btn ghost" id="roomBackBtn" type="button">Wapas</button>
       </div>
     </div>
     <div id="lobbyBox" class="hidden">
+      <p class="waitBig" id="lobbyWaitTitle"><span class="pulseDot"></span>Dost jud rahe hain</p>
+      <p class="waitSub" id="lobbyWaitSub">Code ya QR doston ko bhej do. Sab aa jayein to neeche wala bada KHELO button dabao, har phone par apni chit khul jayegi.</p>
       <div class="roomCode" id="roomCodeTxt">-----</div>
       <div class="qrBox" id="qrBox" aria-label="Room join karne ka QR code"></div>
       <p class="sub" style="text-align:center">Dost QR scan karein ya code daalein. Kam se kam 4 dost chahiye.</p>
@@ -368,7 +402,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px 8p
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="recoPanel">
     <h2>Aur Game <span class="hl">Khelo</span></h2>
     <p class="sub">Chit wala khel ho gaya? Ab ye bhi try karo, doston ke saath aur maza aayega.</p>
     <div class="recoGrid">
@@ -399,7 +433,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px 8p
     </div>
   </section>
 
-  <footer>
+  <footer id="footSec">
     Design and development by <a href="https://gmtworld.space" target="_blank" rel="noopener">GMT World</a>, Abhishek Sharma. Built in India.<br>
     KhelAdda, India ka Dost Wala Gaming Adda. Room banao, dost bulao.
   </footer>
@@ -550,7 +584,9 @@ var G = {
   civWord: null, undWord: null, cat: "sab",
   whiteOn: true, undCount: 1,
   discussEndsAt: 0,
-  tieNote: false
+  tieNote: false,
+  readyIds: [],          /* room chit screen par kis kis ne taiyaar bola */
+  chitFlipped: false
 };
 var setup = { count: 6, und: 1, white: true, names: DEFAULT_NAMES.slice() };
 var roomCfg = { white: true };
@@ -566,7 +602,19 @@ function showPanel(id){
   ["homePanel","setupPanel","roomPanel","playPanel"].forEach(function(p){
     $(p).classList.toggle("hidden", p !== id);
   });
-  if(id !== "homePanel") $("homePanel").classList.remove("hidden");
+  /* Khel ke andar sirf khel dikhe, app jaisa. Hero, guide aur baki game
+     chhup jate hain taaki phone par confusion na ho. */
+  document.body.classList.toggle("inGame", id !== "homePanel");
+}
+function scrollToPanel(id){
+  var el = $(id);
+  if(el) setTimeout(function(){ el.scrollIntoView({ behavior:"smooth", block:"start" }); }, 60);
+}
+function stepBarHtml(step){
+  var steps = ["1 · Chit", "2 · Clue", "3 · Bahas", "4 · Vote"];
+  return '<div class="stepBar" aria-label="Khel ke step">' + steps.map(function(t, i){
+    return '<span class="' + (i === step ? "on" : i < step ? "done" : "") + '">' + t + "</span>";
+  }).join("") + "</div>";
 }
 function quickStart(){
   G.mode = "pass";
@@ -580,7 +628,7 @@ function quickStart(){
 $("heroPlayBtn").addEventListener("click", quickStart);
 function phaseLabel(){
   var map = { home:"Mez taiyaar hai", setup:"Dost jodo", lobby:"Room me dost aa rahe hain",
-    reveal:"Chit dekho, chhupao", clue:"Clue wala round", discuss:"Bahas karo",
+    reveal:"Chit dekho, chhupao", chit:"Apni chit dekho", clue:"Clue wala round", discuss:"Bahas karo",
     vote:"Vote karo", result:"Faisla aa gaya", whiteGuess:"Mr White ka aakhri mauka", over:"Khel khatam" };
   $("phaseTag").textContent = map[G.phase] || "";
   $("roundTag").textContent = (G.phase !== "home" && G.players.length) ? ("Round " + G.round + " · " + alivePlayers().length + " dost mez par") : "";
@@ -660,16 +708,19 @@ function dealRoles(){
 }
 function startRound(freshScores){
   if(freshScores) G.players.forEach(function(p){ p.score = 0; });
-  G.round = 1; G.clues = {}; G.votes = {}; G.votedIds = []; G.lastElim = null; G.revealed = {}; G.winner = null; G.finalReveal = null; G.tieNote = false;
+  G.round = 1; G.clues = {}; G.votes = {}; G.votedIds = []; G.lastElim = null; G.revealed = {}; G.winner = null; G.finalReveal = null; G.tieNote = false; G.readyIds = [];
   dealRoles();
   if(G.mode === "pass"){
     G.phase = "reveal"; G.revealIdx = 0;
     showPanel("playPanel"); renderPlay(); refreshStage(); phaseLabel(); say("start");
     $("playPanel").scrollIntoView({ behavior:"smooth", block:"start" });
   } else if(G.mode === "host"){
-    G.phase = "clue"; G.clueTurn = 0;
+    /* Pehle har phone par uski apni chit wali screen. Sab taiyaar bolenge
+       tabhi clue round chalega, taaki koi bina chit dekhe aage na badhe. */
+    G.phase = "chit"; G.clueTurn = 0; G.readyIds = []; G.chitFlipped = false;
     sendSecrets(); broadcastPublic();
     showPanel("playPanel"); renderPlay(); refreshStage(); phaseLabel(); say("start");
+    scrollToPanel("playPanel");
   }
 }
 function nextClueRound(){
@@ -731,10 +782,40 @@ function renderPlay(){
       '<div class="rowBtns"><button class="btn hidden" id="revealNextBtn" type="button">' +
         (G.revealIdx + 1 < G.players.length ? "Samajh Gaya, Phone Aage Do" : "Sabne Dekh Liya, Clue Shuru") + "</button></div></div>";
   }
+  else if(G.phase === "chit"){
+    var meP = playerById(G.myId);
+    var iReady = G.readyIds.indexOf(G.myId) >= 0;
+    var readyCount = G.players.filter(function(pl){ return G.readyIds.indexOf(pl.id) >= 0; }).length;
+    html = stepBarHtml(0) +
+      '<div class="chitScene">' +
+      '<p class="waitBig" style="margin-top:2px">' + esc(meP ? meP.name : "Dost") + ", ye tumhari chit hai</p>" +
+      '<p class="waitSub">Card par tap karke apna shabd dekho. Sirf tumhare phone par dikhega, kisi ko mat batao.</p>' +
+      (G.mySecret
+        ? '<div class="chitCard big' + (G.chitFlipped ? " flipped" : "") + '" id="roomChitCard" role="button" aria-label="Apni chit kholo" tabindex="0">' +
+            '<div class="chitFace chitBack"><div style="font-size:52px">🎴</div><div class="big">Chit Kholo</div><div style="font-weight:900">Tap karo, shabd sirf tum dekho</div></div>' +
+            '<div class="chitFace chitFront">' +
+              (G.mySecret.word
+                ? '<div class="cat">Tumhara shabd</div><div class="word">' + esc(G.mySecret.word) + '</div><div style="font-weight:800;color:#7a5a20">Yaad kar lo. Clue me ye shabd mat bolna, ghuma kar ishara dena.</div>'
+                : '<div class="cat">Khaali chit</div><div class="word">🕶️ Mr White</div><div style="font-weight:800;color:#7a5a20">Tumhe shabd nahi mila. Dusron ke clue suno, andaza lagao, ghul mil jao.</div>') +
+            "</div></div>"
+        : '<p class="waitBig"><span class="pulseDot"></span>Chit aa rahi hai…</p><p class="waitSub">Ek second ruko, host ne chit bhej di hai.</p>') +
+      (iReady
+        ? '<p class="waitBig">✓ Tum taiyaar ho</p><p class="waitSub">Baaki doston ki chit khulne ka intezaar karo. Sab taiyaar hote hi clue wali screen apne aap aa jayegi, page band mat karo.</p>'
+        : '<div class="rowBtns"><button class="btn kheloGreen" id="readyBtn" type="button"' + (G.mySecret && G.chitFlipped ? "" : " disabled") + '>✓ Samajh Gaya, Main Taiyaar Hoon</button></div>' +
+          (G.mySecret && !G.chitFlipped ? '<p class="waitSub">Pehle card tap karke chit dekho, phir ye button chalega.</p>' : "")) +
+      '<div class="lobbyList" style="text-align:left">' + G.players.map(function(pl){
+          var ok = G.readyIds.indexOf(pl.id) >= 0;
+          return '<div class="lobbyRow">' + avatarHtml(pl, 34) + esc(pl.name) + (pl.id === G.myId ? " (tum)" : "") +
+            '<span class="readyTag' + (ok ? " ok" : "") + '">' + (ok ? "taiyaar ✓" : "chit dekh raha hai…") + "</span></div>";
+        }).join("") + "</div>" +
+      '<p class="waitSub" style="margin-top:10px">' + readyCount + " / " + G.players.length + " dost taiyaar</p>" +
+      (G.mode === "host" ? '<div class="rowBtns"><button class="btn teal" id="hostForceClueBtn" type="button">Sabko Clue Par Bhejo (host)</button></div>' : "") +
+      "</div>";
+  }
   else if(G.phase === "clue"){
     if(G.mode === "pass"){
       var cur = G.players[G.clueTurn];
-      html = "<h2>Clue wala <span class=\"hl\">round " + G.round + "</span></h2>" +
+      html = stepBarHtml(1) + "<h2>Clue wala <span class=\"hl\">round " + G.round + "</span></h2>" +
         '<p class="sub">Baari baari har dost apne shabd par ek chhota clue bole. Shabd munh se mat nikalo.</p>' +
         speakPills(cur ? cur.id : null) +
         '<p style="font-family:\'Baloo 2\',cursive;font-size:26px;color:var(--gold2);margin:8px 0">' + (cur ? esc(cur.name) + ", tumhara clue bolo" : "") + "</p>" +
@@ -743,7 +824,7 @@ function renderPlay(){
     } else {
       var mine = G.clues[G.myId];
       var meAlive = playerById(G.myId) && playerById(G.myId).alive;
-      html = "<h2>Clue wala <span class=\"hl\">round " + G.round + "</span></h2>" +
+      html = stepBarHtml(1) + "<h2>Clue wala <span class=\"hl\">round " + G.round + "</span></h2>" +
         '<p class="sub">Apne shabd par ek chhota clue likh kar bhejo. Shabd khud mat likh dena.</p>' +
         '<div class="clueList">' + G.players.map(function(pl){
           var c = G.clues[pl.id];
@@ -759,7 +840,7 @@ function renderPlay(){
     }
   }
   else if(G.phase === "discuss"){
-    html = "<h2>Bahas <span class=\"hl\">karo</span></h2>" +
+    html = stepBarHtml(2) + "<h2>Bahas <span class=\"hl\">karo</span></h2>" +
       '<p class="sub">Kiska clue ajeeb laga? Shaq wale ko ghiro. Apna shabd bhool kar bhi mat bolo, Mr White sun raha hai.</p>' +
       speakPills(null) +
       '<div class="timerNum" id="timerNum">45</div>' +
@@ -771,7 +852,7 @@ function renderPlay(){
   else if(G.phase === "vote"){
     if(G.mode === "pass"){
       var voter = G.players[G.voteTurn];
-      html = "<h2>Vote <span class=\"hl\">karo</span></h2>" +
+      html = stepBarHtml(3) + "<h2>Vote <span class=\"hl\">karo</span></h2>" +
         '<p class="sub">Phone <b style="color:var(--gold2)">' + esc(voter.name) + "</b> ko do. Woh chhup kar us dost ka naam dabaye jis par sabse zyada shaq hai. Apne aap ko vote nahi de sakte.</p>" +
         '<div class="voteGrid">' + alivePlayers().map(function(pl){
           return '<button class="voteCard" type="button" data-vote="' + pl.id + '"' + (pl.id === voter.id ? " disabled" : "") + ">" +
@@ -780,7 +861,7 @@ function renderPlay(){
     } else {
       var myVote = G.votes[G.myId];
       var meA = playerById(G.myId) && playerById(G.myId).alive;
-      html = "<h2>Vote <span class=\"hl\">karo</span></h2>" +
+      html = stepBarHtml(3) + "<h2>Vote <span class=\"hl\">karo</span></h2>" +
         '<p class="sub">' + (meA ? (myVote ? "Tumhara vote ja chuka hai. Baakiyon ka intezaar karo." : "Jis par sabse zyada shaq hai, uska naam dabao. Apne aap ko vote nahi de sakte.") : "Tum bahar ho, vote baaki dost denge.") + "</p>" +
         '<div class="voteGrid">' + alivePlayers().map(function(pl){
           var voted = G.votedIds.indexOf(pl.id) >= 0;
@@ -841,7 +922,7 @@ function renderPlay(){
   renderScore();
 }
 function renderScore(){
-  var show = G.players.length > 0 && G.phase !== "home" && G.phase !== "setup";
+  var show = G.players.length > 0 && (G.phase === "result" || G.phase === "over");
   $("scorePanel").classList.toggle("hidden", !show);
   if(!show) return;
   var revealMap = {};
@@ -879,29 +960,73 @@ function startDiscussTimer(){
   tick();
   discussTimer = setInterval(tick, 500);
 }
+function markReady(){
+  sfx("vote");
+  if(G.mode === "guest"){
+    if(G.readyIds.indexOf(G.myId) < 0) G.readyIds.push(G.myId);
+    sendToHost({ t: "ready" });
+    renderPlay(); refreshStage();
+    return;
+  }
+  if(G.mode === "host"){
+    if(G.readyIds.indexOf(G.myId) < 0) G.readyIds.push(G.myId);
+    broadcastPublic(); renderPlay(); refreshStage();
+    checkAllReady();
+  }
+}
+function checkAllReady(){
+  if(G.mode !== "host" || G.phase !== "chit") return;
+  var all = G.players.every(function(pl){ return G.readyIds.indexOf(pl.id) >= 0; });
+  if(all) setTimeout(function(){ if(G.phase === "chit") goClueFromChit(); }, 700);
+}
+function goClueFromChit(){
+  if(G.mode !== "host") return;
+  G.phase = "clue"; G.clueTurn = firstAliveIdx(0);
+  broadcastPublic();
+  renderPlay(); refreshStage(); phaseLabel(); say("clue"); sfx("flip");
+  scrollToPanel("playPanel");
+}
 function goDiscuss(){
   G.phase = "discuss";
   G.discussEndsAt = Date.now() + 45 * 1000;
   if(G.mode === "host") broadcastPublic();
-  renderPlay(); refreshStage(); phaseLabel(); say("discuss"); startDiscussTimer();
+  renderPlay(); refreshStage(); phaseLabel(); say("discuss"); startDiscussTimer(); scrollToPanel("playPanel");
 }
 function goVote(){
   stopDiscussTimer();
   G.phase = "vote"; G.votes = {}; G.votedIds = [];
   G.voteTurn = firstAliveIdx(0);
   if(G.mode === "host") broadcastPublic();
-  renderPlay(); refreshStage(); phaseLabel(); say("vote"); sfx("vote");
+  renderPlay(); refreshStage(); phaseLabel(); say("vote"); sfx("vote"); scrollToPanel("playPanel");
 }
 function bindPlay(){
   bindPeek();
+  var rc = $("roomChitCard");
+  if(rc){
+    function flipRoom(){
+      G.chitFlipped = !G.chitFlipped;
+      rc.classList.toggle("flipped", G.chitFlipped);
+      sfx("flip");
+      var rb = $("readyBtn");
+      if(rb && G.chitFlipped) rb.disabled = false;
+    }
+    rc.addEventListener("click", flipRoom);
+    rc.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); flipRoom(); } });
+  }
+  var rdy = $("readyBtn");
+  if(rdy) rdy.addEventListener("click", function(){ markReady(); });
+  var hfc = $("hostForceClueBtn");
+  if(hfc) hfc.addEventListener("click", function(){ goClueFromChit(); });
   var card = $("chitCard");
   if(card){
-    var flipped = false;
+    var flipped = false, seen = false;
     function flip(){
-      if(flipped) return; flipped = true;
-      card.classList.add("flipped"); sfx("flip");
-      $("revealHint").textContent = "Shabd yaad ho gaya? Card phir tap karke chhupao, phir phone aage do.";
-      $("revealNextBtn").classList.remove("hidden");
+      flipped = !flipped; seen = true;
+      card.classList.toggle("flipped", flipped); sfx("flip");
+      $("revealHint").textContent = flipped
+        ? "Shabd yaad ho gaya? Card phir tap karke chhupao, phir phone aage do."
+        : "Chit chhup gayi. Ab neeche wala button dabao.";
+      if(seen) $("revealNextBtn").classList.remove("hidden");
     }
     card.addEventListener("click", flip);
     card.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); flip(); } });
@@ -919,6 +1044,10 @@ function bindPlay(){
     if(nxt >= 0){ G.clueTurn = nxt; renderPlay(); refreshStage(); }
     else goDiscuss();
   });
+  var ci = $("clueInput");
+  if(ci) ci.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); var b = $("clueSendBtn"); if(b) b.click(); } });
+  var gi = $("guessInput");
+  if(gi) gi.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); var b2 = $("guessBtn"); if(b2) b2.click(); } });
   var cs = $("clueSendBtn");
   if(cs) cs.addEventListener("click", function(){
     var v = ($("clueInput").value || "").trim();
@@ -1129,7 +1258,58 @@ function finishGame(side, text, sub){
 
 /* ===== Room, PeerJS. Host ke paas poori jaankari, baakiyon ko sirf public haal
    aur apni chit alag private message se. Public state me shabd ya role kabhi nahi. ===== */
-var room = { peer: null, code: null, conns: {}, hostConn: null, isHost: false, joining: false };
+var room = { peer: null, code: null, conns: {}, hostConn: null, isHost: false, joining: false,
+  myName: "", welcomed: false, intentional: false, reconnects: 0, heartbeat: null, opened: false };
+var PEER_ICE = { iceServers: [
+  { urls: "stun:stun.l.google.com:19302" },
+  { urls: "stun:stun1.l.google.com:19302" },
+  { urls: "stun:stun2.l.google.com:19302" },
+  { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" }
+], sdpSemantics: "unified-plan" };
+function roomError(msg){
+  var box = $("roomError");
+  if(!box){ if(msg) toast(msg); return; }
+  box.textContent = msg || "";
+  box.classList.toggle("show", !!msg);
+}
+/* Library local file se na mile to CDN se load karke wait karo.
+   Pehle tap karte hi error aa jata tha jab engine abhi load ho raha hota tha. */
+function ensureLib(globalName, urls, cb){
+  if(typeof window[globalName] !== "undefined"){ cb(true); return; }
+  var i = 0;
+  function tryNext(){
+    if(typeof window[globalName] !== "undefined"){ cb(true); return; }
+    if(i >= urls.length){ cb(false); return; }
+    var sc = document.createElement("script");
+    var done = false;
+    var timer = setTimeout(function(){ if(!done){ done = true; tryNext(); } }, 9000);
+    sc.onload = function(){ if(!done){ done = true; clearTimeout(timer); cb(typeof window[globalName] !== "undefined"); } };
+    sc.onerror = function(){ if(!done){ done = true; clearTimeout(timer); tryNext(); } };
+    sc.src = urls[i++];
+    document.head.appendChild(sc);
+  }
+  tryNext();
+}
+function ensurePeer(cb){
+  ensureLib("Peer", [
+    "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js",
+    "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"
+  ], cb);
+}
+function startHeartbeat(){
+  stopHeartbeat();
+  room.heartbeat = setInterval(function(){
+    try{
+      if(G.mode === "host"){
+        Object.keys(room.conns).forEach(function(pid){ try{ room.conns[pid].send({ t: "ping" }); }catch(e){} });
+        if(room.peer && room.peer.disconnected && !room.peer.destroyed) room.peer.reconnect();
+      } else if(G.mode === "guest" && room.hostConn && room.hostConn.open){
+        room.hostConn.send({ t: "ping" });
+      }
+    }catch(e){}
+  }, 15000);
+}
+function stopHeartbeat(){ if(room.heartbeat){ clearInterval(room.heartbeat); room.heartbeat = null; } }
 function roomPeerId(code){ return "kheladda-undercover-" + code.toLowerCase(); }
 function makeCode(){
   var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", out = "";
@@ -1140,7 +1320,7 @@ function inviteUrl(){ return CANONICAL + "?room=" + (room.code || ""); }
 function publicState(){
   return {
     phase: G.phase, round: G.round, clues: G.clues, votedIds: G.votedIds,
-    discussEndsAt: G.discussEndsAt, tieNote: G.tieNote,
+    discussEndsAt: G.discussEndsAt, tieNote: G.tieNote, readyIds: G.readyIds,
     players: G.players.map(function(p){
       return { id: p.id, name: p.name, color: p.color, alive: p.alive, score: p.score };
     }),
@@ -1173,15 +1353,21 @@ function applyPublic(state){
   var keepPhase = G.phase;
   G.phase = state.phase; G.round = state.round; G.clues = state.clues || {};
   G.votedIds = state.votedIds || []; G.discussEndsAt = state.discussEndsAt || 0;
-  G.tieNote = !!state.tieNote; G.lastElim = state.lastElim; G.revealed = state.revealed || {}; G.winner = state.winner;
+  G.tieNote = !!state.tieNote; G.readyIds = state.readyIds || []; G.lastElim = state.lastElim; G.revealed = state.revealed || {}; G.winner = state.winner;
   G.finalReveal = state.finalReveal;
   G.players = state.players.map(function(p){
     return { id: p.id, name: p.name, color: p.color, alive: p.alive, score: p.score, role: null, word: null };
   });
+  if(G.phase === "chit" && keepPhase !== "chit"){ G.chitFlipped = false; sfx("flip"); }
+  if(G.phase === "vote" && keepPhase !== "vote") G.votes = {};
   if(G.phase === "lobby"){
     showPanel("roomPanel"); renderLobby();
   } else {
     showPanel("playPanel"); renderPlay();
+    if(G.phase !== keepPhase){
+      scrollToPanel("playPanel");
+      try{ if(navigator.vibrate) navigator.vibrate(70); }catch(e){}
+    }
     if(G.phase === "discuss") startDiscussTimer(); else stopDiscussTimer();
     if(G.phase === "over" && keepPhase !== "over"){ sfx("win"); confettiBurst(); burstStage(); }
     if(G.phase === "result" && keepPhase !== "result"){ sfx("out"); burstStage(); }
@@ -1190,6 +1376,8 @@ function applyPublic(state){
 }
 function openRoomForm(joining){
   room.joining = joining;
+  room.intentional = false; room.welcomed = false; room.reconnects = 0;
+  roomError("");
   G.mode = joining ? "guest" : "host";
   G.phase = "lobby";
   $("roomTitle").innerHTML = joining ? 'Room <span class="hl">join karo</span>' : 'Room <span class="hl">banao</span>';
@@ -1206,29 +1394,60 @@ function openRoomForm(joining){
 }
 $("createRoomBtn").addEventListener("click", function(){ openRoomForm(false); sfx("tap"); });
 $("joinRoomBtn").addEventListener("click", function(){ openRoomForm(true); sfx("tap"); });
-$("roomBackBtn").addEventListener("click", function(){ G.mode = null; G.phase = "home"; showPanel("homePanel"); phaseLabel(); });
+$("roomBackBtn").addEventListener("click", function(){ room.intentional = true; G.mode = null; G.phase = "home"; showPanel("homePanel"); phaseLabel(); });
 $("roomGoBtn").addEventListener("click", function(){
   var name = ($("myName").value || "").trim();
   if(!name){ toast("Pehle apna naam likho"); $("myName").focus(); return; }
-  if(typeof Peer === "undefined"){ toast("Room wala engine nahi chala, page phir kholo"); return; }
-  if(room.joining){
-    var code = ($("joinCode").value || "").trim().toUpperCase();
-    if(code.length !== 5){ toast("5 akshar wala room code daalo"); return; }
-    joinRoom(name, code);
-  } else {
-    createRoom(name);
-  }
+  roomError("");
+  room.intentional = false; room.reconnects = 0;
+  var btn = $("roomGoBtn");
+  btn.disabled = true;
+  btn.textContent = "Room engine load ho raha hai…";
+  ensurePeer(function(ok){
+    btn.disabled = false;
+    btn.textContent = room.joining ? "Room Me Ghuso" : "Room Banao";
+    if(!ok){
+      roomError("Room wala engine load nahi hua. Net slow lag raha hai. Page phir kholo ya ek phone par khelo, woh bina net ke bhi chalega.");
+      return;
+    }
+    if(room.joining){
+      var code = ($("joinCode").value || "").trim().toUpperCase();
+      if(code.length !== 5){ toast("5 akshar wala room code daalo"); $("joinCode").focus(); return; }
+      joinRoom(name, code, 0);
+    } else {
+      createRoom(name, 0);
+    }
+  });
 });
-function createRoom(name){
-  room.code = makeCode(); room.isHost = true; room.conns = {};
+["myName","joinCode"].forEach(function(id){
+  $(id).addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); $("roomGoBtn").click(); }
+  });
+});
+function createRoom(name, attempt){
+  attempt = attempt || 0;
+  try{ if(room.peer) room.peer.destroy(); }catch(e){}
+  room.code = makeCode(); room.isHost = true; room.conns = {}; room.myName = name;
+  room.opened = false; room.welcomed = true;
   G.mode = "host"; G.myId = "p0"; G.mySecret = null;
   G.players = [{ id: "p0", name: name, color: COLORS[0], alive: true, score: 0, role: null, word: null, peerId: null }];
-  G.phase = "lobby"; G.round = 1; G.clues = {}; G.votedIds = []; G.lastElim = null; G.winner = null; G.finalReveal = null;
+  G.phase = "lobby"; G.round = 1; G.clues = {}; G.votedIds = []; G.readyIds = []; G.lastElim = null; G.winner = null; G.finalReveal = null;
   $("roomGoBtn").disabled = true;
-  $("roomGoBtn").textContent = "Room ban raha hai…";
-  var peer = new Peer(roomPeerId(room.code), { debug: 0 });
+  $("roomGoBtn").textContent = attempt ? "Phir try kar rahe hain…" : "Room ban raha hai…";
+  var peer = new Peer(roomPeerId(room.code), { debug: 0, config: PEER_ICE });
   room.peer = peer;
+  var openTimer = setTimeout(function(){
+    if(room.opened || room.peer !== peer) return;
+    try{ peer.destroy(); }catch(e){}
+    if(attempt < 2){ createRoom(name, attempt + 1); return; }
+    $("roomGoBtn").disabled = false;
+    $("roomGoBtn").textContent = "Room Banao";
+    roomError("Room nahi ban paya. Net check karo aur phir Room Banao dabao. Tab tak ek phone par bhi khel sakte ho, woh hamesha chalega.");
+  }, 15000);
   peer.on("open", function(){
+    clearTimeout(openTimer);
+    room.opened = true;
+    roomError("");
     $("roomGoBtn").disabled = false;
     $("roomGoBtn").textContent = "Room Banao";
     $("roomForm").classList.add("hidden");
@@ -1238,17 +1457,28 @@ function createRoom(name){
     renderLobby(); refreshStage(); phaseLabel();
     sayText("Room ban gaya. Code doston ko bhej do, mez bhar jayegi.");
     sfx("flip");
+    startHeartbeat();
+    scrollToPanel("roomPanel");
   });
   peer.on("connection", function(conn){
     conn.on("data", function(msg){ hostOnData(conn, msg); });
     conn.on("close", function(){ hostOnClose(conn); });
     conn.on("error", function(){});
   });
+  peer.on("disconnected", function(){
+    try{ if(!peer.destroyed) peer.reconnect(); }catch(e){}
+  });
   peer.on("error", function(err){
+    if(room.opened) return;
+    clearTimeout(openTimer);
+    var type = err && err.type;
+    if((type === "unavailable-id" || type === "network" || type === "server-error" || type === "socket-error" || type === "socket-closed") && attempt < 3){
+      setTimeout(function(){ if(!room.intentional) createRoom(name, attempt + 1); }, 900);
+      return;
+    }
     $("roomGoBtn").disabled = false;
     $("roomGoBtn").textContent = "Room Banao";
-    if(err && err.type === "unavailable-id"){ createRoom(name); return; }
-    toast("Room nahi bana, net check karke phir try karo");
+    roomError("Room nahi bana. Net check karke phir Room Banao dabao. Ek phone wala khel bina net ke bhi chalega.");
   });
 }
 function drawQr(){
@@ -1257,6 +1487,9 @@ function drawQr(){
     try{ new QRCode(box, { text: inviteUrl(), width: 152, height: 152, correctLevel: QRCode.CorrectLevel.M }); return; }catch(e){}
   }
   box.innerHTML = '<div style="color:#17352f;font-weight:900;padding:18px;text-align:center">Code daal kar join karo<br>' + esc(room.code || "") + "</div>";
+  ensureLib("QRCode", ["https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"], function(ok){
+    if(ok && room.code && !$("lobbyBox").classList.contains("hidden")) drawQr();
+  });
 }
 function renderLobby(){
   $("roomCodeTxt").textContent = room.code || "-----";
@@ -1267,16 +1500,20 @@ function renderLobby(){
   }).join("");
   var startBtn = $("startRoomBtn");
   if(G.mode === "host"){
+    $("lobbyWaitTitle").innerHTML = '<span class="pulseDot"></span>Dost jud rahe hain';
+    $("lobbyWaitSub").textContent = "Code ya QR doston ko bhej do. Sab aa jayein to neeche wala bada KHELO button dabao, har phone par apni chit khul jayegi.";
     startBtn.classList.remove("hidden");
     startBtn.disabled = G.players.length < 4;
     startBtn.textContent = G.players.length < 4
       ? "Chit Baanto (" + G.players.length + " / 4 dost)"
-      : "🎴 Chit Baanto, Khel Shuru (" + G.players.length + " dost)";
+      : "▶ KHELO, Sabko Chit Bhejo (" + G.players.length + " dost)";
     $("lobbyHint").textContent = G.players.length < 4
       ? "Kam se kam 4 dost chahiye. Code WhatsApp par bhej do."
       : "Sab aa gaye hon to chit baanto. 12 se zyada dost nahi aa sakte.";
   } else {
     startBtn.classList.add("hidden");
+    $("lobbyWaitTitle").innerHTML = '<span class="pulseDot"></span>Tum room me ho ✓';
+    $("lobbyWaitSub").textContent = "Isi screen par ruko, page band mat karo. Host KHELO dabayega to tumhari screen apne aap tumhari chit par chali jayegi.";
     $("lobbyHint").textContent = "Host ke chit baantne ka intezaar karo. Apni chit sirf tumhe dikhegi.";
   }
   renderScore();
@@ -1308,12 +1545,15 @@ function hostOnData(conn, msg){
     /* Wapas aaya dost, naam se pehchano, uski chit phir bhejo */
     var existing = null;
     G.players.forEach(function(p){ if(p.name.toLowerCase() === name.toLowerCase() && p.id !== G.myId) existing = p; });
-    if(existing && G.phase !== "lobby"){
+    var oldConn = existing && existing.peerId ? room.conns[existing.peerId] : null;
+    if(existing && !(oldConn && oldConn.open && existing.peerId !== conn.peer)){
+      /* Wapas aaya dost, chahe lobby ho ya khel chal raha ho. Uski jagah aur chit wapas do. */
       existing.peerId = conn.peer;
       room.conns[conn.peer] = conn;
       conn.send({ t: "welcome", yourId: existing.id, code: room.code });
-      conn.send({ t: "secret", word: existing.word });
+      if(G.phase !== "lobby") conn.send({ t: "secret", word: existing.word });
       conn.send({ t: "public", state: publicState() });
+      if(G.phase === "lobby"){ broadcastPublic(); renderLobby(); refreshStage(); }
       toast(name + " wapas aa gaya");
       return;
     }
@@ -1340,9 +1580,16 @@ function hostOnData(conn, msg){
     sfx("tap");
     return;
   }
+  if(msg.t === "ping") return;
   var sender = null;
   G.players.forEach(function(p){ if(p.peerId === conn.peer) sender = p; });
   if(!sender) return;
+  if(msg.t === "ready" && G.phase === "chit"){
+    if(G.readyIds.indexOf(sender.id) < 0) G.readyIds.push(sender.id);
+    broadcastPublic(); renderPlay(); refreshStage();
+    checkAllReady();
+    return;
+  }
   if(msg.t === "clue" && G.phase === "clue" && sender.alive){
     var text = String(msg.text || "").trim().slice(0, 40);
     if(text && !G.clues[sender.id]) submitClue(sender.id, text);
@@ -1362,30 +1609,58 @@ function hostOnClose(conn){
     if(G.players.length !== before){ broadcastPublic(); renderLobby(); refreshStage(); }
   }
 }
-function joinRoom(name, code){
-  room.code = code; room.isHost = false;
-  G.mode = "guest"; G.mySecret = null; G.players = [];
+function joinRoom(name, code, attempt){
+  attempt = attempt || 0;
+  try{ if(room.peer) room.peer.destroy(); }catch(e){}
+  room.code = code; room.isHost = false; room.myName = name; room.opened = false;
+  G.mode = "guest"; G.mySecret = null;
+  if(!room.welcomed) G.players = [];
   $("roomGoBtn").disabled = true;
-  $("roomGoBtn").textContent = "Room me ghus rahe hain…";
-  var peer = new Peer({ debug: 0 });
+  $("roomGoBtn").textContent = attempt ? "Phir jud rahe hain…" : "Room me ghus rahe hain…";
+  var peer = new Peer({ debug: 0, config: PEER_ICE });
   room.peer = peer;
   var settled = false;
+  function fail(msg){
+    if(settled) return;
+    settled = true;
+    try{ peer.destroy(); }catch(e){}
+    if(room.welcomed && !room.intentional && room.reconnects < 6){
+      scheduleReconnect();
+      return;
+    }
+    $("roomGoBtn").disabled = false;
+    $("roomGoBtn").textContent = "Room Me Ghuso";
+    $("roomForm").classList.remove("hidden");
+    $("lobbyBox").classList.add("hidden");
+    roomError(msg);
+  }
   peer.on("open", function(){
+    room.opened = true;
     var conn = peer.connect(roomPeerId(code), { reliable: true });
     room.hostConn = conn;
     conn.on("open", function(){ conn.send({ t: "hello", name: name }); });
     conn.on("data", function(msg){
       if(!msg || !msg.t) return;
+      if(msg.t === "ping") return;
       if(msg.t === "welcome"){
         settled = true;
+        room.welcomed = true; room.reconnects = 0;
         G.myId = msg.yourId;
+        roomError("");
         $("roomGoBtn").disabled = false;
         $("roomGoBtn").textContent = "Room Me Ghuso";
         $("roomForm").classList.add("hidden");
         $("lobbyBox").classList.remove("hidden");
         $("roomCodeTxt").textContent = room.code;
         drawQr();
-        toast("Room me aa gaye, host ka intezaar karo");
+        startHeartbeat();
+        if(G.phase === "lobby" || !G.players.length){
+          G.phase = "lobby";
+          showPanel("roomPanel"); renderLobby(); phaseLabel();
+          toast("Room me aa gaye, host ka intezaar karo");
+        } else {
+          toast("Wapas jud gaye, khel wahi se chalega");
+        }
         sfx("flip");
       }
       else if(msg.t === "secret"){
@@ -1395,30 +1670,69 @@ function joinRoom(name, code){
       else if(msg.t === "public"){ applyPublic(msg.state); }
       else if(msg.t === "reject"){
         settled = true;
+        room.welcomed = false;
         $("roomGoBtn").disabled = false;
         $("roomGoBtn").textContent = "Room Me Ghuso";
-        toast(msg.why || "Room me jagah nahi mili");
+        $("roomForm").classList.remove("hidden");
+        $("lobbyBox").classList.add("hidden");
+        roomError(msg.why || "Room me jagah nahi mili");
       }
     });
     conn.on("close", function(){
-      if(G.mode === "guest") toast("Host ka connection toot gaya. Code se phir join kar sakte ho");
+      if(room.intentional || G.mode !== "guest") return;
+      if(room.welcomed) scheduleReconnect();
+      else fail("Host se connection nahi bana. Code check karo, host ka page khula hona chahiye, phir Room Me Ghuso dabao.");
     });
     conn.on("error", function(){});
     setTimeout(function(){
-      if(!settled){
-        $("roomGoBtn").disabled = false;
-        $("roomGoBtn").textContent = "Room Me Ghuso";
-        toast("Room nahi mila. Code check karo, host ka page khula hona chahiye");
-      }
-    }, 9000);
+      if(!settled) fail("Room nahi mila. Code check karo, host ne room banaya ho aur uska page khula ho, phir Room Me Ghuso dabao.");
+    }, 14000);
   });
-  peer.on("error", function(){
-    $("roomGoBtn").disabled = false;
-    $("roomGoBtn").textContent = "Room Me Ghuso";
-    toast("Connection nahi bana, net check karke phir try karo");
+  peer.on("disconnected", function(){
+    try{ if(!peer.destroyed) peer.reconnect(); }catch(e){}
+  });
+  peer.on("error", function(err){
+    var type = err && err.type;
+    if(type === "peer-unavailable"){
+      fail("Room nahi mila. Code galat hai ya host ka page band ho gaya hai. Host se naya code lekar phir try karo.");
+    } else if(!settled && attempt < 2 && !room.welcomed){
+      settled = true;
+      try{ peer.destroy(); }catch(e){}
+      setTimeout(function(){ if(!room.intentional) joinRoom(name, code, attempt + 1); }, 1000);
+    } else {
+      fail("Connection nahi bana. Net check karke phir Room Me Ghuso dabao.");
+    }
   });
 }
+function scheduleReconnect(){
+  if(room.intentional || G.mode !== "guest") return;
+  room.reconnects++;
+  if(room.reconnects > 6){
+    toast("Host se connection toot gaya. Code se phir join kar sakte ho");
+    room.welcomed = false;
+    $("roomForm").classList.remove("hidden");
+    $("lobbyBox").classList.add("hidden");
+    showPanel("roomPanel");
+    roomError("Host se connection toot gaya. Naam wahi rakho aur Room Me Ghuso dabao, tumhari chit aur jagah wapas mil jayegi.");
+    return;
+  }
+  toast("Connection toota, khud wapas jud rahe hain…");
+  setTimeout(function(){
+    if(room.intentional || G.mode !== "guest") return;
+    ensurePeer(function(ok){ if(ok) joinRoom(room.myName, room.code, 0); });
+  }, 2500);
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden) return;
+  try{
+    if(room.peer && room.peer.disconnected && !room.peer.destroyed) room.peer.reconnect();
+  }catch(e){}
+  if(G.mode === "guest" && room.welcomed && !room.intentional &&
+     (!room.hostConn || !room.hostConn.open)) scheduleReconnect();
+});
 function leaveRoom(silent){
+  room.intentional = true; room.welcomed = false;
+  stopHeartbeat();
   try{ if(room.hostConn) room.hostConn.close(); }catch(e){}
   Object.keys(room.conns).forEach(function(pid){ try{ room.conns[pid].close(); }catch(e){} });
   try{ if(room.peer) room.peer.destroy(); }catch(e){}
@@ -1447,6 +1761,7 @@ function stagePlayers(){
 function nowSpeakingId(){
   if(G.phase === "clue" && G.mode === "pass" && G.players[G.clueTurn]) return G.players[G.clueTurn].id;
   if(G.phase === "reveal" && G.players[G.revealIdx]) return G.players[G.revealIdx].id;
+  if(G.phase === "chit") return G.myId;
   if(G.phase === "vote" && G.mode === "pass" && G.players[G.voteTurn]) return G.players[G.voteTurn].id;
   return null;
 }
