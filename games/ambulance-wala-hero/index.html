@@ -10,6 +10,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Ambulance Wala Hero | Patient Rescue Mission</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#0a1420;font-family:"Segoe UI",system-ui,Segoe UI,Arial,sans-serif;color:#f2f6fa;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}
@@ -303,6 +304,14 @@ html.is-mobile .boostBtn{height:62px;border-radius:18px;background:rgba(245,166,
 html.is-mobile .brakeBtn{height:62px;border-radius:18px;background:rgba(216,31,38,.85);border-color:rgba(255,170,165,.8);font-size:12px}
 html.is-mobile .tBtn small{display:block;font-size:9.5px;letter-spacing:.14em;margin-top:3px}
 html.is-mobile .tBtn.pressed{filter:brightness(1.45);transform:scale(.94)}
+/* Live room status patti */
+.liveStatus{margin:12px 0 0;padding:11px 14px;border-radius:12px;font-size:13.5px;font-weight:800;line-height:1.5;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#c9d8e6;text-align:center}
+.liveStatus.on{background:rgba(18,140,74,.2);border-color:rgba(46,224,111,.6);color:#b9f4cf}
+.liveStatus.wait{background:rgba(245,166,35,.14);border-color:rgba(255,210,63,.55);color:#ffe9a8}
+.liveStatus.off{background:rgba(216,31,38,.14);border-color:rgba(255,107,100,.5);color:#ffd7d4}
+.guestLock{opacity:.45;pointer-events:none}
+.rider .liveTag{font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#0d1c2c;background:#2ee06f;border-radius:6px;padding:2px 7px;flex:none}
+.rider .compTag{font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#c9d8e6;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;flex:none}
 @media (max-height:500px){
   html.is-mobile #patientCard{width:132px}
   html.is-mobile #rivalBox{display:none}
@@ -416,9 +425,10 @@ html.is-mobile .tBtn.pressed{filter:brightness(1.45);transform:scale(.94)}
   <div class="panel">
     <span class="chip"><span class="dot"></span> Room Race</span>
     <h2>Friends Room</h2>
-    <p>Share the room code with friends. <b style="color:#fff">The same code means the same level, patient and hospital</b> on every phone and computer. Rival ambulances race beside you, your position updates live, and the race ends on a podium.</p>
+    <p>Share the room code with friends. <b style="color:#fff">Friends enter the code on their own phone or computer and join this room live.</b> Everyone races the same level, patient and hospital together, you see their ambulances on the road, and the race ends on a podium.</p>
     <div class="roomCode" id="roomCode">------</div>
     <p id="roomMission" style="text-align:center;font-weight:800;color:#ffd23f;margin:10px 0 0"></p>
+    <div class="liveStatus wait" id="liveStatus" role="status">Live room taiyaar ho raha hai...</div>
     <div class="formatRow" id="formatRow" aria-label="Room race format">
       <button class="formatBtn sel" data-format="single">Single Race<small>One mission, fastest hero wins</small></button>
       <button class="formatBtn" data-format="champ5">5 Missions in 10 Minutes<small>Most deliveries wins the room</small></button>
@@ -455,7 +465,7 @@ html.is-mobile .tBtn.pressed{filter:brightness(1.45);transform:scale(.94)}
       <button class="btn btn-ghost" id="copyInviteBtn">Copy Invite</button>
     </div>
     <div class="riders" id="riderList"></div>
-    <div class="roomNote">Please note: live sync between phones is not available in this version, so the racers beside you are computer controlled and labelled Computer. Compete with friends using result codes. The same room code gives every friend the same mission sequence. Finish, share your result code, and add your friends' codes below to build the podium.</div>
+    <div class="roomNote" id="roomNote">How it works: the host shares this code, friends open Room Race, type the code and tap Join Room. When the host presses Start, every phone starts the same race together. Empty slots are filled by computer racers, labelled Computer. If live connection does not work on your network, you can still race the computer rivals and compare with friends using result codes below.</div>
     <h2 class="sec">Friends' Result Codes</h2>
     <div class="joinRow" style="margin-top:0">
       <input id="resultInput" placeholder="ENTER RESULT CODE" aria-label="Result code" style="letter-spacing:.04em">
@@ -466,6 +476,7 @@ html.is-mobile .tBtn.pressed{filter:brightness(1.45);transform:scale(.94)}
       <button class="btn btn-red" id="roomStartBtn">Start Room Race</button>
       <button class="btn btn-ghost" id="roomCloseBtn">Close</button>
     </div>
+    <button class="btn btn-ghost" id="leaveRoomBtn" style="display:none;width:100%;margin-top:11px">Leave Live Room</button>
   </div>
 </div>
 
@@ -602,7 +613,7 @@ html.is-mobile .tBtn.pressed{filter:brightness(1.45);transform:scale(.94)}
     <p><b style="color:#fff">7. Levels and weather.</b> Winning a level unlocks the next. Night levels switch the headlights on, rain makes the road slippery, fog hides the road ahead, and VIP convoys block the way until the siren moves them aside. Double patient levels send you out twice. Stars and coins unlock new ambulance designs.</p>
     <p><b style="color:#fff">8. Highway, mountain and winter.</b> A wide NH highway ring now circles every city, with fast trucks, a median, toll booths and green checkpoint gates that refill your boost. The hospital sits far beyond the highway, so crossing the city on the highway is often faster than cutting through traffic. Mountain levels add snow peaks, pine forest, rockfall and slippery bends. Winter levels add snowfall, icy patches and thick cold fog, so brake earlier and steer gently.</p>
     <p><b style="color:#fff">9. Room championship.</b> Choose Single Race, 5 Missions in 10 Minutes, or the 10 Mission Championship. Every racer drives a different coloured ambulance through the same sequence of city, highway, mountain and winter missions. The winner delivers the most patients before the championship clock ends. Score breaks a tie, and the final podium shows every racer.</p>
-    <p><b style="color:#fff">10. Room race.</b> Open Room Race from the menu, enter your name, choose 2 to 6 racers and share the code on WhatsApp. The same code opens the same mission for your friends. Rival ambulances appear on the road and map, your position updates live, and the race ends with a podium and your result code. Add a friend's result code in the room to compare, and use Room Race Rematch on the end screen to race again.</p>
+    <p><b style="color:#fff">10. Room race with real friends.</b> Open Room Race from the menu, enter your name, choose 2 to 6 racers and share the code on WhatsApp. Friends open Room Race on their own phone, type your code and tap Join Room. Their names appear in your room live. When the host presses Start, every phone starts the same race together. You see your friends' ambulances on the road and map, your position updates live, and the race ends with a podium. Empty slots are filled by computer racers. Keep the host phone on this game screen while friends join. If live connection fails on your network, race the computer rivals and compare using result codes.</p>
     <p><b style="color:#fff">Controls:</b> W A S D or arrow keys to drive, SPACE boost, S strong brake, B or CTRL hard brake, H horn, L siren on or off, C camera, R back on road, P pause, M all sound. On phones, on screen BOOST and BRAKE buttons appear.</p>
     <button class="btn btn-red" id="helpCloseBtn" style="width:100%">Got It, Let's Drive</button>
   </div>
@@ -8934,7 +8945,7 @@ function openRoom(){
  $("roomStartBtn").textContent=ROOM.format==="single"?"Start Room Race":
   ROOM.format==="champ5"?"Start 5 Missions in 10 Minutes":"Start 10 Mission Championship";
  $("room").style.display="grid";
- if(!ROOM.code||ROOM.code.charAt(0)!=="ABCDEFGHIJKLMNO"[G.level])renderRiders(makeRoomCode());
+ if(!ROOM.code||(ROOM.code.charAt(0)!=="ABCDEFGHIJKLMNO"[G.level]&&!(window.__LIVE&&window.__LIVE.isHost&&window.__LIVE.players.length>1)))renderRiders(makeRoomCode());
  else renderRiders(ROOM.code);
 }
 
@@ -9341,7 +9352,7 @@ function wireUI(){
    buildCity(G.city);resetAmbulanceToStart();
    buildCityGrid();buildLevelGrid();buildWallet();updateMissionCard();
    renderRiders(v);beep(784,0.15,"triangle",0.12);
-   toast("Joined room "+v+", Level "+(li+1)+" is set",2800);
+   toast("Room "+v+" se jud rahe hain, Level "+(li+1)+" set hai",2800);
   }else{beep(220,0.2,"square",0.1);toast("The code has 6 characters. Ask your friend for the correct code",2800);$("joinInput").focus();}
  });
  $("playerName").addEventListener("input",function(){
@@ -10621,6 +10632,758 @@ function loop(now){
  }
 }
 setTimeout(init,30);
+</script>
+<script>
+/* =====================================================================
+   LIVE ROOM: asli dost code daalkar join karte hain, ek saath race.
+   Tareeka Undercover wala hi hai: PeerJS, host ka peer id room code se
+   banta hai, guest usi id se judta hai. Host sabko jodta hai aur
+   position aage bhejta hai.
+   Ye module alag se juda hai. Purana game bina live ke bhi bilkul
+   waisa hi chalta hai: net band ho, PeerJS load na ho, ya koi dost
+   na aaye, to computer rivals aur result code wala race chalega.
+   ===================================================================== */
+(function(){
+"use strict";
+var PREFIX="kheladda-ambulance-room-";
+var PALETTE=[{color:"#d81f26",hex:0xd81f26},{color:"#2563eb",hex:0x2563eb},
+ {color:"#0e7c86",hex:0x0e7c86},{color:"#d97706",hex:0xd97706},
+ {color:"#7c3aed",hex:0x7c3aed},{color:"#e84393",hex:0xe84393}];
+var LIVE={
+ peer:null,isHost:false,hosting:false,connected:false,code:"",myId:"",
+ clientId:"c"+Math.random().toString(36).slice(2,12),
+ players:[],conns:{},hostConn:null,remoteState:{},
+ joining:"",applying:false,netStart:false,startPending:false,
+ hostRetry:0,guestRetry:0,joinTimer:null,reconnectTimer:null,
+ lastHostSeen:0,lastSeq:0,seq:0,everWelcomed:false,statusKind:"wait",
+ statusText:"Live room taiyaar ho raha hai..."
+};
+window.__LIVE=LIVE; /* testing ke liye */
+
+function peerConfig(){return {config:{iceServers:[
+ {urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]}};}
+function inRoom(){return LIVE.hosting||LIVE.connected;}
+function hasFriends(){return inRoom()&&LIVE.players.length>1;}
+function cleanName(n){
+ n=String(n||"").replace(/[^A-Za-z0-9 ]/g," ").replace(/\s+/g," ").trim().slice(0,14);
+ return n||"Hero";
+}
+function num(v,def,lo,hi){v=Number(v);if(!isFinite(v))return def;return Math.max(lo,Math.min(hi,v));}
+function myIndex(){
+ for(var i=0;i<LIVE.players.length;i++)if(LIVE.players[i].id===LIVE.myId)return i;
+ return 0;
+}
+function playerById(id){
+ for(var i=0;i<LIVE.players.length;i++)if(LIVE.players[i].id===id)return LIVE.players[i];
+ return null;
+}
+function fillerCount(){
+ if(!inRoom())return Math.max(1,ROOM.racers-1);
+ return Math.max(0,Math.min(5,ROOM.racers-LIVE.players.length));
+}
+function publicPlayers(){
+ return LIVE.players.map(function(p){
+  return {id:p.id,name:p.name,host:!!p.host,connected:p.connected!==false};
+ });
+}
+function setStatus(kind,text){
+ LIVE.statusKind=kind;LIVE.statusText=text;
+ var el=$("liveStatus");
+ if(el){el.className="liveStatus "+kind;el.textContent=text;}
+ var leave=$("leaveRoomBtn");
+ if(leave)leave.style.display=inRoom()||LIVE.joining?"block":"none";
+}
+function refreshStatus(){
+ if(LIVE.joining){setStatus("wait","Room "+LIVE.joining+" se jud rahe hain, ruko...");return;}
+ if(LIVE.isHost&&LIVE.hosting){
+  var n=LIVE.players.length;
+  setStatus("on","🟢 Live room ON, code "+LIVE.code+". "+
+   (n>1?(n+" dost room me hain. Start dabao, sab ek saath race karenge.")
+       :"Dost ko ye code bhejo, wo Join Room me code daalkar yahan aa jayega."));
+  return;
+ }
+ if(!LIVE.isHost&&LIVE.connected){
+  var host=playerById("host");
+  setStatus("on","🟢 Host "+(host?host.name:"")+" ke room "+LIVE.code+" me ho. "+
+   LIVE.players.length+" dost room me hain. Host Start dabayega to race sabke phone par ek saath shuru hogi.");
+  return;
+ }
+ if(!window.Peer){
+  setStatus("off","Live connection load nahi hua. Computer rivals ke saath race chalegi, result code se doston se compare kar sakte ho.");
+  return;
+ }
+ setStatus(LIVE.statusKind,LIVE.statusText);
+}
+/* Rider list: asli dost Live tag ke saath, khaali jagah Computer */
+function renderLiveRiders(){
+ var list=$("riderList");if(!list)return;
+ if(!inRoom())return; /* purani list hi rahegi */
+ list.innerHTML="";
+ LIVE.players.forEach(function(p,i){
+  var d=document.createElement("div");d.className="rider";
+  var col=PALETTE[i%PALETTE.length].color;
+  var tag=p.id===LIVE.myId?"You":(p.host?"Host":"Live dost");
+  var st=p.connected===false?"Disconnected":"Ready";
+  d.innerHTML='<span class="ava" style="background:'+col+'">'+escHtml(p.name.charAt(0))+"</span>"+
+   escHtml(p.name)+(p.id===LIVE.myId?" (You)":"")+
+   ' <span class="liveTag">'+tag+'</span><span class="st">'+st+"</span>";
+  list.appendChild(d);
+ });
+ var fillers=fillerCount();
+ for(var i=0;i<fillers;i++){
+  var r=RIVALS[i%RIVALS.length];
+  var d2=document.createElement("div");d2.className="rider";
+  d2.innerHTML='<span class="ava" style="background:'+r.color+'">'+escHtml(r.name.charAt(0))+"</span>"+
+   escHtml(r.name)+' <span class="compTag">Computer</span><span class="st">Ready</span>';
+  list.appendChild(d2);
+ }
+ /* guest ke liye host wale button band, confusion na ho */
+ var guest=!LIVE.isHost&&LIVE.connected;
+ ["formatRow","countRow"].forEach(function(id){
+  var el=$(id);if(el)el.classList.toggle("guestLock",guest);
+ });
+ var nb=$("newCodeBtn");if(nb)nb.classList.toggle("guestLock",guest);
+ var sb=$("roomStartBtn");
+ if(sb){
+  if(guest){sb.textContent="Host ke Start ka wait karo...";sb.style.opacity=".65";}
+  else{
+   sb.style.opacity="";
+   sb.textContent=ROOM.format==="single"?"Start Room Race":
+    ROOM.format==="champ5"?"Start 5 Missions in 10 Minutes":"Start 10 Mission Championship";
+  }
+ }
+ refreshStatus();
+}
+function sendTo(conn,msg){
+ try{if(conn&&conn.open)conn.send(msg);}catch(e){}
+}
+function broadcast(msg){
+ if(!LIVE.isHost)return;
+ Object.keys(LIVE.conns).forEach(function(id){sendTo(LIVE.conns[id],msg);});
+}
+function lobbyMsg(){
+ return {t:"lobby",code:LIVE.code,format:ROOM.format,racers:ROOM.racers,
+  level:G.level,players:publicPlayers(),
+  racing:!!(G.room&&(G.mode==="playing"||G.mode==="countdown"))};
+}
+function broadcastLobby(){if(LIVE.isHost&&LIVE.hosting)broadcast(lobbyMsg());}
+function destroyPeer(notify){
+ if(notify&&LIVE.isHost)broadcast({t:"roomClosed"});
+ if(notify&&!LIVE.isHost&&LIVE.hostConn)sendTo(LIVE.hostConn,{t:"leave"});
+ var old=LIVE.peer;
+ LIVE.peer=null;LIVE.hostConn=null;LIVE.conns={};
+ LIVE.hosting=false;LIVE.connected=false;
+ if(old){try{old.destroy();}catch(e){}}
+}
+function leaveRoom(silent){
+ clearTimeout(LIVE.joinTimer);clearTimeout(LIVE.reconnectTimer);
+ destroyPeer(true);
+ LIVE.isHost=false;LIVE.code="";LIVE.myId="";LIVE.players=[];
+ LIVE.joining="";LIVE.everWelcomed=false;LIVE.guestRetry=0;LIVE.hostRetry=0;
+ LIVE.remoteState={};
+ if(!silent){
+  toast("Live room chhod diya. Apna room banane ke liye New Code dabao",3200);
+  if(ROOM.code)renderRiders(ROOM.code);
+ }
+ refreshStatus();
+}
+
+/* ---------------- HOST ---------------- */
+function hostRoom(code){
+ if(!window.Peer){refreshStatus();return;}
+ if(LIVE.isHost&&LIVE.hosting&&LIVE.code===code){broadcastLobby();renderLiveRiders();return;}
+ if(LIVE.joining===code)return;
+ clearTimeout(LIVE.joinTimer);clearTimeout(LIVE.reconnectTimer);
+ destroyPeer(true);
+ LIVE.isHost=true;LIVE.code=code;LIVE.myId="host";LIVE.joining="";
+ LIVE.players=[{id:"host",name:cleanName(ROOM.name),host:true,connected:true}];
+ LIVE.remoteState={};
+ setStatus("wait","Live room "+code+" ban raha hai...");
+ var peer;
+ try{peer=new Peer(PREFIX+code.toLowerCase(),peerConfig());}
+ catch(e){setStatus("off","Live room nahi ban paya. Computer rivals ke saath race chalegi.");return;}
+ LIVE.peer=peer;
+ peer.on("open",function(){
+  if(LIVE.peer!==peer)return;
+  LIVE.hosting=true;LIVE.connected=true;LIVE.hostRetry=0;
+  LIVE.players[0].name=cleanName(ROOM.name);
+  renderLiveRiders();broadcastLobby();
+ });
+ peer.on("connection",function(conn){hostAccept(conn);});
+ peer.on("error",function(err){
+  if(LIVE.peer!==peer)return;
+  if(err&&err.type==="unavailable-id"){
+   /* host phone background se wapas aaya ho to purani id kuch der me
+      khaali hoti hai, isliye wahi code phir maango */
+   LIVE.hostRetry++;
+   if(LIVE.hostRetry<=10){
+    setStatus("wait","Room "+code+" wapas live ho raha hai, ruko...");
+    setTimeout(function(){if(LIVE.isHost&&LIVE.code===code&&!LIVE.hosting)hostRoom(code);},1600);
+   }else{
+    LIVE.hosting=false;LIVE.connected=false;
+    setStatus("off","Ye code abhi kisi aur ke paas hai. New Code dabakar naya room banao.");
+    renderLiveRiders();
+   }
+   return;
+  }
+  if(!LIVE.hosting){
+   setStatus("off","Live room nahi ban paya ("+((err&&err.type)||"network")+"). Computer rivals ke saath race chalegi, ya New Code se phir try karo.");
+  }
+ });
+ peer.on("disconnected",function(){try{peer.reconnect();}catch(e){}});
+}
+function hostAccept(conn){
+ var pid=null;
+ conn.on("data",function(msg){
+  if(!msg||typeof msg!=="object")return;
+  if(msg.t==="hello"){
+   pid=String(msg.id||"").replace(/[^A-Za-z0-9]/g,"").slice(0,24);
+   if(!pid||pid==="host")return;
+   var existing=playerById(pid);
+   if(!existing&&LIVE.players.length>=6){
+    sendTo(conn,{t:"full"});setTimeout(function(){try{conn.close();}catch(e){}},300);return;
+   }
+   if(existing){existing.name=cleanName(msg.name);existing.connected=true;}
+   else LIVE.players.push({id:pid,name:cleanName(msg.name),host:false,connected:true});
+   LIVE.conns[pid]=conn;
+   var p=playerById(pid);
+   sendTo(conn,{t:"welcome",you:pid,code:LIVE.code,format:ROOM.format,
+    racers:ROOM.racers,level:G.level,players:publicPlayers(),
+    racing:!!(G.room&&(G.mode==="playing"||G.mode==="countdown")),
+    champ:!!CHAMP.active,champIdx:CHAMP.idx});
+   broadcastLobby();renderLiveRiders();
+   toast("🟢 "+p.name+" room me aa gaya! Ab "+LIVE.players.length+" dost hain",3400);
+   beep(880,0.14,"triangle",0.11);
+   return;
+  }
+  if(!pid)return;
+  if(msg.t==="pos"){storeRemote(pid,msg);relayPos(pid,msg);}
+  else if(msg.t==="name"){
+   var pl=playerById(pid);
+   if(pl){pl.name=cleanName(msg.name);broadcastLobby();renderLiveRiders();}
+  }
+  else if(msg.t==="ping"){sendTo(conn,{t:"pong"});}
+  else if(msg.t==="leave"){hostDrop(pid,true);}
+ });
+ conn.on("close",function(){if(pid)hostDrop(pid,false);});
+ conn.on("error",function(){if(pid)hostDrop(pid,false);});
+}
+function hostDrop(pid,left){
+ var p=playerById(pid);
+ delete LIVE.conns[pid];
+ if(!p)return;
+ var racing=G.room&&(G.mode==="playing"||G.mode==="countdown"||G.mode==="ended");
+ if(racing&&!left){
+  p.connected=false; /* race ke beech slot rakho, wapas aa sakta hai */
+  toast(p.name+" ka connection kat gaya, wapas judne ka wait kar rahe hain",3200);
+ }else{
+  LIVE.players=LIVE.players.filter(function(x){return x.id!==pid;});
+  delete LIVE.remoteState[pid];
+  if(!left)toast(p.name+" room se chala gaya",2600);
+ }
+ broadcastLobby();renderLiveRiders();
+}
+function relayPos(fromId,msg){
+ var out={t:"pos",from:fromId,x:msg.x,z:msg.z,h:msg.h,prog:msg.prog,
+  score:msg.score,elapsed:msg.elapsed,finished:msg.finished,
+  finishTime:msg.finishTime,completed:msg.completed,champScore:msg.champScore};
+ Object.keys(LIVE.conns).forEach(function(id){
+  if(id!==fromId)sendTo(LIVE.conns[id],out);
+ });
+}
+
+/* ---------------- GUEST ---------------- */
+function joinRoom(code){
+ if(!window.Peer){refreshStatus();return;}
+ clearTimeout(LIVE.joinTimer);clearTimeout(LIVE.reconnectTimer);
+ destroyPeer(true);
+ LIVE.isHost=false;LIVE.code=code;LIVE.joining=code;LIVE.myId=LIVE.clientId;
+ LIVE.players=[];LIVE.remoteState={};LIVE.guestRetry=0;LIVE.everWelcomed=false;
+ setStatus("wait","Room "+code+" se jud rahe hain, ruko...");
+ var peer;
+ try{peer=new Peer(undefined,peerConfig());}
+ catch(e){LIVE.joining="";setStatus("off","Live join nahi ho paya. Code phir try karo.");return;}
+ LIVE.peer=peer;
+ peer.on("open",function(){if(LIVE.peer===peer)guestConnect(code);});
+ peer.on("error",function(err){
+  if(LIVE.peer!==peer)return;
+  if(err&&err.type==="peer-unavailable"){
+   /* host ka phone background me gaya ho to room kuch der me wapas
+      live hota hai, isliye guest khud kai baar try karta hai */
+   LIVE.guestRetry++;
+   if(LIVE.guestRetry<=14){
+    setStatus("wait","Room "+code+" abhi nahi mila, phir try kar rahe hain... Host ko bolo game screen par rahe.");
+    LIVE.reconnectTimer=setTimeout(function(){
+     if(LIVE.peer===peer&&!LIVE.connected)guestConnect(code);
+    },2600);
+   }else{
+    LIVE.joining="";
+    setStatus("off","Room "+code+" nahi mila. Code check karo, aur host ko bolo Room Race screen khuli rakhe. Phir Join Room dabao.");
+    toast("Room nahi mila. Code check karo, host ko game screen par rehne ko bolo",4200);
+    beep(220,0.2,"square",0.1);
+   }
+  }
+ });
+ peer.on("disconnected",function(){try{peer.reconnect();}catch(e){}});
+ LIVE.joinTimer=setTimeout(function(){
+  if(LIVE.joining===code&&!LIVE.connected){
+   setStatus("wait","Room "+code+" se judne me time lag raha hai, try jaari hai...");
+  }
+ },9000);
+}
+function guestConnect(code){
+ if(!LIVE.peer)return;
+ var conn;
+ try{conn=LIVE.peer.connect(PREFIX+code.toLowerCase(),{reliable:true});}
+ catch(e){return;}
+ LIVE.hostConn=conn;
+ conn.on("open",function(){
+  if(LIVE.hostConn!==conn)return;
+  LIVE.lastHostSeen=Date.now();
+  sendTo(conn,{t:"hello",id:LIVE.clientId,name:cleanName(ROOM.name)});
+ });
+ conn.on("data",function(msg){guestData(msg);});
+ conn.on("close",function(){guestDropped(code);});
+ conn.on("error",function(){guestDropped(code);});
+}
+function guestDropped(code){
+ if(LIVE.isHost||LIVE.code!==code)return;
+ if(!LIVE.everWelcomed)return; /* pehla join peer-unavailable se sambhalta hai */
+ LIVE.connected=false;
+ setStatus("wait","Host se connection kat gaya, wapas jud rahe hain...");
+ renderLiveRiders();
+ clearTimeout(LIVE.reconnectTimer);
+ LIVE.reconnectTimer=setTimeout(function(){
+  if(!LIVE.isHost&&LIVE.code===code&&!LIVE.connected){
+   if(LIVE.peer&&!LIVE.peer.destroyed)guestConnect(code);
+   else joinRoomKeep(code);
+  }
+ },2600);
+}
+function joinRoomKeep(code){
+ var keep=LIVE.everWelcomed;
+ joinRoom(code);
+ LIVE.everWelcomed=keep;
+}
+function applyLobby(msg){
+ if(Array.isArray(msg.players)){
+  LIVE.players=msg.players.slice(0,6).map(function(p){
+   return {id:String(p.id||"").slice(0,24),name:cleanName(p.name),
+    host:!!p.host,connected:p.connected!==false};
+  });
+ }
+ if(msg.format==="single"||msg.format==="champ5"||msg.format==="champ10")
+  ROOM.format=msg.format;
+ if(msg.racers)ROOM.racers=Math.max(2,Math.min(6,Math.round(num(msg.racers,4,2,6))));
+ var level=num(msg.level,G.level,0,14)|0;
+ var racing=G.mode==="playing"||G.mode==="countdown";
+ if(!racing&&level!==G.level&&LEVELS[level]){
+  G.level=level;G.city=LEVELS[level].city;G.patientNo=1;
+  buildCity(G.city);resetAmbulanceToStart();
+  buildCityGrid();buildLevelGrid();buildWallet();updateMissionCard();
+ }
+ document.querySelectorAll(".formatBtn").forEach(function(x){
+  x.classList.toggle("sel",x.getAttribute("data-format")===ROOM.format);
+ });
+ document.querySelectorAll(".countBtn").forEach(function(x){
+  x.classList.toggle("sel",parseInt(x.getAttribute("data-n"),10)===ROOM.racers);
+ });
+ LIVE.applying=true;
+ try{renderRiders(LIVE.code);}finally{LIVE.applying=false;}
+ renderLiveRiders();
+}
+function guestData(msg){
+ if(!msg||typeof msg!=="object")return;
+ LIVE.lastHostSeen=Date.now();
+ if(msg.t==="welcome"){
+  LIVE.connected=true;LIVE.joining="";LIVE.everWelcomed=true;LIVE.guestRetry=0;
+  LIVE.myId=String(msg.you||LIVE.clientId);
+  ROOM.code=LIVE.code;
+  applyLobby(msg);
+  toast("🟢 Room "+LIVE.code+" me jud gaye! Host Start dabayega to race shuru hogi",3800);
+  beep(880,0.14,"triangle",0.11);
+  if(msg.racing&&G.mode!=="playing"&&G.mode!=="countdown"){
+   toast("Race chal rahi hai, tum bhi shuru karo, dost sadak par milenge",3800);
+   LIVE.netStart=true;
+   try{startMission(true);}finally{LIVE.netStart=false;}
+  }
+ }
+ else if(msg.t==="lobby"){if(LIVE.connected)applyLobby(msg);}
+ else if(msg.t==="start"){
+  if(msg.seq&&msg.seq===LIVE.lastSeq)return;
+  LIVE.lastSeq=msg.seq||0;
+  applyLobby(msg);
+  resetRemoteStates();
+  LIVE.netStart=true;
+  try{startMission(true);}finally{LIVE.netStart=false;}
+ }
+ else if(msg.t==="next"){
+  if(msg.seq&&msg.seq===LIVE.lastSeq)return;
+  LIVE.lastSeq=msg.seq||0;
+  if(CHAMP.active||CHAMP.pendingNext){
+   if(typeof msg.idx==="number")CHAMP.idx=Math.max(0,msg.idx-1);
+   resetRemoteStates();
+   LIVE.netStart=true;
+   try{champNextMission();}finally{LIVE.netStart=false;}
+  }
+ }
+ else if(msg.t==="pos"){
+  var from=String(msg.from||"");
+  if(from&&from!==LIVE.myId)storeRemote(from,msg);
+ }
+ else if(msg.t==="full"){
+  LIVE.joining="";
+  setStatus("off","Room full hai, 6 dost pehle se hain. Host ko bolo ya dusra room banao.");
+  toast("Room full hai, 6 dost pehle se hain",3600);
+ }
+ else if(msg.t==="roomClosed"){
+  toast("Host ne room band kar diya. Apna room banane ke liye New Code dabao",4200);
+  leaveRoom(true);
+  if(ROOM.code)renderRiders(ROOM.code);
+ }
+}
+
+/* ---------------- POSITION SYNC ---------------- */
+function resetRemoteStates(){
+ Object.keys(LIVE.remoteState).forEach(function(id){
+  var s=LIVE.remoteState[id];
+  s.prog=0;s.finished=false;s.finishTime=0;s.announced=false;
+ });
+ rivalMeshes.forEach(function(r){
+  if(r.remote){r.prog=0;r.finished=false;r.finishTime=0;r.tprog=0;}
+ });
+}
+function storeRemote(id,msg){
+ var s=LIVE.remoteState[id]||(LIVE.remoteState[id]={});
+ s.x=num(msg.x,0,-900,900);s.z=num(msg.z,0,-900,900);
+ s.h=num(msg.h,0,-20,20);s.prog=num(msg.prog,0,0,100);
+ s.score=num(msg.score,0,0,999999);s.elapsed=num(msg.elapsed,0,0,7200);
+ s.finished=!!msg.finished;s.finishTime=num(msg.finishTime,0,0,7200);
+ s.completed=num(msg.completed,0,0,10)|0;
+ s.champScore=num(msg.champScore,0,0,999999);
+ s.at=Date.now();
+ /* race ke beech dost aaya to uski ambulance turant banao */
+ if(G.room&&(G.mode==="playing"||G.mode==="countdown"))ensureRemoteEntry(id);
+}
+function myPosMsg(){
+ var p=ambulance.position;
+ return {t:"pos",from:LIVE.myId,x:Math.round(p.x*10)/10,z:Math.round(p.z*10)/10,
+  h:Math.round(G.heading*1000)/1000,prog:Math.round((G.playerProg||0)*10)/10,
+  score:Math.round(G.score),elapsed:Math.round(G.elapsed*10)/10,
+  finished:G.mode==="ended"&&!!G.lastWon,finishTime:Math.round(G.elapsed*10)/10,
+  completed:CHAMP.completed||0,
+  champScore:Math.round((CHAMP.score||0)+(CHAMP.active?G.score:0))};
+}
+function sendPos(){
+ if(!inRoom()||!G.room)return;
+ if(G.mode!=="playing"&&G.mode!=="countdown"&&G.mode!=="ended")return;
+ var msg=myPosMsg();
+ if(LIVE.isHost)broadcast(msg);
+ else if(LIVE.hostConn)sendTo(LIVE.hostConn,msg);
+}
+setInterval(sendPos,120);
+setInterval(function(){
+ if(LIVE.isHost&&LIVE.hosting)broadcast({t:"ping"});
+ else if(LIVE.connected&&LIVE.hostConn)sendTo(LIVE.hostConn,{t:"ping"});
+},4000);
+document.addEventListener("visibilitychange",function(){
+ if(document.hidden)return;
+ /* phone wapas game par aaya: host apni id phir pakde, guest phir jude */
+ if(LIVE.isHost&&LIVE.code&&!LIVE.hosting)hostRoom(LIVE.code);
+ else if(LIVE.peer&&LIVE.peer.disconnected){try{LIVE.peer.reconnect();}catch(e){}}
+ if(!LIVE.isHost&&LIVE.code&&LIVE.everWelcomed&&!LIVE.connected)guestDropped(LIVE.code);
+});
+
+/* ---------------- REMOTE AMBULANCE SADAK PAR ---------------- */
+var SPAWN_X=[5.2,8.6,1.8];
+function spawnFor(idx){
+ return {x:SPAWN_X[idx%3],z:CELL*4.6-Math.floor(idx/3)*7.5};
+}
+function ensureRemoteEntry(id){
+ for(var i=0;i<rivalMeshes.length;i++)
+  if(rivalMeshes[i].remote&&rivalMeshes[i].pid===id)return rivalMeshes[i];
+ var p=playerById(id);if(!p)return null;
+ var idx=LIVE.players.indexOf(p);
+ var pal=PALETTE[idx%PALETTE.length];
+ var mesh=buildRivalAmbulance({name:p.name,color:pal.color,hex:pal.hex});
+ var s=LIVE.remoteState[id];
+ var sp=spawnFor(idx);
+ mesh.position.set(s&&s.at?s.x:sp.x,0,s&&s.at?s.z:sp.z);
+ mesh.rotation.y=s&&s.at?s.h:Math.PI;
+ scene.add(mesh);
+ var entry={rival:{name:p.name,color:pal.color},mesh:mesh,route:[],total:1,
+  dist:0,speed:0,baseSpeed:0,pauseAt:1e9,paused:0,finished:false,
+  finishTime:0,prog:s?s.prog:0,tprog:s?s.prog:0,heading:mesh.rotation.y,
+  remote:true,pid:id,announced:false};
+ rivalMeshes.push(entry);
+ return entry;
+}
+function updateRemotes(dt){
+ rivalMeshes.forEach(function(r){
+  if(!r.remote)return;
+  var s=LIVE.remoteState[r.pid];
+  if(s&&s.at){
+   var dx=s.x-r.mesh.position.x,dz=s.z-r.mesh.position.z;
+   var dist=Math.hypot(dx,dz);
+   if(dist>70){r.mesh.position.x=s.x;r.mesh.position.z=s.z;}
+   else{
+    var k=Math.min(1,dt*7);
+    r.mesh.position.x+=dx*k;r.mesh.position.z+=dz*k;
+   }
+   var hd=Math.atan2(Math.sin(s.h-r.mesh.rotation.y),Math.cos(s.h-r.mesh.rotation.y));
+   r.mesh.rotation.y+=hd*Math.min(1,dt*7);
+   r.tprog=s.prog;
+   if(s.finished&&!r.finished){
+    r.finished=true;r.finishTime=s.finishTime||G.elapsed;
+    if(!r.announced){
+     r.announced=true;
+     toast("🏁 "+r.rival.name+" hospital pahunch gaya! Jaldi karo",3200);
+     beep(740,0.18,"triangle",0.1);
+    }
+   }
+  }
+  r.prog+=(r.tprog-r.prog)*Math.min(1,dt*6);
+  if(r.finished)r.prog=100;
+  var moved=r.mesh.position.distanceTo(r.lastPos||r.mesh.position);
+  r.lastPos=r.mesh.position.clone();
+  if(r.mesh.userData.spinWheels)
+   r.mesh.userData.spinWheels.forEach(function(w){w.rotation.x+=moved/0.53;});
+  if(r.mesh.userData.beaconMats){
+   var flash=Math.floor(clockT*2.4)%2===0;
+   r.mesh.userData.beaconMats[0].emissiveIntensity=flash?2.6:0.3;
+   r.mesh.userData.beaconMats[1].emissiveIntensity=flash?0.3:2.6;
+  }else if(r.mesh.userData.beacon)
+   r.mesh.userData.beacon.material.emissiveIntensity=(Math.floor(clockT*2.4)%2===0)?2.2:0.5;
+ });
+}
+
+/* ---------------- PURANE FUNCTION, UPAR HALKI PARAT ---------------- */
+var _renderRiders=renderRiders;
+renderRiders=function(code){
+ _renderRiders(code);
+ if(LIVE.applying)return;
+ if(LIVE.joining===code){refreshStatus();return;}
+ if(LIVE.isHost){
+  if(LIVE.players[0])LIVE.players[0].name=cleanName(ROOM.name);
+  if(LIVE.code!==code)hostRoom(code); /* New Code ya level badla */
+  else{broadcastLobby();renderLiveRiders();}
+ }else if(LIVE.connected){
+  if(LIVE.code!==code){ /* guest ne New Code dabaya, apna room */
+   leaveRoom(true);hostRoom(code);
+  }else{
+   if(LIVE.hostConn)sendTo(LIVE.hostConn,{t:"name",name:cleanName(ROOM.name)});
+   renderLiveRiders();
+  }
+ }else if($("room").style.display==="grid"){
+  hostRoom(code); /* room khula hai, live host bano */
+ }
+};
+var _openRoom=openRoom;
+openRoom=function(){
+ _openRoom();
+ if(!LIVE.isHost&&LIVE.connected){renderLiveRiders();return;}
+ if(LIVE.joining){refreshStatus();return;}
+ if(ROOM.code)hostRoom(ROOM.code);
+};
+var _inviteText=inviteText;
+inviteText=function(){
+ var L=curLevel();
+ var fmt=ROOM.format==="champ5"?"5 missions in 10 minutes, most deliveries wins":
+  ROOM.format==="champ10"?"10 mission championship, most deliveries wins":"single race";
+ return "Join my Ambulance Wala Hero live room race! Room code: "+ROOM.code+
+  ". Format: "+fmt+". First mission Level "+(G.level+1)+": "+L.name+
+  " ("+CITIES[L.city].name+", "+envLabel(L)+"). Open the game, tap Room Race, type this code and tap Join Room. We will race together live on our own phones!";
+};
+var _setupRivals=setupRivals;
+setupRivals=function(){
+ _setupRivals();
+ if(!G.room||!inRoom())return;
+ /* dost computer ki jagah lete hain, kul racers wahi rehte hain */
+ var fillers=fillerCount();
+ var computers=rivalMeshes.filter(function(r){return !r.remote;});
+ while(computers.length>fillers){
+  var extra=computers.pop();
+  scene.remove(extra.mesh);
+  rivalMeshes=rivalMeshes.filter(function(r){return r!==extra;});
+ }
+ LIVE.players.forEach(function(p){
+  if(p.id!==LIVE.myId)ensureRemoteEntry(p.id);
+ });
+};
+var _updateRivals=updateRivals;
+updateRivals=function(dt){
+ var remotes=rivalMeshes.filter(function(r){return r.remote;});
+ if(remotes.length){
+  rivalMeshes=rivalMeshes.filter(function(r){return !r.remote;});
+  _updateRivals(dt);
+  rivalMeshes=rivalMeshes.concat(remotes);
+  G.rivalProg=rivalMeshes.map(function(r){return r.prog;});
+ }else _updateRivals(dt);
+ updateRemotes(dt);
+};
+function applySpawnOffset(){
+ if(!hasFriends()||G.mode!=="countdown")return;
+ var sp=spawnFor(myIndex());
+ var dx=sp.x-ambulance.position.x,dz=sp.z-ambulance.position.z;
+ ambulance.position.x=sp.x;ambulance.position.z=sp.z;
+ camera.position.x+=dx;camera.position.z+=dz;
+ camLook.x+=dx;camLook.z+=dz;
+}
+var _startMission=startMission;
+startMission=function(room,keepChamp){
+ if(room&&!LIVE.isHost&&LIVE.connected&&!LIVE.netStart){
+  toast("Host Start dabayega to race sabke phone par ek saath shuru hogi. Room me ruko",3800);
+  beep(440,0.14,"triangle",0.1);
+  $("room").style.display="grid";renderLiveRiders();
+  return;
+ }
+ if(room&&LIVE.isHost&&LIVE.hosting&&LIVE.players.length>1&&!LIVE.netStart){
+  if(LIVE.startPending)return;
+  LIVE.startPending=true;
+  LIVE.seq++;
+  if(keepChamp)broadcast({t:"next",seq:LIVE.seq,idx:CHAMP.idx});
+  else broadcast({t:"start",seq:LIVE.seq,code:LIVE.code,format:ROOM.format,
+   racers:ROOM.racers,level:G.level,players:publicPlayers()});
+  resetRemoteStates();
+  /* doston ko message milne ka chhota samay, phir host bhi shuru */
+  setTimeout(function(){
+   LIVE.startPending=false;
+   _startMission(room,keepChamp);applySpawnOffset();sendPos();
+  },450);
+  return;
+ }
+ _startMission(room,keepChamp);
+ if(room){applySpawnOffset();sendPos();}
+};
+var _champNextMission=champNextMission;
+champNextMission=function(){
+ if(!LIVE.isHost&&LIVE.connected&&!LIVE.netStart){
+  toast("Host next mission shuru karega, ruko",3400);
+  return;
+ }
+ _champNextMission();
+};
+var _champStandings=champStandings;
+champStandings=function(){
+ if(!hasFriends())return _champStandings();
+ var elapsedNow=CHAMP.active?(CHAMP.baseElapsed+G.elapsed):CHAMP.elapsed;
+ var rows=[{name:ROOM.name,me:true,completed:CHAMP.completed,
+  score:Math.round(CHAMP.score+(CHAMP.active?G.score:0)),time:elapsedNow,
+  prog:clamp((CHAMP.completed+(CHAMP.active?G.playerProg/100:0))/CHAMP.total*100,0,100)}];
+ LIVE.players.forEach(function(p){
+  if(p.id===LIVE.myId)return;
+  var s=LIVE.remoteState[p.id]||{};
+  var done=Math.min(s.completed||0,CHAMP.total);
+  rows.push({name:p.name,me:false,completed:done,
+   score:s.champScore||done*1450,time:elapsedNow,
+   prog:clamp((done+(s.prog||0)/100)/CHAMP.total*100,0,100)});
+ });
+ var fillers=fillerCount();
+ CHAMP.rivalTimes.slice(0,fillers).forEach(function(rt,i){
+  var done=0;
+  rt.times.forEach(function(t){if(t<=Math.min(elapsedNow,CHAMP.limit||elapsedNow))done++;});
+  done=Math.min(done,CHAMP.total);
+  var comp=rivalMeshes.filter(function(r){return !r.remote;})[i];
+  var curProg=(comp&&done<=CHAMP.idx)?comp.prog/100:0;
+  rows.push({name:rt.name+" (Computer)",me:false,completed:done,
+   score:done*1450+Math.round(curProg*700),time:elapsedNow,
+   prog:clamp((done+curProg)/CHAMP.total*100,0,100)});
+ });
+ rows.sort(function(a,b){return b.completed-a.completed||b.score-a.score||a.time-b.time;});
+ return rows;
+};
+var _drawRivals=drawRivals;
+drawRivals=function(){
+ if(!hasFriends()){_drawRivals();return;}
+ if(CHAMP.active){
+  var crows=champStandings();
+  var myPos2=crows.findIndex(function(r){return r.me;})+1;
+  $("posBig").textContent=myPos2+" / "+crows.length;
+  var meRow=crows[myPos2-1];
+  $("posGap").textContent="You delivered "+meRow.completed+" / "+CHAMP.total+". "+
+   fmtTime(Math.max(0,CHAMP.timeLeft))+" left, most deliveries wins";
+  $("rivalRows").innerHTML=crows.map(function(r,i){
+   return '<div class="rivalRow"><span>'+(i+1)+". "+escHtml(r.name.replace(" (Computer)",""))+
+    '</span><span class="barWrap"><span class="barFill" style="display:block;width:'+r.prog+
+    '%;background:'+(r.me?"#ff4740":"#ffd23f")+'"></span></span><span class="mono">'+
+    r.completed+"/"+CHAMP.total+"</span></div>";
+  }).join("");
+  return;
+ }
+ var rows=[{name:ROOM.name+" (You)",prog:G.playerProg||0,color:"#ff4740",me:true}];
+ rivalMeshes.forEach(function(r){
+  rows.push({name:r.rival.name+(r.remote?"":" (Computer)"),prog:r.prog,
+   color:r.rival.color,fin:r.finished});
+ });
+ rows.sort(function(a,b){return b.prog-a.prog;});
+ var myPos=rows.findIndex(function(r){return r.me;})+1;
+ $("posBig").textContent=myPos+" / "+rows.length;
+ var gapTxt="You are leading, keep going";
+ if(myPos>1){
+  var ahead=rows[myPos-2];
+  gapTxt=ahead.name+" is "+Math.max(1,Math.round(ahead.prog-(G.playerProg||0)))+"% ahead of you";
+ }else if(rows.length>1){
+  gapTxt="Next racer is "+Math.max(1,Math.round((G.playerProg||0)-rows[1].prog))+"% behind you";
+ }
+ $("posGap").textContent=gapTxt;
+ $("rivalRows").innerHTML=rows.map(function(r,i){
+  return '<div class="rivalRow"><span>'+(i+1)+". "+escHtml(r.name)+(r.fin?" 🏁":"")+
+   '</span><span class="barWrap"><span class="barFill" style="display:block;width:'+r.prog+
+   '%;background:'+r.color+'"></span></span><span class="mono">'+Math.round(r.prog)+"%</span></div>";
+ }).join("");
+};
+var _endMission=endMission;
+endMission=function(won,reason){
+ _endMission(won,reason);
+ sendPos();
+ if(hasFriends()&&G.room&&!CHAMP.active&&!CHAMP.finished){
+  var rows=[{name:ROOM.name,me:true,prog:won?100:G.playerProg,
+   meta:won?"Finish "+fmtTime(G.elapsed):Math.round(G.playerProg)+"% of the route"}];
+  rivalMeshes.forEach(function(r){
+   rows.push({name:r.rival.name+(r.remote?"":" (Computer)"),me:false,prog:r.prog,
+    meta:r.finished?"Finish "+fmtTime(r.finishTime):Math.round(r.prog)+"% of the route"});
+  });
+  rows.sort(function(a,b){return b.prog-a.prog;});
+  var pod=$("endPodium");
+  pod.style.display="grid";
+  pod.innerHTML='<div style="font-weight:900;font-size:17px;text-align:left">🏆 Room Podium, Code '+
+   ROOM.code+"</div>"+podiumHTML(rows);
+ }
+};
+var _goMenu=goMenu;
+goMenu=function(){
+ _goMenu();
+ if(LIVE.isHost)broadcastLobby();
+ renderLiveRiders();
+};
+
+/* ---------------- BUTTON WIRING (purane handler ke saath) ---------------- */
+var joinBtn=$("joinBtn");
+if(joinBtn)joinBtn.addEventListener("click",function(){
+ var v=$("joinInput").value.trim().toUpperCase();
+ var li="ABCDEFGHIJKLMNO".indexOf(v.charAt(0));
+ if(v.length===6&&li>=0){
+  if(LIVE.isHost&&LIVE.code===v){
+   toast("Ye tumhara apna room code hai. Dost ko ye code bhejo, wo join karega",3800);
+   return;
+  }
+  joinRoom(v);
+ }
+});
+var nameInput=$("playerName");
+if(nameInput)nameInput.addEventListener("input",function(){
+ var n=cleanName(ROOM.name);
+ if(LIVE.isHost){
+  if(LIVE.players[0])LIVE.players[0].name=n;
+  broadcastLobby();
+ }else if(LIVE.connected&&LIVE.hostConn){
+  sendTo(LIVE.hostConn,{t:"name",name:n});
+ }
+});
+var leaveBtn=$("leaveRoomBtn");
+if(leaveBtn)leaveBtn.addEventListener("click",function(){leaveRoom(false);});
+refreshStatus();
+})();
 </script>
 </body>
 </html>
