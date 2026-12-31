@@ -1266,20 +1266,29 @@ function finishGame(side, text, sub){
 var room = { peer: null, code: null, conns: {}, hostConn: null, isHost: false, joining: false,
   myName: "", welcomed: false, intentional: false, reconnects: 0, heartbeat: null, opened: false,
   joinGen: 0, joinTimer: null, reregistering: false, reconnectToken: "" };
-/* Room join na hone ki asal wajah yahi thi. Pehle do TURN relay lage the,
-   dono band nikle. openrelay.metered.ca ab blackhole IP 192.0.2.1 par
-   jaata hai, aur eu-0 / us-0.turn.peerjs.com ka DNS record hi nahi hai.
-   Phone band relay ka intezaar karta rehta tha, ICE atka rehta tha, aur
-   sahi code par bhi koi join nahi ho pata tha. Band relay hata diye.
-   Ab seedha raasta STUN se, aur mobile data ke CGNAT ke peeche relay
-   chahiye to Metered Open Relay ka static auth wala chalta hua relay
-   hai, staticauth.openrelay.metered.ca port 80 aur 443 par. Uska
-   credential waqt wala HMAC hota hai, neeche browser me banta hai.
-   Secret unki apni public page par diya hai, ye private key nahi hai. */
-var PEER_ICE = { iceServers: [
+/* Join slow hone ki asal wajah yahi thi. Pichhle fix me relay ke teen
+   raaste ek saath lage the, UDP port 80, UDP port 443 aur TCP port 443.
+   Mobile data par UDP aksar band ya slow hota hai, phone un raaston ka
+   jawab maangta rehta tha aur har fail try par poora 20 second ruk kar
+   phir try karta tha. Isiliye pehla phone ek minute me juda aur dusra
+   do teen minute me bhi confirm nahi hua, jabki pehle seedha raasta
+   turant jud jata tha.
+   Ab teen alag config hain aur join me teeno race karte hain, jo pehle
+   welcome le aaye wahi jeet-ta hai, baaki band ho jate hain.
+   FAST sirf STUN hai, wahi purana turant wala seedha raasta.
+   PEER_ICE me relay sirf TCP port 443 par hai, mobile data par bhi
+   khulta hai aur jawab na mile to jaldi fail hota hai, atakta nahi.
+   FULL me UDP relay bhi hai, aakhri koshish ke liye.
+   Relay Metered Open Relay ka static auth wala hai, credential waqt
+   wala HMAC hai jo neeche browser me banta hai. Secret unki apni
+   public page par diya hai, ye private key nahi hai. */
+var STUN_SERVERS = [
   { urls: "stun:stun.l.google.com:19302" },
   { urls: "stun:stun.cloudflare.com:3478" }
-], iceCandidatePoolSize: 4 };
+];
+var PEER_ICE_FAST = { iceServers: STUN_SERVERS.slice(), iceCandidatePoolSize: 2 };
+var PEER_ICE = { iceServers: STUN_SERVERS.slice(), iceCandidatePoolSize: 2 };
+var PEER_ICE_FULL = { iceServers: STUN_SERVERS.slice(), iceCandidatePoolSize: 2 };
 var turnCredExpiry = 0;
 function refreshTurnCred(cb){
   var now = Math.floor(Date.now() / 1000);
@@ -1293,14 +1302,15 @@ function refreshTurnCred(cb){
     var bytes = new Uint8Array(sig), bin = "";
     for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     var cred = btoa(bin);
-    PEER_ICE.iceServers = [
-      { urls: "stun:stun.l.google.com:19302" },
-      { urls: "stun:stun.cloudflare.com:3478" },
-      { urls: ["turn:staticauth.openrelay.metered.ca:80",
-               "turn:staticauth.openrelay.metered.ca:443",
+    PEER_ICE.iceServers = STUN_SERVERS.concat([
+      { urls: "turn:staticauth.openrelay.metered.ca:443?transport=tcp",
+        username: expiry, credential: cred }
+    ]);
+    PEER_ICE_FULL.iceServers = STUN_SERVERS.concat([
+      { urls: ["turn:staticauth.openrelay.metered.ca:443",
                "turn:staticauth.openrelay.metered.ca:443?transport=tcp"],
         username: expiry, credential: cred }
-    ];
+    ]);
     turnCredExpiry = now + 86400;
     cb();
   }).catch(function(){ cb(); });
@@ -1465,6 +1475,10 @@ function applyPublic(state){
   refreshStage(); phaseLabel();
 }
 function openRoomForm(joining){
+  stopJoinRace();
+  /* Form khulte hi engine aur relay credential taiyaar kar lo, taaki
+     button dabate hi judna shuru ho, load ka intezaar na ho. */
+  ensurePeer(function(){});
   room.joining = joining;
   room.intentional = false; room.welcomed = false; room.reconnects = 0;
   room.joinGen++; clearTimeout(room.joinTimer); room.reconnectToken = "";
@@ -1487,6 +1501,7 @@ $("createRoomBtn").addEventListener("click", function(){ openRoomForm(false); sf
 $("joinRoomBtn").addEventListener("click", function(){ openRoomForm(true); sfx("tap"); });
 $("roomBackBtn").addEventListener("click", function(){
   room.intentional = true; room.joinGen++; clearTimeout(room.joinTimer); setJoinStatus("");
+  stopJoinRace();
   try{ if(room.peer) room.peer.destroy(); }catch(e){}
   room.peer = null; releaseWakeLock();
   G.mode = null; G.phase = "home"; showPanel("homePanel"); phaseLabel();
@@ -1689,6 +1704,7 @@ function hostOnData(conn, msg){
   if(!msg || !msg.t) return;
   if(msg.t === "hello"){
     var name = String(msg.name || "Dost").slice(0, 16);
+    conn._kaName = name.toLowerCase();
     /* Wapas aaya dost, naam se pehchano, uski chit phir bhejo */
     if(name.toLowerCase() === String(room.myName || "").toLowerCase()){
       conn.send({ t: "reject", why: "Ye host ka naam hai. Apna naam thoda badal kar phir join karo." });
@@ -1702,9 +1718,12 @@ function hostOnData(conn, msg){
     }
     if(existing){
       /* Wahi dost phir jud raha hai, chahe purani connection atki hi kyun
-         na dikhe. Purani band karke nayi lagao, warna woh bahar reh jata tha. */
+         na dikhe. Purani band karke nayi lagao, warna woh bahar reh jata tha.
+         Join race me ek hi dost ke do raaste aa sakte hain, isiliye wahi
+         connection phir hello bole to sirf welcome phir bhej do. */
+      var sameConn = existing.peerId === conn.peer;
       var oldConn = existing.peerId ? room.conns[existing.peerId] : null;
-      if(oldConn && existing.peerId !== conn.peer){ try{ oldConn.close(); }catch(e){} delete room.conns[existing.peerId]; }
+      if(oldConn && !sameConn){ try{ oldConn.close(); }catch(e){} delete room.conns[existing.peerId]; }
       /* Wapas aaya dost, chahe lobby ho ya khel chal raha ho. Uski jagah aur chit wapas do. */
       existing.peerId = conn.peer;
       room.conns[conn.peer] = conn;
@@ -1712,7 +1731,7 @@ function hostOnData(conn, msg){
       if(G.phase !== "lobby") conn.send({ t: "secret", word: existing.word });
       conn.send({ t: "public", state: publicState() });
       if(G.phase === "lobby"){ broadcastPublic(); renderLobby(); refreshStage(); }
-      toast(name + " wapas aa gaya");
+      if(!sameConn) toast(name + " wapas aa gaya");
       return;
     }
     if(G.phase !== "lobby"){
@@ -1758,47 +1777,73 @@ function hostOnData(conn, msg){
 }
 function hostOnClose(conn){
   delete room.conns[conn.peer];
-  if(G.phase === "lobby"){
-    var before = G.players.length;
-    G.players = G.players.filter(function(p){ return p.peerId !== conn.peer; });
-    if(G.players.length !== before){ broadcastPublic(); renderLobby(); refreshStage(); }
+  if(G.phase !== "lobby") return;
+  /* Join race me haara hua raasta band hota hai. Usi dost ka jeeta hua
+     raasta abhi khula hai to use lobby se mat hatao, sirf uski jagah
+     jeete hue raaste par kar do. */
+  var other = null;
+  if(conn._kaName){
+    Object.keys(room.conns).forEach(function(pid){
+      var c = room.conns[pid];
+      if(c && c.open && c._kaName === conn._kaName) other = c;
+    });
   }
+  if(other){
+    G.players.forEach(function(p){ if(p.peerId === conn.peer) p.peerId = other.peer; });
+    return;
+  }
+  var before = G.players.length;
+  G.players = G.players.filter(function(p){ return p.peerId !== conn.peer; });
+  if(G.players.length !== before){ broadcastPublic(); renderLobby(); refreshStage(); }
 }
-function joinRoom(name, code, attempt){
-  attempt = attempt || 0;
-  var MAX_TRIES = 7;
+/* Join race. Pehle ek hi raasta try hota tha, woh atke to poora 20 second
+   ruk kar phir try, isiliye join me minute lag jate the. Ab teen raaste
+   thode thode waqt par ek saath shuru hote hain. Seedha raasta turant,
+   TCP relay wala dhai second par, UDP relay wala sadhe chhe second par. Jo pehle
+   host ka welcome le aaye wahi jeet-ta hai, baaki band. Har second
+   status par waqt dikhta hai, searching me atka nahi lagta. Do round
+   me bhi na jude to saaf wajah ke saath rukta hai, minute nahi lagata. */
+var joinRace = null;
+function stopJoinRace(){
+  if(!joinRace) return;
+  var race = joinRace; joinRace = null;
+  race.done = true;
+  race.timers.forEach(function(t){ clearTimeout(t); });
+  if(race.ticker) clearInterval(race.ticker);
+  race.attempts.forEach(function(att){
+    att.dead = true;
+    if(att.helloTimer) clearInterval(att.helloTimer);
+    if(att !== race.winner){ try{ att.peer.destroy(); }catch(e){} }
+  });
+}
+function joinRoom(name, code){
+  stopJoinRace();
   var gen = ++room.joinGen;
   clearTimeout(room.joinTimer);
   try{ if(room.peer) room.peer.destroy(); }catch(e){}
+  room.peer = null; room.hostConn = null;
   room.code = code; room.isHost = false; room.myName = name; room.opened = false;
   G.mode = "guest"; G.mySecret = null;
   if(!room.welcomed) G.players = [];
-  $("roomGoBtn").disabled = true;
-  $("roomGoBtn").textContent = attempt ? ("Jud rahe hain… try " + (attempt + 1) + " / " + MAX_TRIES) : "Room me ghus rahe hain…";
-  if(!room.welcomed){
-    setJoinStatus(attempt
-      ? "Host abhi nahi mila, khud phir try kar rahe hain (" + (attempt + 1) + " / " + MAX_TRIES + "). Host ko bolo game page khula rakhe, screen band na kare."
-      : "Room " + code + " ko dhoondh rahe hain. Host ka game page khula hona chahiye.");
+  var race = { gen: gen, done: false, winner: null, attempts: [], timers: [],
+    ticker: null, startedAt: Date.now(), round: 0, scheduled: 0, rejected: false };
+  joinRace = race;
+  function stale(){ return race.done || gen !== room.joinGen || room.intentional; }
+  function elapsed(){ return Math.max(0, Math.round((Date.now() - race.startedAt) / 1000)); }
+  function showSearching(){
+    if(stale() || room.welcomed) return;
+    var s = elapsed();
+    $("roomGoBtn").disabled = true;
+    $("roomGoBtn").textContent = "Jud rahe hain… " + s + " second";
+    setJoinStatus(s < 4
+      ? "Room " + code + " ko dhoondh rahe hain… " + s + " second. Host ka game page khula hona chahiye."
+      : "Host tak raasta bana rahe hain… " + s + " second. Host ko bolo game page khula rakhe, screen band na kare. Tum bhi isi page par ruko, khud jud jayega.");
   }
-  var peer = new Peer({ debug: 0, config: PEER_ICE });
-  room.peer = peer;
-  var settled = false;
-  function stale(){ return gen !== room.joinGen || room.intentional; }
-  function fail(retryable){
-    if(settled || stale()) return;
-    settled = true;
-    clearTimeout(room.joinTimer);
-    try{ peer.destroy(); }catch(e){}
-    if(retryable && attempt + 1 < MAX_TRIES){
-      /* Ek baar room nahi mila matlab room khatam nahi. Host WhatsApp se
-         wapas aa raha ho sakta hai ya uska connection jud raha ho sakta
-         hai. Khud phir try karo, dost ko baar baar button nahi dabana. */
-      var wait = 2200 + attempt * 900;
-      room.joinTimer = setTimeout(function(){
-        if(!room.intentional && G.mode === "guest") joinRoom(name, code, attempt + 1);
-      }, wait);
-      return;
-    }
+  showSearching();
+  race.ticker = setInterval(showSearching, 1000);
+  function finishFail(){
+    if(stale()) return;
+    stopJoinRace();
     setJoinStatus("");
     if(room.welcomed){ scheduleReconnect(); return; }
     $("roomGoBtn").disabled = false;
@@ -1807,100 +1852,172 @@ function joinRoom(name, code, attempt){
     $("lobbyBox").classList.add("hidden");
     roomError("Room nahi mila. Teen cheezein check karo. 1, code sahi hai, " + code + ". 2, host ne room banaya hai aur uska game page abhi khula hai, screen band nahi hai. 3, dono ka net chal raha hai. Host ko bolo page khula rakhe, phir Room Me Ghuso dabao.");
   }
-  var connMade = false, channelOpen = false;
-  peer.on("open", function(){
-    if(stale() || connMade) return;
-    connMade = true;
-    room.opened = true;
-    var conn = peer.connect(roomPeerId(code), { reliable: true });
-    room.hostConn = conn;
-    function sayHello(){ try{ conn.send({ t: "hello", name: name, token: room.reconnectToken || "" }); }catch(e){} }
-    conn.on("open", function(){
-      channelOpen = true;
-      sayHello();
-      /* Host ka page background me ho to pehla hello miss ho sakta hai.
-         Welcome na aaye to ek baar phir hello bhejo, host wahi dost ko
-         pehchan kar wapas welcome bhej dega, duplicate nahi banega. */
-      setTimeout(function(){ if(!settled && !stale() && conn.open) sayHello(); }, 6000);
-    });
-    /* Raasta hi na bane to ICE failed bol deta hai. Poora timeout
-       intezaar karne ki jagah turant naya try karo. */
-    try{
-      var pc = conn.peerConnection;
-      if(pc && pc.addEventListener) pc.addEventListener("iceconnectionstatechange", function(){
-        if(pc.iceConnectionState === "failed" && !settled && !stale()) fail(true);
-      });
-    }catch(e){}
-    conn.on("data", function(msg){
-      if(stale() || !msg || !msg.t) return;
-      if(msg.t === "ping") return;
-      if(msg.t === "welcome"){
-        settled = true;
-        clearTimeout(room.joinTimer);
-        room.welcomed = true; room.reconnects = 0;
-        if(msg.token) room.reconnectToken = msg.token;
-        G.myId = msg.yourId;
-        roomError(""); setJoinStatus("");
-        keepScreenAwake();
-        $("roomGoBtn").disabled = false;
-        $("roomGoBtn").textContent = "Room Me Ghuso";
-        $("roomForm").classList.add("hidden");
-        $("lobbyBox").classList.remove("hidden");
-        $("roomCodeTxt").textContent = room.code;
-        drawQr();
-        startHeartbeat();
-        if(G.phase === "lobby" || !G.players.length){
-          G.phase = "lobby";
-          showPanel("roomPanel"); renderLobby(); phaseLabel();
-          toast("Room me aa gaye, host ka intezaar karo");
-        } else {
-          toast("Wapas jud gaye, khel wahi se chalega");
-        }
-        sfx("flip");
-      }
-      else if(msg.t === "secret"){
-        G.mySecret = { word: msg.word };
-        if(G.phase !== "lobby") renderPlay();
-      }
-      else if(msg.t === "public"){ applyPublic(msg.state); }
-      else if(msg.t === "reject"){
-        settled = true;
-        clearTimeout(room.joinTimer);
-        room.welcomed = false;
-        setJoinStatus("");
-        $("roomGoBtn").disabled = false;
-        $("roomGoBtn").textContent = "Room Me Ghuso";
-        $("roomForm").classList.remove("hidden");
-        $("lobbyBox").classList.add("hidden");
-        roomError(msg.why || "Room me jagah nahi mili");
+  function maybeNextRound(){
+    if(stale() || race.rejected || race.roundPending) return;
+    var alive = race.attempts.some(function(a){ return !a.dead; });
+    if(alive || race.scheduled > 0) return;
+    /* Saare raaste jaldi fail ho gaye, deadline ka intezaar mat karo */
+    if(race.round < 2){
+      race.roundPending = true;
+      race.timers.push(setTimeout(function(){ race.roundPending = false; startRound(); }, 1200));
+    } else finishFail();
+  }
+  function killAttempt(att){
+    if(att.dead || att === race.winner) return;
+    att.dead = true;
+    if(att.helloTimer) clearInterval(att.helloTimer);
+    try{ att.peer.destroy(); }catch(e){}
+    maybeNextRound();
+  }
+  function winRace(att, msg){
+    if(race.done) return;
+    race.done = true; race.winner = att;
+    race.timers.forEach(function(t){ clearTimeout(t); });
+    if(race.ticker) clearInterval(race.ticker);
+    if(att.helloTimer) clearInterval(att.helloTimer);
+    race.attempts.forEach(function(a){
+      if(a !== att){
+        a.dead = true;
+        if(a.helloTimer) clearInterval(a.helloTimer);
+        try{ a.peer.destroy(); }catch(e){}
       }
     });
-    conn.on("close", function(){
-      if(stale()) return;
-      if(room.welcomed && settled) scheduleReconnect();
-      else fail(true);
-    });
-    conn.on("error", function(){});
-    /* Relay se judne me slow mobile net par waqt lagta hai. Pehle 11
-       second me connection kaat dete the, isiliye judta hua dost bhi
-       bahar reh jata tha. Ab 20 second milenge, aur raasta fail ho to
-       upar wala ICE check turant naya try shuru kar dega. */
-    room.joinTimer = setTimeout(function(){ fail(true); }, 20000);
-  });
-  peer.on("disconnected", function(){
+    room.peer = att.peer; room.hostConn = att.conn; room.opened = true;
+    room.welcomed = true; room.reconnects = 0;
+    if(msg.token) room.reconnectToken = msg.token;
+    G.myId = msg.yourId;
+    roomError(""); setJoinStatus("");
+    keepScreenAwake();
+    $("roomGoBtn").disabled = false;
+    $("roomGoBtn").textContent = "Room Me Ghuso";
+    $("roomForm").classList.add("hidden");
+    $("lobbyBox").classList.remove("hidden");
+    $("roomCodeTxt").textContent = room.code;
+    drawQr();
+    startHeartbeat();
+    if(G.phase === "lobby" || !G.players.length){
+      G.phase = "lobby";
+      showPanel("roomPanel"); renderLobby(); phaseLabel();
+      toast("Room me aa gaye ✓ Host ka intezaar karo");
+    } else {
+      toast("Wapas jud gaye ✓ Khel wahi se chalega");
+    }
+    sfx("flip");
+    /* Haare hue raaste band hone ke baad ek hello phir bhejo, taaki host
+       ke paas tumhari jagah isi jeete hue raaste par pakki ho jaye. */
+    setTimeout(function(){
+      if(room.hostConn && room.hostConn.open){
+        try{ room.hostConn.send({ t: "hello", name: name, token: room.reconnectToken || "" }); }catch(e){}
+      }
+    }, 400);
+  }
+  function startAttempt(config){
     if(stale()) return;
-    try{ if(!peer.destroyed) peer.reconnect(); }catch(e){}
-  });
-  peer.on("error", function(err){
-    if(stale() || settled || channelOpen) return;
-    /* peer-unavailable ka matlab aksar ye hota hai ki host ka page us
-       pal band ya background me tha. Turant haar mat mano, phir try karo.
-       Channel khul gaya ho to chhoti error par connection mat kaato. */
-    fail(true);
-  });
+    var peer;
+    try{ peer = new Peer({ debug: 0, config: config }); }
+    catch(e){ maybeNextRound(); return; }
+    var att = { peer: peer, conn: null, dead: false, channelOpen: false, helloTimer: null };
+    race.attempts.push(att);
+    /* Ek raasta 18 second se zyada atke to band karo, baaki race jaari hai */
+    race.timers.push(setTimeout(function(){ killAttempt(att); }, 18000));
+    peer.on("open", function(){
+      if(stale() || att.dead || att.conn) return;
+      var conn = peer.connect(roomPeerId(code), { reliable: true });
+      att.conn = conn;
+      function sayHello(){
+        if(att.dead || race.done) return;
+        try{ conn.send({ t: "hello", name: name, token: room.reconnectToken || "" }); }catch(e){}
+      }
+      att.sayHello = sayHello;
+      conn.on("open", function(){
+        att.channelOpen = true;
+        sayHello();
+        /* Welcome na aaye to hello phir bhejte raho, host wahi dost ko
+           pehchan lega, duplicate nahi banega. */
+        att.helloTimer = setInterval(sayHello, 2500);
+      });
+      try{
+        var pc = conn.peerConnection;
+        if(pc && pc.addEventListener) pc.addEventListener("iceconnectionstatechange", function(){
+          if(pc.iceConnectionState === "failed" && !race.done) killAttempt(att);
+        });
+      }catch(e){}
+      conn.on("data", function(msg){
+        if(!msg || !msg.t || msg.t === "ping") return;
+        if(msg.t === "reject" && !race.done && !stale()){
+          /* Host ne saaf mana kiya hai, naam ya jagah ki dikkat hai.
+             Race band karke wajah dikhao, aur try mat karo. */
+          race.rejected = true;
+          stopJoinRace();
+          room.welcomed = false;
+          setJoinStatus("");
+          $("roomGoBtn").disabled = false;
+          $("roomGoBtn").textContent = "Room Me Ghuso";
+          $("roomForm").classList.remove("hidden");
+          $("lobbyBox").classList.add("hidden");
+          showPanel("roomPanel");
+          roomError(msg.why || "Room me jagah nahi mili");
+          return;
+        }
+        if(msg.t === "welcome"){
+          if(att === race.winner){
+            if(msg.token) room.reconnectToken = msg.token;
+            G.myId = msg.yourId;
+            return;
+          }
+          if(!stale()) winRace(att, msg);
+          return;
+        }
+        if(att !== race.winner) return;
+        if(msg.t === "secret"){
+          G.mySecret = { word: msg.word };
+          if(G.phase !== "lobby") renderPlay();
+        }
+        else if(msg.t === "public"){ applyPublic(msg.state); }
+      });
+      conn.on("close", function(){
+        if(att === race.winner){
+          if(!room.intentional && G.mode === "guest") scheduleReconnect();
+          return;
+        }
+        killAttempt(att);
+      });
+      conn.on("error", function(){});
+    });
+    peer.on("disconnected", function(){
+      if(att === race.winner){
+        try{ if(!peer.destroyed) peer.reconnect(); }catch(e){}
+      } else killAttempt(att);
+    });
+    peer.on("error", function(err){
+      if(att === race.winner || att.channelOpen) return;
+      /* peer-unavailable matlab host us pal broker par nahi hai. Ye
+         raasta band karo, baaki raaste aur agla round khud try karenge.
+         Host ne mana kiya ho to woh reject message alag se aata hai. */
+      killAttempt(att);
+    });
+  }
+  function startRound(){
+    if(stale()) return;
+    race.round++;
+    race.attempts = race.attempts.filter(function(a){ return !a.dead; });
+    race.scheduled = 2;
+    startAttempt(PEER_ICE_FAST);
+    race.timers.push(setTimeout(function(){ race.scheduled--; startAttempt(PEER_ICE); }, 2500));
+    race.timers.push(setTimeout(function(){ race.scheduled--; startAttempt(PEER_ICE_FULL); }, 6500));
+    /* Round ki aakhri hadd. Isse zyada searching nahi chalegi. */
+    race.timers.push(setTimeout(function(){
+      if(stale()) return;
+      race.attempts.slice().forEach(function(a){ killAttempt(a); });
+      race.scheduled = 0;
+      maybeNextRound();
+    }, 26000));
+  }
+  startRound();
 }
 function scheduleReconnect(){
   if(room.intentional || G.mode !== "guest") return;
+  if(joinRace && !joinRace.done) return;
   room.reconnects++;
   if(room.reconnects > 6){
     toast("Host se connection toot gaya. Code se phir join kar sakte ho");
@@ -1934,6 +2051,7 @@ document.addEventListener("visibilitychange", function(){
 function leaveRoom(silent){
   room.intentional = true; room.welcomed = false; room.reregistering = false;
   room.joinGen++; clearTimeout(room.joinTimer); setJoinStatus("");
+  stopJoinRace();
   stopHeartbeat(); releaseWakeLock();
   try{ if(room.hostConn) room.hostConn.close(); }catch(e){}
   Object.keys(room.conns).forEach(function(pid){ try{ room.conns[pid].close(); }catch(e){} });
