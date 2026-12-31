@@ -37,8 +37,8 @@ a{color:var(--gold2)}
 .brand small{display:block;font-family:Nunito,sans-serif;font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--gold2)}
 .tbtn{background:rgba(255,246,227,.08);border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .tbtn:active{transform:scale(.97)}
-.hero{margin-top:14px;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.45);position:relative;background:#000}
-.hero img{display:block;width:100%;aspect-ratio:16/7.2;object-fit:cover;object-position:center 38%}
+.hero{margin-top:14px;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.45);position:relative;background:radial-gradient(700px 320px at 50% 0%,#175e51,#072b26 78%)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:16/7.2;object-fit:cover;object-position:center 38%}
 .heroShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,22,.05) 30%,rgba(4,26,22,.88) 88%)}
 .heroTxt{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 14px}
 .heroTxt h1{font-family:"Baloo 2",cursive;font-size:clamp(30px,6vw,52px);line-height:1.02;margin:0;text-shadow:0 3px 14px rgba(0,0,0,.6)}
@@ -158,7 +158,7 @@ input[type=text]::placeholder{color:#8fb8ad}
 .recoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
 .recoCard{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--cream);display:block}
 .recoThumb{position:relative}
-.recoThumb img{display:block;width:100%;aspect-ratio:800/420;object-fit:cover}
+.recoThumb img{display:block;width:100%;height:auto;aspect-ratio:800/420;object-fit:cover;background:radial-gradient(420px 200px at 50% 0%,#175e51,#072b26 80%)}
 .recoTag{position:absolute;top:8px;left:8px;background:rgba(6,35,31,.85);color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:3px 10px;border:1px solid var(--line)}
 .recoPlay{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#3a2100;display:grid;place-items:center;font-size:15px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 .recoBody{padding:11px 12px 13px}
@@ -209,7 +209,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px 8p
 
 <div class="wrap">
   <section class="hero">
-    <img src="assets/hero.webp" alt="Dost gol mez ke chaaron or baithe chit pakde hain, beech wala kaale chashme me khaali chit dikha raha hai, baaki has has kar ungli utha rahe hain">
+    <img src="assets/hero.webp" width="2048" height="1152" fetchpriority="high" decoding="async" onerror="if(this.dataset.fb){this.onerror=null;this.src='https://kheladda.pages.dev/games/undercover-chit-game/banner.jpg';}else{this.dataset.fb=1;this.src='banner.jpg';}" alt="Dost gol mez ke chaaron or baithe chit pakde hain, beech wala kaale chashme me khaali chit dikha raha hai, baaki has has kar ungli utha rahe hain">
     <div class="heroShade"></div>
     <div class="heroTxt">
       <h1>Undercover <span class="hl">Chit Game</span></h1>
@@ -373,27 +373,27 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px 8p
     <p class="sub">Chit wala khel ho gaya? Ab ye bhi try karo, doston ke saath aur maza aayega.</p>
     <div class="recoGrid">
       <a class="recoCard" href="https://kheladda.pages.dev/games/saanp-adda/">
-        <div class="recoThumb"><span class="recoTag">2D + 3D</span><img src="assets/reco/saanp-adda.jpg" alt="Saanp Adda game ka banner, rang biranga saanp aur seedhi wala board" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
+        <div class="recoThumb"><span class="recoTag">2D + 3D</span><img src="assets/reco/saanp-adda.jpg" onerror="if(this.dataset.fb){this.onerror=null;this.src='https://kheladda.pages.dev/games/saanp-adda/banner.jpg';}else{this.dataset.fb=1;this.src='../saanp-adda/banner.jpg';}" alt="Saanp Adda game ka banner, rang biranga saanp aur seedhi wala board" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
         <div class="recoBody"><b>Saanp Adda</b><span>Seedhi chadho, saanp se bacho.</span><br><span class="khelo">Khelo</span></div>
       </a>
       <a class="recoCard" href="https://kheladda.pages.dev/games/hand-cricket-adda/">
-        <div class="recoThumb"><span class="recoTag">DOST WALA</span><img src="assets/reco/hand-cricket-adda.jpg" alt="Hand Cricket Adda game ka banner, haath ke ishare se cricket khelte dost" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
+        <div class="recoThumb"><span class="recoTag">DOST WALA</span><img src="assets/reco/hand-cricket-adda.jpg" onerror="if(this.dataset.fb){this.onerror=null;this.src='https://kheladda.pages.dev/games/hand-cricket-adda/banner.jpg';}else{this.dataset.fb=1;this.src='../hand-cricket-adda/banner.jpg';}" alt="Hand Cricket Adda game ka banner, haath ke ishare se cricket khelte dost" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
         <div class="recoBody"><b>Hand Cricket Adda</b><span>Ungli wala cricket, room me khelo.</span><br><span class="khelo">Khelo</span></div>
       </a>
       <a class="recoCard" href="https://kheladda.pages.dev/games/pahad-wala-auto/">
-        <div class="recoThumb"><span class="recoTag">DESI RACE</span><img src="assets/reco/pahad-wala-auto.jpg" alt="Pahad Wala Auto game ka banner, peela auto pahadi raaste par chadh raha hai" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
+        <div class="recoThumb"><span class="recoTag">DESI RACE</span><img src="assets/reco/pahad-wala-auto.jpg" onerror="if(this.dataset.fb){this.onerror=null;this.src='https://kheladda.pages.dev/games/pahad-wala-auto/banner.jpg';}else{this.dataset.fb=1;this.src='../pahad-wala-auto/banner.jpg';}" alt="Pahad Wala Auto game ka banner, peela auto pahadi raaste par chadh raha hai" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
         <div class="recoBody"><b>Pahad Wala Auto</b><span>Gas dabao, pahad chadho, palto mat.</span><br><span class="khelo">Khelo</span></div>
       </a>
       <a class="recoCard" href="https://kheladda.pages.dev/games/chhat-wala-hero-3d/">
-        <div class="recoThumb"><span class="recoTag">3D DAUD</span><img src="assets/reco/chhat-wala-hero-3d.jpg" alt="Chhat Wala Hero 3D game ka banner, hero chhaton par daud raha hai" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
+        <div class="recoThumb"><span class="recoTag">3D DAUD</span><img src="assets/reco/chhat-wala-hero-3d.jpg" onerror="if(this.dataset.fb){this.onerror=null;this.src='https://kheladda.pages.dev/games/chhat-wala-hero-3d/banner.jpg';}else{this.dataset.fb=1;this.src='../chhat-wala-hero-3d/banner.jpg';}" alt="Chhat Wala Hero 3D game ka banner, hero chhaton par daud raha hai" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
         <div class="recoBody"><b>Chhat Wala Hero 3D</b><span>Chhat se chhat, bandar raja tak.</span><br><span class="khelo">Khelo</span></div>
       </a>
       <a class="recoCard" href="https://kheladda.pages.dev/games/chaar-ka-chakkar/">
-        <div class="recoThumb"><span class="recoTag">ROZ KA PUZZLE</span><img src="assets/reco/chaar-ka-chakkar.jpg" alt="Chaar Ka Chakkar game ka banner, shabd puzzle ke rang birange khane" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
+        <div class="recoThumb"><span class="recoTag">ROZ KA PUZZLE</span><img src="assets/reco/chaar-ka-chakkar.jpg" onerror="if(this.dataset.fb){this.onerror=null;this.src='https://kheladda.pages.dev/games/chaar-ka-chakkar/banner.jpg';}else{this.dataset.fb=1;this.src='../chaar-ka-chakkar/banner.jpg';}" alt="Chaar Ka Chakkar game ka banner, shabd puzzle ke rang birange khane" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
         <div class="recoBody"><b>Chaar Ka Chakkar</b><span>Roz ka shabd wala dimaghi khel.</span><br><span class="khelo">Khelo</span></div>
       </a>
       <a class="recoCard" href="https://kheladda.pages.dev/games/tarzan-city-racer-3d/">
-        <div class="recoThumb"><span class="recoTag">3D RACE</span><img src="assets/reco/tarzan-city-racer-3d.jpg" alt="Tarzan City Racer 3D game ka banner, sheher ki sadak par gaadiyon ki race" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
+        <div class="recoThumb"><span class="recoTag">3D RACE</span><img src="assets/reco/tarzan-city-racer-3d.jpg" onerror="if(this.dataset.fb){this.onerror=null;this.src='https://kheladda.pages.dev/games/tarzan-city-racer-3d/banner.jpg';}else{this.dataset.fb=1;this.src='../tarzan-city-racer-3d/banner.jpg';}" alt="Tarzan City Racer 3D game ka banner, sheher ki sadak par gaadiyon ki race" loading="lazy" width="800" height="420"><span class="recoPlay">▶</span></div>
         <div class="recoBody"><b>Tarzan City Racer 3D</b><span>Sheher me doston ke saath race.</span><br><span class="khelo">Khelo</span></div>
       </a>
     </div>
@@ -411,6 +411,27 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px 8p
 <script src="assets/three.min.js"></script>
 <script src="assets/peerjs.min.js"></script>
 <script src="assets/qrcode.min.js"></script>
+<script>
+/* GitHub par sirf index.html aur banner.jpg gaye the, assets folder nahi gaya.
+   Isiliye local file na mile to wahi library CDN se aa jayegi, khel rukega nahi. */
+(function(){
+  var libs = [
+    ["PIXI", "https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"],
+    ["THREE", "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"],
+    ["Peer", "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"],
+    ["QRCode", "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"]
+  ];
+  libs.forEach(function(lib){
+    if(typeof window[lib[0]] !== "undefined") return;
+    var sc = document.createElement("script");
+    sc.src = lib[1];
+    sc.onload = function(){
+      if(window.refreshStage){ window.stageSig = ""; window.refreshStage(); }
+    };
+    document.head.appendChild(sc);
+  });
+})();
+</script>
 <script>
 "use strict";
 /* Undercover Chit Game Pro, KhelAdda. 2D PixiJS, 3D Three.js, room PeerJS.
