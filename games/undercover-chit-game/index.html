@@ -1266,18 +1266,45 @@ function finishGame(side, text, sub){
 var room = { peer: null, code: null, conns: {}, hostConn: null, isHost: false, joining: false,
   myName: "", welcomed: false, intentional: false, reconnects: 0, heartbeat: null, opened: false,
   joinGen: 0, joinTimer: null, reregistering: false, reconnectToken: "" };
-/* Mobile data par dono phone aksar CGNAT ke peeche hote hain, seedha
-   connection banta hi nahi aur sahi code par bhi room nahi mila aata tha.
-   Isiliye ek se zyada STUN aur TURN relay rakhe hain, ek fail ho to dusra
-   raasta ban jayega. */
+/* Room join na hone ki asal wajah yahi thi. Pehle do TURN relay lage the,
+   dono band nikle. openrelay.metered.ca ab blackhole IP 192.0.2.1 par
+   jaata hai, aur eu-0 / us-0.turn.peerjs.com ka DNS record hi nahi hai.
+   Phone band relay ka intezaar karta rehta tha, ICE atka rehta tha, aur
+   sahi code par bhi koi join nahi ho pata tha. Band relay hata diye.
+   Ab seedha raasta STUN se, aur mobile data ke CGNAT ke peeche relay
+   chahiye to Metered Open Relay ka static auth wala chalta hua relay
+   hai, staticauth.openrelay.metered.ca port 80 aur 443 par. Uska
+   credential waqt wala HMAC hota hai, neeche browser me banta hai.
+   Secret unki apni public page par diya hai, ye private key nahi hai. */
 var PEER_ICE = { iceServers: [
   { urls: "stun:stun.l.google.com:19302" },
-  { urls: "stun:stun1.l.google.com:19302" },
-  { urls: "stun:stun2.l.google.com:19302" },
-  { urls: "stun:stun.cloudflare.com:3478" },
-  { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" },
-  { urls: ["turn:openrelay.metered.ca:80", "turn:openrelay.metered.ca:443", "turn:openrelay.metered.ca:443?transport=tcp"], username: "openrelayproject", credential: "openrelayproject" }
-], sdpSemantics: "unified-plan", iceCandidatePoolSize: 4 };
+  { urls: "stun:stun.cloudflare.com:3478" }
+], iceCandidatePoolSize: 4 };
+var turnCredExpiry = 0;
+function refreshTurnCred(cb){
+  var now = Math.floor(Date.now() / 1000);
+  if(turnCredExpiry > now + 3600){ cb(); return; }
+  if(!window.crypto || !crypto.subtle || !window.TextEncoder){ cb(); return; }
+  var expiry = String(now + 86400);
+  crypto.subtle.importKey("raw", new TextEncoder().encode("openrelayprojectsecret"),
+    { name: "HMAC", hash: "SHA-1" }, false, ["sign"]).then(function(key){
+    return crypto.subtle.sign("HMAC", key, new TextEncoder().encode(expiry));
+  }).then(function(sig){
+    var bytes = new Uint8Array(sig), bin = "";
+    for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    var cred = btoa(bin);
+    PEER_ICE.iceServers = [
+      { urls: "stun:stun.l.google.com:19302" },
+      { urls: "stun:stun.cloudflare.com:3478" },
+      { urls: ["turn:staticauth.openrelay.metered.ca:80",
+               "turn:staticauth.openrelay.metered.ca:443",
+               "turn:staticauth.openrelay.metered.ca:443?transport=tcp"],
+        username: expiry, credential: cred }
+    ];
+    turnCredExpiry = now + 86400;
+    cb();
+  }).catch(function(){ cb(); });
+}
 function roomError(msg){
   var box = $("roomError");
   if(!box){ if(msg) toast(msg); return; }
@@ -1306,7 +1333,10 @@ function ensurePeer(cb){
   ensureLib("Peer", [
     "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js",
     "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"
-  ], cb);
+  ], function(ok){
+    if(!ok){ cb(false); return; }
+    refreshTurnCred(function(){ cb(true); });
+  });
 }
 function setRoomStatus(text, live){
   var el = $("roomStatus");
@@ -1777,14 +1807,30 @@ function joinRoom(name, code, attempt){
     $("lobbyBox").classList.add("hidden");
     roomError("Room nahi mila. Teen cheezein check karo. 1, code sahi hai, " + code + ". 2, host ne room banaya hai aur uska game page abhi khula hai, screen band nahi hai. 3, dono ka net chal raha hai. Host ko bolo page khula rakhe, phir Room Me Ghuso dabao.");
   }
-  var connMade = false;
+  var connMade = false, channelOpen = false;
   peer.on("open", function(){
     if(stale() || connMade) return;
     connMade = true;
     room.opened = true;
     var conn = peer.connect(roomPeerId(code), { reliable: true });
     room.hostConn = conn;
-    conn.on("open", function(){ try{ conn.send({ t: "hello", name: name, token: room.reconnectToken || "" }); }catch(e){} });
+    function sayHello(){ try{ conn.send({ t: "hello", name: name, token: room.reconnectToken || "" }); }catch(e){} }
+    conn.on("open", function(){
+      channelOpen = true;
+      sayHello();
+      /* Host ka page background me ho to pehla hello miss ho sakta hai.
+         Welcome na aaye to ek baar phir hello bhejo, host wahi dost ko
+         pehchan kar wapas welcome bhej dega, duplicate nahi banega. */
+      setTimeout(function(){ if(!settled && !stale() && conn.open) sayHello(); }, 6000);
+    });
+    /* Raasta hi na bane to ICE failed bol deta hai. Poora timeout
+       intezaar karne ki jagah turant naya try karo. */
+    try{
+      var pc = conn.peerConnection;
+      if(pc && pc.addEventListener) pc.addEventListener("iceconnectionstatechange", function(){
+        if(pc.iceConnectionState === "failed" && !settled && !stale()) fail(true);
+      });
+    }catch(e){}
     conn.on("data", function(msg){
       if(stale() || !msg || !msg.t) return;
       if(msg.t === "ping") return;
@@ -1835,16 +1881,21 @@ function joinRoom(name, code, attempt){
       else fail(true);
     });
     conn.on("error", function(){});
-    room.joinTimer = setTimeout(function(){ fail(true); }, 11000);
+    /* Relay se judne me slow mobile net par waqt lagta hai. Pehle 11
+       second me connection kaat dete the, isiliye judta hua dost bhi
+       bahar reh jata tha. Ab 20 second milenge, aur raasta fail ho to
+       upar wala ICE check turant naya try shuru kar dega. */
+    room.joinTimer = setTimeout(function(){ fail(true); }, 20000);
   });
   peer.on("disconnected", function(){
     if(stale()) return;
     try{ if(!peer.destroyed) peer.reconnect(); }catch(e){}
   });
   peer.on("error", function(err){
-    if(stale() || settled) return;
+    if(stale() || settled || channelOpen) return;
     /* peer-unavailable ka matlab aksar ye hota hai ki host ka page us
-       pal band ya background me tha. Turant haar mat mano, phir try karo. */
+       pal band ya background me tha. Turant haar mat mano, phir try karo.
+       Channel khul gaya ho to chhoti error par connection mat kaato. */
     fail(true);
   });
 }
