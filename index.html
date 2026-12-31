@@ -711,6 +711,20 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
   .gm-loadcard{padding:24px 18px}
 }
 </style>
+<style id="bannerFix">
+/* Banner fix, 31 Dec 2026.
+   Purnia aur Ambulance ka banner Aaj Ka Dhamaka me photo ke saath
+   dikhega. Pehle Purnia wali slide par sirf rang aur emoji tha,
+   aur Ambulance ki slide thi hi nahi, isliye banner gayab lagta tha. */
+.slide.hasbanner.on{display:grid;grid-template-columns:1.02fr .98fr;gap:22px;align-items:center}
+.slidecopy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.slidebanner{display:block;width:100%;height:auto;aspect-ratio:800/420;object-fit:cover;border-radius:18px;border:2px solid rgba(255,255,255,.55);box-shadow:0 16px 34px rgba(0,0,0,.38)}
+@media(max-width:680px){
+  .slide.hasbanner.on{grid-template-columns:1fr;gap:14px}
+  .slidebanner{order:-1}
+  .slide.hasbanner p{padding-right:0}
+}
+</style>
 </head>
 <body>
 <div class="toran" aria-hidden="true"></div>
@@ -770,7 +784,7 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
     <div class="pc-stack">
     <article class="pc-card">
       <a class="pc-thumb gamelink" href="https://kheladda.pages.dev/games/ambulance-wala-hero/" data-name="Ambulance Wala Hero" data-emo="🚑" aria-label="Ambulance Wala Hero khelo">
-        <img src="assets/thumbs/ambulance-wala-hero.jpg" width="800" height="420" decoding="async" alt="Ambulance Wala Hero, sheher me ambulance chalao">
+        <img src="assets/thumbs/ambulance-wala-hero.jpg" width="800" height="420" loading="eager" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='assets/thumbs/small/ambulance-wala-hero.jpg'" alt="Ambulance Wala Hero, sheher me ambulance chalao">
       </a>
       <div class="pc-body">
         <span class="pc-tag">🚑 FLAGSHIP • 3D DRIVING</span>
@@ -786,7 +800,7 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
     </article>
     <article class="pc-card">
       <a class="pc-thumb gamelink" href="https://kheladda.pages.dev/games/purnia-free-roam/" data-name="Purnia Free Roam" data-emo="🏙️" aria-label="Purnia Free Roam khelo">
-        <img src="assets/thumbs/purnia-free-roam.jpg" width="800" height="420" loading="lazy" decoding="async" alt="Purnia Free Roam, Zero Mile se Madhubani tak pura sheher ghumo">
+        <img src="assets/thumbs/purnia-free-roam.jpg" width="800" height="420" loading="eager" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='assets/thumbs/small/purnia-free-roam.jpg'" alt="Purnia Free Roam, Zero Mile se Madhubani tak pura sheher ghumo">
       </a>
       <div class="pc-body">
         <span class="pc-tag">🏙️ NAYA GAME • 3D FREE ROAM</span>
@@ -808,7 +822,14 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
     <h2 class="sec">🔥 Aaj Ka Dhamaka</h2>
     <p class="secsub">Roz kuch naya, ye khaas games ek ek karke dekho!</p>
     <div class="feat" id="feat">
-      <div class="slide s2 on"><span class="tag">🏙️ NAYA GAME • 3D FREE ROAM</span><h3>Purnia Free Roam</h3><p>Zero Mile se Madhubani tak pura sheher ghumo. Auto, bike, car, mission aur fighting!</p><div class="row"><a class="playbtn gamelink" target="_blank" rel="noopener" data-direct="1" href="https://kheladda.pages.dev/games/purnia-free-roam/" data-name="Purnia Free Roam" data-emo="🏙️">Sheher Ghumo ▶</a><span class="countdown">👥 8 player room</span></div><span class="bigemo">🛺</span></div>
+      <div class="slide s2 on hasbanner">
+        <div class="slidecopy"><span class="tag">🏙️ NAYA GAME • 3D FREE ROAM</span><h3>Purnia Free Roam</h3><p>Zero Mile se Madhubani tak pura sheher ghumo. Auto, bike, car, mission aur fighting!</p><div class="row"><a class="playbtn gamelink" target="_blank" rel="noopener" data-direct="1" href="https://kheladda.pages.dev/games/purnia-free-roam/" data-name="Purnia Free Roam" data-emo="🏙️">Sheher Ghumo ▶</a><span class="countdown">👥 8 player room</span></div></div>
+        <img class="slidebanner" src="assets/thumbs/purnia-free-roam.jpg" width="800" height="420" loading="eager" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='assets/thumbs/small/purnia-free-roam.jpg'" alt="Purnia Free Roam banner, Zero Mile se Madhubani tak pura sheher">
+      </div>
+      <div class="slide s1 hasbanner">
+        <div class="slidecopy"><span class="tag">🚑 FLAGSHIP • 3D DRIVING</span><h3>Ambulance Wala Hero</h3><p>10 Indian cities me ambulance chalao, patient uthao aur time par hospital pahunchao!</p><div class="row"><a class="playbtn gamelink" target="_blank" rel="noopener" data-direct="1" href="https://kheladda.pages.dev/games/ambulance-wala-hero/" data-name="Ambulance Wala Hero" data-emo="🚑">Patient Bachao ▶</a><span class="countdown">🏁 15 levels • Room race</span></div></div>
+        <img class="slidebanner" src="assets/thumbs/ambulance-wala-hero.jpg" width="800" height="420" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/thumbs/small/ambulance-wala-hero.jpg'" alt="Ambulance Wala Hero banner, patient ko time par hospital pahunchao">
+      </div>
       <div class="slide s1">
         <span class="tag">📝 ROZ KA CHALLENGE</span>
         <h3>Roz Ka Shabd</h3>
@@ -836,7 +857,7 @@ body.gamemode-open #santaSleigh,body.gamemode-open .cursor-snow{display:none!imp
       <div class="slide s1"><span class="tag">🏏 SCHOOL SPECIAL</span><h3>Hand Cricket Adda</h3><p>Odd Even toss, chhupa number, same aaya to OUT. Bachpan wapas!</p><div class="row"><a class="playbtn gamelink" target="_blank" rel="noopener" data-direct="1" href="https://kheladda.pages.dev/games/hand-cricket-adda/" data-name="Hand Cricket Adda" data-emo="🏏">Cricket Khelo ▶</a><span class="countdown">👥 2-8 dost</span></div><span class="bigemo">🏏</span></div>
       <div class="slide s2"><span class="tag">🧩 DIMAAG WALA</span><h3>Block Blast Desi</h3><p>Laddoo jalebi barfi ke block lagao, line todo, doston se race karo!</p><div class="row"><a class="playbtn gamelink" target="_blank" rel="noopener" data-direct="1" href="https://kheladda.pages.dev/games/block-blast-desi/" data-name="Block Blast Desi" data-emo="🧩">Block Lagao ▶</a><span class="countdown">👥 Solo + Room</span></div><span class="bigemo">🧩</span></div>
     </div>
-    <div class="dots" id="dots"><button class="on" aria-label="Banner 1"><i></i></button><button class="" aria-label="Banner 2"><i></i></button><button class="" aria-label="Banner 3"><i></i></button><button class="" aria-label="Banner 4"><i></i></button><button class="" aria-label="Banner 5"><i></i></button><button class="" aria-label="Banner 6"><i></i></button><button class="" aria-label="Banner 7"><i></i></button><button class="" aria-label="Banner 8"><i></i></button><button class="" aria-label="Banner 9"><i></i></button></div>
+    <div class="dots" id="dots"><button class="on" aria-label="Banner 1"><i></i></button><button class="" aria-label="Banner 2"><i></i></button><button class="" aria-label="Banner 3"><i></i></button><button class="" aria-label="Banner 4"><i></i></button><button class="" aria-label="Banner 5"><i></i></button><button class="" aria-label="Banner 6"><i></i></button><button class="" aria-label="Banner 7"><i></i></button><button class="" aria-label="Banner 8"><i></i></button><button class="" aria-label="Banner 9"><i></i></button><button class="" aria-label="Banner 10"><i></i></button></div>
   </div></section>
 
   <!-- GAMES -->
@@ -1054,7 +1075,7 @@ GAMES.forEach(function(g){if(OFFICE_GAMES.indexOf(g.slug)>-1)g.cats.push('office
 var grid=document.getElementById('grid');
 grid.innerHTML=GAMES.map(function(g){
  return '<article class="game" data-slug="'+g.slug+'" data-cats="'+g.cats.join(' ')+'" data-search="'+(g.name+' '+g.hook+' '+g.players+' '+g.modes+' '+g.cats.join(' ')+' '+(g.slug==='duniya-yatra'||g.slug==='dil-se-dil-tak'?'2 player do log couple date raat':'')+' '+(OFFICE_GAMES.indexOf(g.slug)>-1?'office work colleagues':'')+' '+(g.slug==='antakshari'?'gaana song music antakshri':'')+' '+(g.slug==='draw-guess-desi'?'drawing draw':'')).toLowerCase()+'">'
- +'<a class="art gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'" aria-label="'+g.name+' khelo"><img loading="lazy" src="assets/thumbs/small/'+g.slug+'.jpg" width="800" height="420" decoding="async" alt="'+g.name+' thumbnail" onerror="this.onerror=null;this.src=\'https://kheladda.pages.dev/games/'+g.slug+'/banner.svg\'"><span class="emo">'+g.emo+'</span><span class="playfab" aria-hidden="true">▶</span>'
+ +'<a class="art gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'" aria-label="'+g.name+' khelo"><img loading="'+((g.slug==='purnia-free-roam'||g.slug==='ambulance-wala-hero')?'eager':'lazy')+'" src="assets/thumbs/small/'+g.slug+'.jpg" width="800" height="420" decoding="async" alt="'+g.name+' thumbnail" onerror="this.onerror=null;this.src=\'assets/thumbs/'+g.slug+'.jpg\'"><span class="emo">'+g.emo+'</span><span class="playfab" aria-hidden="true">▶</span>'
  +(g.live?'<span class="live">● LIVE</span>':'')
  +(g.daily?'<span class="daily">🔥 ROZ KA</span>':'')
  +'</a><div class="gbody"><h3>'+g.name+'</h3><p class="hook">'+g.hook+'</p>'
@@ -1081,7 +1102,7 @@ var ROW_DEFS=[
 ];
 function rowCard(g,dup){
  return '<article class="rowcard'+(dup?' dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'
- +'<a class="art gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+' aria-label="'+g.name+' khelo"><img loading="lazy" src="assets/thumbs/small/'+g.slug+'.jpg" width="800" height="420" decoding="async" alt="'+g.name+' thumbnail" onerror="this.onerror=null;this.src=\'https://kheladda.pages.dev/games/'+g.slug+'/banner.svg\'"><span class="playfab" aria-hidden="true">▶</span></a>'
+ +'<a class="art gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+' aria-label="'+g.name+' khelo"><img loading="'+((g.slug==='purnia-free-roam'||g.slug==='ambulance-wala-hero')?'eager':'lazy')+'" src="assets/thumbs/small/'+g.slug+'.jpg" width="800" height="420" decoding="async" alt="'+g.name+' thumbnail" onerror="this.onerror=null;this.src=\'assets/thumbs/'+g.slug+'.jpg\'"><span class="playfab" aria-hidden="true">▶</span></a>'
  +'<div class="rowbody"><h4>'+g.name+'</h4><p class="hook">'+g.hook+'</p>'
  +'<div class="rowmeta">'+g.players+' • '+g.time+'</div>'
  +'<div class="cardactions"><a class="rowkhelo gamelink" href="https://kheladda.pages.dev/games/'+g.slug+'/" target="_blank" rel="noopener" data-direct="1" data-name="'+g.name+'" data-emo="'+g.emo+'"'+(dup?' tabindex="-1"':'')+' aria-label="'+g.name+' khelo">▶ Khelo</a>'
@@ -1135,9 +1156,13 @@ document.querySelectorAll('.catrow').forEach(function(row,rowIndex){
    if(st.period>0){
      st.speed=st.period/dur;
      if(!st.initialized){
-       /* start mid-loop, staggered per row, so there is room to drag
-          right and bring back games that already went past */
-       st.offset=-st.period*(0.34+(rowIndex%4)*0.06);
+       /* Patti hamesha pehle game se shuru hogi.
+          Pehle yeh beech se shuru hoti thi, isliye har list ke
+          pehle do game, Purnia Free Roam aur Ambulance Wala Hero,
+          load hote hi screen ke bahar chale jate the aur unka
+          banner kabhi dikhta hi nahi tha. Drag right karne par
+          loop apne aap peeche wale games wapas le aata hai. */
+       st.offset=0;
        st.initialized=true;
      }
    }
@@ -1274,7 +1299,13 @@ document.querySelectorAll('.catrow').forEach(function(row,rowIndex){
  if('IntersectionObserver' in window){
    var io=new IntersectionObserver(function(entries){
      entries.forEach(function(en){
-       rowControllers.forEach(function(st){if(st.row===en.target)st.visible=en.isIntersecting;});
+       rowControllers.forEach(function(st){
+         if(st.row!==en.target)return;
+         st.visible=en.isIntersecting;
+         /* Pehli baar patti dikhe to kuch second ruki rahegi,
+            taaki pehle games ke banner saaf dikh jayein. */
+         if(en.isIntersecting&&!st.seen){st.seen=true;st.resumeAt=performance.now()+6000;}
+       });
      });
    },{rootMargin:'240px 0px'});
    rowControllers.forEach(function(st){st.visible=false;io.observe(st.row);});
@@ -1519,7 +1550,7 @@ function renderResults(sb){
     sb.box.innerHTML='<div class="searchcount">⚡ '+found.length+' game'+(found.length>1?'s mile':' mila')+', dabao aur khelo</div>'
       +top.map(function(g,i){
         return '<a class="searchitem'+(i===0?' active':'')+'" role="option" href="https://kheladda.pages.dev/games/'+g.slug+'/" target="_blank" rel="noopener" data-direct="1" data-name="'+g.name+'" aria-label="'+g.name+' khelo">'
-          +'<img src="assets/thumbs/small/'+g.slug+'.jpg" width="84" height="44" decoding="async" alt="" loading="eager" onerror="this.onerror=null;this.src=\'https://kheladda.pages.dev/games/'+g.slug+'/banner.svg\'">'
+          +'<img src="assets/thumbs/small/'+g.slug+'.jpg" width="84" height="44" decoding="async" alt="" loading="eager" onerror="this.onerror=null;this.src=\'assets/thumbs/'+g.slug+'.jpg\'">'
           +'<span class="smeta"><b>'+g.emo+' '+g.name+'</b><span>'+g.hook+' • '+g.players+'</span></span>'
           +'<span class="splay" aria-hidden="true">▶</span></a>';
       }).join('')
