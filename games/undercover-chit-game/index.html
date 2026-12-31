@@ -1265,55 +1265,219 @@ function finishGame(side, text, sub){
    aur apni chit alag private message se. Public state me shabd ya role kabhi nahi. ===== */
 var room = { peer: null, code: null, conns: {}, hostConn: null, isHost: false, joining: false,
   myName: "", welcomed: false, intentional: false, reconnects: 0, heartbeat: null, opened: false,
-  joinGen: 0, joinTimer: null, reregistering: false, reconnectToken: "" };
-/* Join slow hone ki asal wajah yahi thi. Pichhle fix me relay ke teen
-   raaste ek saath lage the, UDP port 80, UDP port 443 aur TCP port 443.
-   Mobile data par UDP aksar band ya slow hota hai, phone un raaston ka
-   jawab maangta rehta tha aur har fail try par poora 20 second ruk kar
-   phir try karta tha. Isiliye pehla phone ek minute me juda aur dusra
-   do teen minute me bhi confirm nahi hua, jabki pehle seedha raasta
-   turant jud jata tha.
-   Ab teen alag config hain aur join me teeno race karte hain, jo pehle
-   welcome le aaye wahi jeet-ta hai, baaki band ho jate hain.
-   FAST sirf STUN hai, wahi purana turant wala seedha raasta.
-   PEER_ICE me relay sirf TCP port 443 par hai, mobile data par bhi
-   khulta hai aur jawab na mile to jaldi fail hota hai, atakta nahi.
-   FULL me UDP relay bhi hai, aakhri koshish ke liye.
-   Relay Metered Open Relay ka static auth wala hai, credential waqt
-   wala HMAC hai jo neeche browser me banta hai. Secret unki apni
-   public page par diya hai, ye private key nahi hai. */
+  joinGen: 0, joinTimer: null, reregistering: false, reconnectToken: "",
+  guestId: "", guestKeys: null, hostKeys: null, hostMqtt: [], hostMqttCode: null, guestMqtt: null };
+/* Join na hone ki asal wajah. Pehle PeerJS ka apna muft relay tha,
+   woh band ho gaya, uska pata hi gayab hai. Phir Metered ka muft
+   Open Relay lagaya, woh bhi band hai, uska pata ek band gali par
+   jaata hai aur jawab kabhi nahi aata. Isiliye seedha raasta jahan
+   chalta tha wahan join turant hota tha, par mobile data wala phone
+   laptop host tak pahunch hi nahi pata tha, searching chalti rehti
+   thi. Band relay config me rakhne se seedha raasta bhi atakta hai,
+   isiliye ab ICE me sirf STUN hai, koi band relay nahi.
+   Dusra raasta neeche hai. Khel ke message bahut chhote hain, isiliye
+   seedha raasta na bane to wahi message ek public MQTT broker se
+   ghum kar jaate hain. Broker sirf band lifafa dekhta hai, har
+   message ECDH aur AES-GCM se band hai, chit wala shabd broker ko
+   bhi nahi dikhta aur dusre dost ko bhi nahi. Host saare broker par
+   baitha rehta hai, guest jo broker pehle khule wahi se jud jata hai. */
 var STUN_SERVERS = [
   { urls: "stun:stun.l.google.com:19302" },
   { urls: "stun:stun.cloudflare.com:3478" }
 ];
-var PEER_ICE_FAST = { iceServers: STUN_SERVERS.slice(), iceCandidatePoolSize: 2 };
 var PEER_ICE = { iceServers: STUN_SERVERS.slice(), iceCandidatePoolSize: 2 };
-var PEER_ICE_FULL = { iceServers: STUN_SERVERS.slice(), iceCandidatePoolSize: 2 };
-var turnCredExpiry = 0;
-function refreshTurnCred(cb){
-  var now = Math.floor(Date.now() / 1000);
-  if(turnCredExpiry > now + 3600){ cb(); return; }
-  if(!window.crypto || !crypto.subtle || !window.TextEncoder){ cb(); return; }
-  var expiry = String(now + 86400);
-  crypto.subtle.importKey("raw", new TextEncoder().encode("openrelayprojectsecret"),
-    { name: "HMAC", hash: "SHA-1" }, false, ["sign"]).then(function(key){
-    return crypto.subtle.sign("HMAC", key, new TextEncoder().encode(expiry));
-  }).then(function(sig){
-    var bytes = new Uint8Array(sig), bin = "";
-    for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    var cred = btoa(bin);
-    PEER_ICE.iceServers = STUN_SERVERS.concat([
-      { urls: "turn:staticauth.openrelay.metered.ca:443?transport=tcp",
-        username: expiry, credential: cred }
-    ]);
-    PEER_ICE_FULL.iceServers = STUN_SERVERS.concat([
-      { urls: ["turn:staticauth.openrelay.metered.ca:443",
-               "turn:staticauth.openrelay.metered.ca:443?transport=tcp"],
-        username: expiry, credential: cred }
-    ]);
-    turnCredExpiry = now + 86400;
-    cb();
-  }).catch(function(){ cb(); });
+var MQTT_BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt",
+  "wss://broker.connectmq.com:8084/mqtt",
+  "wss://test.mosquitto.org:8081/mqtt"
+];
+function kaRand(n){
+  var chars = "abcdefghijklmnopqrstuvwxyz0123456789", out = "";
+  for(var i = 0; i < n; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  return out;
+}
+function roomTopic(code, part){ return "kheladda/undercover/v1/" + code + "/" + part; }
+/* Band lifafa, ECDH P-256 se AES-GCM key, har message ke liye naya
+   bhejne wala keypair. Crypto na mile to purana seedha JSON, khel
+   rukta nahi. */
+function kaB64(buf){
+  var bytes = new Uint8Array(buf), bin = "";
+  for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function kaUnB64(str){
+  var bin = atob(str), bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+function kaMakeKeys(cb){
+  if(!window.crypto || !crypto.subtle){ cb(null); return; }
+  crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveKey"]).then(function(pair){
+    return crypto.subtle.exportKey("jwk", pair.publicKey).then(function(pub){
+      cb({ priv: pair.privateKey, pub: pub });
+    });
+  }).catch(function(){ cb(null); });
+}
+function kaEncrypt(pubJwk, obj, cb){
+  if(!pubJwk || !window.crypto || !crypto.subtle || !window.TextEncoder){
+    cb(JSON.stringify({ e: 0, o: obj })); return;
+  }
+  var eph = null;
+  crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveKey"]).then(function(pair){
+    eph = pair;
+    return crypto.subtle.importKey("jwk", pubJwk, { name: "ECDH", namedCurve: "P-256" }, false, []);
+  }).then(function(pubKey){
+    return crypto.subtle.deriveKey({ name: "ECDH", public: pubKey }, eph.privateKey,
+      { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
+  }).then(function(aesKey){
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, aesKey,
+      new TextEncoder().encode(JSON.stringify(obj))).then(function(data){
+      return crypto.subtle.exportKey("jwk", eph.publicKey).then(function(pub){
+        cb(JSON.stringify({ e: 1, p: pub, i: kaB64(iv.buffer), d: kaB64(data) }));
+      });
+    });
+  }).catch(function(){ cb(JSON.stringify({ e: 0, o: obj })); });
+}
+function kaDecrypt(priv, str, cb){
+  var env = null;
+  try{ env = JSON.parse(str); }catch(e){ cb(null); return; }
+  if(!env){ cb(null); return; }
+  if(env.e === 0){ cb(env.o || null); return; }
+  if(env.e !== 1 || !priv || !window.crypto || !crypto.subtle || !window.TextDecoder){ cb(null); return; }
+  crypto.subtle.importKey("jwk", env.p, { name: "ECDH", namedCurve: "P-256" }, false, []).then(function(pubKey){
+    return crypto.subtle.deriveKey({ name: "ECDH", public: pubKey }, priv,
+      { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  }).then(function(aesKey){
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: kaUnB64(env.i) }, aesKey, kaUnB64(env.d));
+  }).then(function(data){
+    try{ cb(JSON.parse(new TextDecoder().decode(data))); }catch(e){ cb(null); }
+  }).catch(function(){ cb(null); });
+}
+/* Chhota MQTT client, sirf utna jitna khel ko chahiye. CONNECT,
+   SUBSCRIBE, PUBLISH, PING, DISCONNECT aur last will. Koi bahari
+   file nahi, isiliye live site par file gayab wala jhanjhat nahi. */
+function mqttEncodePacket(typeFlags, body){
+  var rl = [], x = body.length;
+  do{ var d = x % 128; x = Math.floor(x / 128); if(x > 0) d |= 0x80; rl.push(d); }while(x > 0);
+  var out = new Uint8Array(1 + rl.length + body.length);
+  out[0] = typeFlags;
+  for(var i = 0; i < rl.length; i++) out[1 + i] = rl[i];
+  out.set(body, 1 + rl.length);
+  return out;
+}
+function mqttStrBytes(s){
+  var b = new TextEncoder().encode(s), out = new Uint8Array(2 + b.length);
+  out[0] = (b.length >> 8) & 255; out[1] = b.length & 255;
+  out.set(b, 2);
+  return out;
+}
+function mqttJoinBytes(parts){
+  var len = 0, i;
+  for(i = 0; i < parts.length; i++) len += parts[i].length;
+  var out = new Uint8Array(len), off = 0;
+  for(i = 0; i < parts.length; i++){ out.set(parts[i], off); off += parts[i].length; }
+  return out;
+}
+function mqttConnectClient(url, clientId, will, handlers){
+  var client = { url: url, ws: null, connected: false, closed: false, subs: [], packetId: 1, pingTimer: null };
+  var buffer = new Uint8Array(0), closeFired = false;
+  function fireClose(){
+    if(closeFired) return;
+    closeFired = true;
+    client.connected = false;
+    if(client.pingTimer){ clearInterval(client.pingTimer); client.pingTimer = null; }
+    if(handlers.onClose) handlers.onClose();
+  }
+  function sendRaw(bytes){
+    try{ if(client.ws && client.ws.readyState === 1) client.ws.send(bytes); }catch(e){}
+  }
+  client.subscribe = function(topics){
+    topics.forEach(function(t){ if(client.subs.indexOf(t) < 0) client.subs.push(t); });
+    if(!client.connected) return;
+    var parts = [new Uint8Array([(client.packetId >> 8) & 255, client.packetId & 255])];
+    client.packetId = (client.packetId % 60000) + 1;
+    topics.forEach(function(t){ parts.push(mqttStrBytes(t)); parts.push(new Uint8Array([0])); });
+    sendRaw(mqttEncodePacket(0x82, mqttJoinBytes(parts)));
+  };
+  client.publish = function(topic, payload, retain){
+    if(!client.connected) return;
+    var body = mqttJoinBytes([mqttStrBytes(topic), new TextEncoder().encode(payload)]);
+    sendRaw(mqttEncodePacket(retain ? 0x31 : 0x30, body));
+  };
+  client.close = function(){
+    if(client.closed) return;
+    client.closed = true;
+    /* DISCONNECT bhejne se last will nahi chalta, jaan bujh kar
+       band karne par dost lobby se nahi hatega. */
+    sendRaw(new Uint8Array([0xE0, 0x00]));
+    try{ if(client.ws) client.ws.close(); }catch(e){}
+    fireClose();
+  };
+  function handlePacket(type, flags, body){
+    if(type === 2){ /* CONNACK */
+      if(body.length >= 2 && body[1] === 0){
+        client.connected = true;
+        if(client.subs.length){ var subs = client.subs.slice(); client.subs = []; client.subscribe(subs); }
+        client.pingTimer = setInterval(function(){ sendRaw(new Uint8Array([0xC0, 0x00])); }, 20000);
+        if(handlers.onConnect) handlers.onConnect();
+      } else {
+        try{ if(client.ws) client.ws.close(); }catch(e){}
+        fireClose();
+      }
+      return;
+    }
+    if(type === 3){ /* PUBLISH */
+      if(body.length < 2) return;
+      var tlen = (body[0] << 8) | body[1];
+      if(body.length < 2 + tlen) return;
+      var topic = new TextDecoder().decode(body.slice(2, 2 + tlen));
+      var off = 2 + tlen;
+      if(((flags >> 1) & 3) > 0) off += 2; /* QoS wala packet id */
+      var payload = new TextDecoder().decode(body.slice(off));
+      if(handlers.onMessage) handlers.onMessage(topic, payload);
+    }
+    /* SUBACK aur PINGRESP par kuch nahi karna */
+  }
+  function feed(chunk){
+    var merged = new Uint8Array(buffer.length + chunk.length);
+    merged.set(buffer); merged.set(chunk, buffer.length);
+    buffer = merged;
+    while(buffer.length >= 2){
+      var mult = 1, rl = 0, i = 1, complete = false;
+      while(i < buffer.length && i <= 4){
+        var d = buffer[i]; rl += (d & 127) * mult; i++;
+        if(!(d & 128)){ complete = true; break; }
+        mult *= 128;
+      }
+      if(!complete) return;
+      if(buffer.length < i + rl) return;
+      var first = buffer[0], body = buffer.slice(i, i + rl);
+      buffer = buffer.slice(i + rl);
+      handlePacket(first >> 4, first & 15, body);
+    }
+  }
+  try{
+    client.ws = new WebSocket(url, "mqtt");
+  }catch(e){ setTimeout(fireClose, 0); return client; }
+  client.ws.binaryType = "arraybuffer";
+  client.ws.onopen = function(){
+    var flags = 0x02; /* clean session */
+    var parts = [mqttStrBytes("MQTT"), new Uint8Array([4, 0, 0, 45])];
+    if(will){ flags |= 0x04; if(will.retain) flags |= 0x20; }
+    parts[1][1] = flags;
+    parts.push(mqttStrBytes(clientId));
+    if(will){ parts.push(mqttStrBytes(will.topic)); parts.push(mqttStrBytes(will.payload)); }
+    sendRaw(mqttEncodePacket(0x10, mqttJoinBytes(parts)));
+  };
+  client.ws.onmessage = function(ev){
+    if(typeof ev.data === "string") feed(new TextEncoder().encode(ev.data));
+    else feed(new Uint8Array(ev.data));
+  };
+  client.ws.onerror = function(){};
+  client.ws.onclose = function(){ fireClose(); };
+  return client;
 }
 function roomError(msg){
   var box = $("roomError");
@@ -1343,9 +1507,98 @@ function ensurePeer(cb){
   ensureLib("Peer", [
     "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js",
     "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"
-  ], function(ok){
-    if(!ok){ cb(false); return; }
-    refreshTurnCred(function(){ cb(true); });
+  ], function(ok){ cb(ok); });
+}
+/* Host har broker par baitha rehta hai. Guest jis broker se aaye,
+   jawab usi broker se jaata hai. Ek broker band ho to baaki hain. */
+function hostMqttConnected(){
+  return room.hostMqtt.some(function(c){ return c.connected; });
+}
+function stopHostMqtt(){
+  var code = room.hostMqttCode;
+  room.hostMqtt.forEach(function(c){
+    try{ if(code && c.connected) c.publish(roomTopic(code, "host"), "", true); }catch(e){}
+    try{ c.close(); }catch(e){}
+  });
+  room.hostMqtt = [];
+  room.hostMqttCode = null;
+}
+function startHostMqtt(){
+  if(!room.code) return;
+  if(room.hostMqttCode === room.code && room.hostMqtt.length) return;
+  stopHostMqtt();
+  var code = room.code;
+  room.hostMqttCode = code;
+  kaMakeKeys(function(keys){
+    if(room.hostMqttCode !== code || room.intentional || G.mode !== "host") return;
+    room.hostKeys = keys;
+    MQTT_BROKERS.forEach(function(url){ hostMqttBroker(url, code, 3000); });
+  });
+}
+function hostMqttBroker(url, code, retryDelay){
+  if(room.hostMqttCode !== code || room.intentional || G.mode !== "host") return;
+  var client = mqttConnectClient(url, "ka-host-" + kaRand(10),
+    { topic: roomTopic(code, "host"), payload: "", retain: true },
+    { onConnect: function(){
+        client.subscribe([roomTopic(code, "toHost"), roomTopic(code, "bye/+")]);
+        client.publish(roomTopic(code, "host"),
+          JSON.stringify({ v: 1, pub: room.hostKeys ? room.hostKeys.pub : null, ts: Date.now() }), true);
+        if(G.phase === "lobby") renderLobby();
+      },
+      onMessage: function(topic, payload){ hostMqttMessage(client, code, topic, payload); },
+      onClose: function(){
+        room.hostMqtt = room.hostMqtt.filter(function(c){ return c !== client; });
+        if(room.hostMqttCode === code && !room.intentional && G.mode === "host" && !client.closed){
+          setTimeout(function(){ hostMqttBroker(url, code, Math.min(30000, retryDelay * 2)); }, retryDelay);
+        }
+      } });
+  room.hostMqtt.push(client);
+}
+function makeHostMqttConn(client, code, guestId){
+  var conn = { peer: "mqtt:" + guestId, open: true, _kaName: "",
+    _mqtt: { client: client, code: code, guestId: guestId, pub: null, connId: "", queue: Promise.resolve() } };
+  conn.send = function(msg){
+    if(msg.t === "ping") return;
+    var m = conn._mqtt;
+    m.queue = m.queue.then(function(){
+      return new Promise(function(resolve){
+        kaEncrypt(m.pub, msg, function(env){
+          try{
+            if(m.client && m.client.connected)
+              m.client.publish(roomTopic(m.code, "toGuest/" + m.guestId), env, false);
+          }catch(e){}
+          resolve();
+        });
+      });
+    });
+  };
+  conn.close = function(){ conn.open = false; };
+  return conn;
+}
+function hostMqttMessage(client, code, topic, payload){
+  if(code !== room.code || G.mode !== "host") return;
+  var byePrefix = roomTopic(code, "bye/");
+  if(topic.indexOf(byePrefix) === 0){
+    var byeConn = room.conns["mqtt:" + topic.slice(byePrefix.length)];
+    if(byeConn && byeConn._mqtt && byeConn._mqtt.connId === payload) hostOnClose(byeConn);
+    return;
+  }
+  if(topic !== roomTopic(code, "toHost")) return;
+  kaDecrypt(room.hostKeys ? room.hostKeys.priv : null, payload, function(msg){
+    if(!msg || !msg.guestId || code !== room.code || G.mode !== "host") return;
+    var guestId = String(msg.guestId).slice(0, 24);
+    var key = "mqtt:" + guestId;
+    var conn = room.conns[key];
+    if(!conn || !conn._mqtt){
+      conn = makeHostMqttConn(client, code, guestId);
+      room.conns[key] = conn;
+    }
+    conn._mqtt.client = client;
+    conn._mqtt.code = code;
+    if(msg.guestPub) conn._mqtt.pub = msg.guestPub;
+    if(msg.connId) conn._mqtt.connId = msg.connId;
+    conn.open = true;
+    hostOnData(conn, msg);
   });
 }
 function setRoomStatus(text, live){
@@ -1383,7 +1636,18 @@ function startHeartbeat(){
     try{
       if(room.code && !room.intentional) keepScreenAwake();
       if(G.mode === "host"){
-        Object.keys(room.conns).forEach(function(pid){ try{ room.conns[pid].send({ t: "ping" }); }catch(e){} });
+        /* Room ki khabar broker par taaza rakho, taaki der se aaya
+           dost bhi host ko dhoondh le. */
+        if(room.hostMqttCode){
+          room.hostMqtt.forEach(function(c){
+            if(c.connected) c.publish(roomTopic(room.hostMqttCode, "host"),
+              JSON.stringify({ v: 1, pub: room.hostKeys ? room.hostKeys.pub : null, ts: Date.now() }), true);
+          });
+        }
+        Object.keys(room.conns).forEach(function(pid){
+          if(room.conns[pid]._mqtt) return;
+          try{ room.conns[pid].send({ t: "ping" }); }catch(e){}
+        });
         if(room.peer && room.peer.destroyed && room.code && !room.intentional && !room.reregistering){
           /* Broker se room gir gaya. Wahi purana code phir live karo,
              taaki doston ke paas gaya code bekaar na ho. */
@@ -1392,10 +1656,10 @@ function startHeartbeat(){
         } else if(room.peer && room.peer.disconnected && !room.peer.destroyed){
           setRoomStatus("Connection kata hai, wapas jud rahe hain. Isi page par ruko…", false);
           room.peer.reconnect();
-        } else if(room.peer && room.opened){
+        } else if((room.peer && room.opened) || hostMqttConnected()){
           setRoomStatus(hostLiveText(), true);
         }
-      } else if(G.mode === "guest" && room.hostConn && room.hostConn.open){
+      } else if(G.mode === "guest" && room.hostConn && room.hostConn.open && !room.hostConn._mqttGuest){
         room.hostConn.send({ t: "ping" });
       }
     }catch(e){}
@@ -1476,8 +1740,11 @@ function applyPublic(state){
 }
 function openRoomForm(joining){
   stopJoinRace();
-  /* Form khulte hi engine aur relay credential taiyaar kar lo, taaki
-     button dabate hi judna shuru ho, load ka intezaar na ho. */
+  stopHostMqtt();
+  try{ if(room.guestMqtt) room.guestMqtt.close(); }catch(e){}
+  room.guestMqtt = null; room.guestId = ""; room.guestKeys = null; room.hostKeys = null;
+  /* Form khulte hi engine taiyaar kar lo, taaki button dabate hi
+     judna shuru ho, load ka intezaar na ho. */
   ensurePeer(function(){});
   room.joining = joining;
   room.intentional = false; room.welcomed = false; room.reconnects = 0;
@@ -1502,6 +1769,9 @@ $("joinRoomBtn").addEventListener("click", function(){ openRoomForm(true); sfx("
 $("roomBackBtn").addEventListener("click", function(){
   room.intentional = true; room.joinGen++; clearTimeout(room.joinTimer); setJoinStatus("");
   stopJoinRace();
+  stopHostMqtt(); stopHeartbeat();
+  try{ if(room.guestMqtt) room.guestMqtt.close(); }catch(e){}
+  room.guestMqtt = null;
   try{ if(room.peer) room.peer.destroy(); }catch(e){}
   room.peer = null; releaseWakeLock();
   G.mode = null; G.phase = "home"; showPanel("homePanel"); phaseLabel();
@@ -1517,10 +1787,9 @@ $("roomGoBtn").addEventListener("click", function(){
   ensurePeer(function(ok){
     btn.disabled = false;
     btn.textContent = room.joining ? "Room Me Ghuso" : "Room Banao";
-    if(!ok){
-      roomError("Room wala engine load nahi hua. Net slow lag raha hai. Page phir kholo ya ek phone par khelo, woh bina net ke bhi chalega.");
-      return;
-    }
+    /* Seedha wala engine na bhi load ho to dusra raasta chalega,
+       isiliye yahan rukna nahi hai. */
+    if(!ok) toast("Seedha raasta slow hai, dusre raaste se jod rahe hain");
     if(room.joining){
       var code = cleanCode($("joinCode").value);
       $("joinCode").value = code;
@@ -1537,6 +1806,19 @@ $("joinCode").addEventListener("blur", function(){ this.value = cleanCode(this.v
     if(e.key === "Enter"){ e.preventDefault(); $("roomGoBtn").click(); }
   });
 });
+function showHostLobby(){
+  roomError("");
+  $("roomGoBtn").disabled = false;
+  $("roomGoBtn").textContent = "Room Banao";
+  $("roomForm").classList.add("hidden");
+  $("lobbyBox").classList.remove("hidden");
+  $("roomCodeTxt").textContent = room.code;
+  drawQr();
+  renderLobby(); refreshStage(); phaseLabel();
+  keepScreenAwake();
+  startHeartbeat();
+  scrollToPanel("roomPanel");
+}
 function createRoom(name, attempt, keepState){
   attempt = attempt || 0;
   try{ if(room.peer) room.peer.destroy(); }catch(e){}
@@ -1553,10 +1835,30 @@ function createRoom(name, attempt, keepState){
   } else {
     setRoomStatus("Room wahi code " + room.code + " par wapas live kar rahe hain…", false);
   }
+  /* Dusra raasta pehle khada karo, seedha raasta baad me bhi jude
+     to chalega. Dono me se ek bhi live hai to dost jud sakte hain. */
+  startHostMqtt();
+  if(typeof Peer === "undefined"){
+    room.peer = null;
+    if(!keepState){
+      showHostLobby();
+      sayText("Room ban gaya. Code doston ko bhej do, mez bhar jayegi.");
+      sfx("flip");
+    }
+    return;
+  }
   var peer = new Peer(roomPeerId(room.code), { debug: 0, config: PEER_ICE });
   room.peer = peer;
   var openTimer = setTimeout(function(){
     if(room.opened || room.peer !== peer) return;
+    if(hostMqttConnected()){
+      /* Seedha raasta atka hai par dusra raasta live hai, room
+         wahi code par chalega, naya code mat banao. */
+      room.reregistering = false;
+      if(!keepState && $("lobbyBox").classList.contains("hidden")) showHostLobby();
+      else if(G.phase === "lobby") renderLobby();
+      return;
+    }
     try{ peer.destroy(); }catch(e){}
     if(attempt < (keepState ? 8 : 2)){ createRoom(name, attempt + 1, keepState); return; }
     if(keepState){
@@ -1589,18 +1891,13 @@ function createRoom(name, attempt, keepState){
       if(wasReregister && attempt > 0) toast("Room phir live hai, wahi code " + room.code + " chalega");
       return;
     }
-    roomError("");
-    $("roomGoBtn").disabled = false;
-    $("roomGoBtn").textContent = "Room Banao";
-    $("roomForm").classList.add("hidden");
-    $("lobbyBox").classList.remove("hidden");
-    $("roomCodeTxt").textContent = room.code;
-    drawQr();
-    renderLobby(); refreshStage(); phaseLabel();
-    sayText("Room ban gaya. Code doston ko bhej do, mez bhar jayegi.");
-    sfx("flip");
-    startHeartbeat();
-    scrollToPanel("roomPanel");
+    if($("lobbyBox").classList.contains("hidden")){
+      showHostLobby();
+      sayText("Room ban gaya. Code doston ko bhej do, mez bhar jayegi.");
+      sfx("flip");
+    } else {
+      renderLobby(); startHeartbeat();
+    }
   });
   peer.on("connection", function(conn){
     conn.on("data", function(msg){ hostOnData(conn, msg); });
@@ -1610,7 +1907,8 @@ function createRoom(name, attempt, keepState){
   peer.on("disconnected", function(){
     if(room.peer !== peer) return;
     room.opened = false;
-    setRoomStatus("Connection kata hai, wapas jud rahe hain. Isi page par ruko, doston ko bhi ruko bolo…", false);
+    if(hostMqttConnected()) setRoomStatus(hostLiveText(), true);
+    else setRoomStatus("Connection kata hai, wapas jud rahe hain. Isi page par ruko, doston ko bhi ruko bolo…", false);
     try{ if(!peer.destroyed) peer.reconnect(); }catch(e){}
   });
   peer.on("error", function(err){
@@ -1627,8 +1925,9 @@ function createRoom(name, attempt, keepState){
       }
       return;
     }
-    if(room.opened){
-      setRoomStatus("Connection me dikkat hai, khud theek kar rahe hain. Isi page par ruko…", false);
+    if(room.opened || hostMqttConnected()){
+      if($("lobbyBox").classList.contains("hidden")) showHostLobby();
+      else setRoomStatus(hostLiveText(), true);
       return;
     }
     clearTimeout(openTimer);
@@ -1659,7 +1958,10 @@ function renderLobby(){
       '<span class="hostTag">' + (i === 0 ? "HOST" : "AA GAYA ✓") + "</span></div>";
   }).join("");
   var startBtn = $("startRoomBtn");
-  if(G.mode === "host") setRoomStatus(room.opened ? hostLiveText() : "Room live ho raha hai, ek second ruko…", !!room.opened);
+  if(G.mode === "host"){
+    var live = room.opened || hostMqttConnected();
+    setRoomStatus(live ? hostLiveText() : "Room live ho raha hai, ek second ruko…", live);
+  }
   else setRoomStatus("Tum host se jude ho, room live hai", true);
   if(G.mode === "host"){
     $("lobbyWaitTitle").innerHTML = '<span class="pulseDot"></span>Dost jud rahe hain';
@@ -1716,21 +2018,36 @@ function hostOnData(conn, msg){
       conn.send({ t: "reject", why: "Is naam ka dost khel me pehle se hai. Wahi phone aur wahi page se wapas aao, ya host se naya khel shuru karwao." });
       return;
     }
+    if(existing && msg.guestId && existing.guestId && msg.guestId !== existing.guestId &&
+       !(msg.token && existing.token && msg.token === existing.token)){
+      conn.send({ t: "reject", why: "Is naam ka dost room me pehle se hai. Apna naam thoda badal kar phir join karo." });
+      return;
+    }
     if(existing){
-      /* Wahi dost phir jud raha hai, chahe purani connection atki hi kyun
-         na dikhe. Purani band karke nayi lagao, warna woh bahar reh jata tha.
-         Join race me ek hi dost ke do raaste aa sakte hain, isiliye wahi
-         connection phir hello bole to sirf welcome phir bhej do. */
+      /* Wahi dost phir jud raha hai. Ek hi dost ke do raaste aa sakte
+         hain, seedha wala aur dusra wala. Purana raasta yahan band
+         mat karo, jeeta hua raasta wahi ho sakta hai. Haara hua
+         raasta guest khud band karega, tab jagah jeete hue par
+         khud aa jayegi. */
       var sameConn = existing.peerId === conn.peer;
+      if(msg.guestId) existing.guestId = msg.guestId;
+      /* Der se aaya duplicate hello jeete hue raaste ko na hataye.
+         Wapas aane wala dost token ke saath hello bolta hai, race
+         wala duplicate bina token ke. Token wala ya purana raasta
+         band ho tabhi jagah naye raaste par karo. */
       var oldConn = existing.peerId ? room.conns[existing.peerId] : null;
-      if(oldConn && !sameConn){ try{ oldConn.close(); }catch(e){} delete room.conns[existing.peerId]; }
+      if(!existing.token || msg.token === existing.token || !oldConn || !oldConn.open)
+        existing.peerId = conn.peer;
       /* Wapas aaya dost, chahe lobby ho ya khel chal raha ho. Uski jagah aur chit wapas do. */
-      existing.peerId = conn.peer;
       room.conns[conn.peer] = conn;
       conn.send({ t: "welcome", yourId: existing.id, code: room.code, token: existing.token || "" });
       if(G.phase !== "lobby") conn.send({ t: "secret", word: existing.word });
       conn.send({ t: "public", state: publicState() });
-      if(G.phase === "lobby"){ broadcastPublic(); renderLobby(); refreshStage(); }
+      if(G.phase === "lobby"){
+        broadcastPublic();
+        if($("lobbyBox").classList.contains("hidden")) showHostLobby();
+        else { renderLobby(); refreshStage(); }
+      }
       if(!sameConn) toast(name + " wapas aa gaya");
       return;
     }
@@ -1744,12 +2061,14 @@ function hostOnData(conn, msg){
     }
     var idx = G.players.length;
     var np = { id: "p" + idx + "_" + Math.floor(Math.random() * 9999), name: name, color: COLORS[idx % COLORS.length], alive: true, score: 0, role: null, word: null, peerId: conn.peer,
+      guestId: msg.guestId || "",
       token: Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10) };
     G.players.push(np);
     room.conns[conn.peer] = conn;
     conn.send({ t: "welcome", yourId: np.id, code: room.code, token: np.token });
     broadcastPublic();
-    renderLobby(); refreshStage(); phaseLabel();
+    if($("lobbyBox").classList.contains("hidden")) showHostLobby();
+    else { renderLobby(); refreshStage(); phaseLabel(); }
     toast(name + " room me aa gaya");
     sfx("tap");
     return;
@@ -1757,7 +2076,15 @@ function hostOnData(conn, msg){
   if(msg.t === "ping") return;
   var sender = null;
   G.players.forEach(function(p){ if(p.peerId === conn.peer) sender = p; });
+  if(!sender && msg.guestId)
+    G.players.forEach(function(p){ if(p.guestId && p.guestId === msg.guestId) sender = p; });
   if(!sender) return;
+  /* Dusre raaste par har message ke saath dost ka apna token aata
+     hai, jo sirf usi ko band lifafe me mila tha. Token na mile to
+     message kisi aur ka ho sakta hai, use mat maano. */
+  if(conn._mqtt && sender.token && msg.token !== sender.token) return;
+  sender.peerId = conn.peer;
+  room.conns[conn.peer] = conn;
   if(msg.t === "ready" && G.phase === "chit"){
     if(G.readyIds.indexOf(sender.id) < 0) G.readyIds.push(sender.id);
     broadcastPublic(); renderPlay(); refreshStage();
@@ -1777,10 +2104,10 @@ function hostOnData(conn, msg){
 }
 function hostOnClose(conn){
   delete room.conns[conn.peer];
-  if(G.phase !== "lobby") return;
-  /* Join race me haara hua raasta band hota hai. Usi dost ka jeeta hua
-     raasta abhi khula hai to use lobby se mat hatao, sirf uski jagah
-     jeete hue raaste par kar do. */
+  conn.open = false;
+  /* Haara hua raasta band hota hai. Usi dost ka jeeta hua raasta
+     abhi khula hai to use mat hatao, sirf uski jagah jeete hue
+     raaste par kar do, chahe khel shuru ho chuka ho. */
   var other = null;
   if(conn._kaName){
     Object.keys(room.conns).forEach(function(pid){
@@ -1792,17 +2119,18 @@ function hostOnClose(conn){
     G.players.forEach(function(p){ if(p.peerId === conn.peer) p.peerId = other.peer; });
     return;
   }
+  if(G.phase !== "lobby") return;
   var before = G.players.length;
   G.players = G.players.filter(function(p){ return p.peerId !== conn.peer; });
   if(G.players.length !== before){ broadcastPublic(); renderLobby(); refreshStage(); }
 }
-/* Join race. Pehle ek hi raasta try hota tha, woh atke to poora 20 second
-   ruk kar phir try, isiliye join me minute lag jate the. Ab teen raaste
-   thode thode waqt par ek saath shuru hote hain. Seedha raasta turant,
-   TCP relay wala dhai second par, UDP relay wala sadhe chhe second par. Jo pehle
-   host ka welcome le aaye wahi jeet-ta hai, baaki band. Har second
-   status par waqt dikhta hai, searching me atka nahi lagta. Do round
-   me bhi na jude to saaf wajah ke saath rukta hai, minute nahi lagata. */
+/* Join ke do raaste. Pehla seedha WebRTC raasta, wahi WiFi ya aasan
+   net par ek second me jud jata hai. Woh na bane to dusra raasta,
+   MQTT broker se ghum kar, mobile data aur band gali wale net par
+   bhi chal jata hai. Dusra raasta chaar second par shuru hota hai,
+   seedha raasta pehle fail ho jaye to turant. Jo pehle host ka
+   welcome le aaye wahi jeet-ta hai, baaki band. Har second status
+   par waqt dikhta hai, searching me atka nahi lagta. */
 var joinRace = null;
 function stopJoinRace(){
   if(!joinRace) return;
@@ -1813,7 +2141,10 @@ function stopJoinRace(){
   race.attempts.forEach(function(att){
     att.dead = true;
     if(att.helloTimer) clearInterval(att.helloTimer);
-    if(att !== race.winner){ try{ att.peer.destroy(); }catch(e){} }
+    if(!race.winner || race.winner.att !== att){ try{ att.peer.destroy(); }catch(e){} }
+  });
+  race.mqttClients.forEach(function(client){
+    if(!race.winner || race.winner.client !== client){ try{ client.close(); }catch(e){} }
   });
 }
 function joinRoom(name, code){
@@ -1821,12 +2152,17 @@ function joinRoom(name, code){
   var gen = ++room.joinGen;
   clearTimeout(room.joinTimer);
   try{ if(room.peer) room.peer.destroy(); }catch(e){}
-  room.peer = null; room.hostConn = null;
+  try{ if(room.guestMqtt) room.guestMqtt.close(); }catch(e){}
+  room.peer = null; room.hostConn = null; room.guestMqtt = null;
   room.code = code; room.isHost = false; room.myName = name; room.opened = false;
+  if(!room.guestId) room.guestId = kaRand(12);
   G.mode = "guest"; G.mySecret = null;
   if(!room.welcomed) G.players = [];
   var race = { gen: gen, done: false, winner: null, attempts: [], timers: [],
-    ticker: null, startedAt: Date.now(), round: 0, scheduled: 0, rejected: false };
+    ticker: null, startedAt: Date.now(), rejected: false,
+    mqttStarted: false, mqttClients: [], mqttHelloSent: false, mqttHelloClient: null,
+    hostPubs: {}, hostPub: null, connId: kaRand(10), mqttQueue: Promise.resolve(),
+    webrtcRetries: 0 };
   joinRace = race;
   function stale(){ return race.done || gen !== room.joinGen || room.intentional; }
   function elapsed(){ return Math.max(0, Math.round((Date.now() - race.startedAt) / 1000)); }
@@ -1837,7 +2173,7 @@ function joinRoom(name, code){
     $("roomGoBtn").textContent = "Jud rahe hain… " + s + " second";
     setJoinStatus(s < 4
       ? "Room " + code + " ko dhoondh rahe hain… " + s + " second. Host ka game page khula hona chahiye."
-      : "Host tak raasta bana rahe hain… " + s + " second. Host ko bolo game page khula rakhe, screen band na kare. Tum bhi isi page par ruko, khud jud jayega.");
+      : "Seedha raasta slow hai, dusre raaste se jod rahe hain… " + s + " second. Host ko bolo game page khula rakhe, screen band na kare. Tum bhi isi page par ruko, khud jud jayega.");
   }
   showSearching();
   race.ticker = setInterval(showSearching, 1000);
@@ -1852,37 +2188,67 @@ function joinRoom(name, code){
     $("lobbyBox").classList.add("hidden");
     roomError("Room nahi mila. Teen cheezein check karo. 1, code sahi hai, " + code + ". 2, host ne room banaya hai aur uska game page abhi khula hai, screen band nahi hai. 3, dono ka net chal raha hai. Host ko bolo page khula rakhe, phir Room Me Ghuso dabao.");
   }
-  function maybeNextRound(){
-    if(stale() || race.rejected || race.roundPending) return;
-    var alive = race.attempts.some(function(a){ return !a.dead; });
-    if(alive || race.scheduled > 0) return;
-    /* Saare raaste jaldi fail ho gaye, deadline ka intezaar mat karo */
-    if(race.round < 2){
-      race.roundPending = true;
-      race.timers.push(setTimeout(function(){ race.roundPending = false; startRound(); }, 1200));
-    } else finishFail();
+  /* Aakhri hadd. Isse zyada searching nahi chalegi. */
+  race.timers.push(setTimeout(finishFail, 30000));
+  function guestOnMsg(msg, transport){
+    if(!msg || !msg.t || msg.t === "ping") return;
+    if(msg.t === "reject" && !race.done && !stale()){
+      /* Host ne saaf mana kiya hai, naam ya jagah ki dikkat hai.
+         Race band karke wajah dikhao, aur try mat karo. */
+      race.rejected = true;
+      stopJoinRace();
+      room.welcomed = false;
+      setJoinStatus("");
+      $("roomGoBtn").disabled = false;
+      $("roomGoBtn").textContent = "Room Me Ghuso";
+      $("roomForm").classList.remove("hidden");
+      $("lobbyBox").classList.add("hidden");
+      showPanel("roomPanel");
+      roomError(msg.why || "Room me jagah nahi mili");
+      return;
+    }
+    if(msg.t === "welcome"){
+      if(race.winner && transport === race.winner){
+        if(msg.token) room.reconnectToken = msg.token;
+        G.myId = msg.yourId;
+        return;
+      }
+      if(!stale() && !race.done) winRace(transport, msg);
+      return;
+    }
+    if(transport !== race.winner) return;
+    if(msg.t === "secret"){
+      G.mySecret = { word: msg.word };
+      if(G.phase !== "lobby") renderPlay();
+    }
+    else if(msg.t === "public"){ applyPublic(msg.state); }
   }
-  function killAttempt(att){
-    if(att.dead || att === race.winner) return;
-    att.dead = true;
-    if(att.helloTimer) clearInterval(att.helloTimer);
-    try{ att.peer.destroy(); }catch(e){}
-    maybeNextRound();
-  }
-  function winRace(att, msg){
+  function winRace(winner, msg){
     if(race.done) return;
-    race.done = true; race.winner = att;
+    race.done = true; race.winner = winner;
     race.timers.forEach(function(t){ clearTimeout(t); });
     if(race.ticker) clearInterval(race.ticker);
-    if(att.helloTimer) clearInterval(att.helloTimer);
     race.attempts.forEach(function(a){
-      if(a !== att){
+      if(a !== winner.att){
         a.dead = true;
         if(a.helloTimer) clearInterval(a.helloTimer);
         try{ a.peer.destroy(); }catch(e){}
       }
     });
-    room.peer = att.peer; room.hostConn = att.conn; room.opened = true;
+    race.mqttClients.forEach(function(client){
+      if(client !== winner.client){ try{ client.close(); }catch(e){} }
+    });
+    if(winner.kind === "webrtc"){
+      if(winner.att.helloTimer) clearInterval(winner.att.helloTimer);
+      room.peer = winner.att.peer; room.hostConn = winner.att.conn; room.guestMqtt = null;
+    } else {
+      room.peer = null;
+      room.guestMqtt = winner.client;
+      room.hostConn = { open: true, _mqttGuest: true,
+        send: function(m){ guestMqttSend(winner.client, m); },
+        close: function(){ try{ winner.client.close(); }catch(e){} } };
+    }
+    room.opened = true;
     room.welcomed = true; room.reconnects = 0;
     if(msg.token) room.reconnectToken = msg.token;
     G.myId = msg.yourId;
@@ -1911,24 +2277,41 @@ function joinRoom(name, code){
       }
     }, 400);
   }
-  function startAttempt(config){
-    if(stale()) return;
+  function killAttempt(att){
+    if(att.dead || (race.winner && race.winner.att === att)) return;
+    att.dead = true;
+    if(att.helloTimer) clearInterval(att.helloTimer);
+    try{ att.peer.destroy(); }catch(e){}
+    if(stale() || race.done) return;
+    /* Seedha raasta gaya, dusra raasta turant shuru karo */
+    startMqtt();
+    if(race.webrtcRetries < 1 && elapsed() < 16){
+      race.webrtcRetries++;
+      race.timers.push(setTimeout(startWebrtc, 8000));
+    }
+  }
+  function startWebrtc(){
+    if(stale() || race.done) return;
+    if(typeof Peer === "undefined"){ startMqtt(); return; }
     var peer;
-    try{ peer = new Peer({ debug: 0, config: config }); }
-    catch(e){ maybeNextRound(); return; }
+    try{ peer = new Peer({ debug: 0, config: PEER_ICE }); }
+    catch(e){ startMqtt(); return; }
     var att = { peer: peer, conn: null, dead: false, channelOpen: false, helloTimer: null };
+    var transport = { kind: "webrtc", att: att };
+    att.transport = transport;
     race.attempts.push(att);
-    /* Ek raasta 18 second se zyada atke to band karo, baaki race jaari hai */
-    race.timers.push(setTimeout(function(){ killAttempt(att); }, 18000));
+    /* Seedha raasta 14 second se zyada atke to band karo,
+       dusra raasta tab tak chal raha hoga. */
+    race.timers.push(setTimeout(function(){ killAttempt(att); }, 14000));
     peer.on("open", function(){
       if(stale() || att.dead || att.conn) return;
       var conn = peer.connect(roomPeerId(code), { reliable: true });
+      if(!conn){ killAttempt(att); return; }
       att.conn = conn;
       function sayHello(){
         if(att.dead || race.done) return;
-        try{ conn.send({ t: "hello", name: name, token: room.reconnectToken || "" }); }catch(e){}
+        try{ conn.send({ t: "hello", name: name, token: room.reconnectToken || "", guestId: room.guestId }); }catch(e){}
       }
-      att.sayHello = sayHello;
       conn.on("open", function(){
         att.channelOpen = true;
         sayHello();
@@ -1942,41 +2325,9 @@ function joinRoom(name, code){
           if(pc.iceConnectionState === "failed" && !race.done) killAttempt(att);
         });
       }catch(e){}
-      conn.on("data", function(msg){
-        if(!msg || !msg.t || msg.t === "ping") return;
-        if(msg.t === "reject" && !race.done && !stale()){
-          /* Host ne saaf mana kiya hai, naam ya jagah ki dikkat hai.
-             Race band karke wajah dikhao, aur try mat karo. */
-          race.rejected = true;
-          stopJoinRace();
-          room.welcomed = false;
-          setJoinStatus("");
-          $("roomGoBtn").disabled = false;
-          $("roomGoBtn").textContent = "Room Me Ghuso";
-          $("roomForm").classList.remove("hidden");
-          $("lobbyBox").classList.add("hidden");
-          showPanel("roomPanel");
-          roomError(msg.why || "Room me jagah nahi mili");
-          return;
-        }
-        if(msg.t === "welcome"){
-          if(att === race.winner){
-            if(msg.token) room.reconnectToken = msg.token;
-            G.myId = msg.yourId;
-            return;
-          }
-          if(!stale()) winRace(att, msg);
-          return;
-        }
-        if(att !== race.winner) return;
-        if(msg.t === "secret"){
-          G.mySecret = { word: msg.word };
-          if(G.phase !== "lobby") renderPlay();
-        }
-        else if(msg.t === "public"){ applyPublic(msg.state); }
-      });
+      conn.on("data", function(msg){ guestOnMsg(msg, transport); });
       conn.on("close", function(){
-        if(att === race.winner){
+        if(race.winner && race.winner.att === att){
           if(!room.intentional && G.mode === "guest") scheduleReconnect();
           return;
         }
@@ -1985,41 +2336,125 @@ function joinRoom(name, code){
       conn.on("error", function(){});
     });
     peer.on("disconnected", function(){
-      if(att === race.winner){
+      if(race.winner && race.winner.att === att){
         try{ if(!peer.destroyed) peer.reconnect(); }catch(e){}
       } else killAttempt(att);
     });
     peer.on("error", function(err){
-      if(att === race.winner || att.channelOpen) return;
-      /* peer-unavailable matlab host us pal broker par nahi hai. Ye
-         raasta band karo, baaki raaste aur agla round khud try karenge.
-         Host ne mana kiya ho to woh reject message alag se aata hai. */
+      if((race.winner && race.winner.att === att) || att.channelOpen) return;
+      /* peer-unavailable matlab host us pal seedhe raaste par nahi
+         hai. Dusra raasta turant shuru karo. Host ne mana kiya ho
+         to woh reject message alag se aata hai. */
       killAttempt(att);
     });
   }
-  function startRound(){
-    if(stale()) return;
-    race.round++;
-    race.attempts = race.attempts.filter(function(a){ return !a.dead; });
-    race.scheduled = 2;
-    startAttempt(PEER_ICE_FAST);
-    race.timers.push(setTimeout(function(){ race.scheduled--; startAttempt(PEER_ICE); }, 2500));
-    race.timers.push(setTimeout(function(){ race.scheduled--; startAttempt(PEER_ICE_FULL); }, 6500));
-    /* Round ki aakhri hadd. Isse zyada searching nahi chalegi. */
-    race.timers.push(setTimeout(function(){
-      if(stale()) return;
-      race.attempts.slice().forEach(function(a){ killAttempt(a); });
-      race.scheduled = 0;
-      maybeNextRound();
-    }, 26000));
+  function guestMqttSend(client, msg){
+    var payload = {};
+    Object.keys(msg).forEach(function(k){ payload[k] = msg[k]; });
+    payload.guestId = room.guestId;
+    payload.connId = race.connId;
+    if(msg.t === "hello") payload.guestPub = room.guestKeys ? room.guestKeys.pub : null;
+    if(room.reconnectToken && !payload.token) payload.token = room.reconnectToken;
+    race.mqttQueue = race.mqttQueue.then(function(){
+      return new Promise(function(resolve){
+        kaEncrypt(race.hostPub, payload, function(env){
+          try{ if(client.connected) client.publish(roomTopic(code, "toHost"), env, false); }catch(e){}
+          resolve();
+        });
+      });
+    });
   }
-  startRound();
+  function mqttHello(client){
+    if(race.done || stale() || race.mqttHelloSent) return;
+    race.mqttHelloSent = true;
+    race.mqttHelloClient = client;
+    race.hostPub = race.hostPubs[client.url] || null;
+    guestMqttSend(client, { t: "hello", name: name, token: room.reconnectToken || "" });
+    /* Is broker se welcome na aaye to dusre broker se hello bolo,
+       host har broker par baitha hai. */
+    race.timers.push(setTimeout(function(){
+      if(race.done || stale()) return;
+      race.mqttHelloSent = false;
+      race.mqttHelloClient = null;
+      tryNextMqttHello(client);
+    }, 7000));
+  }
+  function tryNextMqttHello(except){
+    if(race.done || stale() || race.mqttHelloSent) return;
+    for(var i = 0; i < race.mqttClients.length; i++){
+      var client = race.mqttClients[i];
+      if(client !== except && client.connected &&
+         Object.prototype.hasOwnProperty.call(race.hostPubs, client.url)){
+        mqttHello(client);
+        return;
+      }
+    }
+    /* Koi dusra broker taiyaar nahi, jiska host pehle dikhega
+       wahi se hello chala jayega. */
+  }
+  function startMqtt(){
+    if(race.mqttStarted || stale() || race.done) return;
+    race.mqttStarted = true;
+    function connectAll(){
+      if(stale() || race.done) return;
+      MQTT_BROKERS.forEach(function(url){
+        var transport = { kind: "mqtt", client: null };
+        var client = mqttConnectClient(url, "ka-guest-" + kaRand(10),
+          { topic: roomTopic(code, "bye/" + room.guestId), payload: race.connId, retain: false },
+          { onConnect: function(){
+              client.subscribe([roomTopic(code, "host"), roomTopic(code, "toGuest/" + room.guestId)]);
+            },
+            onMessage: function(topic, payload){
+              if(topic === roomTopic(code, "host")){
+                if(!payload) return; /* host gaya, purani khabar saaf hui */
+                var info = null;
+                try{ info = JSON.parse(payload); }catch(e){ return; }
+                race.hostPubs[url] = info.pub || null;
+                if(!race.mqttHelloSent) mqttHello(client);
+              } else if(topic === roomTopic(code, "toGuest/" + room.guestId)){
+                kaDecrypt(room.guestKeys ? room.guestKeys.priv : null, payload, function(msg){
+                  if(msg) guestOnMsg(msg, transport);
+                });
+              }
+            },
+            onClose: function(){
+              race.mqttClients = race.mqttClients.filter(function(c){ return c !== client; });
+              if(race.winner && race.winner.client === client){
+                if(room.hostConn) room.hostConn.open = false;
+                if(!room.intentional && G.mode === "guest" && room.guestMqtt === client)
+                  scheduleReconnect();
+                return;
+              }
+              if(race.done || stale()) return;
+              if(race.mqttHelloClient === client){
+                race.mqttHelloSent = false;
+                race.mqttHelloClient = null;
+                tryNextMqttHello(client);
+              }
+            } });
+        transport.client = client;
+        race.mqttClients.push(client);
+      });
+    }
+    if(room.guestKeys) connectAll();
+    else kaMakeKeys(function(keys){
+      room.guestKeys = keys;
+      connectAll();
+    });
+  }
+  startWebrtc();
+  /* Seedha raasta chaar second me na jude to dusra raasta bhi
+     saath chalao, jo pehle welcome laaye wahi jeetega. */
+  race.timers.push(setTimeout(startMqtt, 4000));
 }
 function scheduleReconnect(){
   if(room.intentional || G.mode !== "guest") return;
   if(joinRace && !joinRace.done) return;
+  if(room.reconnectPending) return;
+  room.reconnectPending = true;
   room.reconnects++;
   if(room.reconnects > 6){
+    room.reconnectPending = false;
     toast("Host se connection toot gaya. Code se phir join kar sakte ho");
     room.welcomed = false;
     $("roomForm").classList.remove("hidden");
@@ -2030,8 +2465,9 @@ function scheduleReconnect(){
   }
   toast("Connection toota, khud wapas jud rahe hain…");
   setTimeout(function(){
+    room.reconnectPending = false;
     if(room.intentional || G.mode !== "guest") return;
-    ensurePeer(function(ok){ if(ok) joinRoom(room.myName, room.code, 0); });
+    ensurePeer(function(){ joinRoom(room.myName, room.code); });
   }, 2500);
 }
 document.addEventListener("visibilitychange", function(){
@@ -2041,7 +2477,7 @@ document.addEventListener("visibilitychange", function(){
     if(room.peer && room.peer.disconnected && !room.peer.destroyed) room.peer.reconnect();
   }catch(e){}
   if(G.mode === "host" && room.code && !room.intentional && !room.reregistering &&
-     (!room.peer || room.peer.destroyed)){
+     typeof Peer !== "undefined" && (!room.peer || room.peer.destroyed)){
     /* WhatsApp se wapas aaye aur room gir chuka hai, wahi code live karo */
     createRoom(room.myName, 0, true);
   }
@@ -2052,11 +2488,15 @@ function leaveRoom(silent){
   room.intentional = true; room.welcomed = false; room.reregistering = false;
   room.joinGen++; clearTimeout(room.joinTimer); setJoinStatus("");
   stopJoinRace();
+  stopHostMqtt();
   stopHeartbeat(); releaseWakeLock();
   try{ if(room.hostConn) room.hostConn.close(); }catch(e){}
+  try{ if(room.guestMqtt) room.guestMqtt.close(); }catch(e){}
   Object.keys(room.conns).forEach(function(pid){ try{ room.conns[pid].close(); }catch(e){} });
   try{ if(room.peer) room.peer.destroy(); }catch(e){}
   room.peer = null; room.conns = {}; room.hostConn = null; room.code = null; room.isHost = false;
+  room.guestMqtt = null; room.guestId = ""; room.guestKeys = null; room.hostKeys = null;
+  room.reconnectToken = ""; room.reconnectPending = false;
   if(!silent) toast("Room chhod diya");
 }
 
